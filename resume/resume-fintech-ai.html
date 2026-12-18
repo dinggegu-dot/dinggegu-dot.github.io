@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>顾丁阁 · 简历（金融科技 / 商业分析与 AI 系统版）</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="./resume.css">
+</head>
+<body>
+  <div class="screen-bar">
+    <div class="screen-bar-left">
+      <a class="screen-btn" href="../">← 返回作品集主页</a>
+      <span>当前版本：<strong>简历 B · 金融科技 / 商业分析与 AI 决策系统版（金融中枢 v6.2 · AFR 5.0 · Autoloop）</strong></span>
+    </div>
+    <div class="screen-bar-right">
+      <a class="screen-btn" href="./resume-ai-agent.html">切换：AI 产品与 Agent 工程版</a>
+      <button type="button" class="screen-btn primary" id="print-btn">打印 / 导出单页 PDF</button>
+    </div>
+  </div>
+
+  <article class="sheet">
+    <header class="r-header">
+      <div>
+        <div class="r-name-row">
+          <h1 class="r-name">顾丁阁</h1>
+          <span class="r-role">金融研究系统 / AI-Native 商业分析与工程</span>
+        </div>
+        <div class="r-meta">
+          <span>手机：13984316897</span>
+          <span>邮箱：dinggegu@link.cuhk.edu.cn</span>
+          <span>2005 年 4 月</span>
+          <span>现居：深圳（全国可线下实习）</span>
+        </div>
+      </div>
+      <div class="r-links">
+        <div>GitHub：<a href="https://github.com/dinggegu-dot" target="_blank" rel="noopener noreferrer">github.com/dinggegu-dot</a></div>
+        <div>作品集 &amp; 在线 Demo：<a href="https://dinggegu-dot.github.io" target="_blank" rel="noopener noreferrer">dinggegu-dot.github.io</a></div>
+      </div>
+    </header>
+
+    <section class="r-sec">
+      <h2 class="r-sec-title">教育背景</h2>
+      <div class="edu-row">
+        <span class="edu-time">2026.09 - 至今</span>
+        <span class="edu-school">香港中文大学（深圳）</span>
+        <span class="edu-major">信息管理与商业分析</span>
+        <span class="edu-deg">硕士（全日制 · 全英文教学）</span>
+      </div>
+      <p class="edu-detail">主修课程：统计学、机器学习、基于生成式 AI 的产品</p>
+
+      <div class="edu-row">
+        <span class="edu-time">2022.09 - 2026.07</span>
+        <span class="edu-school">西南财经大学</span>
+        <span class="edu-major">管理科学</span>
+        <span class="edu-deg">本科（全日制 · GPA 3.67/5.0）</span>
+      </div>
+      <p class="edu-detail">主修课程：数据分析、运筹学、管理决策模型与方法</p>
+    </section>
+
+    <section class="r-sec">
+      <h2 class="r-sec-title">核心系统与研究项目 <small>实机演示短片与开源仓库见个人作品集网站</small></h2>
+
+      <div class="proj-item">
+        <div class="proj-head">
+          <div>
+            <span class="proj-title">个人金融认知与实证研究工作站 v6.2</span>
+            <span class="proj-role">独立架构与全栈研发</span>
+          </div>
+          <span class="proj-right">2026.10 - 2026.12</span>
+        </div>
+        <div class="proj-sub">
+          <span>技术栈：Python 3.12 · NumPy 向量化 · SQLite/WAL · 原生 JS/Canvas（严格 CSP 零外部依赖）· Tushare / 衍生品引擎</span>
+          <a href="https://dinggegu-dot.github.io/#work-trading" target="_blank" rel="noopener noreferrer">实机公开演示 &amp; 作品集</a>
+        </div>
+        <ul class="r-bullets">
+          <li><strong>跨牛熊无偏实证与反过拟合七道门</strong>：构建覆盖 <strong>5,191 只非 ST A 股（含 153 只退市股，897 交易日，76,144 条严格 PIT 财报）</strong>的逐日组合仿真器（含真实双边滑点税费、涨跌停与退市 -20% 折价），完成 Phase 3 过程动力学、6 层消融实验、6 场方法论 FORK 擂台、15 路径 Purged CPCV（PBO）、3×3 参数高原、DSR 通缩与 1,000 次同暴露置换检验；红队审计量化揭露人工池 <strong>+18.54pp</strong> 选池偏差并严守 0 放水底线。</li>
+          <li><strong>百倍性能重构与形式化验证</strong>：v2.0 架构重构将非测试代码精简 <strong>52.63%</strong>，结合 NumPy 2D 向量化与列式缓存将全市场策略回测压至 <code>12.4–101ms</code>（提速 <strong>18×–277×</strong>）；完成 28 类历史缺陷属性测试、28,480 态不变量穷举证明与 159/159 自动化单测。</li>
+          <li><strong>时间感知三态工作站与知识编译</strong>：实现 <code>&lt;2ms</code> <code>CanonCompiler</code>（119 条规则 + 11 大 If-Then 判决树）、零外部依赖 <code>100vh</code> 三态终端（盘中静默 HUD / 盘后 3 分钟通关 / 深度投研 + <code>⌘K</code> 指令栏）、K 线价位契约线、8 维买前红队与 60s 盘中动态买点红绿灯状态机。</li>
+        </ul>
+      </div>
+
+      <div class="proj-item">
+        <div class="proj-head">
+          <div>
+            <span class="proj-title">Atom Flow Research (AFR 5.0) · 本地优先研报引擎与 MCP 知识中枢</span>
+            <span class="proj-role">独立设计研发</span>
+          </div>
+          <span class="proj-right">2026.09 - 2026.12</span>
+        </div>
+        <div class="proj-sub">
+          <span>技术栈：Python 3.11 · PyMuPDF · Obsidian Canvas · MCP · SQLite · LaunchAgent</span>
+          <a href="https://github.com/dinggegu-dot/atom-flow-research-public" target="_blank" rel="noopener noreferrer">github.com/dinggegu-dot/atom-flow-research-public</a>
+        </div>
+        <ul class="r-bullets">
+          <li><strong>投研非结构化数据治理与溯源</strong>：自动解析 PDF/DOCX 双栏及矢量表格并绑定永久段号 <code>#^eN</code>，以 1–12 路单篇一次萃取/锁卡局部校读 + 1–4 路无锁分泳道知识策展追踪「对象 × 维度」的进展、佐证、分歧与更正，严控 SHA-256 去重与 <code>0600</code> 按供应商隔离出站许可。</li>
+          <li><strong>16 工具 MCP 与 6 路投研信号飞轮</strong>：实现 <code>build_research_pack</code>（<code>search_knowledge</code> ~10ms、中英文实体别名扩展）与 6 路脱敏结构化信号（逻辑演进/轮动信号/可核验到期预测/技术假设）直连金融研究中枢；已常驻生产稳定处理 <strong>233 篇研报</strong>、沉淀 <strong>100 个持续演化主题</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="proj-item">
+        <div class="proj-head">
+          <div>
+            <span class="proj-title">Autoloop · 双 CLI 多 Agent 编排中台 &amp; WearWise 团队工程交付</span>
+            <span class="proj-role">独立研发 / 7 人团队负责人</span>
+          </div>
+          <span class="proj-right">2026.11 - 2026.12</span>
+        </div>
+        <div class="proj-sub">
+          <span>技术栈：Python · TypeScript / Next.js · Codex &amp; Antigravity CLI · Seatbelt · Git Worktree · Playwright</span>
+          <a href="https://github.com/dinggegu-dot/autoloop-outer-intelligence" target="_blank" rel="noopener noreferrer">github.com/dinggegu-dot/autoloop-outer-intelligence</a>
+        </div>
+        <ul class="r-bullets">
+          <li><strong>Autoloop 多 Agent 编排中台</strong>：基于开源轻量队列内核自研外层决策板（L0–L2 确认漏斗）、双 CLI 平权驱动（Codex + Antigravity 免 Key）、macOS S2 Seatbelt 沙箱、200+ 文件 <code>git worktree</code> 并行隔离及跨厂商只读影子核验（输出 SHA-256 读证），实现复杂投研与开发任务的可审计自动化闭环。</li>
+          <li><strong>WearWise 7 人团队产品交付</strong>：作为负责人带领 7 人完成 12 轮 GitHub 规范迭代与 CI/CD 治理，交付 Next.js 16 + ONNX BiRefNet 多模态智能衣橱、三源记忆状态机、258 项单元测试及 4 分钟实机演示视频。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="r-sec">
+      <h2 class="r-sec-title">专业技能与语言</h2>
+      <div class="skill-lines">
+        <p><strong>量化实证与商业分析</strong>：Python（NumPy/Pandas/SQLite）、SQL、PIT 财务数据防前视处理、消融实验、Purged CPCV/PBO/DSR 反过拟合检验、期权定价与 Greeks 情景压力分析、统计学与运筹决策建模。</p>
+        <p><strong>AI Agent 与全栈工程</strong>：Multi-Agent 编排与红队评测、MCP 协议开发、TypeScript / Next.js / React / 原生 Canvas 可视化、Git / GitHub Actions CI/CD / Vitest / Playwright 正式 Chrome E2E、macOS Seatbelt 安全沙箱。</p>
+        <p><strong>语言技能</strong>：英语 <strong>TOEFL 95</strong>（港中深全英文硕士授课，听说读写熟练，可作为工作语言）。</p>
+      </div>
+    </section>
+
+    <section class="r-sec">
+      <h2 class="r-sec-title">个人优势</h2>
+      <div class="skill-lines">
+        <p>兼具金融商科方法论与一线 AI-Native 全栈工程能力：既能用严格的无偏统计与红队思维拒绝过拟合幻觉，也能把非结构化研报、多 Agent 编排与高频交互终端工程化落地为每日稳定运转的生产级研究系统。</p>
+      </div>
+    </section>
+  </article>
+
+  <script>
+    document.getElementById('print-btn')?.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>

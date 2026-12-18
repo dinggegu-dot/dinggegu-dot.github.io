@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>顾丁阁 Dinge Gu · AI 产品与系统作品集</title>
+  <meta name="description" content="顾丁阁（CUHK-SZ IMBA）个人作品集：AFR 5.0 本地 Obsidian 研究引擎（60fps 短片）、金融研究中枢 v6.2、Autoloop 双 CLI 工作台与 WearWise 智能衣橱。">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+  <!-- Quiet Hideaki-Hamada-Style Unboxed Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="顾丁阁首页">
+        <span class="brand-name">顾丁阁　Dinge Gu</span>
+        <span class="brand-sub">CUHK(SZ) IMBA · AI SYSTEMS</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <div class="nav-col">
+          <a class="nav-link" href="#works" data-zh="作品 Works" data-en="Works">作品 Works</a>
+          <a class="nav-link" href="#system" data-zh="脉络 System" data-en="System">脉络 System</a>
+          <a class="nav-link" href="#about" data-zh="关于 About" data-en="About">关于 About</a>
+        </div>
+        <div class="nav-col">
+          <a class="nav-link" href="#resume" data-zh="简历 Resume" data-en="Resume">简历 Resume</a>
+          <a class="nav-link" href="https://github.com/dinggegu-dot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+        <div class="nav-col">
+          <button type="button" class="nav-link lang-btn" id="lang-toggle" aria-label="切换中英文">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SECTION 1: QUIET STATEMENT + ARCHIVAL EXHIBITION STAGE -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <div class="hero-kicker">SHENZHEN · 2026 · DETERMINISTIC AI ENGINEERING</div>
+            <h1 data-zh="用确定性工程，把 AI 做成每天愿意打开的作品。" data-en="Turning AI into verifiable, daily-driver systems through deterministic engineering.">用确定性工程，<br class="br-desktop">把 AI 做成每天愿意打开的作品。</h1>
+          </div>
+
+          <div class="hero-aside">
+            <p class="hero-lead" data-zh="香港中文大学（深圳）信息管理与商业分析硕士在读。相比纸面概念与模拟网页，我更关注真实工作流里的细节——这里收录了 4 套本机日常运行与完整交付的作品、实机演示短片与开源源码。" data-en="MSc IMBA candidate at CUHK(SZ). Rather than static mockups, I build real systems I use every day—presented here through live product films, open repositories, and candid engineering trade-offs.">香港中文大学（深圳）信息管理与商业分析硕士在读。相比纸面概念与模拟网页，我更关注真实工作流里的细节——这里收录了 4 套本机日常运行与完整交付的作品、实机演示短片与开源源码。</p>
+            <div class="hero-actions">
+              <button type="button" class="ink-btn" data-play-roll="afr" data-zh="▶ 放映 AFR 60fps 短片" data-en="▶ Watch AFR 60fps Film">▶ 放映 AFR 60fps 短片</button>
+              <a class="u-link" href="#resume" data-zh="单页简历 PDF" data-en="Resumes PDF">单页简历 PDF</a>
+              <a class="u-link muted" href="https://github.com/dinggegu-dot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Archival 16:9 Silent Gallery Stage (Defaults to AFR 5.0 60fps Real Obsidian Film) -->
+        <div class="stage-mount">
+          <div class="stage-viewport" id="stage-viewport" role="button" tabindex="0" aria-label="点击进入放映室查看完整 1080p 实机演示短片">
+            <video id="stage-video" src="./media/afr-loop.mp4" poster="./media/afr-poster.jpg" muted loop playsinline preload="metadata"></video>
+            <span class="stage-cue" id="stage-cue">▶ 放映短片（52s · 60fps）</span>
+          </div>
+          <div class="stage-caption-row">
+            <span class="stage-caption-title" id="stage-title">Atom Flow Research 5.0 · 本地研报与 Obsidian 白板引擎</span>
+            <span class="stage-caption-sub" id="stage-sub">研报文件夹 → 4 层 Obsidian 目录 → 跨列分支扇出 → 按月两列时间线 → 固定原文第 11 段</span>
+          </div>
+        </div>
+
+        <!-- Hideaki-Inspired Bare 4-Work Switcher Index -->
+        <div class="hero-reel-index" role="tablist" aria-label="切换首页主展短片">
+          <button type="button" class="reel-tab active" role="tab" aria-selected="true" data-stage="afr">
+            <span class="reel-tab-meta"><span>01</span><span>52s · 60fps</span></span>
+            <span class="reel-tab-name" data-zh="Atom Flow Research 5.0" data-en="Atom Flow Research 5.0">Atom Flow Research 5.0</span>
+            <span class="reel-tab-note" data-zh="真实 Obsidian 目录与白板空间排布" data-en="Real Obsidian Vault & Canvas Layout">真实 Obsidian 目录与白板空间排布</span>
+          </button>
+
+          <button type="button" class="reel-tab" role="tab" aria-selected="false" data-stage="trading">
+            <span class="reel-tab-meta"><span>02</span><span>48s · 60fps</span></span>
+            <span class="reel-tab-name" data-zh="金融研究中枢 v6.2" data-en="Trading Workbench v6.2">金融研究中枢 v6.2</span>
+            <span class="reel-tab-note" data-zh="5,191 股无偏实证与 510300 期权" data-en="5,191-Stock Empirical & Options Lab">5,191 股无偏实证与 510300 期权</span>
+          </button>
+
+          <button type="button" class="reel-tab" role="tab" aria-selected="false" data-stage="autoloop">
+            <span class="reel-tab-meta"><span>03</span><span>48s · 60fps</span></span>
+            <span class="reel-tab-name">Autoloop Dual-CLI</span>
+            <span class="reel-tab-note" data-zh="Codex × Antigravity 多 Agent 编排" data-en="Codex × Antigravity Orchestration">Codex × Antigravity 多 Agent 编排</span>
+          </button>
+
+          <button type="button" class="reel-tab" role="tab" aria-selected="false" data-stage="wearwise">
+            <span class="reel-tab-meta"><span>04</span><span>45s</span></span>
+            <span class="reel-tab-name">WearWise</span>
+            <span class="reel-tab-note" data-zh="7 人团队 12 轮交付 · 免 Key 在线体验" data-en="7-Person Team · Zero-Key Live Web App">7 人团队 12 轮交付 · 免 Key 在线体验</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: WORKS (2026) — GRID / LIST SWITCHER -->
+    <section class="works-section" id="works">
+      <div class="container">
+        <div class="works-bar">
+          <div class="works-bar-left">
+            <h2 class="section-label">WORKS (2026)</h2>
+            <div class="view-toggle" role="group" aria-label="作品视图切换">
+              <button type="button" class="view-btn active" data-view="grid" aria-pressed="true">Grid</button>
+              <span aria-hidden="true">-</span>
+              <button type="button" class="view-btn" data-view="list" aria-pressed="false">List</button>
+            </div>
+          </div>
+          <span class="system-lead" data-zh="悬停静默预览 8 秒动效 · 点击画面或时间码直达 1080p 放映室" data-en="Hover for 8s silent preview · Click any frame or timecode for 1080p screening room">悬停静默预览 8 秒动效 · 点击画面或时间码直达 1080p 放映室</span>
+        </div>
+
+        <div class="filter-strip" role="group" aria-label="按方向筛选作品">
+          <button type="button" class="filter-btn active" data-cat="all" aria-pressed="true" data-zh="全部 (4)" data-en="all (4)">全部 (4)</button>
+          <button type="button" class="filter-btn" data-cat="knowledge" aria-pressed="false" data-zh="知识引擎与 MCP" data-en="knowledge & mcp">知识引擎与 MCP</button>
+          <button type="button" class="filter-btn" data-cat="finance" aria-pressed="false" data-zh="金融实证系统" data-en="empirical finance">金融实证系统</button>
+          <button type="button" class="filter-btn" data-cat="agent" aria-pressed="false" data-zh="多 Agent 编排" data-en="multi-agent">多 Agent 编排</button>
+          <button type="button" class="filter-btn" data-cat="consumer" aria-pressed="false" data-zh="多模态 C 端产品" data-en="consumer ai">多模态 C 端产品</button>
+        </div>
+
+        <!-- GRID VIEW: Archival Prints -->
+        <div class="works-grid" id="works-grid">
+          <!-- WORK 01: AFR 5.0 -->
+          <article class="work-card" id="work-afr" data-work-cat="knowledge">
+            <div class="work-print" data-play-roll="afr" role="button" tabindex="0" aria-label="放映 AFR 5.0 完整 52 秒 60fps 短片">
+              <div class="work-print-inner">
+                <img class="work-poster" src="./media/afr-poster.jpg" alt="AFR 5.0 真实 Obsidian 文章白板跨列分支扇出" loading="lazy">
+                <video class="work-loop" data-src="./media/afr-loop.mp4" muted loop playsinline preload="none"></video>
+                <span class="work-duration">▶ 52s · 60fps</span>
+              </div>
+            </div>
+
+            <div class="work-meta">
+              <span>01 / KNOWLEDGE &amp; MCP</span>
+              <span data-zh="独立设计研发 · 2026.09–12" data-en="Solo Design &amp; Eng · 2026.09–12">独立设计研发 · 2026.09–12</span>
+            </div>
+            <h3 class="work-title" data-zh="Atom Flow Research (AFR 5.0) · 本地研报与 Obsidian 白板引擎" data-en="Atom Flow Research (AFR 5.0) · Local Obsidian Research Engine">Atom Flow Research (AFR 5.0) · 本地研报与 Obsidian 白板引擎</h3>
+            <p class="work-desc" data-zh="没有虚假的网页看板——AFR 直接把桌面研报文件夹治成一座 4 层 Obsidian 研究图书馆。自动纠机器乱名、按权重归入 6 大领域与 22 分类目录；单篇白板用「阅读地图 + 顺序成列 + 跨列分支扇出」消除长蛇结构，跨篇问题白板以「按月两列齐平 + 双分论点 + 6 卡纵线回原文 #^eN」追踪半年观点分歧，并通过 16 个只读 MCP 工具供双端毫秒检索。" data-en="No synthetic dashboard—AFR turns a desktop report folder directly into a 4-layer local Obsidian library. Auto-fixes messy PDF filenames, files into 6 domains and 22 categories, lays out single-article canvases with reading maps and cross-column branch fanouts, tracks cross-month thesis evolution in aligned 2-column timelines linked to exact #^eN paragraphs, and exposes 16 read-only MCP tools.">没有虚假的网页看板——AFR 直接把桌面研报文件夹治成一座 4 层 Obsidian 研究图书馆。自动纠机器乱名、按权重归入 6 大领域与 22 分类目录；单篇白板用「阅读地图 + 顺序成列 + 跨列分支扇出」消除长蛇结构，跨篇问题白板以「按月两列齐平 + 双分论点 + 6 卡纵线回原文 #^eN」追踪半年观点分歧，并通过 16 个只读 MCP 工具供双端毫秒检索。</p>
+            <p class="work-proof">233 篇已签发 · 100 活主题 · 22 分类目录 · 16 只读 MCP · 238/238 单测</p>
+
+            <div class="work-chapters">
+              <button type="button" class="chap-link" data-play-roll="afr" data-seek="5.5"><small>00:05</small><span data-zh="四层目录" data-en="4-Layer Vault">四层目录</span></button>
+              <button type="button" class="chap-link" data-play-roll="afr" data-seek="14.8"><small>00:15</small><span data-zh="跨列扇出" data-en="Branch Fanout">跨列扇出</span></button>
+              <button type="button" class="chap-link" data-play-roll="afr" data-seek="25.8"><small>00:26</small><span data-zh="按月两列" data-en="Monthly 2-Col">按月两列</span></button>
+              <button type="button" class="chap-link" data-play-roll="afr" data-seek="35.4"><small>00:35</small><span data-zh="原文第 11 段" data-en="Para #11">原文第 11 段</span></button>
+            </div>
+
+            <div class="work-actions">
+              <button type="button" class="u-link" data-play-roll="afr" data-zh="放映 52s 60fps 短片" data-en="Watch 52s 60fps Film">放映 52s 60fps 短片</button>
+              <a class="u-link muted" href="https://github.com/dinggegu-dot/atom-flow-research-public" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+
+            <details class="tradeoff-box">
+              <summary data-zh="工程取舍与诚实边界" data-en="Engineering trade-offs &amp; boundaries">工程取舍与诚实边界</summary>
+              <div class="tradeoff-body">
+                <div><strong>确定性排布与视觉节制：</strong>大模型只做语义抽取与演进分类；8 色低饱和同链着墨（14% <code>color-mix</code> 莫兰迪纸感）、按同行最高卡齐平、<code>refresh-views</code> 无模型无损重绘与手写区永久保护，全部由 Python 布局算法硬保障。</div>
+                <div><strong>诚实边界：</strong>纯扫描图片型 PDF 仍需外部 OCR（入库会标记 <code>requires_ocr</code> 而不虚构正文），涉及高风险口径冲突的稿件会进入人工复核队列（<code>list_human_reviews</code>）待确认后落盘。</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- WORK 02: Trading Workbench v6.2 -->
+          <article class="work-card" id="work-trading" data-work-cat="finance">
+            <div class="work-print" data-play-roll="trading" role="button" tabindex="0" aria-label="放映 A股实证金融研究中枢 v6.2 完整 48 秒 60fps 短片">
+              <div class="work-print-inner">
+                <img class="work-poster" src="./media/trading-poster.jpg" alt="A股实证金融研究中枢 v6.2 脱敏实机画面" loading="lazy">
+                <video class="work-loop" data-src="./media/trading-loop.mp4" muted loop playsinline preload="none"></video>
+                <span class="work-duration">▶ 48s · 60fps</span>
+              </div>
+            </div>
+
+            <div class="work-meta">
+              <span>02 / EMPIRICAL FINANCE</span>
+              <span data-zh="独立架构研发 · 2026.10–12" data-en="Solo Architect · 2026.10–12">独立架构研发 · 2026.10–12</span>
+            </div>
+            <h3 class="work-title" data-zh="A股实证金融研究中枢 v6.2" data-en="A-Share Empirical Research Workbench v6.2">A股实证金融研究中枢 v6.2</h3>
+            <p class="work-desc" data-zh="针对个人投研中最隐蔽的幸存者偏差与事后归因陷阱，将 897 个交易日、5,191 只非 ST A 股（含 153 只已退市股）与 76,144 条严格 PIT 财报装进本地向量化实证台，串联 134 板块轮动跷跷板、24 册金融典籍知识底座与 510300 ETF 期权压力矩阵。" data-en="Built to defeat survivorship bias and hindsight storytelling in equity research. Runs 897 trading days across 5,191 A-shares (incl. 153 delisted) and 76,144 strict PIT financials in a fast local workbench with 134-sector rotation, a 24-book canon, and a 510300 ETF options stress lab.">针对个人投研中最隐蔽的幸存者偏差与事后归因陷阱，将 897 个交易日、5,191 只非 ST A 股（含 153 只已退市股）与 76,144 条严格 PIT 财报装进本地向量化实证台，串联 134 板块轮动跷跷板、24 册金融典籍知识底座与 510300 ETF 期权压力矩阵。</p>
+            <p class="work-proof">5,191 股含 153 退市 · 16.1ms 预热响应 · +18.54pp 偏差揭露 · 19/19 稳定性单测</p>
+
+            <div class="work-chapters">
+              <button type="button" class="chap-link" data-play-roll="trading" data-seek="5.5"><small>00:05</small><span data-zh="全样本证伪" data-en="Empirical">全样本证伪</span></button>
+              <button type="button" class="chap-link" data-play-roll="trading" data-seek="15.2"><small>00:15</small><span data-zh="134 行业与因子" data-en="134 Sectors">134 行业与因子</span></button>
+              <button type="button" class="chap-link" data-play-roll="trading" data-seek="24.3"><small>00:24</small><span data-zh="24 册典籍" data-en="24-Book Canon">24 册典籍</span></button>
+              <button type="button" class="chap-link" data-play-roll="trading" data-seek="29.6"><small>00:30</small><span data-zh="510300 期权" data-en="ETF Options">510300 期权</span></button>
+            </div>
+
+            <div class="work-actions">
+              <button type="button" class="u-link" data-play-roll="trading" data-zh="放映 48s 60fps 短片" data-en="Watch 48s 60fps Film">放映 48s 60fps 短片</button>
+              <a class="u-link muted" href="./resume/resume-fintech-ai.html" data-zh="金融研究版简历" data-en="FinTech Resume">金融研究版简历</a>
+            </div>
+
+            <details class="tradeoff-box">
+              <summary data-zh="工程取舍与诚实边界" data-en="Engineering trade-offs &amp; boundaries">工程取舍与诚实边界</summary>
+              <div class="tradeoff-body">
+                <div><strong>脱敏边界：</strong>底层直连本机全市场 SQLite / Parquet 数据库与每日调度器，公开演示严格仅录屏实证、板块、因子与公开 ETF 期权压力台，零个人持仓或账本数据暴露。</div>
+                <div><strong>v6.2 稳定性加固：</strong>已修复手动脚本与 LaunchAgent 抢锁冲突、Mac 休眠唤醒后午间 DNS 断连（4 次指数退避重试），并将重型状态计算移至后台异步预热（首屏 <code>16.1ms</code>）。</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- WORK 03: Autoloop -->
+          <article class="work-card" id="work-autoloop" data-work-cat="agent">
+            <div class="work-print" data-play-roll="autoloop" role="button" tabindex="0" aria-label="放映 Autoloop 双 CLI 工作台完整 48 秒 60fps 短片">
+              <div class="work-print-inner">
+                <img class="work-poster" src="./media/autoloop-poster.jpg" alt="Autoloop 双 CLI 多 Agent 工作台实机界面" loading="lazy">
+                <video class="work-loop" data-src="./media/autoloop-loop.mp4" muted loop playsinline preload="none"></video>
+                <span class="work-duration">▶ 48s · 60fps</span>
+              </div>
+            </div>
+
+            <div class="work-meta">
+              <span>03 / MULTI-AGENT</span>
+              <span data-zh="独立设计研发 · 2026.11–12" data-en="Solo Design &amp; Eng · 2026.11–12">独立设计研发 · 2026.11–12</span>
+            </div>
+            <h3 class="work-title" data-zh="Autoloop · 双 CLI 多 Agent 编排工作台" data-en="Autoloop · Dual-CLI Multi-Agent Workbench">Autoloop · 双 CLI 多 Agent 编排工作台</h3>
+            <p class="work-desc" data-zh="解决多 Agent 并行改大仓库时的写冲突、高频打断与自审盲区。统一封装 Codex CLI 与 Google Antigravity CLI 免 Key 平权驱动，用前置批量决策板把模糊需求收敛为单轮 ≤4 题，自动为大仓库切分独占 git worktree 与 macOS Seatbelt 沙箱，并由跨厂商只读影子 Agent 输出 SHA-256 核验读证。" data-en="Solves conflicting edits, noisy prompts, and self-review bias in multi-agent coding. Unites Codex CLI and Google Antigravity CLI under one driver contract with a ≤4-question pre-flight Decision Board, isolated git worktrees, macOS Seatbelt sandboxing, and cross-vendor read-only Shadow Verification.">解决多 Agent 并行改大仓库时的写冲突、高频打断与自审盲区。统一封装 Codex CLI 与 Google Antigravity CLI 免 Key 平权驱动，用前置批量决策板把模糊需求收敛为单轮 ≤4 题，自动为大仓库切分独占 git worktree 与 macOS Seatbelt 沙箱，并由跨厂商只读影子 Agent 输出 SHA-256 核验读证。</p>
+            <p class="work-proof">Codex × AGY 双引擎平权 · S2 Seatbelt + worktree · 718 项离线回归测试</p>
+
+            <div class="work-chapters">
+              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="5.4"><small>00:05</small><span data-zh="双 CLI 中枢" data-en="Dual-CLI Hub">双 CLI 中枢</span></button>
+              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="15.2"><small>00:15</small><span data-zh="动态授权" data-en="Vendor Consent">动态授权</span></button>
+              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="20.6"><small>00:21</small><span data-zh="决策板与 DAG" data-en="Decision Board">决策板与 DAG</span></button>
+              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="29.9"><small>00:30</small><span data-zh="影子核验" data-en="Shadow QA">影子核验</span></button>
+            </div>
+
+            <div class="work-actions">
+              <button type="button" class="u-link" data-play-roll="autoloop" data-zh="放映 48s 60fps 短片" data-en="Watch 48s 60fps Film">放映 48s 60fps 短片</button>
+              <a class="u-link muted" href="https://github.com/dinggegu-dot/autoloop-outer-intelligence" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+
+            <details class="tradeoff-box">
+              <summary data-zh="工程取舍与诚实边界" data-en="Engineering trade-offs &amp; boundaries">工程取舍与诚实边界</summary>
+              <div class="tradeoff-body">
+                <div><strong>按实际厂商动态最小化授权：</strong>纯 Antigravity 模式下仅向选中引擎申请确认，绝不向未选中的 Codex 发送任何文本；建单与澄清分步核准，守住隐私边界。</div>
+                <div><strong>诚实边界：</strong>深度依赖本机 CLI 登录态与 macOS Seatbelt，定位为开发者本地编排工作台而非云端多租户 SaaS；最新分支已消除 Node 路径硬编码并补全 MIT 协议。</div>
+              </div>
+            </details>
+          </article>
+
+          <!-- WORK 04: WearWise -->
+          <article class="work-card" id="work-wearwise" data-work-cat="consumer">
+            <div class="work-print" data-play-roll="wearwise" role="button" tabindex="0" aria-label="放映 WearWise 多模态 AI 智能衣橱完整 45 秒短片">
+              <div class="work-print-inner">
+                <img class="work-poster" src="./media/wearwise-poster.jpg" alt="WearWise 多模态 AI 智能衣橱实机界面" loading="lazy">
+                <video class="work-loop" data-src="./media/wearwise-loop.mp4" muted loop playsinline preload="none"></video>
+                <span class="work-duration">▶ 45s 实机</span>
+              </div>
+            </div>
+
+            <div class="work-meta">
+              <span>04 / CONSUMER AI</span>
+              <span data-zh="7 人团队负责人 · 2026.11–12" data-en="Team Lead (7) · 2026.11–12">7 人团队负责人 · 2026.11–12</span>
+            </div>
+            <h3 class="work-title" data-zh="WearWise · 多模态 AI 智能衣橱" data-en="WearWise · Multimodal AI Wardrobe">WearWise · 多模态 AI 智能衣橱</h3>
+            <p class="work-desc" data-zh="作为 7 人团队负责人从 PRD、前后端契约到 12 轮 GitHub 规范迭代完整交付的 Next.js 16 全栈 C 端应用。拍照即自动生成白底抠图与结构化标签，结合 Open-Meteo 实时天气与三层审美记忆输出带解释的平铺穿搭；第 12 轮内置免 Key 本地体验引擎，打开网页即可直接试玩。" data-en="Led a 7-person team from PRD and API contracts through 12 disciplined GitHub iterations. Turns clothing photos into white-background cutouts and structured tags, combining Open-Meteo weather and 3-layer preference memory into explainable flat-lay outfits—playable online with zero API key setup.">作为 7 人团队负责人从 PRD、前后端契约到 12 轮 GitHub 规范迭代完整交付的 Next.js 16 全栈 C 端应用。拍照即自动生成白底抠图与结构化标签，结合 Open-Meteo 实时天气与三层审美记忆输出带解释的平铺穿搭；第 12 轮内置免 Key 本地体验引擎，打开网页即可直接试玩。</p>
+            <p class="work-proof">7 人 12 轮交付 · 免 Key 在线直玩 + BYOK · 258+ Vitest + Chrome E2E</p>
+
+            <div class="work-chapters">
+              <button type="button" class="chap-link" data-play-roll="wearwise" data-seek="3.6"><small>00:04</small><span data-zh="天气衣橱" data-en="Weather Home">天气衣橱</span></button>
+              <button type="button" class="chap-link" data-play-roll="wearwise" data-seek="13.1"><small>00:13</small><span data-zh="白底抠图" data-en="AI Cutout">白底抠图</span></button>
+              <button type="button" class="chap-link" data-play-roll="wearwise" data-seek="22.6"><small>00:23</small><span data-zh="平铺穿搭" data-en="Flat-Lay">平铺穿搭</span></button>
+              <button type="button" class="chap-link" data-play-roll="wearwise" data-seek="32.6"><small>00:33</small><span data-zh="三层记忆" data-en="3-Layer Memory">三层记忆</span></button>
+            </div>
+
+            <div class="work-actions">
+              <button type="button" class="u-link" data-play-roll="wearwise" data-zh="放映 45s 实机短片" data-en="Watch 45s Film">放映 45s 实机短片</button>
+              <a class="u-link" href="https://dinggegu-dot.github.io/wearwise/" target="_blank" rel="noopener noreferrer" data-zh="免 Key 在线体验 ↗" data-en="Live App ↗">免 Key 在线体验 ↗</a>
+              <a class="u-link muted" href="https://github.com/dinggegu-dot/wearwise" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+
+            <details class="tradeoff-box">
+              <summary data-zh="工程取舍与诚实边界" data-en="Engineering trade-offs &amp; boundaries">工程取舍与诚实边界</summary>
+              <div class="tradeoff-body">
+                <div><strong>三条铁律状态机：</strong>彻底隔离「草稿换单件」「仅本轮反馈」与「带快照的永久偏好」，避免反复调整穿搭时把临时情绪写脏长期审美记忆。</div>
+                <div><strong>零门槛在线体验：</strong>静态版内置确定性搭配引擎与示例衣橱，同时保留浏览器 <code>sessionStorage</code> BYOK 接入 OpenRouter 的能力，密钥绝不落服务端。</div>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <!-- LIST VIEW: Hideaki-Hamada-Style Recruiter Instant Archive -->
+        <div class="works-list" id="works-list" aria-label="作品极简列表视图">
+          <div class="list-row" data-work-cat="knowledge">
+            <span class="list-num">01</span>
+            <div>
+              <button type="button" class="list-title-btn" data-play-roll="afr" data-zh="Atom Flow Research (AFR 5.0) · 本地研报与 Obsidian 白板引擎" data-en="Atom Flow Research (AFR 5.0) · Local Obsidian Engine">Atom Flow Research (AFR 5.0) · 本地研报与 Obsidian 白板引擎</button>
+              <span class="list-sub" data-zh="研报文件夹 → 4 层 Obsidian 目录 → 跨列分支扇出 → 按月两列时间线 → 16 只读 MCP" data-en="Inbox → 4-layer Obsidian vault → Branch fanout → Monthly 2-col timelines → 16 MCP tools">研报文件夹 → 4 层 Obsidian 目录 → 跨列分支扇出 → 按月两列时间线 → 16 只读 MCP</span>
+            </div>
+            <div class="list-proof">233 篇 · 100 活主题 · 22 分类 · 238/238 PASS</div>
+            <div class="list-ops">
+              <button type="button" class="u-link" data-play-roll="afr" data-zh="▶ 52s 60fps" data-en="▶ 52s 60fps">▶ 52s 60fps</button>
+              <a class="u-link muted" href="https://github.com/dinggegu-dot/atom-flow-research-public" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+
+          <div class="list-row" data-work-cat="finance">
+            <span class="list-num">02</span>
+            <div>
+              <button type="button" class="list-title-btn" data-play-roll="trading" data-zh="A股实证金融研究中枢 v6.2" data-en="A-Share Empirical Research Workbench v6.2">A股实证金融研究中枢 v6.2</button>
+              <span class="list-sub" data-zh="5,191 股含退市无偏回测 · 134 板块轮动 · 24 册典籍 · 510300 期权压力台" data-en="5,191-stock survivorship-free engine · 134 sectors · 24-book canon · ETF options">5,191 股含退市无偏回测 · 134 板块轮动 · 24 册典籍 · 510300 期权压力台</span>
+            </div>
+            <div class="list-proof">897 交易日 · 16.1ms 预热 · +18.54pp 偏差揭露 · 19/19 PASS</div>
+            <div class="list-ops">
+              <button type="button" class="u-link" data-play-roll="trading" data-zh="▶ 48s 60fps" data-en="▶ 48s 60fps">▶ 48s 60fps</button>
+              <a class="u-link muted" href="./resume/resume-fintech-ai.html" data-zh="简历 B" data-en="Resume B">简历 B</a>
+            </div>
+          </div>
+
+          <div class="list-row" data-work-cat="agent">
+            <span class="list-num">03</span>
+            <div>
+              <button type="button" class="list-title-btn" data-play-roll="autoloop" data-zh="Autoloop · 双 CLI 多 Agent 编排工作台" data-en="Autoloop · Dual-CLI Multi-Agent Workbench">Autoloop · 双 CLI 多 Agent 编排工作台</button>
+              <span class="list-sub" data-zh="Codex × Antigravity 免 Key 平权 · 独占 git worktree · S2 沙箱 · 影子核验" data-en="Codex × Antigravity parity · Isolated git worktrees · S2 sandbox · Shadow verifier">Codex × Antigravity 免 Key 平权 · 独占 git worktree · S2 沙箱 · 影子核验</span>
+            </div>
+            <div class="list-proof">双 CLI 平权 · ≤4 题决策板 · 718 项离线回归</div>
+            <div class="list-ops">
+              <button type="button" class="u-link" data-play-roll="autoloop" data-zh="▶ 48s 60fps" data-en="▶ 48s 60fps">▶ 48s 60fps</button>
+              <a class="u-link muted" href="https://github.com/dinggegu-dot/autoloop-outer-intelligence" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+
+          <div class="list-row" data-work-cat="consumer">
+            <span class="list-num">04</span>
+            <div>
+              <button type="button" class="list-title-btn" data-play-roll="wearwise" data-zh="WearWise · 多模态 AI 智能衣橱" data-en="WearWise · Multimodal AI Wardrobe">WearWise · 多模态 AI 智能衣橱</button>
+              <span class="list-sub" data-zh="7 人团队 12 轮交付 · AI 白底抠图 · 实时天气可解释穿搭 · 免 Key 在线直玩" data-en="7-person team · 12 iterations · AI cutout · Live weather outfits · Zero-Key app">7 人团队 12 轮交付 · AI 白底抠图 · 实时天气可解释穿搭 · 免 Key 在线直玩</span>
+            </div>
+            <div class="list-proof">Next.js 16 · ONNX BiRefNet · 258+ Vitest &amp; E2E</div>
+            <div class="list-ops">
+              <button type="button" class="u-link" data-play-roll="wearwise" data-zh="▶ 45s 实机" data-en="▶ 45s Live">▶ 45s 实机</button>
+              <a class="u-link muted" href="https://github.com/dinggegu-dot/wearwise" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SYSTEM CONTINUUM (QUIET HAIRLINE TYPOGRAPHY) -->
+    <section class="system-section" id="system">
+      <div class="container">
+        <div class="system-head">
+          <h2 class="section-label">SYSTEM CONTINUUM</h2>
+          <p class="system-lead" data-zh="不是四个孤立的演示，而是一套相互咬合的本机研究与交付闭环。" data-en="Not isolated demos—four interlocking systems built around deterministic verification.">不是四个孤立的演示，而是一套相互咬合的本机研究与交付闭环。</p>
+        </div>
+
+        <div class="system-cols">
+          <div class="sys-col">
+            <div class="sys-step">01 / INGEST · AFR 5.0</div>
+            <h3 data-zh="研报入库 → 固定锚点白板" data-en="PDFs → Anchored Canvas">研报入库 → 固定锚点白板</h3>
+            <p data-zh="从桌面研报目录自动纠名、归入 4 层 Obsidian 图书馆，通过 16 只读 MCP 与 6 路结构化信号向工作站输出带 #^eN 锚点的证据。" data-en="Files raw PDFs into a 4-layer Obsidian library and feeds #^eN anchored evidence downstream via 16 read-only MCP tools.">从桌面研报目录自动纠名、归入 4 层 Obsidian 图书馆，通过 16 只读 MCP 与 6 路结构化信号向工作站输出带 #^eN 锚点的证据。</p>
+          </div>
+
+          <div class="sys-col">
+            <div class="sys-step">02 / VERIFY · TRADING v6.2</div>
+            <h3 data-zh="定性逻辑 → 5,191 股实证" data-en="Theses → 5,191-Stock Proof">定性逻辑 → 5,191 股实证</h3>
+            <p data-zh="把行业分歧与 134 板块轮动放入含退市股的无偏回测、7 道反过拟合门禁与 24 册理论底座，拒绝拍脑袋叙事。" data-en="Cross-examines qualitative theses against survivorship-free A-share data, 7 anti-overfitting gates, and 24-book canon rules.">把行业分歧与 134 板块轮动放入含退市股的无偏回测、7 道反过拟合门禁与 24 册理论底座，拒绝拍脑袋叙事。</p>
+          </div>
+
+          <div class="sys-col">
+            <div class="sys-step">03 / BUILD · AUTOLOOP</div>
+            <h3 data-zh="多 Agent 并行与影子验收" data-en="Parallel Agents &amp; Shadow QA">多 Agent 并行与影子验收</h3>
+            <p data-zh="所有仓库迭代通过双 CLI 平权驱动、独占 worktree、macOS Seatbelt 沙箱与跨厂商只读影子核验推进，杜绝越界写入。" data-en="Coordinates repository changes across Codex &amp; Antigravity in isolated worktrees with Seatbelt sandboxing and read-only shadow review.">所有仓库迭代通过双 CLI 平权驱动、独占 worktree、macOS Seatbelt 沙箱与跨厂商只读影子核验推进，杜绝越界写入。</p>
+          </div>
+
+          <div class="sys-col">
+            <div class="sys-step">04 / SHIP · WEARWISE</div>
+            <h3 data-zh="7 人协作与免 Key 触达" data-en="Team Delivery &amp; Zero-Key UX">7 人协作与免 Key 触达</h3>
+            <p data-zh="把同样的确定性状态机与 CI/CD 规范带进 7 人 C 端产品团队，12 轮交付免 Key 在线可用的完整多模态衣橱体验。" data-en="Brings the same state-machine rigor and CI/CD discipline to a 7-person consumer product team across 12 shipped iterations.">把同样的确定性状态机与 CI/CD 规范带进 7 人 C 端产品团队，12 轮交付免 Key 在线可用的完整多模态衣橱体验。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ABOUT & RESUME (UNBOXED HIDEAKI HAMADA CHRONOLOGY) -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <div class="bio-block">
+              <h2 class="bio-name">顾丁阁</h2>
+              <ul class="chrono-list">
+                <li>
+                  <span class="chrono-year">2026</span>
+                  <span>香港中文大学（深圳）信息管理与商业分析硕士在读（全英文授课）</span>
+                </li>
+                <li>
+                  <span class="chrono-year">2026</span>
+                  <span>独立设计研发并日常运行 AFR 5.0、金融研究中枢 v6.2 与 Autoloop 双 CLI 工作台</span>
+                </li>
+                <li>
+                  <span class="chrono-year">2026</span>
+                  <span>担任 7 人团队负责人，12 轮规范交付 WearWise 多模态 AI 智能衣橱</span>
+                </li>
+                <li>
+                  <span class="chrono-year">2022</span>
+                  <span>西南财经大学 管理科学学士（GPA 3.67 / 5.0 · TOEFL 95）</span>
+                </li>
+              </ul>
+              <p class="bio-note">现居深圳。寻找 AI 产品 / Agent 应用工程 / 金融科技与商业分析方向实习，可全国线下到岗。</p>
+            </div>
+
+            <div class="bio-block">
+              <h3 class="bio-name">Dinge Gu</h3>
+              <ul class="chrono-list">
+                <li>
+                  <span class="chrono-year">2026</span>
+                  <span>MSc in Information Management &amp; Business Analytics, CUHK(SZ)</span>
+                </li>
+                <li>
+                  <span class="chrono-year">2026</span>
+                  <span>Built and operate AFR 5.0, Empirical Research Workbench v6.2, and Autoloop Dual-CLI</span>
+                </li>
+                <li>
+                  <span class="chrono-year">2026</span>
+                  <span>Led a 7-person engineering team across 12 iterations shipping WearWise</span>
+                </li>
+                <li>
+                  <span class="chrono-year">2022</span>
+                  <span>BSc in Management Science, SWUFE (GPA 3.67 / 5.0 · TOEFL 95)</span>
+                </li>
+              </ul>
+              <p class="bio-note">Based in Shenzhen. Open to onsite internships nationwide across AI Product, Agent Systems, and Quantitative Research.</p>
+            </div>
+          </div>
+
+          <div id="resume">
+            <div class="doc-group">
+              <h3 class="doc-heading" data-zh="单页简历 · RESUME" data-en="SINGLE-PAGE RESUMES">单页简历 · RESUME</h3>
+              <ul class="doc-list">
+                <li class="doc-item">
+                  <div>
+                    <span class="doc-title" data-zh="简历 A · AI 产品与 Agent 工程版" data-en="Resume A · AI Product &amp; Agent Engineering">简历 A · AI 产品与 Agent 工程版</span>
+                    <span class="doc-sub">Autoloop · AFR 5.0 · WearWise · A4 1 Page</span>
+                  </div>
+                  <div class="doc-links">
+                    <a class="u-link" href="./resume/顾丁阁_简历_AI与Agent工程版.pdf" download data-zh="PDF ↓" data-en="PDF ↓">PDF ↓</a>
+                    <a class="u-link muted" href="./resume/resume-ai-agent.html" data-zh="预览" data-en="View">预览</a>
+                  </div>
+                </li>
+
+                <li class="doc-item">
+                  <div>
+                    <span class="doc-title" data-zh="简历 B · 金融研究与 AI 复合版" data-en="Resume B · Quantitative Research &amp; AI">简历 B · 金融研究与 AI 复合版</span>
+                    <span class="doc-sub">Trading v6.2 · AFR 5.0 · Autoloop · A4 1 Page</span>
+                  </div>
+                  <div class="doc-links">
+                    <a class="u-link" href="./resume/顾丁阁_简历_金融研究与AI版.pdf" download data-zh="PDF ↓" data-en="PDF ↓">PDF ↓</a>
+                    <a class="u-link muted" href="./resume/resume-fintech-ai.html" data-zh="预览" data-en="View">预览</a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="doc-group">
+              <h3 class="doc-heading" data-zh="联系与开源 · CONTACT" data-en="CONTACT &amp; LINKS">联系与开源 · CONTACT</h3>
+              <ul class="doc-list">
+                <li class="doc-item">
+                  <span class="doc-title">Email</span>
+                  <button type="button" class="u-link" id="copy-email-btn">dinggegu@link.cuhk.edu.cn</button>
+                </li>
+                <li class="doc-item">
+                  <span class="doc-title">GitHub</span>
+                  <a class="u-link" href="https://github.com/dinggegu-dot" target="_blank" rel="noopener noreferrer">github.com/dinggegu-dot ↗</a>
+                </li>
+                <li class="doc-item">
+                  <span class="doc-title">Live App</span>
+                  <a class="u-link" href="https://dinggegu-dot.github.io/wearwise/" target="_blank" rel="noopener noreferrer" data-zh="WearWise 免 Key 体验 ↗" data-en="WearWise Zero-Key Demo ↗">WearWise 免 Key 体验 ↗</a>
+                </li>
+                <li class="doc-item">
+                  <span class="doc-title" data-zh="电话" data-en="Phone">电话</span>
+                  <span class="doc-sub">13984316897（深圳）</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="colophon-left">
+        <span class="seal-mark" aria-hidden="true">顧</span>
+        <span>顾丁阁 Dinge Gu · Shenzhen, 2026</span>
+      </div>
+      <div class="footer-right">LOCAL-FIRST SYSTEMS · REAL CAPTURES · ZERO MOCKUPS</div>
+    </div>
+  </footer>
+
+  <!-- LIGHT GALLERY SCREENING ROOM MODAL -->
+  <div class="screening-modal" id="screening-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sc-title">
+    <div class="screening-plate">
+      <div class="sc-top">
+        <div>
+          <div class="sc-meta" id="sc-meta">01 / 04 · 1080P · 60FPS</div>
+          <h2 class="sc-title" id="sc-title">Atom Flow Research 5.0</h2>
+        </div>
+        <div class="sc-controls">
+          <button type="button" class="sc-ctrl-btn" id="sc-prev" data-zh="← 上一支" data-en="← Prev">← 上一支</button>
+          <button type="button" class="sc-ctrl-btn" id="sc-next" data-zh="下一支 →" data-en="Next →">下一支 →</button>
+          <button type="button" class="sc-ctrl-btn" id="sc-close" data-zh="关闭 ESC" data-en="Close ESC">关闭 ESC</button>
+        </div>
+      </div>
+
+      <div class="sc-video-wrap">
+        <video id="sc-video" controls playsinline preload="metadata"></video>
+      </div>
+
+      <div class="sc-chapters" id="sc-chapters" aria-label="章节跳转"></div>
+
+      <div class="sc-foot">
+        <span id="sc-source">开源仓库：github.com/dinggegu-dot/atom-flow-research-public</span>
+        <a class="u-link" id="sc-repo-link" href="https://github.com/dinggegu-dot/atom-flow-research-public" target="_blank" rel="noopener noreferrer" data-zh="查看开源代码 ↗" data-en="Open Repository ↗">查看开源代码 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/site.js"></script>
+</body>
+</html>
