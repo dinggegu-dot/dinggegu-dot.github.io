@@ -1,0 +1,103 @@
+/* 书脊、封面压痕和切口的阴影都留在纸上，原片不着色。 */
+.at-desk{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;isolation:isolate;padding-block:clamp(27px,4vh,60px);min-height:490px}
+.at-tools{width:min(100%,430px);padding-left:1vw}
+.at-intro h2{font:400 clamp(26px,2.4vw,39px)/1.42 var(--serif);letter-spacing:.045em}
+.at-intro p{margin-top:11px;font:400 15px/1.8 var(--sans);color:var(--muted)}
+.at-hand{width:100%;display:flex;align-items:center;justify-content:center;padding:clamp(41px,6vh,74px) 0 clamp(45px,7vh,68px)}
+.at-hand i{flex:none;width:34%;aspect-ratio:1.5}
+.at-hand i+i{margin-left:-13%}
+.at-hand i:is(:first-child,:last-child){position:relative;top:11px}
+.at-options{width:100%;display:grid;grid-template-columns:repeat(3,1fr);position:relative;background:#25261a0d;padding:4px;border-radius:13px;box-shadow:inset 0 1px 2px #201f1812}
+.at-options button,.at-options .m-face{font:400 14px var(--sans);letter-spacing:.04em}
+.ix .at-options .m-thumb{background:#fffdf7;border-radius:10px;box-shadow:0 2px 4px #27221015,0 1px 1px #2722100c}
+.ix .at-options .m-ink{color:var(--red);background:#fffdf7}
+.at-options .m-face{gap:9px}
+.at-buttons{display:flex;align-items:center;gap:24px;margin-top:22px}
+.ix .at-view{font-size:15px;padding:0 24px;background:var(--ink);color:var(--paper);border-radius:24px;min-height:46px}
+.at-undo{font-size:14px;color:var(--muted)}
+.at-undo:disabled{opacity:.48;cursor:default}
+.at-undo svg{transition:transform var(--ix-time) var(--ease)}
+.at-undo.redo svg{transform:scaleX(-1)}
+.at-book{width:min(78%,45vh,466px);aspect-ratio:4/5;position:relative;container-type:inline-size;background:#f8f5ec;box-shadow:inset -1px 0 2px #34292238,inset 1px 1px 1px #fff,1px 2px 1px #c9c4b6,2px 4px 0 #f8f3e8,2px 5px 0 #bcb8ab,3px 6px 0 #faf6ef,3px 8px 2px #9d978b,5px 12px 10px #342d2238,12px 27px 37px -8px #352c2352,27px 35px 74px #3c31211a;border-radius:4px 1px 1px 4px;color:#282923;user-select:none}
+.at-book:before,.at-book:after,.at-bind{content:"";pointer-events:none;position:absolute;inset:0}
+.at-book:before{background:var(--yg-grain-rough);opacity:.44;mix-blend-mode:multiply}
+.at-book:after{background:linear-gradient(105deg,#d3b99911,transparent 35%,#61562f0c);box-shadow:inset 0 0 0 2px rgb(142 61 40 / var(--receive,0))}
+.at-bind{background:linear-gradient(90deg,#2922114a,transparent 1%,#fff8 1.7%,#4d43330d 3.3%,#25221029 4.2%,#fff8 4.85%,transparent 6.7%);z-index:2}
+.at-imprint,.at-folio,.at-seal{position:absolute;left:9.5%;right:6.5%;z-index:3;pointer-events:none}
+.at-imprint{top:8%;text-shadow:0 1px #fff8}
+.at-imprint b{font:400 7.8cqw/1.3 var(--serif);letter-spacing:.18em}
+.at-imprint i{display:block;font:italic 3.55cqw/1.6 Georgia,serif;margin-top:.9cqw}
+.at-folio{bottom:7%;display:flex;align-items:center;gap:4cqw;font:400 2.55cqw var(--mono);letter-spacing:.095em}
+.at-folio i{flex:1;height:1px;background:currentColor;opacity:.35}
+.at-seal{left:auto;top:9.3%;border:1px solid currentColor;padding:.4cqw .6cqw .75cqw;font:500 4cqw/1 var(--serif);color:#9a4736;transform:rotate(3deg)}
+.at-desk .at-print{min-height:12px;width:12px;height:12px;position:absolute;top:-6px;left:-6px;touch-action:none;overflow:visible;cursor:grab;opacity:1!important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.at-print>*{position:absolute;top:50%;left:50%;transform-origin:50% 50%;pointer-events:none}
+.at-print .at-paper,.at-print .at-hit{width:180px;height:120px}
+.at-paper{background:#fffcf4;box-shadow:0 1px 2px #29221d57,1px 4px 8px #302a2029,3px 9px 14px #302a2017}
+.at-paper:after{content:"";position:absolute;inset:0;opacity:var(--lift);box-shadow:1px 12px 25px #28241f57}
+.at-print img{width:600px;height:400px;object-fit:cover;max-width:none}
+.at-print .at-hit{pointer-events:auto}
+.at-print:focus-visible{outline:none}
+.at-print:focus-visible .at-hit{outline:3px solid var(--red);outline-offset:6px}
+.at-print.on-book{cursor:zoom-in}
+.at-print:active{cursor:grabbing}
+.at-desk[data-view] .at-print.on-book{cursor:zoom-out;z-index:100001!important}
+.at-dark{position:absolute;inset:0;z-index:100000;background:radial-gradient(ellipse at 50% 35%,var(--scene-mist),var(--scene-night) 78%);opacity:0;pointer-events:none}
+.at-desk[data-view] .at-dark{pointer-events:auto}
+.at-dark:before{content:"";position:absolute;inset:0;background:var(--yg-grain-rough);opacity:.24}
+.at-controls{position:absolute;inset:auto 4% 12px;z-index:100002;display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#fffdf6;opacity:0}
+.at-controls b{font:400 18px var(--serif)}
+.at-controls small{margin-left:15px;opacity:.8}
+.at-close svg{transform:rotate(180deg)}
+.at-caption{display:flex;gap:22px;border-top:1px solid var(--line);align-items:baseline;padding:18px 0;font-size:14px;line-height:1.8}
+.at-caption b{white-space:nowrap;color:var(--red);font:400 17px var(--serif)}
+.at-caption span{color:var(--muted);text-wrap:pretty}
+.ix-tabs{grid-template-columns:repeat(5,1fr);width:min(53%,594px)}
+.ix-tabs i{width:20%}
+@media(max-width:1000px){
+ .at-tools{width:95%}.at-book{width:84%}
+ .at-hand i{width:36%}
+ .at-intro p{font-size:14px}
+}
+@media(max-width:800px){
+ .ix-tabs{width:100%}
+ .at-desk{grid-template-columns:1fr;gap:0;padding:15px 0 20px;min-height:0}
+ .at-tools{display:contents}
+ .at-intro{grid-row:1;text-align:center}
+ .at-intro h2{font-size:22px}
+ .at-intro p{margin:3px 0 18px;font-size:13px}
+ .at-book{grid-row:2;width:min(61%,28vh,295px)}
+ .at-hand{grid-row:3;width:min(92%,376px);padding:34px 0 40px}
+ .at-hand i{width:33%}
+ .at-hand i+i{margin-left:-10%}
+ .at-options{grid-row:4;width:min(100%,420px);padding:2px}
+ .at-options button,.at-options .m-face{font-size:13px;gap:6px}
+ .at-buttons{grid-row:5;margin-top:12px;gap:18px}
+ .at-buttons .at-view{font-size:14px;min-height:44px;padding:0 18px}
+ .at-caption{display:block;padding:14px 0}
+ .at-caption b{display:block;margin-bottom:8px}
+ .at-controls small{display:block;margin:3px 0}
+ .at-controls b{font-size:15px}
+}
+@media(max-width:520px){
+ .ix-tabs button small{display:none}
+ .ix-tabs button{font-size:14px}
+}
+#ix-exhibit{position:relative}
+.ix-out{position:absolute;top:0;left:0;width:100%;pointer-events:none}
+.ix .ix-scene.ix-out{position:absolute}
+.at-layer{position:absolute;pointer-events:none;z-index:90000;container-type:inline-size;color:#282923}
+.at-layer:before{content:"";position:absolute;inset:0;background:linear-gradient(#101c2882,transparent 42%,transparent 65%,#101c286e);opacity:calc(var(--bleed) * var(--arrival))}
+.at-layer .at-seal{opacity:calc(1 - var(--bleed))}
+.at-layer .at-imprint,.at-layer .at-folio{color:color-mix(in srgb,#242924,#fffdf7 calc(100% * var(--bleed) * var(--arrival)));text-shadow:none}
+.at-dark:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 59% 50%,var(--scene-halo),transparent 70%);opacity:calc(var(--haze,0) * .52)}
+.at-dark:before{z-index:1}
+.at-book:after{transition:box-shadow .15s ease-out}
+.at-book{outline:1px solid rgb(146 66 42 / calc(.55 * var(--receive,0)));outline-offset:6px}
+/* 相片离开书页时，由原位置直接推至视口中央。 */
+#detail:has(.at-desk[data-view]){overflow:hidden}
+.at-desk[data-view]{z-index:12}
+.at-desk .at-dark{position:fixed;inset:0;touch-action:none}
+.at-desk .at-controls{position:fixed;inset:auto 5vw max(18px,3vh) 5vw}
+.at-desk[data-view] .at-controls{touch-action:none}
+.at-desk[data-view] .at-dark{cursor:zoom-out}

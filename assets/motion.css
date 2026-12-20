@@ -1,0 +1,61 @@
+/* 引入此文件后，将 motion-ui 加在容器上。仅用 CSS 也可工作。 */
+.motion-ui {
+  --m-press:80ms; --m-local:155ms; --m-shift:280ms; --m-settle:380ms;
+  --m-out:cubic-bezier(.2,.78,.22,1); --m-move:cubic-bezier(.22,.85,.25,1);
+  --m-offset:4px; --m-scale:.965;
+}
+.motion-ui .m-press {
+  transition:scale var(--m-local) var(--m-out),background-color var(--m-local),color var(--m-local);
+}
+.motion-ui .m-press:not([data-touch]):active:not(:disabled,[aria-disabled=true]) {
+  scale:var(--m-scale);transition-duration:var(--m-press)
+}
+.motion-ui .m-track {
+  transform:translateX(calc(var(--index,0)*100%));
+  transition:transform var(--m-shift) var(--m-move);pointer-events:none
+}
+.motion-ui .m-enter {animation:m-appear var(--m-local) var(--m-out)}
+@keyframes m-appear {from{opacity:0;transform:translateY(var(--m-offset))}}
+.motion-ui .m-number {font-variant-numeric:tabular-nums}
+.motion-ui .m-panel {display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--m-shift) var(--m-move)}
+.motion-ui .m-panel[data-open=true] {grid-template-rows:1fr}
+.motion-ui .m-panel > div {min-height:0;overflow:hidden}
+/* motion.js 增强层。底板和悬停层均不参与命中测试。 */
+.motion-ui [data-runner]{isolation:isolate;position:relative}
+.motion-ui .m-thumb,.motion-ui .m-aim {position:absolute;inset:0 auto auto 0;pointer-events:none;z-index:-1;border-radius:10px}
+.motion-ui .m-thumb {background:var(--paper,#fff);box-shadow:0 1px 1px #00000008,0 2px 6px #0000000e,0 0 0 .6px #00000008}
+.motion-ui .m-aim {background:currentColor;opacity:0;transition:opacity var(--m-local)}
+.motion-ui [data-touch] {touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.motion-ui .m-word {display:inline-grid;vertical-align:baseline;position:relative;align-items:center;justify-items:inherit}
+.motion-ui .m-word > span {grid-area:1/1;white-space:nowrap}
+.motion-ui .m-word > .m-old {position:absolute;pointer-events:none;user-select:none}
+.motion-ui .m-figures {display:inline-flex;font-variant-numeric:tabular-nums;letter-spacing:inherit}
+.motion-ui .m-figures > .m-word {overflow:clip;overflow-clip-margin:0.055em}
+.motion-ui[data-motion=off]{--m-press:0ms;--m-local:0ms;--m-shift:0ms;--m-settle:0ms;--m-offset:0px;--m-scale:1}
+@media (prefers-reduced-motion:reduce){
+ .motion-ui{--m-press:0ms;--m-local:0ms;--m-shift:0ms;--m-settle:0ms;--m-offset:0px;--m-scale:1}
+}
+
+.motion-ui [data-slide]{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.motion-ui [data-slide] [data-touch]{touch-action:pan-y pinch-zoom;position:relative}
+.motion-ui [data-slide] [data-touch]::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit}
+.motion-ui [data-slide] [aria-pressed=true]{cursor:grab}
+.motion-ui [data-slide][data-dragging],.motion-ui [data-slide][data-dragging] button{cursor:grabbing}
+.motion-ui [data-runner] .m-thumb{transition:box-shadow var(--m-local)}
+.motion-ui [data-slide][data-previewing] .m-thumb{box-shadow:0 1px 2px #0001,0 0 0 .6px #00000008}
+.motion-ui [data-runner] .m-thumb,.motion-ui [data-runner] .m-aim{will-change:transform}
+.motion-ui .m-figures>.m-word{mask-image:linear-gradient(transparent,#000 13%,#000 87%,transparent)}
+.motion-ui .m-figures>.m-word>.m-old{align-self:center}
+.motion-ui .m-press[data-touch]{transition:background-color var(--m-local),color var(--m-local)}
+.motion-ui[data-motion=off] .m-enter{animation:none}
+@media(prefers-reduced-motion:reduce){.motion-ui .m-enter{animation:none}}
+
+
+/* 选配的反白层与前景文字共用几何和接触点。 */
+.motion-ui [data-runner] .m-ink{position:absolute;inset:0;z-index:3;pointer-events:none;user-select:none;color:var(--paper,#fff);background:var(--ink,#202427);contain:layout paint}
+.motion-ui .m-ink .m-face{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;color:inherit}
+.motion-ui [data-slide] .m-thumb{box-shadow:0 1px 1px #24241d0c,0 3px 7px -2px #24241d18,0 0 0 .5px #24241d06}
+.motion-ui [data-slide][data-previewing] .m-thumb{box-shadow:0 1px 2px #24241d10,0 0 0 .5px #24241d0a}
+.motion-ui [data-runner] .m-thumb{transition:box-shadow var(--m-local)}
+.motion-ui [data-slide] button[data-preview]{cursor:grabbing}
+

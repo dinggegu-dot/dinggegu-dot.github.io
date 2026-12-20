@@ -1,0 +1,35 @@
+/* Dingge Gu 的起调样本。组件使用语义色，照片使用独立色样。 */
+:root {
+ --yg-paper: #f7f5ee;
+ --yg-ink: #202e30;
+ --yg-muted: #536361;
+ --yg-blue: #315970;
+ --yg-accent: #984329;
+ --yg-light: #f2b270;
+ --yg-rule: #c9c9bc;
+ --yg-serif: "Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+ --yg-text: "Helvetica Neue",Arial,"PingFang SC","Noto Sans CJK SC",sans-serif;
+ --yg-gutter: clamp(20px,5.2vw,106px);
+ --yg-ease: cubic-bezier(.22,.7,.18,1);
+ --yg-touch: 80ms;
+ --yg-local: 155ms;
+ --yg-shift: 300ms;
+ --yg-settle: 420ms;
+}
+[data-yg-theme="night"]{
+ --yg-paper:#172024;--yg-ink:#f7f5ee;--yg-muted:#b8c6c8;--yg-blue:#a4c8db;--yg-accent:#f2b270;--yg-rule:#445459;
+}
+@media(prefers-reduced-motion:reduce){:root{--yg-touch:0ms;--yg-local:0ms;--yg-shift:0ms;--yg-settle:0ms}}
+
+/* 照片上方的天空和灯箱随当前内容调色。纸面、文字与状态色负责稳定识别。 */
+:root {
+ --dg-paper: #f6f6f1;
+ --dg-ink: #1e343a;
+ --dg-secondary: #475b5f;
+ --dg-seal: #923224;
+ --dg-line: #33485235;
+ --dg-button-rate: .75;
+ --dg-button: calc(225ms / var(--dg-button-rate));
+ --dg-return: calc(360ms / var(--dg-button-rate));
+}
+@media(prefers-reduced-motion:reduce){:root{--dg-button:0ms;--dg-return:0ms}}

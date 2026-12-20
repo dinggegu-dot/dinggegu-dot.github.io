@@ -1,10 +1,18 @@
-# 顾丁阁 Dinge Gu · Personal Portfolio
+# 顾丁阁 · Dingge Gu — Personal Portfolio
 
-Live site: **https://dinggegu-dot.github.io/**
+线上地址：**https://dinggegu-dot.github.io/**
 
-Quiet Japanese gallery minimalist portfolio showcasing four daily-driver & shipped systems through 1080p product films, 2× Retina architecture plates, open repositories, and a single-page A4 resume:
+## 站点内容
 
-1. **Atom Flow Research (AFR 5.0)** (`52s · 60fps`) — Local-first Obsidian vault architecture, real `.canvas` spatial layout with `#^eN` anchors & 16-tool read-only MCP server ([atom-flow-research-public](https://github.com/dinggegu-dot/atom-flow-research-public))
-2. **A-Share Empirical Research Workbench v6.2** (`48s · 60fps`) — 5,191-stock survivorship-free empirical engine (incl. 153 delisted), 134-sector rotation, 24-book canon & 510300 ETF options lab (sanitized capture)
-3. **Threadline · Universal Multi-Agent Local MCP Bus** (`4 Plates · 2× Retina`) — Zero-wrapper Python stdlib MCP bus natively connecting Antigravity, Codex, Claude Code, and DeepSeek Harness (plus `harnesses.json` zero-code extensions) for multi-turn native resume, frozen-snapshot blind panel & isolated Git worktree try-fix ([threadline](https://github.com/dinggegu-dot/threadline))
-4. **WearWise** (`48s · 60fps`) — 7-person team, 12-iteration Next.js 16 multimodal AI wardrobe with 3-layer memory isolation & Zero-Key online demo ([wearwise](https://github.com/dinggegu-dot/wearwise))
+- **AI 产品（Selected Works）**
+  - **Atom Flow Research 5.0（AFR）**：本地优先 AI 研报知识库（原文件夹统一归档、最小完整话题跨篇重组产业链、Obsidian 白板与 16 只读 MCP，[MIT 开源](https://github.com/dinggegu-dot/atom-flow-research-public)）
+  - **金融研究中枢 v6.2**：含退市 5,191 只 A 股全样本量化回测与策略证伪工作台（闭源脱敏实录）
+  - **Threadline**：多软件通用原生 AI 直连协同总线（零第三方网页壳，纯 Python 标准库直连 Antigravity / Codex / Claude Code / DeepSeek 并支持零代码扩展，[MIT 开源](https://github.com/dinggegu-dot/threadline)）
+  - **WearWise**：多模态 AI 智能衣橱（三层记忆隔离状态机 + 12 件实拍白底衣橱免密钥在线试玩，[在线体验](https://dinggegu-dot.github.io/wearwise/)）
+- **胶卷收藏室（Photography）**：三卷新疆实拍照片（21 张富士 X-T5 作品，支持皮套卷架、印样与灯箱放映）
+- **交互设计（UI/UX）**：五件可上手体验的连续动效交互习作与可复用动效 Skill（`skill/dingge-motion/`）
+- **关于我与 2027 宏观展望**：个人介绍、由本机 AFR 5.0 知识库跨篇综合的《2027 宏观与 AI 产业展望：从智力生产力到物理 AI 与具身智能》与单页简历（PDF）
+
+## 技术说明
+
+纯静态零构建前端，全资源仓库根目录自包含，直接托管于 GitHub Pages（启用 `.nojekyll`）。
