@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>顾丁阁 Dinge Gu · AI 产品与系统作品集</title>
-  <meta name="description" content="顾丁阁（CUHK-SZ IMBA）个人作品集：AFR 5.0 本地 Obsidian 研报引擎、金融研究中枢 v6.2、Autoloop v3 多软件通用 MCP 协同总线与 WearWise 智能衣橱。">
+  <meta name="description" content="顾丁阁（CUHK-SZ IMBA）个人作品集：AFR 5.0 本地 Obsidian 研报引擎、金融研究中枢 v6.2、Threadline 多软件通用 MCP 协同总线与 WearWise 智能衣橱。">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
@@ -58,7 +58,7 @@
         <div class="stage-mount">
           <div class="stage-viewport" id="stage-viewport" role="button" tabindex="0" aria-label="点击进入放映室查看完整 1080p 实机演示或高清架构图册">
             <video id="stage-video" src="./media/afr-loop.mp4" poster="./media/afr-poster.jpg" muted loop playsinline preload="metadata"></video>
-            <img id="stage-plate" class="stage-plate" src="./media/autoloop-v3-architecture.png" alt="Autoloop v3 系统架构全景">
+            <img id="stage-plate" class="stage-plate" src="./media/threadline-architecture.png" alt="Threadline 系统架构全景">
             <span class="stage-cue" id="stage-cue">▶ 放映短片（52s · 60fps）</span>
           </div>
           <div class="stage-caption-row">
@@ -81,9 +81,9 @@
             <span class="reel-tab-note" data-zh="5,191 股无偏实证与 510300 期权" data-en="5,191-Stock Empirical & Options Lab">5,191 股无偏实证与 510300 期权</span>
           </button>
 
-          <button type="button" class="reel-tab" role="tab" aria-selected="false" data-stage="autoloop">
+          <button type="button" class="reel-tab" role="tab" aria-selected="false" data-stage="threadline">
             <span class="reel-tab-meta"><span>03</span><span>4 Plates · 2×</span></span>
-            <span class="reel-tab-name">Autoloop v3</span>
+            <span class="reel-tab-name">Threadline</span>
             <span class="reel-tab-note" data-zh="四软件原生直连 MCP 总线" data-en="Universal 4-Agent Local MCP Mesh">四软件原生直连 MCP 总线</span>
           </button>
 
@@ -199,11 +199,11 @@
             </details>
           </article>
 
-          <!-- WORK 03: Autoloop v3 -->
-          <article class="work-card" id="work-autoloop" data-work-cat="agent">
-            <div class="work-print" data-play-roll="autoloop" role="button" tabindex="0" aria-label="查看 Autoloop v3 四张高清产品架构与交互视觉图">
+          <!-- WORK 03: Threadline -->
+          <article class="work-card" id="work-threadline" data-work-cat="agent">
+            <div class="work-print" data-play-roll="threadline" role="button" tabindex="0" aria-label="查看 Threadline 四张高清产品架构与交互视觉图">
               <div class="work-print-inner">
-                <img class="work-poster" src="./media/autoloop-v3-architecture.png" alt="Autoloop v3 多软件通用原生 AI 直连协同总线架构全景" loading="lazy" style="object-fit:contain;background:#FAF9F6;">
+                <img class="work-poster" src="./media/threadline-architecture.png" alt="Threadline 多软件通用原生 AI 直连协同总线架构全景" loading="lazy" style="object-fit:contain;background:#FAF9F6;">
                 <span class="work-duration">◈ 4 Plates · 2×</span>
               </div>
             </div>
@@ -212,26 +212,26 @@
               <span>03 / UNIVERSAL MCP MESH</span>
               <span data-zh="独立设计研发 · 2026.11–12" data-en="Solo Design &amp; Eng · 2026.11–12">独立设计研发 · 2026.11–12</span>
             </div>
-            <h3 class="work-title" data-zh="Autoloop v3 · 多软件通用原生 AI 直连协同总线" data-en="Autoloop v3 · Universal Multi-Agent Local MCP Bus">Autoloop v3 · 多软件通用原生 AI 直连协同总线</h3>
-            <p class="work-desc" data-zh="日常混用 Antigravity、Codex、Claude Code 与 DeepSeek Harness 时，上下文彼此孤立、手写交接词繁琐且改完难以在对方原会话复核；复盘早期网页工单壳后彻底摒弃套壳 UI。v3 以纯 Python 标准库标准 MCP 协议总线直连四款软件并支持 harnesses.json 零代码扩展，用 11 项原语打通原地只读互审、原会话多轮续聊复核（peer_reply）、冻结快照并发盲审（peer_panel）、硬约束置顶共识板与隔离 Worktree 试改。" data-en="Built after discarding our v1 wrapper UI to solve fragmented context across Antigravity, Codex, Claude Code, and DeepSeek Harness. A zero-dependency Python stdlib MCP bus connects all 4 native clients (plus harnesses.json zero-code extensions) with 11 tools: read-only audit/optimize, native session multi-turn resume (peer_reply), frozen-snapshot parallel blind panel (peer_panel), shared constraint pinboard, and isolated Git worktree try-fix.">日常混用 Antigravity、Codex、Claude Code 与 DeepSeek Harness 时，上下文彼此孤立、手写交接词繁琐且改完难以在对方原会话复核；复盘早期网页工单壳后彻底摒弃套壳 UI。v3 以纯 Python 标准库标准 MCP 协议总线直连四款软件并支持 harnesses.json 零代码扩展，用 11 项原语打通原地只读互审、原会话多轮续聊复核（peer_reply）、冻结快照并发盲审（peer_panel）、硬约束置顶共识板与隔离 Worktree 试改。</p>
+            <h3 class="work-title" data-zh="Threadline · 多软件通用原生 AI 直连协同总线" data-en="Threadline · Universal Multi-Agent Local MCP Bus">Threadline · 多软件通用原生 AI 直连协同总线</h3>
+            <p class="work-desc" data-zh="日常混用 Antigravity、Codex、Claude Code 与 DeepSeek Harness 时，上下文彼此孤立、手写交接词繁琐且改完难以在对方原会话复核；复盘早期网页工单壳后彻底摒弃套壳 UI。Threadline 以纯 Python 标准库标准 MCP 协议总线直连四款软件并支持 harnesses.json 零代码扩展，用 11 项原语打通原地只读互审、原会话多轮续聊复核（peer_reply）、冻结快照并发盲审（peer_panel）、硬约束置顶共识板与隔离 Worktree 试改。" data-en="Built after discarding our v1 wrapper UI to solve fragmented context across Antigravity, Codex, Claude Code, and DeepSeek Harness. A zero-dependency Python stdlib MCP bus connects all 4 native clients (plus harnesses.json zero-code extensions) with 11 tools: read-only audit/optimize, native session multi-turn resume (peer_reply), frozen-snapshot parallel blind panel (peer_panel), shared constraint pinboard, and isolated Git worktree try-fix.">日常混用 Antigravity、Codex、Claude Code 与 DeepSeek Harness 时，上下文彼此孤立、手写交接词繁琐且改完难以在对方原会话复核；复盘早期网页工单壳后彻底摒弃套壳 UI。Threadline 以纯 Python 标准库标准 MCP 协议总线直连四款软件并支持 harnesses.json 零代码扩展，用 11 项原语打通原地只读互审、原会话多轮续聊复核（peer_reply）、冻结快照并发盲审（peer_panel）、硬约束置顶共识板与隔离 Worktree 试改。</p>
             <p class="work-proof">四软件内置 + 零代码扩展 · 11 项 MCP 原语 · 6 轮跨端实机闭环 · 18/18 单测</p>
 
             <div class="work-chapters">
-              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="0"><small>01</small><span data-zh="架构全景" data-en="Architecture">架构全景</span></button>
-              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="1"><small>02</small><span data-zh="续聊与盲审" data-en="Multi-Turn">续聊与盲审</span></button>
-              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="2"><small>03</small><span data-zh="共识与隔离" data-en="Shared State">共识与隔离</span></button>
-              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="3"><small>04</small><span data-zh="代码与模型" data-en="Code vs AI">代码与模型</span></button>
+              <button type="button" class="chap-link" data-play-roll="threadline" data-seek="0"><small>01</small><span data-zh="架构全景" data-en="Architecture">架构全景</span></button>
+              <button type="button" class="chap-link" data-play-roll="threadline" data-seek="1"><small>02</small><span data-zh="续聊与盲审" data-en="Multi-Turn">续聊与盲审</span></button>
+              <button type="button" class="chap-link" data-play-roll="threadline" data-seek="2"><small>03</small><span data-zh="共识与隔离" data-en="Shared State">共识与隔离</span></button>
+              <button type="button" class="chap-link" data-play-roll="threadline" data-seek="3"><small>04</small><span data-zh="代码与模型" data-en="Code vs AI">代码与模型</span></button>
             </div>
 
             <div class="work-actions">
-              <button type="button" class="u-link" data-play-roll="autoloop" data-zh="查看 4 张高清架构图" data-en="Inspect 4 Plates">查看 4 张高清架构图</button>
-              <a class="u-link muted" href="https://github.com/dinggegu-dot/autoloop-outer-intelligence" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <button type="button" class="u-link" data-play-roll="threadline" data-zh="查看 4 张高清架构图" data-en="Inspect 4 Plates">查看 4 张高清架构图</button>
+              <a class="u-link muted" href="https://github.com/dinggegu-dot/threadline" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
 
             <details class="tradeoff-box">
               <summary data-zh="工程取舍与诚实边界" data-en="Engineering trade-offs &amp; boundaries">工程取舍与诚实边界</summary>
               <div class="tradeoff-body">
-                <div><strong>为什么从 v1 套壳工作台彻底重构为 v3 原生总线：</strong>复杂研发是在“看结果→微调”中涌现的，第三方网页壳反而破坏原生桌面手感；v1（含 718 项单测）已归档至 <code>archive/v1-workbench</code>，v3 专注无感直连与跨软件多轮复核。</div>
+                <div><strong>为什么从 v1 套壳工作台彻底重构为 Threadline 原生总线：</strong>复杂研发是在“看结果→微调”中涌现的，第三方网页壳反而破坏原生桌面手感；v1（含 718 项单测）已归档至 <code>archive/v1-workbench</code>，Threadline 专注无感直连与跨软件多轮复核。</div>
                 <div><strong>确定性护栏与跨项目隔离：</strong>各端模型只负责审计与优化研判；纯 Python 标准库代码硬保障 SQLite WAL/JSONL/多帧 Zstd 直读、Apple 签名核验、macOS S2 Seatbelt 凭据互锁、规范化 Git 根隔离（严防未绑定嵌套子仓串读）及 <code>0600</code> 账本。</div>
               </div>
             </details>
@@ -309,13 +309,13 @@
           <div class="list-row" data-work-cat="agent">
             <span class="list-num">03</span>
             <div>
-              <button type="button" class="list-title-btn" data-play-roll="autoloop" data-zh="Autoloop v3 · 多软件通用原生 AI 直连协同总线" data-en="Autoloop v3 · Universal Multi-Agent Local MCP Bus">Autoloop v3 · 多软件通用原生 AI 直连协同总线</button>
+              <button type="button" class="list-title-btn" data-play-roll="threadline" data-zh="Threadline · 多软件通用原生 AI 直连协同总线" data-en="Threadline · Universal Multi-Agent Local MCP Bus">Threadline · 多软件通用原生 AI 直连协同总线</button>
               <span class="list-sub" data-zh="Antigravity × Codex × Claude Code × DeepSeek Harness · 11 项 MCP 原语 · 6 轮原会话复核" data-en="4 native agents + harnesses.json · 11 MCP primitives · 6-round native resume · Frozen blind panel">Antigravity × Codex × Claude Code × DeepSeek Harness · 11 项 MCP 原语 · 6 轮原会话复核</span>
             </div>
             <div class="list-proof">四引擎直连 · 6 轮同会话实机闭环 · 18/18 PASS</div>
             <div class="list-ops">
-              <button type="button" class="u-link" data-play-roll="autoloop" data-zh="◈ 4 张架构图" data-en="◈ 4 Plates">◈ 4 张架构图</button>
-              <a class="u-link muted" href="https://github.com/dinggegu-dot/autoloop-outer-intelligence" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <button type="button" class="u-link" data-play-roll="threadline" data-zh="◈ 4 张架构图" data-en="◈ 4 Plates">◈ 4 张架构图</button>
+              <a class="u-link muted" href="https://github.com/dinggegu-dot/threadline" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
 
@@ -358,7 +358,7 @@
           </div>
 
           <div class="sys-col">
-            <div class="sys-step">03 / INTEROP · AUTOLOOP v3</div>
+            <div class="sys-step">03 / INTEROP · THREADLINE</div>
             <h3 data-zh="四软件原生直连与多轮盲审" data-en="4-Agent Interop &amp; Blind Review">四软件原生直连与多轮盲审</h3>
             <p data-zh="用零套壳纯 Python 标准库 MCP 总线连接 Antigravity、Codex、Claude Code 与 DeepSeek Harness，在只读 Seatbelt 沙箱中完成原会话多轮复核与并发盲审。" data-en="Connects Antigravity, Codex, Claude Code, and DeepSeek Harness via a zero-wrapper Python stdlib MCP bus for multi-turn native resume and frozen-snapshot blind reviews.">用零套壳纯 Python 标准库 MCP 总线连接 Antigravity、Codex、Claude Code 与 DeepSeek Harness，在只读 Seatbelt 沙箱中完成原会话多轮复核与并发盲审。</p>
           </div>
@@ -386,7 +386,7 @@
                 </li>
                 <li>
                   <span class="chrono-year">2026</span>
-                  <span>独立设计研发并日常运行 AFR 5.0、金融研究中枢 v6.2 与 Autoloop v3 多软件通用直连总线</span>
+                  <span>独立设计研发并日常运行 AFR 5.0、金融研究中枢 v6.2 与 Threadline 多软件通用直连总线</span>
                 </li>
                 <li>
                   <span class="chrono-year">2026</span>
@@ -409,7 +409,7 @@
                 </li>
                 <li>
                   <span class="chrono-year">2026</span>
-                  <span>Built and operate AFR 5.0, Empirical Research Workbench v6.2, and Autoloop v3 Universal MCP Bus</span>
+                  <span>Built and operate AFR 5.0, Empirical Research Workbench v6.2, and Threadline Universal MCP Bus</span>
                 </li>
                 <li>
                   <span class="chrono-year">2026</span>
@@ -431,7 +431,7 @@
                 <li class="doc-item">
                   <div>
                     <span class="doc-title" data-zh="顾丁阁 · AI Native Builder 单页校版简历" data-en="Dinge Gu · AI Native Builder Resume (1-Page A4)">顾丁阁 · AI Native Builder 单页校版简历</span>
-                    <span class="doc-sub">AFR 5.0 · Autoloop v3 · WearWise · 6 Clickable Links · A4 1 Page</span>
+                    <span class="doc-sub">AFR 5.0 · Threadline · WearWise · 6 Clickable Links · A4 1 Page</span>
                   </div>
                   <div class="doc-links">
                     <a class="u-link" href="./resume/顾丁阁_简历.pdf" target="_blank" rel="noopener noreferrer" data-zh="在线查看" data-en="View">在线查看</a>

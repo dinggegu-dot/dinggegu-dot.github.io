@@ -52,25 +52,25 @@ const REELS = {
       { t: 29.6, labelZh: '510300 期权实验室', labelEn: '510300 Options Lab', time: '00:30' }
     ]
   },
-  autoloop: {
+  threadline: {
     index: '03 / 04',
     spec: '4 ARCHITECTURE PLATES · 2X RETINA',
     durationLabelZh: '4 张架构图 · 2× 高清',
     durationLabelEn: '4 Plates · 2× Retina',
-    titleZh: 'Autoloop v3 · 多软件通用原生 AI 直连协同总线',
-    titleEn: 'Autoloop v3 · Universal Multi-Agent Local MCP Bus',
+    titleZh: 'Threadline · 多软件通用原生 AI 直连协同总线',
+    titleEn: 'Threadline · Universal Multi-Agent Local MCP Bus',
     subZh: 'Antigravity × Codex × Claude Code × DeepSeek Harness 原生直连 · 6 轮同会话复核 · 冻结快照并发盲审',
     subEn: 'Antigravity × Codex × Claude Code × DeepSeek Harness · 6-round native resume · Frozen blind panel',
-    poster: './media/autoloop-v3-architecture.png',
+    poster: './media/threadline-architecture.png',
     plates: [
-      { src: './media/autoloop-v3-architecture.png', labelZh: 'N×N 系统架构全景', labelEn: 'N×N Architecture', time: '01' },
-      { src: './media/autoloop-v3-multiturn-flow.png', labelZh: '6 轮续聊与并发盲审', labelEn: 'Multi-Turn & Panel', time: '02' },
-      { src: './media/autoloop-v3-shared-state.png', labelZh: '共识板、信箱与隔离', labelEn: 'Pinboard & Isolation', time: '03' },
-      { src: './media/autoloop-v3-ai-vs-code.png', labelZh: '代码与模型职责边界', labelEn: 'Code vs AI Boundary', time: '04' }
+      { src: './media/threadline-architecture.png', labelZh: 'N×N 系统架构全景', labelEn: 'N×N Architecture', time: '01' },
+      { src: './media/threadline-multiturn-flow.png', labelZh: '6 轮续聊与并发盲审', labelEn: 'Multi-Turn & Panel', time: '02' },
+      { src: './media/threadline-shared-state.png', labelZh: '共识板、信箱与隔离', labelEn: 'Pinboard & Isolation', time: '03' },
+      { src: './media/threadline-ai-vs-code.png', labelZh: '代码与模型职责边界', labelEn: 'Code vs AI Boundary', time: '04' }
     ],
-    repoUrl: 'https://github.com/dinggegu-dot/autoloop-outer-intelligence',
-    repoLabelZh: '开源仓库：github.com/dinggegu-dot/autoloop-outer-intelligence（MIT · 18/18 单测 · 6 轮实机闭环）',
-    repoLabelEn: 'Repository: github.com/dinggegu-dot/autoloop-outer-intelligence (MIT · 18/18 tests · 6-round live proof)',
+    repoUrl: 'https://github.com/dinggegu-dot/threadline',
+    repoLabelZh: '开源仓库：github.com/dinggegu-dot/threadline（MIT · 18/18 单测 · 6 轮实机闭环）',
+    repoLabelEn: 'Repository: github.com/dinggegu-dot/threadline (MIT · 18/18 tests · 6-round live proof)',
     chapters: [
       { t: 0, labelZh: 'N×N 系统架构全景', labelEn: 'N×N Architecture', time: 'ARCH' },
       { t: 1, labelZh: '6 轮续聊与并发盲审', labelEn: 'Multi-Turn & Panel', time: 'FLOW' },
@@ -102,7 +102,7 @@ const REELS = {
   }
 };
 
-const REEL_ORDER = ['afr', 'trading', 'autoloop', 'wearwise'];
+const REEL_ORDER = ['afr', 'trading', 'threadline', 'wearwise'];
 
 let currentLang = 'zh';
 let currentStageKey = 'afr';
