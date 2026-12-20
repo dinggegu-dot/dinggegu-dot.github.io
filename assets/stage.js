@@ -94,7 +94,8 @@
 
   // 桌面端（精确指针且允许动效）默认悬停静默预览；支持 ?preview=static 静态对照与随时暂停
   const urlPreviewParam = new URLSearchParams(location.search).get('preview');
-  const savedPreviewPref = sessionStorage.getItem('yuguang_preview_mode');
+  let savedPreviewPref;
+  try { savedPreviewPref = sessionStorage.getItem('yuguang_preview_mode'); } catch { /* 使用默认预览模式 */ }
   let previewMode = urlPreviewParam === 'static'
     ? 'static'
     : urlPreviewParam === 'motion'
@@ -452,7 +453,7 @@
 
   previewToggleBtn?.addEventListener('click', () => {
     previewMode = previewMode === 'motion' ? 'static' : 'motion';
-    sessionStorage.setItem('yuguang_preview_mode', previewMode);
+    try { sessionStorage.setItem('yuguang_preview_mode', previewMode); } catch { /* 当前页面仍可切换 */ }
     syncPreviewToggleUI();
     showToast(previewMode === 'motion'
       ? `悬停约 ${HOVER_COVER_MS / 1000} 秒后静默预演，点击进入续播`
@@ -1379,11 +1380,22 @@
   // ACT 2 · 详情页、目录与 About 渲染
   // =====================================================================
   let toastTimer = null;
-  function showToast(msg) {
+  async function copyWithFeedback(value, message) {
+    try {
+      await navigator.clipboard.writeText(value);
+      showToast(message);
+    } catch {
+      showToast('请手动复制：' + value, true);
+    }
+  }
+
+  function showToast(msg, manual = false) {
+    (dialog.open ? dialog : document.body).appendChild(toastEl);
+    toastEl.classList.toggle('manual', manual);
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), manual ? 12000 : 2500);
   }
 
   function renderProductSpread(w, opts = {}) {
@@ -1567,9 +1579,7 @@
       const msg = isLocal
         ? `已复制本机直达地址：#work/${w.slug}（仅本机预览有效）`
         : `已复制项目直达链接：#work/${w.slug}`;
-      navigator.clipboard?.writeText(shareUrl)
-        .then(() => showToast(msg))
-        .catch(() => showToast(shareUrl));
+      copyWithFeedback(shareUrl, msg);
     });
 
     contentEl.querySelectorAll('[data-jump-work]').forEach(btn => {
@@ -1962,14 +1972,10 @@
     `;
 
     $('copy-email').addEventListener('click', () => {
-      navigator.clipboard?.writeText(profile.email)
-        .then(() => showToast('已复制邮箱：' + profile.email))
-        .catch(() => showToast(profile.email));
+      copyWithFeedback(profile.email, '已复制邮箱：' + profile.email);
     });
     $('copy-phone').addEventListener('click', () => {
-      navigator.clipboard?.writeText(profile.phone)
-        .then(() => showToast('已复制手机号：' + profile.phone))
-        .catch(() => showToast(profile.phone));
+      copyWithFeedback(profile.phone, '已复制手机号：' + profile.phone);
     });
     $('about-to-craft').addEventListener('click', e => {
       const snap = saveCurrentSnapshot(null);
@@ -2458,7 +2464,11 @@
     const isExternalJump = !isInitial && !hasManagedState;
 
     const parsed = parseRoute(location.hash);
-    if (parsed.legacy) syncUrlHash('#photo/'+works[parsed.id].slug+(parsed.frame?'/'+parsed.frame:''),true);
+    if (parsed.legacy) {
+      const hash = parsed.type === 'work' ? routeHashFor(parsed.id)
+        : '#photo/' + works[parsed.id].slug + (parsed.frame ? '/' + parsed.frame : '');
+      syncUrlHash(hash, true);
+    }
     const film=$('film-room')?.filmHost;
     if (film?.rewindIfNeeded(parsed)) return;
     const queuedSnap = pendingBackRestore;
