@@ -33,7 +33,6 @@ window.YUGUANG_DATA = (() => {
     { id: 3444, album: 6, title: '深蓝远岸', place: '赛里木湖 · 远眺', tags: '湖边 湖水 雪山 蓝天 蓝色' },
     { id: 2237, album: 6, title: '云带之上的群峰', place: '远眺', tags: '云 雪山 山峰 群山 蓝色 蓝天 山脊 雪峰', local: true }
   ];
-  const localIds = new Set(photos.filter(p => p.local).map(p => p.id));
 
   const works = [
     {

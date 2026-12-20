@@ -128,7 +128,7 @@ h1[tabindex="-1"]:focus{outline:none}
     radial-gradient(ellipse 76% 78% at 64% 44%,rgba(104,148,176,.32) 0%,transparent 68%),
     linear-gradient(120deg,#162430 0%,#1f3344 54%,#263d4f 100%);
 }
-.product-layer.studio-bg[data-slug="autoloop"]{
+.product-layer.studio-bg[data-slug="threadline"]{
   background:
     radial-gradient(ellipse 74% 78% at 66% 44%,rgba(176,120,74,.22) 0%,transparent 66%),
     linear-gradient(118deg,#1a232a 0%,#243038 54%,#2b363e 100%);
@@ -1284,6 +1284,7 @@ body.in-flight #print{display:none}
   font-size:.86rem;line-height:1.5;letter-spacing:.03em;opacity:0;pointer-events:none;
   transition:opacity 240ms var(--ease),transform 240ms var(--ease);
 }
+#toast.show.manual{pointer-events:auto;user-select:text;overflow-wrap:anywhere}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* =====================================================================
