@@ -76,24 +76,24 @@ const REELS = {
   },
   wearwise: {
     index: '04 / 04',
-    spec: '1080P · LIVE WEB APP · 45S',
-    durationLabelZh: '45s 实机',
-    durationLabelEn: '45s Live',
+    spec: '1080P · 60FPS · 48S',
+    durationLabelZh: '48s · 60fps',
+    durationLabelEn: '48s · 60fps',
     titleZh: 'WearWise 多模态 AI 智能衣橱',
     titleEn: 'WearWise Multimodal AI Wardrobe',
-    subZh: '7 人团队 12 轮交付 · AI 白底抠图 · 实时天气可解释穿搭 · 第 12 轮免 Key 在线体验',
-    subEn: '7-person team · 12 iterations · AI cutout · Weather outfits · Zero-Key web demo',
+    subZh: '12 件实拍白底胶囊衣橱 · 生活原照一键抠图与诚实识别 · 单件冻结替换 · 三源长期记忆',
+    subEn: '12 real studio garments · Raw-photo cutout & honest AI tagging · Frozen swap · 3-source memory',
     video: './media/wearwise-showcase.mp4',
     loop: './media/wearwise-loop.mp4',
     poster: './media/wearwise-poster.jpg',
-    repoUrl: 'https://github.com/dinggegu-dot/wearwise',
-    repoLabelZh: '开源仓库：github.com/dinggegu-dot/wearwise（含免 Key 在线体验）',
-    repoLabelEn: 'Repository: github.com/dinggegu-dot/wearwise (Zero-Key live app)',
+    repoUrl: 'https://dinggegu-dot.github.io/wearwise/',
+    repoLabelZh: '免 Key 在线体验：dinggegu-dot.github.io/wearwise · 源码：github.com/dinggegu-dot/wearwise',
+    repoLabelEn: 'Live Zero-Key App: dinggegu-dot.github.io/wearwise · Repo: github.com/dinggegu-dot/wearwise',
     chapters: [
-      { t: 3.6, labelZh: '每日衣橱与实时天气', labelEn: 'Home & Live Weather', time: '00:04' },
-      { t: 13.1, labelZh: 'AI 白底抠图与标签', labelEn: 'AI Cutout & Tagging', time: '00:13' },
-      { t: 22.6, labelZh: '平铺整套搭配与理由', labelEn: 'Flat-Lay & Reasoning', time: '00:23' },
-      { t: 32.6, labelZh: '参考图拆解与偏好记忆', labelEn: 'Inspiration & Memory', time: '00:33' }
+      { t: 5.5, labelZh: '实拍白底平铺与单件换鞋', labelEn: 'Real Flat-Lay & Swap', time: '00:05' },
+      { t: 15.4, labelZh: '12 件衣橱与原照白底识别', labelEn: '12 Garments & Cutout', time: '00:15' },
+      { t: 25.4, labelZh: '场景叠穿与穿搭灵感拆解', labelEn: 'Scenarios & Inspiration', time: '00:25' },
+      { t: 31.9, labelZh: '三源长期审美记忆闭环', labelEn: '3-Source Memory Loop', time: '00:32' }
     ]
   }
 };
