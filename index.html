@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>顾丁阁 Dinge Gu · AI 产品与系统作品集</title>
-  <meta name="description" content="顾丁阁（CUHK-SZ IMBA）个人作品集：AFR 5.0 本地 Obsidian 研究引擎（60fps 短片）、金融研究中枢 v6.2、Autoloop 双 CLI 工作台与 WearWise 智能衣橱。">
+  <meta name="description" content="顾丁阁（CUHK-SZ IMBA）个人作品集：AFR 5.0 本地 Obsidian 研报引擎、金融研究中枢 v6.2、Autoloop v3 多软件通用 MCP 协同总线与 WearWise 智能衣橱。">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
@@ -56,8 +56,9 @@
 
         <!-- Archival 16:9 Silent Gallery Stage (Defaults to AFR 5.0 60fps Real Obsidian Film) -->
         <div class="stage-mount">
-          <div class="stage-viewport" id="stage-viewport" role="button" tabindex="0" aria-label="点击进入放映室查看完整 1080p 实机演示短片">
+          <div class="stage-viewport" id="stage-viewport" role="button" tabindex="0" aria-label="点击进入放映室查看完整 1080p 实机演示或高清架构图册">
             <video id="stage-video" src="./media/afr-loop.mp4" poster="./media/afr-poster.jpg" muted loop playsinline preload="metadata"></video>
+            <img id="stage-plate" class="stage-plate" src="./media/autoloop-v3-architecture.png" alt="Autoloop v3 系统架构全景">
             <span class="stage-cue" id="stage-cue">▶ 放映短片（52s · 60fps）</span>
           </div>
           <div class="stage-caption-row">
@@ -81,9 +82,9 @@
           </button>
 
           <button type="button" class="reel-tab" role="tab" aria-selected="false" data-stage="autoloop">
-            <span class="reel-tab-meta"><span>03</span><span>48s · 60fps</span></span>
-            <span class="reel-tab-name">Autoloop Dual-CLI</span>
-            <span class="reel-tab-note" data-zh="Codex × Antigravity 多 Agent 编排" data-en="Codex × Antigravity Orchestration">Codex × Antigravity 多 Agent 编排</span>
+            <span class="reel-tab-meta"><span>03</span><span>4 Plates · 2×</span></span>
+            <span class="reel-tab-name">Autoloop v3</span>
+            <span class="reel-tab-note" data-zh="四软件原生直连 MCP 总线" data-en="Universal 4-Agent Local MCP Mesh">四软件原生直连 MCP 总线</span>
           </button>
 
           <button type="button" class="reel-tab" role="tab" aria-selected="false" data-stage="wearwise">
@@ -134,8 +135,8 @@
               <span>01 / KNOWLEDGE &amp; MCP</span>
               <span data-zh="独立设计研发 · 2026.09–12" data-en="Solo Design &amp; Eng · 2026.09–12">独立设计研发 · 2026.09–12</span>
             </div>
-            <h3 class="work-title" data-zh="Atom Flow Research (AFR 5.0) · 本地研报与 Obsidian 白板引擎" data-en="Atom Flow Research (AFR 5.0) · Local Obsidian Research Engine">Atom Flow Research (AFR 5.0) · 本地研报与 Obsidian 白板引擎</h3>
-            <p class="work-desc" data-zh="没有虚假的网页看板——AFR 直接把桌面研报文件夹治成一座 4 层 Obsidian 研究图书馆。自动纠机器乱名、按权重归入 6 大领域与 22 分类目录；单篇白板用「阅读地图 + 顺序成列 + 跨列分支扇出」消除长蛇结构，跨篇问题白板以「按月两列齐平 + 双分论点 + 6 卡纵线回原文 #^eN」追踪半年观点分歧，并通过 16 个只读 MCP 工具供双端毫秒检索。" data-en="No synthetic dashboard—AFR turns a desktop report folder directly into a 4-layer local Obsidian library. Auto-fixes messy PDF filenames, files into 6 domains and 22 categories, lays out single-article canvases with reading maps and cross-column branch fanouts, tracks cross-month thesis evolution in aligned 2-column timelines linked to exact #^eN paragraphs, and exposes 16 read-only MCP tools.">没有虚假的网页看板——AFR 直接把桌面研报文件夹治成一座 4 层 Obsidian 研究图书馆。自动纠机器乱名、按权重归入 6 大领域与 22 分类目录；单篇白板用「阅读地图 + 顺序成列 + 跨列分支扇出」消除长蛇结构，跨篇问题白板以「按月两列齐平 + 双分论点 + 6 卡纵线回原文 #^eN」追踪半年观点分歧，并通过 16 个只读 MCP 工具供双端毫秒检索。</p>
+            <h3 class="work-title" data-zh="Atom Flow Research (AFR 5.0) · 可溯源产业研报与 Obsidian 知识库" data-en="Atom Flow Research (AFR 5.0) · Local Obsidian Research Engine">Atom Flow Research (AFR 5.0) · 可溯源产业研报与 Obsidian 知识库</h3>
+            <p class="work-desc" data-zh="海量研报与政策文件常单篇横跨多个主题，按文件归档难以追踪不断演变的产业脉络。AFR 建立统一源库归档分类原件，打破单文档边界，以「最小完整话题与论述」拆解每份研报并自动重组为持续更新的产业发展链条；通过 Obsidian 白板呈现单篇拆解与跨篇时间线，配合固定段号回链、引文回填校验与手写保护；模型专注语义研判，Python 确定性代码兜底解析、布局与 16 只读 MCP（SQLite FTS5）。" data-en="Reports often span multiple themes, making folder-by-folder filing blind to evolving industry chains. AFR files raw sources into one canonical folder, decomposes each report into minimal self-contained topics & arguments, and automatically weaves an always-updating industry timeline in Obsidian Canvas with #^eN anchors, quote backfill checks, handwritten-zone protection, and 16 read-only MCP tools.">海量研报与政策文件常单篇横跨多个主题，按文件归档难以追踪不断演变的产业脉络。AFR 建立统一源库归档分类原件，打破单文档边界，以「最小完整话题与论述」拆解每份研报并自动重组为持续更新的产业发展链条；通过 Obsidian 白板呈现单篇拆解与跨篇时间线，配合固定段号回链、引文回填校验与手写保护；模型专注语义研判，Python 确定性代码兜底解析、布局与 16 只读 MCP（SQLite FTS5）。</p>
             <p class="work-proof">233 篇已签发 · 100 活主题 · 22 分类目录 · 16 只读 MCP · 238/238 单测</p>
 
             <div class="work-chapters">
@@ -186,7 +187,7 @@
 
             <div class="work-actions">
               <button type="button" class="u-link" data-play-roll="trading" data-zh="放映 48s 60fps 短片" data-en="Watch 48s 60fps Film">放映 48s 60fps 短片</button>
-              <a class="u-link muted" href="./resume/resume-fintech-ai.html" data-zh="金融研究版简历" data-en="FinTech Resume">金融研究版简历</a>
+              <a class="u-link muted" href="#resume" data-zh="查看单页简历" data-en="Single-Page Resume">查看单页简历</a>
             </div>
 
             <details class="tradeoff-box">
@@ -198,41 +199,40 @@
             </details>
           </article>
 
-          <!-- WORK 03: Autoloop -->
+          <!-- WORK 03: Autoloop v3 -->
           <article class="work-card" id="work-autoloop" data-work-cat="agent">
-            <div class="work-print" data-play-roll="autoloop" role="button" tabindex="0" aria-label="放映 Autoloop 双 CLI 工作台完整 48 秒 60fps 短片">
+            <div class="work-print" data-play-roll="autoloop" role="button" tabindex="0" aria-label="查看 Autoloop v3 四张高清产品架构与交互视觉图">
               <div class="work-print-inner">
-                <img class="work-poster" src="./media/autoloop-poster.jpg" alt="Autoloop 双 CLI 多 Agent 工作台实机界面" loading="lazy">
-                <video class="work-loop" data-src="./media/autoloop-loop.mp4" muted loop playsinline preload="none"></video>
-                <span class="work-duration">▶ 48s · 60fps</span>
+                <img class="work-poster" src="./media/autoloop-v3-architecture.png" alt="Autoloop v3 多软件通用原生 AI 直连协同总线架构全景" loading="lazy" style="object-fit:contain;background:#FAF9F6;">
+                <span class="work-duration">◈ 4 Plates · 2×</span>
               </div>
             </div>
 
             <div class="work-meta">
-              <span>03 / MULTI-AGENT</span>
+              <span>03 / UNIVERSAL MCP MESH</span>
               <span data-zh="独立设计研发 · 2026.11–12" data-en="Solo Design &amp; Eng · 2026.11–12">独立设计研发 · 2026.11–12</span>
             </div>
-            <h3 class="work-title" data-zh="Autoloop · 双 CLI 多 Agent 编排工作台" data-en="Autoloop · Dual-CLI Multi-Agent Workbench">Autoloop · 双 CLI 多 Agent 编排工作台</h3>
-            <p class="work-desc" data-zh="解决多 Agent 并行改大仓库时的写冲突、高频打断与自审盲区。统一封装 Codex CLI 与 Google Antigravity CLI 免 Key 平权驱动，用前置批量决策板把模糊需求收敛为单轮 ≤4 题，自动为大仓库切分独占 git worktree 与 macOS Seatbelt 沙箱，并由跨厂商只读影子 Agent 输出 SHA-256 核验读证。" data-en="Solves conflicting edits, noisy prompts, and self-review bias in multi-agent coding. Unites Codex CLI and Google Antigravity CLI under one driver contract with a ≤4-question pre-flight Decision Board, isolated git worktrees, macOS Seatbelt sandboxing, and cross-vendor read-only Shadow Verification.">解决多 Agent 并行改大仓库时的写冲突、高频打断与自审盲区。统一封装 Codex CLI 与 Google Antigravity CLI 免 Key 平权驱动，用前置批量决策板把模糊需求收敛为单轮 ≤4 题，自动为大仓库切分独占 git worktree 与 macOS Seatbelt 沙箱，并由跨厂商只读影子 Agent 输出 SHA-256 核验读证。</p>
-            <p class="work-proof">Codex × AGY 双引擎平权 · S2 Seatbelt + worktree · 718 项离线回归测试</p>
+            <h3 class="work-title" data-zh="Autoloop v3 · 多软件通用原生 AI 直连协同总线" data-en="Autoloop v3 · Universal Multi-Agent Local MCP Bus">Autoloop v3 · 多软件通用原生 AI 直连协同总线</h3>
+            <p class="work-desc" data-zh="日常混用 Antigravity、Codex、Claude Code 与 DeepSeek Harness 时，上下文彼此孤立、手写交接词繁琐且改完难以在对方原会话复核；复盘早期网页工单壳后彻底摒弃套壳 UI。v3 以纯 Python 标准库标准 MCP 协议总线直连四款软件并支持 harnesses.json 零代码扩展，用 11 项原语打通原地只读互审、原会话多轮续聊复核（peer_reply）、冻结快照并发盲审（peer_panel）、硬约束置顶共识板与隔离 Worktree 试改。" data-en="Built after discarding our v1 wrapper UI to solve fragmented context across Antigravity, Codex, Claude Code, and DeepSeek Harness. A zero-dependency Python stdlib MCP bus connects all 4 native clients (plus harnesses.json zero-code extensions) with 11 tools: read-only audit/optimize, native session multi-turn resume (peer_reply), frozen-snapshot parallel blind panel (peer_panel), shared constraint pinboard, and isolated Git worktree try-fix.">日常混用 Antigravity、Codex、Claude Code 与 DeepSeek Harness 时，上下文彼此孤立、手写交接词繁琐且改完难以在对方原会话复核；复盘早期网页工单壳后彻底摒弃套壳 UI。v3 以纯 Python 标准库标准 MCP 协议总线直连四款软件并支持 harnesses.json 零代码扩展，用 11 项原语打通原地只读互审、原会话多轮续聊复核（peer_reply）、冻结快照并发盲审（peer_panel）、硬约束置顶共识板与隔离 Worktree 试改。</p>
+            <p class="work-proof">四软件内置 + 零代码扩展 · 11 项 MCP 原语 · 6 轮跨端实机闭环 · 18/18 单测</p>
 
             <div class="work-chapters">
-              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="5.4"><small>00:05</small><span data-zh="双 CLI 中枢" data-en="Dual-CLI Hub">双 CLI 中枢</span></button>
-              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="15.2"><small>00:15</small><span data-zh="动态授权" data-en="Vendor Consent">动态授权</span></button>
-              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="20.6"><small>00:21</small><span data-zh="决策板与 DAG" data-en="Decision Board">决策板与 DAG</span></button>
-              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="29.9"><small>00:30</small><span data-zh="影子核验" data-en="Shadow QA">影子核验</span></button>
+              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="0"><small>01</small><span data-zh="架构全景" data-en="Architecture">架构全景</span></button>
+              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="1"><small>02</small><span data-zh="续聊与盲审" data-en="Multi-Turn">续聊与盲审</span></button>
+              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="2"><small>03</small><span data-zh="共识与隔离" data-en="Shared State">共识与隔离</span></button>
+              <button type="button" class="chap-link" data-play-roll="autoloop" data-seek="3"><small>04</small><span data-zh="代码与模型" data-en="Code vs AI">代码与模型</span></button>
             </div>
 
             <div class="work-actions">
-              <button type="button" class="u-link" data-play-roll="autoloop" data-zh="放映 48s 60fps 短片" data-en="Watch 48s 60fps Film">放映 48s 60fps 短片</button>
+              <button type="button" class="u-link" data-play-roll="autoloop" data-zh="查看 4 张高清架构图" data-en="Inspect 4 Plates">查看 4 张高清架构图</button>
               <a class="u-link muted" href="https://github.com/dinggegu-dot/autoloop-outer-intelligence" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
 
             <details class="tradeoff-box">
               <summary data-zh="工程取舍与诚实边界" data-en="Engineering trade-offs &amp; boundaries">工程取舍与诚实边界</summary>
               <div class="tradeoff-body">
-                <div><strong>按实际厂商动态最小化授权：</strong>纯 Antigravity 模式下仅向选中引擎申请确认，绝不向未选中的 Codex 发送任何文本；建单与澄清分步核准，守住隐私边界。</div>
-                <div><strong>诚实边界：</strong>深度依赖本机 CLI 登录态与 macOS Seatbelt，定位为开发者本地编排工作台而非云端多租户 SaaS；最新分支已消除 Node 路径硬编码并补全 MIT 协议。</div>
+                <div><strong>为什么从 v1 套壳工作台彻底重构为 v3 原生总线：</strong>复杂研发是在“看结果→微调”中涌现的，第三方网页壳反而破坏原生桌面手感；v1（含 718 项单测）已归档至 <code>archive/v1-workbench</code>，v3 专注无感直连与跨软件多轮复核。</div>
+                <div><strong>确定性护栏与跨项目隔离：</strong>各端模型只负责审计与优化研判；纯 Python 标准库代码硬保障 SQLite WAL/JSONL/多帧 Zstd 直读、Apple 签名核验、macOS S2 Seatbelt 凭据互锁、规范化 Git 根隔离（严防未绑定嵌套子仓串读）及 <code>0600</code> 账本。</div>
               </div>
             </details>
           </article>
@@ -252,7 +252,7 @@
               <span data-zh="7 人团队负责人 · 2026.11–12" data-en="Team Lead (7) · 2026.11–12">7 人团队负责人 · 2026.11–12</span>
             </div>
             <h3 class="work-title" data-zh="WearWise · 多模态 AI 智能衣橱" data-en="WearWise · Multimodal AI Wardrobe">WearWise · 多模态 AI 智能衣橱</h3>
-            <p class="work-desc" data-zh="作为 7 人团队负责人从 PRD、前后端契约到 12 轮 GitHub 规范迭代完整交付的 Next.js 16 全栈 C 端应用。在线演示内置 12 件实拍白底胶囊衣橱与 3 张生活原照一键抠图对照，支持单件冻结替换、四项隔离条件与三源审美记忆闭环，打开网页免 Key 即可直接试玩。" data-en="Led a 7-person team from PRD and API contracts through 12 disciplined GitHub iterations. Features a 12-piece real studio capsule wardrobe, one-click raw-photo white-background cutout & honest AI tagging, frozen single-item swaps, and a 3-source memory state machine—playable online with zero API key setup.">作为 7 人团队负责人从 PRD、前后端契约到 12 轮 GitHub 规范迭代完整交付的 Next.js 16 全栈 C 端应用。在线演示内置 12 件实拍白底胶囊衣橱与 3 张生活原照一键抠图对照，支持单件冻结替换、四项隔离条件与三源审美记忆闭环，打开网页免 Key 即可直接试玩。</p>
+            <p class="work-desc" data-zh="针对日常穿衣中“今天不想穿某件”易触发整套重搭或写脏长期偏好的痛点，主导定义三层记忆隔离状态机（未提交草稿、单件冻结替换与次轮清空的临时反馈、手填/灵感归纳/快照三源长期偏好）。以单品白底平铺 + 搭配依据卡片确保透明可信，多模态模型负责视觉标签与推荐，Next.js/TS 确定性执行 IndexedDB 与 ONNX 本地抠图；统筹 7 人 12 轮规范交付并上线免密钥在线试玩版。" data-en="Built to stop a single-item swap from resetting a whole outfit or polluting long-term taste. Defines a 3-layer memory isolation state machine (unsubmitted draft, frozen single-item swap & single-round feedback, and 3-source long-term preferences) with white-background flat-lays and traceable rationale cards—led a 7-person team across 12 iterations with a zero-key live GitHub Pages demo.">针对日常穿衣中“今天不想穿某件”易触发整套重搭或写脏长期偏好的痛点，主导定义三层记忆隔离状态机（未提交草稿、单件冻结替换与次轮清空的临时反馈、手填/灵感归纳/快照三源长期偏好）。以单品白底平铺 + 搭配依据卡片确保透明可信，多模态模型负责视觉标签与推荐，Next.js/TS 确定性执行 IndexedDB 与 ONNX 本地抠图；统筹 7 人 12 轮规范交付并上线免密钥在线试玩版。</p>
             <p class="work-proof">12 件实拍白底 · 原照抠图与诚实识别 · 三源记忆 · 259 Vitest + Chrome E2E</p>
 
             <div class="work-chapters">
@@ -302,19 +302,19 @@
             <div class="list-proof">897 交易日 · 16.1ms 预热 · +18.54pp 偏差揭露 · 19/19 PASS</div>
             <div class="list-ops">
               <button type="button" class="u-link" data-play-roll="trading" data-zh="▶ 48s 60fps" data-en="▶ 48s 60fps">▶ 48s 60fps</button>
-              <a class="u-link muted" href="./resume/resume-fintech-ai.html" data-zh="简历 B" data-en="Resume B">简历 B</a>
+              <a class="u-link muted" href="#resume" data-zh="单页简历" data-en="Resume">单页简历</a>
             </div>
           </div>
 
           <div class="list-row" data-work-cat="agent">
             <span class="list-num">03</span>
             <div>
-              <button type="button" class="list-title-btn" data-play-roll="autoloop" data-zh="Autoloop · 双 CLI 多 Agent 编排工作台" data-en="Autoloop · Dual-CLI Multi-Agent Workbench">Autoloop · 双 CLI 多 Agent 编排工作台</button>
-              <span class="list-sub" data-zh="Codex × Antigravity 免 Key 平权 · 独占 git worktree · S2 沙箱 · 影子核验" data-en="Codex × Antigravity parity · Isolated git worktrees · S2 sandbox · Shadow verifier">Codex × Antigravity 免 Key 平权 · 独占 git worktree · S2 沙箱 · 影子核验</span>
+              <button type="button" class="list-title-btn" data-play-roll="autoloop" data-zh="Autoloop v3 · 多软件通用原生 AI 直连协同总线" data-en="Autoloop v3 · Universal Multi-Agent Local MCP Bus">Autoloop v3 · 多软件通用原生 AI 直连协同总线</button>
+              <span class="list-sub" data-zh="Antigravity × Codex × Claude Code × DeepSeek Harness · 11 项 MCP 原语 · 6 轮原会话复核" data-en="4 native agents + harnesses.json · 11 MCP primitives · 6-round native resume · Frozen blind panel">Antigravity × Codex × Claude Code × DeepSeek Harness · 11 项 MCP 原语 · 6 轮原会话复核</span>
             </div>
-            <div class="list-proof">双 CLI 平权 · ≤4 题决策板 · 718 项离线回归</div>
+            <div class="list-proof">四引擎直连 · 6 轮同会话实机闭环 · 18/18 PASS</div>
             <div class="list-ops">
-              <button type="button" class="u-link" data-play-roll="autoloop" data-zh="▶ 48s 60fps" data-en="▶ 48s 60fps">▶ 48s 60fps</button>
+              <button type="button" class="u-link" data-play-roll="autoloop" data-zh="◈ 4 张架构图" data-en="◈ 4 Plates">◈ 4 张架构图</button>
               <a class="u-link muted" href="https://github.com/dinggegu-dot/autoloop-outer-intelligence" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
           </div>
@@ -358,9 +358,9 @@
           </div>
 
           <div class="sys-col">
-            <div class="sys-step">03 / BUILD · AUTOLOOP</div>
-            <h3 data-zh="多 Agent 并行与影子验收" data-en="Parallel Agents &amp; Shadow QA">多 Agent 并行与影子验收</h3>
-            <p data-zh="所有仓库迭代通过双 CLI 平权驱动、独占 worktree、macOS Seatbelt 沙箱与跨厂商只读影子核验推进，杜绝越界写入。" data-en="Coordinates repository changes across Codex &amp; Antigravity in isolated worktrees with Seatbelt sandboxing and read-only shadow review.">所有仓库迭代通过双 CLI 平权驱动、独占 worktree、macOS Seatbelt 沙箱与跨厂商只读影子核验推进，杜绝越界写入。</p>
+            <div class="sys-step">03 / INTEROP · AUTOLOOP v3</div>
+            <h3 data-zh="四软件原生直连与多轮盲审" data-en="4-Agent Interop &amp; Blind Review">四软件原生直连与多轮盲审</h3>
+            <p data-zh="用零套壳纯 Python 标准库 MCP 总线连接 Antigravity、Codex、Claude Code 与 DeepSeek Harness，在只读 Seatbelt 沙箱中完成原会话多轮复核与并发盲审。" data-en="Connects Antigravity, Codex, Claude Code, and DeepSeek Harness via a zero-wrapper Python stdlib MCP bus for multi-turn native resume and frozen-snapshot blind reviews.">用零套壳纯 Python 标准库 MCP 总线连接 Antigravity、Codex、Claude Code 与 DeepSeek Harness，在只读 Seatbelt 沙箱中完成原会话多轮复核与并发盲审。</p>
           </div>
 
           <div class="sys-col">
@@ -386,7 +386,7 @@
                 </li>
                 <li>
                   <span class="chrono-year">2026</span>
-                  <span>独立设计研发并日常运行 AFR 5.0、金融研究中枢 v6.2 与 Autoloop 双 CLI 工作台</span>
+                  <span>独立设计研发并日常运行 AFR 5.0、金融研究中枢 v6.2 与 Autoloop v3 多软件通用直连总线</span>
                 </li>
                 <li>
                   <span class="chrono-year">2026</span>
@@ -409,7 +409,7 @@
                 </li>
                 <li>
                   <span class="chrono-year">2026</span>
-                  <span>Built and operate AFR 5.0, Empirical Research Workbench v6.2, and Autoloop Dual-CLI</span>
+                  <span>Built and operate AFR 5.0, Empirical Research Workbench v6.2, and Autoloop v3 Universal MCP Bus</span>
                 </li>
                 <li>
                   <span class="chrono-year">2026</span>
@@ -426,27 +426,16 @@
 
           <div id="resume">
             <div class="doc-group">
-              <h3 class="doc-heading" data-zh="单页简历 · RESUME" data-en="SINGLE-PAGE RESUMES">单页简历 · RESUME</h3>
+              <h3 class="doc-heading" data-zh="单页简历 · RESUME" data-en="SINGLE-PAGE RESUME">单页简历 · RESUME</h3>
               <ul class="doc-list">
                 <li class="doc-item">
                   <div>
-                    <span class="doc-title" data-zh="简历 A · AI 产品与 Agent 工程版" data-en="Resume A · AI Product &amp; Agent Engineering">简历 A · AI 产品与 Agent 工程版</span>
-                    <span class="doc-sub">Autoloop · AFR 5.0 · WearWise · A4 1 Page</span>
+                    <span class="doc-title" data-zh="顾丁阁 · AI Native Builder 单页校版简历" data-en="Dinge Gu · AI Native Builder Resume (1-Page A4)">顾丁阁 · AI Native Builder 单页校版简历</span>
+                    <span class="doc-sub">AFR 5.0 · Autoloop v3 · WearWise · 6 Clickable Links · A4 1 Page</span>
                   </div>
                   <div class="doc-links">
-                    <a class="u-link" href="./resume/顾丁阁_简历_AI与Agent工程版.pdf" download data-zh="PDF ↓" data-en="PDF ↓">PDF ↓</a>
-                    <a class="u-link muted" href="./resume/resume-ai-agent.html" data-zh="预览" data-en="View">预览</a>
-                  </div>
-                </li>
-
-                <li class="doc-item">
-                  <div>
-                    <span class="doc-title" data-zh="简历 B · 金融研究与 AI 复合版" data-en="Resume B · Quantitative Research &amp; AI">简历 B · 金融研究与 AI 复合版</span>
-                    <span class="doc-sub">Trading v6.2 · AFR 5.0 · Autoloop · A4 1 Page</span>
-                  </div>
-                  <div class="doc-links">
-                    <a class="u-link" href="./resume/顾丁阁_简历_金融研究与AI版.pdf" download data-zh="PDF ↓" data-en="PDF ↓">PDF ↓</a>
-                    <a class="u-link muted" href="./resume/resume-fintech-ai.html" data-zh="预览" data-en="View">预览</a>
+                    <a class="u-link" href="./resume/顾丁阁_简历.pdf" target="_blank" rel="noopener noreferrer" data-zh="在线查看" data-en="View">在线查看</a>
+                    <a class="u-link muted" href="./resume/顾丁阁_简历.pdf" download data-zh="PDF ↓" data-en="PDF ↓">PDF ↓</a>
                   </div>
                 </li>
               </ul>
@@ -506,6 +495,7 @@
 
       <div class="sc-video-wrap">
         <video id="sc-video" controls playsinline preload="metadata"></video>
+        <img id="sc-plate" class="sc-plate" alt="作品架构与交互图册">
       </div>
 
       <div class="sc-chapters" id="sc-chapters" aria-label="章节跳转"></div>

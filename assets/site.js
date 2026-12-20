@@ -54,24 +54,28 @@ const REELS = {
   },
   autoloop: {
     index: '03 / 04',
-    spec: '1080P · 60FPS · 48S',
-    durationLabelZh: '48s · 60fps',
-    durationLabelEn: '48s · 60fps',
-    titleZh: 'Autoloop 双 CLI 多 Agent 编排工作台',
-    titleEn: 'Autoloop Dual-CLI Multi-Agent Workbench',
-    subZh: 'Codex × Antigravity 免 Key 平权 · 独占 git worktree · macOS Seatbelt · 影子交叉核验',
-    subEn: 'Codex × Antigravity parity · Isolated git worktrees · macOS Seatbelt · Shadow Verifier',
-    video: './media/autoloop-showcase.mp4',
-    loop: './media/autoloop-loop.mp4',
-    poster: './media/autoloop-poster.jpg',
+    spec: '4 ARCHITECTURE PLATES · 2X RETINA',
+    durationLabelZh: '4 张架构图 · 2× 高清',
+    durationLabelEn: '4 Plates · 2× Retina',
+    titleZh: 'Autoloop v3 · 多软件通用原生 AI 直连协同总线',
+    titleEn: 'Autoloop v3 · Universal Multi-Agent Local MCP Bus',
+    subZh: 'Antigravity × Codex × Claude Code × DeepSeek Harness 原生直连 · 6 轮同会话复核 · 冻结快照并发盲审',
+    subEn: 'Antigravity × Codex × Claude Code × DeepSeek Harness · 6-round native resume · Frozen blind panel',
+    poster: './media/autoloop-v3-architecture.png',
+    plates: [
+      { src: './media/autoloop-v3-architecture.png', labelZh: 'N×N 系统架构全景', labelEn: 'N×N Architecture', time: '01' },
+      { src: './media/autoloop-v3-multiturn-flow.png', labelZh: '6 轮续聊与并发盲审', labelEn: 'Multi-Turn & Panel', time: '02' },
+      { src: './media/autoloop-v3-shared-state.png', labelZh: '共识板、信箱与隔离', labelEn: 'Pinboard & Isolation', time: '03' },
+      { src: './media/autoloop-v3-ai-vs-code.png', labelZh: '代码与模型职责边界', labelEn: 'Code vs AI Boundary', time: '04' }
+    ],
     repoUrl: 'https://github.com/dinggegu-dot/autoloop-outer-intelligence',
-    repoLabelZh: '开源仓库：github.com/dinggegu-dot/autoloop-outer-intelligence',
-    repoLabelEn: 'Repository: github.com/dinggegu-dot/autoloop-outer-intelligence',
+    repoLabelZh: '开源仓库：github.com/dinggegu-dot/autoloop-outer-intelligence（MIT · 18/18 单测 · 6 轮实机闭环）',
+    repoLabelEn: 'Repository: github.com/dinggegu-dot/autoloop-outer-intelligence (MIT · 18/18 tests · 6-round live proof)',
     chapters: [
-      { t: 5.4, labelZh: '双 CLI 运行中枢', labelEn: 'Dual-CLI Hub', time: '00:05' },
-      { t: 15.2, labelZh: '动态厂商发送许可', labelEn: 'Vendor Consent', time: '00:15' },
-      { t: 20.6, labelZh: '前置决策板与 DAG', labelEn: 'Decision Board & DAG', time: '00:21' },
-      { t: 29.9, labelZh: 'Worktree 与影子核验', labelEn: 'Worktree & Shadow QA', time: '00:30' }
+      { t: 0, labelZh: 'N×N 系统架构全景', labelEn: 'N×N Architecture', time: 'ARCH' },
+      { t: 1, labelZh: '6 轮续聊与并发盲审', labelEn: 'Multi-Turn & Panel', time: 'FLOW' },
+      { t: 2, labelZh: '共识板、信箱与隔离', labelEn: 'Pinboard & Isolation', time: 'STATE' },
+      { t: 3, labelZh: '代码与模型职责边界', labelEn: 'Code vs AI Boundary', time: 'CODE' }
     ]
   },
   wearwise: {
@@ -103,6 +107,7 @@ const REEL_ORDER = ['afr', 'trading', 'autoloop', 'wearwise'];
 let currentLang = 'zh';
 let currentStageKey = 'afr';
 let activeModalKey = null;
+let activePlateIdx = 0;
 let lastFocusedEl = null;
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -122,26 +127,48 @@ function selectStageReel(key) {
   currentStageKey = key;
 
   const video = document.getElementById('stage-video');
+  const plate = document.getElementById('stage-plate');
   const titleEl = document.getElementById('stage-title');
   const subEl = document.getElementById('stage-sub');
   const cueEl = document.getElementById('stage-cue');
+  const isPlateReel = Array.isArray(reel.plates) && reel.plates.length > 0;
 
   if (titleEl) titleEl.textContent = currentLang === 'en' ? reel.titleEn : reel.titleZh;
   if (subEl) subEl.textContent = currentLang === 'en' ? reel.subEn : reel.subZh;
   if (cueEl) {
-    cueEl.textContent = currentLang === 'en'
-      ? `▶ Watch Film (${reel.durationLabelEn})`
-      : `▶ 放映短片（${reel.durationLabelZh}）`;
+    if (isPlateReel) {
+      cueEl.textContent = currentLang === 'en'
+        ? `◈ Inspect Diagrams (${reel.durationLabelEn})`
+        : `◈ 查看架构图册（${reel.durationLabelZh}）`;
+    } else {
+      cueEl.textContent = currentLang === 'en'
+        ? `▶ Watch Film (${reel.durationLabelEn})`
+        : `▶ 放映短片（${reel.durationLabelZh}）`;
+    }
   }
 
-  if (video) {
-    video.poster = reel.poster;
-    if (video.getAttribute('src') !== reel.loop) {
-      video.setAttribute('src', reel.loop);
-      video.load();
+  if (isPlateReel) {
+    if (video) {
+      video.pause();
+      video.style.display = 'none';
     }
-    if (!prefersReducedMotion) {
-      video.play().catch(() => {});
+    if (plate) {
+      plate.src = reel.plates[0].src;
+      plate.alt = currentLang === 'en' ? reel.titleEn : reel.titleZh;
+      plate.style.display = 'block';
+    }
+  } else {
+    if (plate) plate.style.display = 'none';
+    if (video) {
+      video.style.display = 'block';
+      video.poster = reel.poster;
+      if (video.getAttribute('src') !== reel.loop) {
+        video.setAttribute('src', reel.loop);
+        video.load();
+      }
+      if (!prefersReducedMotion) {
+        video.play().catch(() => {});
+      }
     }
   }
 
@@ -216,9 +243,11 @@ function openScreeningModal(key, seekTime = 0) {
   const metaEl = document.getElementById('sc-meta');
   const titleEl = document.getElementById('sc-title');
   const video = document.getElementById('sc-video');
+  const plateImg = document.getElementById('sc-plate');
   const chapWrap = document.getElementById('sc-chapters');
   const sourceEl = document.getElementById('sc-source');
   const repoLink = document.getElementById('sc-repo-link');
+  const isPlateReel = Array.isArray(reel.plates) && reel.plates.length > 0;
 
   if (metaEl) metaEl.textContent = `${reel.index} · ${reel.spec}`;
   if (titleEl) titleEl.textContent = currentLang === 'en' ? reel.titleEn : reel.titleZh;
@@ -233,6 +262,18 @@ function openScreeningModal(key, seekTime = 0) {
     }
   }
 
+  const showPlateIndex = (idx) => {
+    const safeIdx = Math.max(0, Math.min(idx, reel.plates.length - 1));
+    activePlateIdx = safeIdx;
+    const item = reel.plates[safeIdx];
+    if (plateImg && item) {
+      plateImg.src = item.src;
+      plateImg.alt = currentLang === 'en' ? item.labelEn : item.labelZh;
+    }
+    const buttons = Array.from(document.querySelectorAll('#sc-chapters .sc-chap-btn'));
+    buttons.forEach((b, i) => b.classList.toggle('active', i === safeIdx));
+  };
+
   if (chapWrap) {
     chapWrap.innerHTML = '';
     reel.chapters.forEach((ch, idx) => {
@@ -242,6 +283,10 @@ function openScreeningModal(key, seekTime = 0) {
       btn.dataset.time = String(ch.t);
       btn.innerHTML = `<small>0${idx + 1} · ${ch.time}</small><strong>${currentLang === 'en' ? ch.labelEn : ch.labelZh}</strong>`;
       btn.addEventListener('click', () => {
+        if (isPlateReel) {
+          showPlateIndex(idx);
+          return;
+        }
         if (!video) return;
         video.currentTime = ch.t;
         video.play().catch(() => {});
@@ -258,24 +303,37 @@ function openScreeningModal(key, seekTime = 0) {
     document.getElementById('sc-close')?.focus();
   }
 
-  if (video) {
-    video.poster = reel.poster;
-    const needLoad = video.getAttribute('src') !== reel.video;
-    if (needLoad) {
-      video.setAttribute('src', reel.video);
-      video.load();
+  if (isPlateReel) {
+    if (video) {
+      video.pause();
+      video.style.display = 'none';
     }
-    const startAt = () => {
-      if (seekTime > 0) {
-        try { video.currentTime = seekTime; } catch {}
+    if (plateImg) {
+      plateImg.style.display = 'block';
+    }
+    showPlateIndex(Math.round(seekTime) || 0);
+  } else {
+    if (plateImg) plateImg.style.display = 'none';
+    if (video) {
+      video.style.display = 'block';
+      video.poster = reel.poster;
+      const needLoad = video.getAttribute('src') !== reel.video;
+      if (needLoad) {
+        video.setAttribute('src', reel.video);
+        video.load();
       }
-      highlightChapter(seekTime);
-      video.play().catch(() => {});
-    };
-    if (needLoad) {
-      video.addEventListener('loadedmetadata', startAt, { once: true });
-    } else {
-      startAt();
+      const startAt = () => {
+        if (seekTime > 0) {
+          try { video.currentTime = seekTime; } catch {}
+        }
+        highlightChapter(seekTime);
+        video.play().catch(() => {});
+      };
+      if (needLoad) {
+        video.addEventListener('loadedmetadata', startAt, { once: true });
+      } else {
+        startAt();
+      }
     }
   }
 }
@@ -325,7 +383,9 @@ function applyLanguage(lang) {
   if (langBtn) langBtn.textContent = lang === 'en' ? '中文' : 'EN';
   selectStageReel(currentStageKey);
   if (activeModalKey) {
-    openScreeningModal(activeModalKey, document.getElementById('sc-video')?.currentTime || 0);
+    const activeReel = REELS[activeModalKey];
+    const isPlate = Array.isArray(activeReel?.plates) && activeReel.plates.length > 0;
+    openScreeningModal(activeModalKey, isPlate ? activePlateIdx : (document.getElementById('sc-video')?.currentTime || 0));
   }
 }
 
