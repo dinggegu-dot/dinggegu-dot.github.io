@@ -3,30 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>顾丁阁 · Dingge Gu — AI Products &amp; Photography</title>
-  <meta name="description" content="顾丁阁的个人作品集。四件 AI 产品的使用场景、设计选择与演示，用 AFR 5.0 整理的 2027 宏观与 AI 产业展望，三卷摄影作品与交互设计。">
+  <meta name="theme-color" content="#182730">
+  <title>顾丁阁 · Dingge Gu — AI Builder &amp; Photography Portfolio</title>
+  <meta name="description" content="顾丁阁（Dingge Gu）的个人作品集。四件 AI 工程产品（Atom Flow Research 5.0、ChainPulse 链脉、Threadline、WearWise）的真实架构、交互微沙盒与实录，2027 宏观与 AI 产业展望，交互动效 Skill 与三卷摄影收藏室。">
+  <link rel="canonical" href="https://dinggegu-dot.github.io/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preload" as="image" href="photos/DSCF3192.JPG">
-  <link rel="stylesheet" href="assets/motion.css">
-  <link rel="stylesheet" href="assets/yuguang.css?v=routes-02">
-  <script defer src="assets/motion.js"></script>
-  <script defer src="assets/data.js?v=routes-02"></script>
-  <script defer src="assets/book.js?v=motion-only-1"></script>
-  <script defer src="assets/scenes.js?v=motion-only-1"></script>
-  <script defer src="assets/editions.js?v=motion-intro-5"></script>
-  <script defer src="assets/craft.js?v=motion-only-1"></script>
-  <link rel="stylesheet" href="assets/site.css?v=interval-02">
-  <link rel="stylesheet" href="assets/craft.css?v=routes-02">
-  <link rel="stylesheet" href="assets/book.css?v=motion-only-1">
-  <link rel="stylesheet" href="assets/folio.css?v=motion-only-2">
-  <script defer src="assets/daylight.js?v=atelier2"></script>
-  <script defer src="assets/stage.js?v=routes-02"></script>
+  <link rel="apple-touch-icon" href="favicon.svg">
+
+  <!-- Open Graph & Social Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dingge Gu · Portfolio">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="顾丁阁 · Dingge Gu — AI Builder &amp; Photography">
+  <meta property="og:description" content="4 AI Engineering Works (AFR 5.0 · ChainPulse · Threadline · WearWise), 2027 Macro &amp; AI Outlook, MotionKit Craft &amp; Fujifilm Photography.">
+  <meta property="og:url" content="https://dinggegu-dot.github.io/">
+  <meta property="og:image" content="https://dinggegu-dot.github.io/covers/og-portfolio.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="顾丁阁 Dingge Gu — AI Builder &amp; Photography Portfolio">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="顾丁阁 · Dingge Gu — AI Builder &amp; Photography">
+  <meta name="twitter:description" content="4 AI Engineering Works (AFR 5.0 · ChainPulse · Threadline · WearWise), 2027 Macro &amp; AI Outlook &amp; MotionKit Craft.">
+  <meta name="twitter:image" content="https://dinggegu-dot.github.io/covers/og-portfolio.png">
+
+  <!-- Structured Data (Person + Open-Source Software Works) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://dinggegu-dot.github.io/#person",
+        "name": "顾丁阁",
+        "alternateName": "Dingge Gu",
+        "url": "https://dinggegu-dot.github.io/",
+        "jobTitle": "AI Builder & Product Engineer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Shenzhen",
+          "addressCountry": "CN"
+        },
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "The Chinese University of Hong Kong, Shenzhen"
+        },
+        "sameAs": [
+          "https://github.com/dinggegu-dot"
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Atom Flow Research 5.0 (AFR)",
+        "description": "Local-first AI research report knowledge base decomposing cross-topic reports into traceable Obsidian canvases with 16 read-only MCP tools.",
+        "codeRepository": "https://github.com/dinggegu-dot/atom-flow-research-public",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": "Python",
+        "author": { "@id": "https://dinggegu-dot.github.io/#person" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "ChainPulse · 链脉",
+        "description": "MIT-licensed industrial-chain cognition agent skills, JSON schemas, dual-speed market observation architecture, and empirical anti-overfitting verification framework.",
+        "codeRepository": "https://github.com/dinggegu-dot/chainpulse",
+        "url": "https://dinggegu-dot.github.io/chainpulse/",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": "Python",
+        "author": { "@id": "https://dinggegu-dot.github.io/#person" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Threadline",
+        "description": "Zero-dependency Python stdlib MCP peer collaboration bus natively connecting Antigravity, Codex, Claude Code, and DeepSeek Harness.",
+        "codeRepository": "https://github.com/dinggegu-dot/threadline",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": "Python",
+        "author": { "@id": "https://dinggegu-dot.github.io/#person" }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "WearWise",
+        "description": "Multimodal AI smart wardrobe featuring a three-layer memory isolation state machine, in-browser ONNX cutout, and keyless live demo.",
+        "codeRepository": "https://github.com/dinggegu-dot/wearwise",
+        "url": "https://dinggegu-dot.github.io/wearwise/",
+        "programmingLanguage": "TypeScript",
+        "author": { "@id": "https://dinggegu-dot.github.io/#person" }
+      }
+    ]
+  }
+  </script>
+
+  <!-- 首屏默认 AI 作品封面预加载 -->
+  <link rel="preload" as="image" href="covers/afr-plate.jpg" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="covers/afr-plate-mobile.jpg" media="(max-width: 760px)">
+
+  <!-- 全部样式表集中置于脚本之前，避免渲染阻塞交错 -->
+  <link rel="stylesheet" href="assets/motion.css?v=100x-01">
+  <link rel="stylesheet" href="assets/yuguang.css?v=100x-01">
+  <link rel="stylesheet" href="assets/site.css?v=100x-01">
+  <link rel="stylesheet" href="assets/craft.css?v=100x-01">
+  <link rel="stylesheet" href="assets/book.css?v=100x-01">
+  <link rel="stylesheet" href="assets/folio.css?v=100x-01">
+  <link rel="stylesheet" href="assets/sandboxes.css?v=100x-01">
+
+  <!-- 全部脚本延后按依赖顺序执行 -->
+  <script defer src="assets/motion.js?v=100x-01"></script>
+  <script defer src="assets/data.js?v=100x-01"></script>
+  <script defer src="assets/i18n.js?v=100x-01"></script>
+  <script defer src="assets/sandboxes.js?v=100x-01"></script>
+  <script defer src="assets/book.js?v=100x-01"></script>
+  <script defer src="assets/scenes.js?v=100x-01"></script>
+  <script defer src="assets/editions.js?v=100x-01"></script>
+  <script defer src="assets/craft.js?v=100x-01"></script>
+  <script defer src="assets/daylight.js?v=100x-01"></script>
+  <script defer src="assets/stage.js?v=100x-01"></script>
 </head>
 <body>
   <main id="home" class="motion-ui">
+    <h1 class="sr" id="home-sr-title">顾丁阁 Dingge Gu — AI Builder &amp; Photography Portfolio</h1>
     <div id="screen" aria-hidden="true"></div>
 
-    <!-- 空间连续变形相纸层：在摄影与 底片索引 之间实现全幅照片到首格的无损裁切变形 -->
+    <!-- 空间连续变形相纸层：在摄影与底片索引之间实现全幅照片到首格的无损裁切变形 -->
     <div id="print" aria-hidden="true">
       <div id="print-shadow"></div>
       <img id="negative" alt="">
@@ -34,27 +133,29 @@
 
     <div class="shade" aria-hidden="true"></div>
     <div id="surface" aria-hidden="true"></div>
-    <div id="hint">左右拖动　·　点击看整卷</div>
+    <div id="hint">左右切换作品　·　点击画面看详情</div>
 
     <header>
-      <button type="button" class="wordmark u-line" id="start" aria-label="回到首屏封面 Snowmelt">
-        <svg class="imprint" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#ac412f"/><path d="M1 22l9 -6 3 2 6 -7 8 9 3 -3 5 5 -14 -2 -3 -3 -4 4 -4 -1z" fill="#f5eee1"/><path d="M5 25h26M9 28h18" stroke="#f5eee1" stroke-width="1.3"/></svg>Dingge Gu<span>顾丁阁　/　AI Builder</span>
+      <button type="button" class="wordmark u-line" id="start" aria-label="回到首屏默认作品 AFR 5.0">
+        <svg class="imprint" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#ac412f"/><path d="M1 22l9 -6 3 2 6 -7 8 9 3 -3 5 5 -14 -2 -3 -3 -4 4 -4 -1z" fill="#f5eee1"/><path d="M5 25h26M9 28h18" stroke="#f5eee1" stroke-width="1.3"/></svg>Dingge Gu<span id="wordmark-sub">顾丁阁　/　AI Builder</span>
       </button>
 
       <!-- 桌面端主导航 -->
       <nav class="desktop-nav" aria-label="主导航">
-        <button type="button" class="u-line" data-page="work">AI 产品</button>
-        <button type="button" class="u-line" data-page="photos">胶卷收藏室</button>
-        <button type="button" class="u-line studio-link" data-page="craft">交互设计</button>
-        <button type="button" class="u-line" data-page="about">关于我</button>
+        <button type="button" class="u-line" data-page="work" data-i18n="nav.works">AI 产品</button>
+        <button type="button" class="u-line" data-page="outlook" data-i18n="nav.outlook">2027 展望</button>
+        <button type="button" class="u-line studio-link" data-page="craft" data-i18n="nav.craft">交互设计</button>
+        <button type="button" class="u-line" data-page="photos" data-i18n="nav.photos">胶卷收藏室</button>
+        <button type="button" class="u-line" data-page="about" data-i18n="nav.about">关于与简历</button>
         <a class="u-line" href="https://github.com/dinggegu-dot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <button type="button" class="lang-pill" id="lang-toggle" aria-label="Switch language to English">EN</button>
       </nav>
 
-      <!-- 窄屏端（≤ 760px，360px 不拥挤）：保留清晰的 Works 入口与 Menu 抽屉按钮（≥ 44px 触控区） -->
+      <!-- 窄屏端（≤ 760px，360px 不拥挤，每项触控区 ≥ 44px） -->
       <div class="mobile-nav-bar" aria-label="移动端快捷入口">
-        <button type="button" class="u-line m-nav-works" data-page="work">AI 产品</button>
-        <button type="button" class="u-line m-nav-film" aria-label="胶卷收藏室" data-page="photos">胶卷</button>
-        <button type="button" class="u-line m-nav-menu" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu">菜单</button>
+        <button type="button" class="u-line m-nav-works" data-page="work" data-i18n="nav.works">AI 产品</button>
+        <button type="button" class="lang-pill m-lang-btn" id="mobile-lang-toggle" aria-label="Switch language to English">EN</button>
+        <button type="button" class="u-line m-nav-menu" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" data-i18n="nav.menu">菜单</button>
       </div>
     </header>
 
@@ -68,7 +169,7 @@
       </button>
       <button type="button" class="u-line" id="open" aria-label="查看作品">
         <span id="number"></span>
-        <span class="mobile-cta">打开</span>
+        <span class="mobile-cta" data-i18n="home.open">打开</span>
       </button>
       <button type="button" class="u-line" id="next" aria-label="下一件作品">
         <svg viewBox="0 0 25 16" aria-hidden="true"><path d="M1 8h23m-7-7 7 7-7 7"/></svg>
@@ -81,19 +182,20 @@
   <!-- 移动端无障碍菜单抽屉（360px–760px，全键盘 / Esc / 焦点归还 / ≥ 48px 项高） -->
   <div id="mobile-menu" class="mobile-menu motion-ui" role="dialog" aria-modal="true" aria-label="站点导航菜单" hidden>
     <div class="mobile-menu-head">
-      <span class="mobile-menu-brand">Dingge Gu · 导航</span>
-      <button type="button" class="u-line mobile-menu-close" id="menu-close">关闭 ✕</button>
+      <span class="mobile-menu-brand">Dingge Gu · NAV</span>
+      <button type="button" class="u-line mobile-menu-close" id="menu-close" data-i18n="nav.close">关闭 ✕</button>
     </div>
     <nav class="mobile-menu-list" aria-label="全部页面">
-      <button type="button" class="mobile-menu-item" data-menu-page="work"><span>01</span><strong>Works · AI 产品</strong><i>→</i></button>
-      <button type="button" class="mobile-menu-item" data-menu-page="photos"><span>02</span><strong>Photography · 胶卷收藏室</strong><i>→</i></button>
-      <button type="button" class="mobile-menu-item" data-menu-page="craft"><span>03</span><strong>UI/UX · 交互设计</strong><i>→</i></button>
-      <button type="button" class="mobile-menu-item" data-menu-page="about"><span>04</span><strong>About · 关于我、2027 展望与简历</strong><i>→</i></button>
-      <a class="mobile-menu-item" href="https://github.com/dinggegu-dot" target="_blank" rel="noopener noreferrer"><span>05</span><strong>GitHub 开源主页</strong><i>↗</i></a>
+      <button type="button" class="mobile-menu-item" data-menu-page="work"><span>01</span><strong data-i18n="menu.works">Works · AI 产品</strong><i>→</i></button>
+      <button type="button" class="mobile-menu-item" data-menu-page="outlook"><span>02</span><strong data-i18n="menu.outlook">2027 Outlook · 宏观与 AI 产业展望</strong><i>→</i></button>
+      <button type="button" class="mobile-menu-item" data-menu-page="craft"><span>03</span><strong data-i18n="menu.craft">UI/UX · 交互设计与动效 Skill</strong><i>→</i></button>
+      <button type="button" class="mobile-menu-item" data-menu-page="photos"><span>04</span><strong data-i18n="menu.photos">Photography · 胶卷收藏室</strong><i>→</i></button>
+      <button type="button" class="mobile-menu-item" data-menu-page="about"><span>05</span><strong data-i18n="menu.about">About · 关于我与简历</strong><i>→</i></button>
+      <a class="mobile-menu-item" href="https://github.com/dinggegu-dot" target="_blank" rel="noopener noreferrer"><span>06</span><strong data-i18n="menu.github">GitHub 开源主页</strong><i>↗</i></a>
     </nav>
     <div class="mobile-menu-foot">
-      <a class="u-line" href="resume/顾丁阁_简历.pdf" target="_blank" rel="noopener noreferrer">查看单页简历（PDF）↗</a>
-      <a class="u-line" href="resume/顾丁阁_简历.pdf" download>下载单页简历（PDF）↓</a>
+      <a class="u-line" href="resume/顾丁阁_简历.pdf" target="_blank" rel="noopener noreferrer" data-i18n="menu.viewResume">查看单页简历（PDF）↗</a>
+      <a class="u-line" href="resume/顾丁阁_简历.pdf" download data-i18n="menu.downloadResume">下载单页简历（PDF）↓</a>
     </div>
   </div>
 
@@ -104,15 +206,39 @@
         <button type="button" class="u-line" id="close" autofocus>← 返回封面</button>
         <button type="button" class="u-line bar-home-link" id="go-home" hidden>封面</button>
       </div>
-      <span id="position"></span>
-      <div id="pager">
-        <button type="button" class="u-line" id="back">上一件</button>
-        <button type="button" class="u-line" id="forward">下一件</button>
+      <nav class="bar-nav" aria-label="快捷栏目切换">
+        <button type="button" class="u-line" data-bar-page="work" data-i18n="nav.works">AI 产品</button>
+        <button type="button" class="u-line" data-bar-page="outlook" data-i18n="nav.outlook">2027 展望</button>
+        <button type="button" class="u-line" data-bar-page="craft" data-i18n="nav.craft">交互设计</button>
+        <button type="button" class="u-line" data-bar-page="photos" data-i18n="nav.photosShort">胶卷</button>
+        <button type="button" class="u-line" data-bar-page="about" data-i18n="nav.about">关于与简历</button>
+      </nav>
+      <span id="position" class="sr"></span>
+      <div class="bar-right">
+        <div id="pager">
+          <button type="button" class="u-line" id="back" data-i18n="nav.prevWork">上一件</button>
+          <button type="button" class="u-line" id="forward" data-i18n="nav.nextWork">下一件</button>
+        </div>
+        <button type="button" class="lang-pill bar-lang-btn" id="detail-lang-toggle" aria-label="Switch language to English">EN</button>
       </div>
     </div>
     <div id="content"></div>
   </dialog>
 
   <div id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:32px;max-width:780px;margin:24px auto;background:#faf8f2;color:#1c2f38;font-family:sans-serif;line-height:1.7">
+      <h1>顾丁阁 · Dingge Gu — AI Builder &amp; Photography</h1>
+      <p>香港中文大学（深圳）信息管理与商业分析硕士在读。请启用 JavaScript 查看交互式作品集与在线微沙盒，或直接访问以下公开成果：</p>
+      <ul>
+        <li><a href="https://github.com/dinggegu-dot/atom-flow-research-public">Atom Flow Research 5.0 (AFR)</a> — 本地优先 AI 研报知识库（257 篇 / 100 活主题 / 16 只读 MCP，MIT）</li>
+        <li><a href="https://dinggegu-dot.github.io/chainpulse/">ChainPulse · 链脉</a> — 开源产业认知 Agent Skills × 双速实时市场观察与 5,191 股证伪架构（MIT，<a href="https://github.com/dinggegu-dot/chainpulse">GitHub</a>）</li>
+        <li><a href="https://github.com/dinggegu-dot/threadline">Threadline</a> — 纯 Python 标准库多软件原生 AI 协同总线（MIT）</li>
+        <li><a href="https://dinggegu-dot.github.io/wearwise/">WearWise</a> — 三层记忆隔离多模态 AI 智能衣橱（<a href="https://github.com/dinggegu-dot/wearwise">GitHub</a>）</li>
+        <li><a href="resume/顾丁阁_简历.pdf">顾丁阁 单页简历 (PDF)</a> · <a href="https://github.com/dinggegu-dot">GitHub 开源主页</a></li>
+      </ul>
+    </div>
+  </noscript>
 </body>
 </html>

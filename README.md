@@ -4,15 +4,16 @@
 
 ## 站点内容
 
-- **AI 产品（Selected Works）**
-  - **Atom Flow Research 5.0（AFR）**：本地优先 AI 研报知识库（原文件夹统一归档、最小完整话题跨篇重组产业链、Obsidian 白板与 16 只读 MCP，[MIT 开源](https://github.com/dinggegu-dot/atom-flow-research-public)）
-  - **金融研究中枢 v6.2**：含退市 5,191 只 A 股全样本量化回测与策略证伪工作台（闭源脱敏实录）
-  - **Threadline**：多软件通用原生 AI 直连协同总线（零第三方网页壳，纯 Python 标准库直连 Antigravity / Codex / Claude Code / DeepSeek 并支持零代码扩展，[MIT 开源](https://github.com/dinggegu-dot/threadline)）
-  - **WearWise**：多模态 AI 智能衣橱（三层记忆隔离状态机 + 12 件实拍白底衣橱免密钥在线试玩，[在线体验](https://dinggegu-dot.github.io/wearwise/)）
-- **胶卷收藏室（Photography）**：三卷新疆实拍照片（21 张富士 X-T5 作品，支持皮套卷架、印样与灯箱放映）
-- **交互设计（UI/UX）**：五件可上手体验的连续动效交互习作与可复用动效 Skill（`skill/dingge-motion/`）
-- **关于我与 2027 宏观展望**：个人介绍、由本机 AFR 5.0 知识库跨篇综合的《2027 宏观与 AI 产业展望：从智力生产力到物理 AI 与具身智能》与单页简历（PDF）
+- **AI 产品（Selected Works · 均附零后端 10 秒可交互微沙盒）**
+  - **Atom Flow Research 5.0（AFR）**：本地优先 AI 研报知识库（257 篇归档资料 / 100 活主题 / 固定 `#^eN` 段号回链 / 手写批注保护 / 16 只读 MCP，[MIT 开源](https://github.com/dinggegu-dot/atom-flow-research-public)）
+  - **ChainPulse · 链脉**：开源产业认知 Agent Skills（3 项 Skills + 3 份 JSON Schema + 在线交互展厅，[MIT 开源](https://github.com/dinggegu-dot/chainpulse) · [在线展厅](https://dinggegu-dot.github.io/chainpulse/)）× 本机 v7.2 零落盘双速实时观察总线与含 153 只退市股的 5,191 股全样本策略证伪架构（纯本地研究工具，零资金托管、零自动交易）
+  - **Threadline**：多软件通用原生 AI 直连协同总线（零第三方网页壳，零依赖纯 Python 标准库直连 Antigravity / Codex / Claude Code / DeepSeek 并支持 `harnesses.json` 零代码扩展，[MIT 开源](https://github.com/dinggegu-dot/threadline)）
+  - **WearWise**：多模态 AI 智能衣橱（三层记忆隔离状态机 + 浏览器端 ONNX 抠图 + 12 件实拍白底衣橱免密钥在线试玩，[在线体验](https://dinggegu-dot.github.io/wearwise/) · [GitHub](https://github.com/dinggegu-dot/wearwise)）
+- **2027 宏观与 AI 产业展望（`#outlook`）**：由本机 AFR 5.0 知识库跨篇综合 257 篇归档资料而成的独立年度专题，与 AFR 5.0 及 ChainPulse 三条 AI 实体产业链样板双向互链
+- **交互设计（`#craft`）**：自研轻量物理引擎 `MotionKit` 驱动的五件连续动效习作与可复用动效 Skill（`skill/dingge-motion/`）
+- **胶卷收藏室（`#photos`）**：三卷新疆实拍照片（21 张富士 X-T5 作品，支持皮套卷架、印样与灯箱放映）
+- **中英双语（`中 / EN`）**：零依赖就地双语切换，覆盖全站导航、四件作品与 2027 展望
 
 ## 技术说明
 
-纯静态零构建前端，全资源仓库根目录自包含，直接托管于 GitHub Pages（启用 `.nojekyll`）。
+纯静态零构建前端，全资源仓库根目录自包含，支持完整 Open Graph / Twitter Card / JSON-LD、`robots.txt`、`sitemap.xml` 与智能回跳 `404.html`，直接托管于 GitHub Pages（启用 `.nojekyll`）。

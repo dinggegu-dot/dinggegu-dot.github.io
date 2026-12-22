@@ -1,6 +1,7 @@
-/* 主站 · 封面、收藏室、产品与来源感知返回。 */
+/* 主站 · 首页 AI 优先舞台、惰性图层加载、常驻导航、独立 #outlook 专题、来源感知返回与中英双语同步。 */
 (() => {
-  const { works, photos, profile, macroOutlook2027, photoSrc, thumbSrc, envPhotoSrc } = window.YUGUANG_DATA;
+  const { works, photos, profile, macroOutlook2027, photoSrc, thumbSrc } = window.YUGUANG_DATA;
+  const I18n = window.PortfolioI18n;
   const Color = window.Daylight;
   const $ = id => document.getElementById(id);
   const q = (sel, root = document) => root.querySelector(sel);
@@ -16,8 +17,9 @@
   const isProduct = i => works[i]?.kind === 'product';
   const isFinder = i => works[i]?.kind === 'finder';
   const PHOTO_INDICES = works.map((w, i) => (w.kind === 'photo' ? i : -1)).filter(i => i >= 0);
+  const FIRST_PHOTO_IDX = PHOTO_INDICES[0] ?? 4;
   const FINDER_IDX = works.findIndex(w => w.kind === 'finder');
-  const DEFAULT_HOME_IDX = PHOTO_INDICES[0] ?? 4; // Last Light (DSCF3192)
+  const DEFAULT_HOME_IDX = 0; // 首屏默认聚焦 AI Builder 旗舰作品 AFR 5.0
 
   const home = $('home');
   const screenEl = $('screen');
@@ -30,15 +32,16 @@
   const contentEl = $('content');
   const stockEl = $('stock');
   const toastEl = $('toast');
-  // 随阅读距离推进一小段日照，回到同一位置时恢复同一层光。
-  const reflected=document.createElement('span');
-  reflected.className='reflection';
+
+  const reflected = document.createElement('span');
+  reflected.className = 'reflection';
   stockEl.append(reflected);
-  const followReading=()=>{
-    const total=dialog.scrollHeight-dialog.clientHeight;
-    reflected.style.opacity=reduced.matches||total<=0?'0':String(.72*clamp(dialog.scrollTop/total));
+  const followReading = () => {
+    const total = dialog.scrollHeight - dialog.clientHeight;
+    reflected.style.opacity = reduced.matches || total <= 0 ? '0' : String(.72 * clamp(dialog.scrollTop / total));
   };
-  dialog.addEventListener('scroll',followReading,{passive:true});
+  dialog.addEventListener('scroll', followReading, { passive: true });
+
   const previewToggleBtn = $('preview-toggle');
   const mobileMenu = $('mobile-menu');
   const menuToggleBtn = $('menu-toggle');
@@ -50,7 +53,6 @@
   const isMotionEligible = () => finePointer.matches && desktopMotionMedia.matches && !reduced.matches;
   const canBlend = CSS.supports('mix-blend-mode', 'plus-lighter');
 
-  // 双时钟：空间物理 (1.0×) 与 按钮触感 (0.75× 独立控制，不拖慢整站)
   const kit = MotionKit.mount(home);
   const controlsKit = MotionKit.mount(document.documentElement);
   const buttonRate = Number(getComputedStyle(document.documentElement).getPropertyValue('--button-rate')) || 0.75;
@@ -62,18 +64,19 @@
     scope.querySelectorAll('button, a[href], summary').forEach(el => {
       if (el.dataset.touch !== undefined) return;
       if (el.matches('.item, .wordmark')) el.dataset.squeeze = '.986';
-      else if (el.matches('.photo-stage, .catalog-card, .plate-frame, .finder-thumb, .applied-item, .finder-feature-band, .hlist-row')) el.dataset.squeeze = '.995';
+      else if (el.matches('.catalog-card, .plate-frame, .hlist-row, .plate-tile')) el.dataset.squeeze = '.995';
       targetKit.touch(el);
     });
   }
 
   let current = DEFAULT_HOME_IDX;
   let goal = DEFAULT_HOME_IDX;
-  let sourcePhotoWork = DEFAULT_HOME_IDX;
+  let sourcePhotoWork = FIRST_PHOTO_IDX;
   let originWork = DEFAULT_HOME_IDX;
   let activePage = '';
+  let activeOpts = {};
   let albumFrame = 0;
-  let worksViewMode = 'grid'; // 'grid' | 'list'
+  let worksViewMode = 'grid';
   let hoverTimer = null;
   let exitDelay = null;
   let dwellCancelTimer = null;
@@ -92,10 +95,9 @@
   let previousFocus = null;
   let morphStartScale = 1.0;
 
-  // 桌面端（精确指针且允许动效）默认悬停静默预览；支持 ?preview=static 静态对照与随时暂停
   const urlPreviewParam = new URLSearchParams(location.search).get('preview');
   let savedPreviewPref;
-  try { savedPreviewPref = sessionStorage.getItem('yuguang_preview_mode'); } catch { /* 使用默认预览模式 */ }
+  try { savedPreviewPref = sessionStorage.getItem('yuguang_preview_mode'); } catch {}
   let previewMode = urlPreviewParam === 'static'
     ? 'static'
     : urlPreviewParam === 'motion'
@@ -104,10 +106,9 @@
   let motionToken = 0;
   let motionAbort = null;
 
-  // 来源感知返回栈与路由状态快照（兼容按钮返回、Esc、浏览器前进后退，零幽灵历史）
   const navStack = [];
   const routeSnapshots = new Map();
-  let lastDetailPlayTime = new Map(); // slug -> 秒数（返回预览可找回位置）
+  let lastDetailPlayTime = new Map();
   let suppressHashSync = false;
   let suppressNextPopstate = false;
   let pendingBackRestore = null;
@@ -118,7 +119,7 @@
   } catch {}
 
   function canonicalSnapshotKey(rawHash) {
-    const clean = (rawHash || '').replace(/^#/, '').trim();
+    const clean = (rawHash || '').replace(/^#/, '').split('?')[0].trim();
     if (clean === 'craft' || clean.startsWith('craft-') || clean.startsWith('note-')) return '#craft';
     return clean ? `#${clean}` : '';
   }
@@ -137,7 +138,7 @@
   let plateFrames = [];
   let finderAnchorBox = null;
   let rowCenters = [];
-  let readyPromises = [];
+  let layerReadyMap = new Map();
   let photoPushes = [];
   let mix = works.map((_, i) => (i === current ? 1 : 0));
   let viewW = innerWidth;
@@ -150,88 +151,184 @@
     const first = sourcePhotoId();
     return [first, ...[3567, 3458, 3108, 3615, 3780, 3536].filter(id => id !== first)].slice(0, 6);
   }
-  // 相邻序号对应相邻时刻，所有层共用同一条光色曲线。
-  const workPalette = i => isPhoto(i) ? (i-DEFAULT_HOME_IDX)*.5 : isFinder(i) ? .35 : i;
+  const workPalette = i => isPhoto(i) ? (i - FIRST_PHOTO_IDX) * .5 : isFinder(i) ? .35 : i;
 
-  function buildCoverPlateHTML(w) {
+  // 惰性按需加载单个图层图片（首屏仅解码默认作品，彻底消除 8.2MB 并发请求风暴）
+  function ensureLayerLoaded(i) {
+    if (layerReadyMap.has(i)) return layerReadyMap.get(i);
+    const layer = layers[i];
+    if (!layer) return Promise.resolve();
+    const sources = [...layer.querySelectorAll('source[data-srcset]')];
+    sources.forEach(s => {
+      s.setAttribute('srcset', s.dataset.srcset);
+      s.removeAttribute('data-srcset');
+    });
+    const imgs = [...layer.querySelectorAll('img[data-src], .cover, .plate-screen img, .finder-hits img')];
+    const uniqueImgs = [...new Set(imgs)];
+    uniqueImgs.forEach(img => {
+      if (img.dataset.src) {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+      }
+    });
+    const p = Promise.all(uniqueImgs.map(img => img.decode().catch(() => false)));
+    layerReadyMap.set(i, p);
+    return p;
+  }
+
+  function buildCoverPlateHTML(rawWork, eager) {
+    const w = I18n.work(rawWork);
     if (w.kind === 'finder') {
       const ids = finderSheetIds();
       return `
-        <div class="plate-frame finder-mount" data-open-work="${w.id}" role="button" tabindex="-1" aria-label="打开 ${w.title}">
+        <div class="plate-frame finder-mount" data-open-work="${w.id}" role="button" tabindex="-1" aria-label="${w.title}">
           <div class="finder-body">
-            <div class="finder-query"><span class="fq-text">木屋　·　飞鸟　·　红色</span><span>${photos.length} 张照片</span></div>
+            <div class="finder-query"><span class="fq-text">${I18n.isEn() ? 'Cabin · Swan · Red' : '木屋　·　飞鸟　·　红色'}</span><span>${photos.length} ${I18n.isEn() ? 'plates' : '张照片'}</span></div>
             <div class="finder-hits">
-              ${ids.map((id, idx) => `<img class="${idx === 0 ? 'anchor' : ''}" src="${thumbSrc(id)}" alt="">`).join('')}
+              ${ids.map((id, idx) => `<img class="${idx === 0 ? 'anchor' : ''}" ${eager ? `src="${thumbSrc(id)}"` : `data-src="${thumbSrc(id)}"`} alt="" decoding="async">`).join('')}
             </div>
           </div>
           <div class="mobile-plate-copy">
-            <div class="mp-head"><strong>${w.mobileTitle || w.shortTitle}</strong><span>查找照片 →</span></div>
+            <div class="mp-head"><strong>${w.mobileTitle || w.shortTitle}</strong><span>${I18n.t('home.findPhotos')}</span></div>
             <p>${w.lead || w.desc}</p>
           </div>
         </div>
         <div class="preview-caption">
           <span class="cap-left"><em>${num(w.id + 1)}</em><strong>${w.title}</strong><i>— ${w.lead || w.desc}</i></span>
-          <span class="open-cue">查看底片索引 →</span>
+          <span class="open-cue">${I18n.t('home.openFinderCue')}</span>
         </div>
       `;
     }
     return `
-      <div class="plate-frame product-cover-mount" data-open-work="${w.id}" role="button" tabindex="-1" aria-label="查看 ${w.title} 产品详情">
+      <div class="plate-frame product-cover-mount" data-open-work="${w.id}" role="button" tabindex="-1" aria-label="${w.title}">
         <div class="plate-screen">
           <picture>
-            <source media="(max-width: 760px)" srcset="${w.mobileCover}">
-            <img class="cover-img" src="${w.cover}" alt="${w.title} 独立产品封面" decoding="async">
+            <source media="(max-width: 760px)" ${eager ? `srcset="${w.mobileCover}"` : `data-srcset="${w.mobileCover}"`}>
+            <img class="cover-img" ${eager ? `src="${w.cover}" fetchpriority="high"` : `data-src="${w.cover}"`} alt="${w.title}" decoding="async">
           </picture>
           <video class="motion-preview-video" data-loop="${w.loop}" muted loop playsinline preload="none" aria-hidden="true"></video>
         </div>
         <div class="mobile-plate-copy">
-          <div class="mp-head"><strong>${w.mobileTitle || w.shortTitle}</strong><span>点图进入 →</span></div>
+          <div class="mp-head"><strong>${w.mobileTitle || w.shortTitle}</strong><span>${I18n.t('home.tapEnter')}</span></div>
           <p>${w.lead || w.desc}</p>
         </div>
       </div>
       <div class="preview-caption">
         <span class="cap-left"><em>${num(w.id + 1)}</em><strong>${w.title}</strong><i>— ${w.lead || w.desc}</i></span>
-        <span class="open-cue">${w.cardCue || '查看详情 →'}</span>
+        <span class="open-cue">${w.cardCue || I18n.t('home.openCueDefault')}</span>
       </div>
     `;
   }
 
-  function buildHome() {
-    listEl.innerHTML = works.map((w, i) => {
-      const heading = i === 0 ? '<h2>AI Products</h2>' : i === DEFAULT_HOME_IDX ? '<h2>Photography</h2>' : '';
-      return `${heading}<button class="item" data-id="${i}">${w.shortTitle}<span>, ${w.year}</span></button>`;
+  function renderListMarkup() {
+    const existingMarker = $('marker');
+    listEl.innerHTML = works.map((raw, i) => {
+      const w = I18n.work(raw);
+      const heading = i === 0
+        ? `<h2>${I18n.t('home.secAI')}</h2>`
+        : i === FIRST_PHOTO_IDX
+          ? `<h2>${I18n.t('home.secPhoto')}</h2>`
+          : '';
+      const tagHtml = w.kind === 'product' && w.homeTag
+        ? `<small class="item-sub">${w.homeTag}</small>`
+        : '';
+      return `${heading}<button class="item ${w.kind === 'product' ? 'item-product' : ''}" data-id="${i}"><span class="item-main">${w.shortTitle}<em>, ${w.year}</em></span>${tagHtml}</button>`;
     }).join('');
-
-    const marker = document.createElement('i');
+    const marker = existingMarker || document.createElement('i');
     marker.id = 'marker';
     listEl.append(marker);
+    rows = [...listEl.querySelectorAll('.item')];
+    rows.forEach((r, k) => r.setAttribute('aria-current', String(k === current)));
+    bindListEvents();
+    bindTouch(listEl);
+  }
+
+  function refreshHomeLanguage() {
+    I18n.applyStaticDOM(document);
+    renderListMarkup();
+    measureRows();
+    cursorSpring.to(rowCenters[current], true);
+    layers.forEach((layer, i) => {
+      const w = I18n.work(works[i]);
+      if (isProduct(i)) {
+        const capStrong = q('.cap-left strong', layer);
+        const capDesc = q('.cap-left i', layer);
+        const cue = q('.open-cue', layer);
+        const mpStrong = q('.mp-head strong', layer);
+        const mpSpan = q('.mp-head span', layer);
+        const mpP = q('.mobile-plate-copy p', layer);
+        if (capStrong) capStrong.textContent = w.title;
+        if (capDesc) capDesc.textContent = `— ${w.lead || w.desc}`;
+        if (cue) cue.textContent = w.cardCue || I18n.t('home.openCueDefault');
+        if (mpStrong) mpStrong.textContent = w.mobileTitle || w.shortTitle;
+        if (mpSpan) mpSpan.textContent = I18n.t('home.tapEnter');
+        if (mpP) mpP.textContent = w.lead || w.desc;
+      } else if (isFinder(i)) {
+        const qText = q('.fq-text', layer);
+        const qCount = q('.finder-query span:last-child', layer);
+        const capStrong = q('.cap-left strong', layer);
+        const capDesc = q('.cap-left i', layer);
+        const cue = q('.open-cue', layer);
+        const mpStrong = q('.mp-head strong', layer);
+        const mpSpan = q('.mp-head span', layer);
+        const mpP = q('.mobile-plate-copy p', layer);
+        const frame = q('.plate-frame', layer);
+        if (qText) qText.textContent = I18n.isEn() ? 'Cabin · Swan · Red' : '木屋　·　飞鸟　·　红色';
+        if (qCount) qCount.textContent = `${photos.length} ${I18n.isEn() ? 'plates' : '张照片'}`;
+        if (capStrong) capStrong.textContent = w.title;
+        if (capDesc) capDesc.textContent = `— ${w.lead || w.desc}`;
+        if (cue) cue.textContent = I18n.t('home.openFinderCue');
+        if (mpStrong) mpStrong.textContent = w.mobileTitle || w.shortTitle;
+        if (mpSpan) mpSpan.textContent = I18n.t('home.findPhotos');
+        if (mpP) mpP.textContent = w.lead || w.desc;
+        if (frame) frame.setAttribute('aria-label', w.title);
+      }
+      if (isProduct(i)) {
+        const frame = q('.plate-frame', layer);
+        if (frame) frame.setAttribute('aria-label', w.title);
+      }
+    });
+    const curW = I18n.work(works[current]);
+    $('open')?.setAttribute('aria-label', `${I18n.t('home.open')} ${curW.title}`);
+    updateHintText();
+    syncPreviewToggleUI();
+    updatePageTitle();
+  }
+
+  function updateHintText() {
+    const hint = $('hint');
+    if (!hint) return;
+    hint.textContent = isPhoto(current) ? I18n.t('home.hintPhoto') : I18n.t('home.hintProduct');
+  }
+
+  function buildHome() {
+    renderListMarkup();
 
     screenEl.innerHTML = works.map((w, i) => {
+      const eager = i === DEFAULT_HOME_IDX;
       if (w.kind === 'photo') {
         const id = w.pics[0];
-        return `<div class="layer still" data-work="${i}"><img class="cover" src="${photoSrc(id)}" fetchpriority="${i === DEFAULT_HOME_IDX ? 'high' : 'auto'}" decoding="async" alt="${w.title}"></div>`;
+        return `<div class="layer still" data-work="${i}"><img class="cover" ${eager ? `src="${photoSrc(id)}" fetchpriority="high"` : `data-src="${photoSrc(id)}"`} decoding="async" alt="${w.title}"></div>`;
       }
       if (w.kind === 'finder') {
         return `
           <div class="layer finder-layer" data-work="${i}">
-            <img class="env-bg" src="${envPhotoSrc(sourcePhotoId())}" alt="">
-            <div class="preview">${buildCoverPlateHTML(w)}</div>
+            <div class="preview">${buildCoverPlateHTML(w, eager)}</div>
           </div>
         `;
       }
       return `
         <div class="layer product-layer studio-bg" data-work="${i}" data-slug="${w.slug}">
-          <div class="preview">${buildCoverPlateHTML(w)}</div>
+          <div class="preview">${buildCoverPlateHTML(w, eager)}</div>
         </div>
       `;
     }).join('');
 
     layers = [...screenEl.querySelectorAll('.layer')];
-    rows = [...listEl.querySelectorAll('.item')];
     plateFrames = layers.map(el => q('.plate-frame', el));
 
     layers.forEach((layer, i) => {
-      if (isProduct(i)) {
+      if (isProduct(i) || isFinder(i)) {
         const pal = workPalette(i);
         Color.paint(layer, pal);
         if (plateFrames[i]) Color.paint(plateFrames[i], pal);
@@ -247,16 +344,60 @@
       );
     });
 
-    readyPromises = layers.map((el, i) => {
-      const imgs = isPhoto(i) ? [q('.cover', el)] : [...el.querySelectorAll('.plate-screen img, .finder-hits img')];
-      return Promise.all(imgs.filter(Boolean).map(img => img.decode().catch(() => false)));
-    });
+    // 仅立即加载首屏默认作品图层
+    ensureLayerLoaded(DEFAULT_HOME_IDX);
 
     bindTouch(home);
     bindTouch(mobileMenu);
   }
 
+  function bindListEvents() {
+    rows.forEach((btn, i) => {
+      let inside = false;
+      btn.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse' || dialog.open || drag) return;
+        stayHover();
+        hoverPreview = !isPhoto(i);
+        if (inside) return;
+        inside = true;
+        if (i !== current) cancelPendingMotionDwell();
+        clearTimeout(hoverTimer);
+        if (document.activeElement?.matches('.item') && document.activeElement !== btn) {
+          document.activeElement.blur();
+        }
+        cursorSpring.to(rowCenters[i]);
+        hoverTimer = setTimeout(() => choose(i), 48);
+      });
+      btn.addEventListener('pointerleave', () => {
+        inside = false;
+        clearTimeout(hoverTimer);
+        if (!drag) cursorSpring.to(rowCenters[current]);
+        scheduleReturn();
+      });
+      btn.addEventListener('focus', () => {
+        if (btn.matches(':focus-visible') && !dialog.open) {
+          pinHover();
+          choose(i);
+        }
+      });
+      btn.addEventListener('click', e => {
+        pinHover();
+        // AI 产品在移动端支持 1 次点击直达详情（告别 2 次点击阻力）；摄影项首点预览再点进入
+        const shouldOpen = isProduct(i) || (finePointer.matches && e.pointerType !== 'touch') || !e.detail || current === i;
+        const handoff = shouldOpen ? captureActivePreviewHandoff(i) : null;
+        choose(i);
+        if (shouldOpen) {
+          openDetail(i, btn, {
+            handoffSec: handoff?.sec ?? null,
+            handoffFrameUrl: handoff?.frameUrl ?? null
+          });
+        }
+      });
+    });
+  }
+
   buildHome();
+  I18n.applyStaticDOM(document);
 
   const markerDot = $('marker');
   function measureRows() {
@@ -271,7 +412,7 @@
   cursorSpring.to(rowCenters[current], true);
 
   $('number').innerHTML = `<span id="value"></span> <i>—</i> ${num(works.length)}`;
-  $('value').textContent = num(current+1);
+  $('value').textContent = num(current + 1);
 
   let measureRaf = 0;
   function measureAnchors() {
@@ -294,7 +435,6 @@
   new ResizeObserver(scheduleMeasure).observe(home);
   window.addEventListener('resize', scheduleMeasure);
 
-  // 左下角扫选时给封面留出阅读时间，键盘和按钮选中仍用原来的节奏。
   const HOVER_COVER_MS = 2500;
   const COVER_CROSSING_MS = 220;
   function stopAllMotionPreviews(clearSrc = false, keepVisualFrame = false) {
@@ -326,7 +466,6 @@
       motionAbort.abort();
       motionAbort = null;
     }
-    // 立即暂停并隐去其他所有产品预演，保证同屏至多 1 条
     layers.forEach((layer, k) => {
       if (k === i || !isProduct(k)) return;
       const v = q('.motion-preview-video', layer);
@@ -341,7 +480,6 @@
     motionDwellTimer = setTimeout(function startPreview() {
       motionDwellTimer = null;
       if (tok !== motionToken || previewMode !== 'motion' || goal !== i || current !== i || dialog.open || drag || reduced.matches) return;
-      // 停留时间恰好在移出途中到期时，等指针进入封面再播。移到空白处会取消计时。
       if (dwellCancelTimer) {
         motionDwellTimer = setTimeout(startPreview, COVER_CROSSING_MS);
         return;
@@ -353,7 +491,6 @@
       const ctl = (motionAbort = new AbortController());
       const { signal } = ctl;
 
-      // 若上次看过详情，映射回对应 2 秒高光段起点
       const savedFullSec = lastDetailPlayTime.get(w.slug);
       let startLoopAt = 0;
       if (typeof savedFullSec === 'number' && Array.isArray(w.loopSegments)) {
@@ -394,7 +531,7 @@
       } else {
         vid.addEventListener('loadedmetadata', armAndPlay, { once: true, signal });
       }
-    }, hoverPreview ? HOVER_COVER_MS : 500);
+    }, hoverPreview ? HOVER_COVER_MS : 1200);
   }
 
   function mapLoopTimeToShowcase(w, t, loopDur) {
@@ -422,7 +559,6 @@
       const c = document.createElement('canvas');
       c.width = Math.min(vid.videoWidth, 960);
       c.height = Math.min(vid.videoHeight, 540);
-      // 在淡入途中点击时，按屏幕上封面与视频的比例接入详情。
       const ctx = c.getContext('2d');
       const opacity = Number(getComputedStyle(vid).opacity);
       const cover = q('.cover-img', layers[i]);
@@ -431,7 +567,7 @@
         ctx.globalAlpha = opacity;
       }
       ctx.drawImage(vid, 0, 0, c.width, c.height);
-      frameUrl = c.toDataURL('image/jpeg', 0.90);
+      frameUrl = c.toDataURL('image/jpeg', 0.88);
     } catch {}
     return { sec, frameUrl };
   }
@@ -442,10 +578,7 @@
     previewToggleBtn.hidden = !eligible;
     const isMotion = previewMode === 'motion' && eligible;
     previewToggleBtn.setAttribute('aria-pressed', String(isMotion));
-    previewToggleBtn.textContent = isMotion ? '暂停预演' : '开启预演';
-    previewToggleBtn.title = isMotion
-      ? `悬停产品约 ${HOVER_COVER_MS / 1000} 秒后静默预演，点击暂停`
-      : '点击开启悬停预演';
+    previewToggleBtn.textContent = isMotion ? I18n.t('home.pausePreview') : I18n.t('home.resumePreview');
     home.dataset.previewMode = isMotion ? 'motion' : 'static';
     if (!isMotion) stopAllMotionPreviews(true);
     else if (isProduct(current)) scheduleMotionPreview(current);
@@ -453,15 +586,37 @@
 
   previewToggleBtn?.addEventListener('click', () => {
     previewMode = previewMode === 'motion' ? 'static' : 'motion';
-    try { sessionStorage.setItem('yuguang_preview_mode', previewMode); } catch { /* 当前页面仍可切换 */ }
+    try { sessionStorage.setItem('yuguang_preview_mode', previewMode); } catch {}
     syncPreviewToggleUI();
     showToast(previewMode === 'motion'
-      ? `悬停约 ${HOVER_COVER_MS / 1000} 秒后静默预演，点击进入续播`
-      : '已暂停悬停预演：首页仅显示静态封面，点进详情按需播放');
+      ? (I18n.isEn() ? 'Hover preview resumed.' : '已开启悬停静默预演')
+      : (I18n.isEn() ? 'Hover preview paused.' : '已暂停悬停预演，点进详情按需播放'));
   });
   syncPreviewToggleUI();
 
-  // --- 移动端无障碍抽屉菜单 (#mobile-menu) ---
+  // 语言切换按钮（首页桌面/移动 + 详情顶栏）：消毒重绘参数，保留当前滚动位置、craft 活动分栏与 works 视图模式
+  function handleLangToggle() {
+    I18n.toggleLang();
+    refreshHomeLanguage();
+    if (dialog.open) {
+      const savedScroll = dialog.scrollTop;
+      const curPage = activePage;
+      const craftSnap = curPage === 'craft' ? cleanupCraft?.snapshot?.() : null;
+      const cleanOpts = { keepStack: true, skipHash: true, fromDirect: true };
+      if (curPage === 'craft' && craftSnap) {
+        cleanOpts.anchor = craftSnap.key;
+        cleanOpts.restoreSnap = { demo: craftSnap, scrollTop: savedScroll };
+      }
+      openNow(curPage, null, cleanOpts);
+      requestAnimationFrame(() => { dialog.scrollTop = savedScroll; });
+    }
+    showToast(I18n.t('toast.langSwitched'));
+  }
+  ['lang-toggle', 'mobile-lang-toggle', 'detail-lang-toggle'].forEach(id => {
+    $(id)?.addEventListener('click', handleLangToggle);
+  });
+
+  // 移动端无障碍抽屉菜单
   let menuOpen = false;
   function setMobileMenu(open, returnFocus = true) {
     if (menuOpen === open) return;
@@ -501,25 +656,26 @@
     }
   });
 
-
   function syncSourcePhoto(photoIdx) {
     if (!isPhoto(photoIdx)) return;
     sourcePhotoWork = photoIdx;
     const pid = works[photoIdx].pics[0];
-    negativeImg.src = photoSrc(pid);
-
+    // 仅在真正切换到摄影或底片索引时按需设置变形相纸 src
+    if (layerReadyMap.has(photoIdx) || layerReadyMap.has(FINDER_IDX)) {
+      negativeImg.src = photoSrc(pid);
+    }
     if (FINDER_IDX >= 0 && layers[FINDER_IDX]) {
       const fLayer = layers[FINDER_IDX];
       const pal = workPalette(FINDER_IDX);
       Color.paint(fLayer, pal);
       if (plateFrames[FINDER_IDX]) Color.paint(plateFrames[FINDER_IDX], pal);
-      const envImg = q('.env-bg', fLayer);
-      if (envImg) envImg.src = envPhotoSrc(pid);
       const ids = finderSheetIds();
       const imgs = fLayer.querySelectorAll('.finder-hits img');
-      ids.forEach((id, k) => { if (imgs[k]) imgs[k].src = thumbSrc(id); });
-      const qText = q('.fq-text', fLayer);
-      if (qText) qText.textContent = '木屋　·　飞鸟　·　红色';
+      ids.forEach((id, k) => {
+        if (!imgs[k]) return;
+        if (imgs[k].dataset.src) imgs[k].dataset.src = thumbSrc(id);
+        else imgs[k].src = thumbSrc(id);
+      });
     }
   }
 
@@ -559,6 +715,10 @@
         syncSourcePhoto(goal);
       }
       return;
+    }
+
+    if (!negativeImg.getAttribute('src')) {
+      negativeImg.src = photoSrc(sourcePhotoId());
     }
 
     const box = finderAnchorBox;
@@ -606,24 +766,23 @@
     const photoSum = PHOTO_INDICES.reduce((acc, idx) => acc + norm[idx], 0);
     const prodSum = works.reduce((acc, w, idx) => acc + (w.kind === 'product' ? norm[idx] : 0), 0);
 
-    // 先让山景沉入天光，再显出屏幕，最后落下题注。所有方向都由当前位移求值。
-    const crossing=canBlend && photoSum>0 && photoSum<1 && (prodSum+finderVal)>.0001;
-    const remaining=crossing?Math.pow(photoSum,3.1):photoSum;
-    const front=crossing?(1-remaining)/(prodSum+finderVal):1;
-    const back=crossing?remaining/photoSum:1;
-    layers.forEach((el,i)=>{
-      const amount=canBlend?norm[i]:Number(i===goal);
-      const weight=amount*(isPhoto(i)?back:front);
-      el.style.opacity=String(weight);
-      el.classList.toggle('active',weight>.0001);
-      const plate=plateFrames[i];
-      if(!plate)return;
-      const envelope=smoothstep(.14,.67,amount);
-      const bloom=isFinder(i)?smoothstep(.12,.86,amount):lerp(1,envelope,photoSum**.45);
-      plate.style.opacity=String(bloom);
-      const zoom=lerp(isFinder(i) ? .985 : .962,1,smoothstep(.1,.94,amount));
-      plate.style.transform=amount>=.999||reduced.matches?'none':`scale(${zoom.toFixed(5)})`;
-      plate.nextElementSibling.style.opacity=String(smoothstep(.5,.91,amount));
+    const crossing = canBlend && photoSum > 0 && photoSum < 1 && (prodSum + finderVal) > .0001;
+    const remaining = crossing ? Math.pow(photoSum, 3.1) : photoSum;
+    const front = crossing ? (1 - remaining) / (prodSum + finderVal) : 1;
+    const back = crossing ? remaining / photoSum : 1;
+    layers.forEach((el, i) => {
+      const amount = canBlend ? norm[i] : Number(i === goal);
+      const weight = amount * (isPhoto(i) ? back : front);
+      el.style.opacity = String(weight);
+      el.classList.toggle('active', weight > .0001);
+      const plate = plateFrames[i];
+      if (!plate) return;
+      const envelope = smoothstep(.14, .67, amount);
+      const bloom = isFinder(i) ? smoothstep(.12, .86, amount) : lerp(1, envelope, photoSum ** .45);
+      plate.style.opacity = String(bloom);
+      const zoom = lerp(isFinder(i) ? .985 : .962, 1, smoothstep(.1, .94, amount));
+      plate.style.transform = amount >= .999 || reduced.matches ? 'none' : `scale(${zoom.toFixed(5)})`;
+      plate.nextElementSibling.style.opacity = String(smoothstep(.5, .91, amount));
     });
     renderPrint();
   }
@@ -634,6 +793,7 @@
   }, 15, 1, 0.001));
 
   function aim(i, fast = false) {
+    ensureLayerLoaded(i);
     if (isFinder(i) && mix[FINDER_IDX] < 0.005) {
       const bestPhoto = majorIndex(mix);
       if (isPhoto(bestPhoto) && bestPhoto !== sourcePhotoWork) syncSourcePhoto(bestPhoto);
@@ -655,11 +815,13 @@
 
     rows.forEach((r, k) => r.setAttribute('aria-current', String(k === i)));
     cursorSpring.to(rowCenters[i], snap);
-    if (prev !== i) $('value').textContent = num(i+1);
+    if (prev !== i) $('value').textContent = num(i + 1);
 
     home.classList.toggle('is-product', !isPhoto(i));
-    $('status').textContent = `${works[i].title}，${works[i].desc}`;
-    $('open').setAttribute('aria-label', `查看 ${works[i].title}`);
+    const w = I18n.work(works[i]);
+    $('status').textContent = `${w.title}，${w.desc}`;
+    $('open').setAttribute('aria-label', `${I18n.t('home.open')} ${w.title}`);
+    updateHintText();
 
     Color.paint(home, workPalette(i));
 
@@ -678,7 +840,7 @@
     if (!dialog.open && i !== current) openingSeq++;
     const id = ++epoch;
     mark(i);
-    readyPromises[i].then(() => {
+    ensureLayerLoaded(i).then(() => {
       if (id !== epoch || drag || dialog.open) return;
       const now = performance.now();
       aim(i, now - lastAimAt < 300);
@@ -686,7 +848,6 @@
     });
   }
 
-  syncSourcePhoto(DEFAULT_HOME_IDX);
   Color.paint(home, workPalette(DEFAULT_HOME_IDX));
   mark(DEFAULT_HOME_IDX, true);
   drawLayers();
@@ -704,7 +865,6 @@
   }
   function scheduleReturn(immediateCancelDwell = false) {
     stayHover();
-    // 离开至顶部/页面外立刻取消未触发预演；离开目录项时给 220ms 缓冲让鼠标平滑移入中央封面而不中断播放
     if (immediateCancelDwell) {
       cancelPendingMotionDwell();
     } else if (motionDwellTimer) {
@@ -713,60 +873,9 @@
         cancelPendingMotionDwell();
       }, COVER_CROSSING_MS);
     }
-    if (!hoverPreview || dialog.open || drag) return;
-    exitDelay = setTimeout(() => {
-      if (hoverPreview && !dialog.open && !drag && !isPhoto(current)) {
-        pinHover();
-        choose(sourcePhotoWork);
-      }
-    }, 520);
+    // 首页默认即为 AI 作品展示，不再悬停离开后跳回风景照
   }
 
-  rows.forEach((btn, i) => {
-    let inside = false;
-    btn.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse' || dialog.open || drag) return;
-      stayHover();
-      hoverPreview = !isPhoto(i);
-      if (inside) return;
-      inside = true;
-      // 在新封面选中前的 48ms 内，上一项也不能突然开始播放。
-      if (i !== current) cancelPendingMotionDwell();
-      clearTimeout(hoverTimer);
-      if (document.activeElement?.matches('.item') && document.activeElement !== btn) {
-        document.activeElement.blur();
-      }
-      cursorSpring.to(rowCenters[i]);
-      hoverTimer = setTimeout(() => choose(i), 48);
-    });
-    btn.addEventListener('pointerleave', () => {
-      inside = false;
-      clearTimeout(hoverTimer);
-      if (!drag) cursorSpring.to(rowCenters[current]);
-      scheduleReturn();
-    });
-    btn.addEventListener('focus', () => {
-      if (btn.matches(':focus-visible') && !dialog.open) {
-        pinHover();
-        choose(i);
-      }
-    });
-    btn.addEventListener('click', e => {
-      pinHover();
-      // 触屏首次轻点选中预览，再次轻点或点封面打开详情；桌面鼠标与键盘直接打开
-      const shouldOpen = (finePointer.matches && e.pointerType !== 'touch') || !e.detail || current === i;
-      const handoff = shouldOpen ? captureActivePreviewHandoff(i) : null;
-      choose(i);
-      if (shouldOpen) {
-        openDetail(i, btn, {
-          handoffSec: handoff?.sec ?? null,
-          handoffFrameUrl: handoff?.frameUrl ?? null
-        });
-      }
-    });
-  });
-
-  // #surface 覆盖全屏负责拖动与点击，此处无需在被遮挡的 plateFrames 上重复绑死监听
   $('controls').addEventListener('pointerenter', stayHover);
   $('controls').addEventListener('pointerleave', () => scheduleReturn(false));
   q('#home header').addEventListener('pointerenter', () => scheduleReturn(true));
@@ -783,7 +892,6 @@
     if (a?.playState === 'paused') a.play();
   }
 
-  // 拖动区分最大偏移（来回拖回原点绝不误触点击）；先捕获实时视频帧与时刻再暂停，确保点击零闪回续播
   surface.addEventListener('pointerdown', e => {
     if (!e.isPrimary || e.button !== 0 || drag || dialog.open || menuOpen) return;
     const handoffAtPress = captureActivePreviewHandoff(current);
@@ -831,6 +939,7 @@
     drag.moved = true;
     $('hint').classList.add('used');
     const to = drag.pair ? drag.pair[dx > 0 ? 1 : 0] : wrap(drag.from + (dx > 0 ? 1 : -1));
+    ensureLayerLoaded(to);
     const t = clamp(Math.abs(dx) / drag.dist);
     axes.forEach((axis, k) => axis.to(drag.base[k] * (1 - t) + Number(k === to) * t, true));
     const lead = majorIndex(mix);
@@ -885,6 +994,13 @@
   document.querySelectorAll('[data-page]').forEach(btn => {
     btn.addEventListener('click', () => { pinHover(); openDetail(btn.dataset.page, btn); });
   });
+  document.querySelectorAll('[data-bar-page]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.barPage;
+      if (target === activePage) return;
+      openDetail(target, btn, { keepStack: false });
+    });
+  });
 
   function applyReducedMotion() {
     if (reduced.matches) {
@@ -899,30 +1015,69 @@
   desktopMotionMedia.addEventListener?.('change', syncPreviewToggleUI);
 
   // =====================================================================
-  // 静态 Hash 路由与来源感知状态同步
+  // 静态 Hash 路由、动态标题与来源感知状态同步
   // =====================================================================
+  function updatePageTitle(page = dialog.open ? activePage : '') {
+    const en = I18n.isEn();
+    const brand = en ? 'Dingge Gu · AI Builder & Photography' : '顾丁阁 · Dingge Gu — AI Builder & Photography';
+    if (!dialog.open || page === '' || page === 'home') {
+      document.title = brand;
+      return;
+    }
+    if (typeof page === 'number' && works[page]) {
+      const w = I18n.work(works[page]);
+      document.title = `${w.title} — ${en ? 'Dingge Gu' : '顾丁阁 Dingge Gu'}`;
+      return;
+    }
+    const labels = {
+      work: en ? 'AI Works' : 'AI 产品',
+      outlook: en ? '2027 Macro & AI Outlook' : '2027 宏观与 AI 产业展望',
+      craft: en ? 'Interaction Craft & MotionKit' : '交互设计与 MotionKit',
+      photos: en ? 'Film Room · Photography' : '胶卷收藏室',
+      about: en ? 'About & Resume' : '关于顾丁阁与简历'
+    };
+    const lbl = labels[page];
+    document.title = lbl ? `${lbl} — ${en ? 'Dingge Gu' : '顾丁阁 Dingge Gu'}` : brand;
+  }
+
+  function updateBarNavCurrent(page) {
+    document.querySelectorAll('[data-bar-page]').forEach(btn => {
+      const target = btn.dataset.barPage;
+      const on = target === page || (target === 'work' && typeof page === 'number' && isProduct(page));
+      if (on) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    });
+  }
+
   function routeHashFor(page, extra = {}) {
     if (page === '' || page === 'home') return '';
     if (page === 'work') return (extra.viewMode || worksViewMode) === 'list' ? '#works/list' : '#works';
+    if (page === 'outlook') return '#outlook';
     if (page === 'photos') return '#photos';
-    if (page === 'craft') return extra.anchor ? `#${extra.anchor}` : extra.demo ? '#'+extra.demo.key : '#craft';
+    if (page === 'craft') return extra.anchor ? `#${extra.anchor}` : extra.demo ? '#' + extra.demo.key : '#craft';
     if (page === 'about') return '#about';
     if (typeof page === 'number') {
       const w = works[page];
       if (!w) return '#works';
       if (w.kind === 'product') return `#work/${w.slug}`;
-      if (w.kind === 'photo') return `#photo/${w.slug}`+(activePage===page&&albumFrame?"/"+albumFrame:"");
+      if (w.kind === 'photo') return `#photo/${w.slug}` + (activePage === page && albumFrame ? '/' + albumFrame : '');
       if (w.kind === 'finder') return '#index';
     }
     return '';
   }
 
   function parseRoute(rawHash) {
-    const clean = (rawHash || '').replace(/^#/, '').trim();
+    const rawStr = (rawHash || '').replace(/^#/, '').trim();
+    const [pathPart, hashQuery] = rawStr.split('?');
+    const clean = (pathPart || '').trim();
+    const tParam = new URLSearchParams(hashQuery || '').get('t') || new URLSearchParams(location.search).get('t');
+    const seekSec = tParam !== null && Number.isFinite(Number(tParam)) && Number(tParam) >= 0 ? Number(tParam) : null;
+
     if (!clean) return { type: 'home' };
     if (clean === 'check') return { type: 'home', check: true };
     if (clean === 'works') return { type: 'page', page: 'work', viewMode: 'grid' };
     if (clean === 'works/list') return { type: 'page', page: 'work', viewMode: 'list' };
+    if (clean === 'outlook' || clean === '2027') return { type: 'page', page: 'outlook', legacy: clean !== 'outlook' };
     if (clean === 'photos') return { type: 'page', page: 'photos' };
     if (clean === 'about') return { type: 'page', page: 'about' };
     if (clean === 'craft' || clean.startsWith('craft-') || clean.startsWith('note-')) {
@@ -931,32 +1086,32 @@
     if (clean === 'index' || clean === 'study/finder' || clean === 'finder') {
       return { type: 'work', id: FINDER_IDX };
     }
-    // 支持规范 #work/<slug> 与旧简历链接 #work-<slug>（兼容历史 #work/autoloop -> #work/threadline）
+    // 兼容历史别名：#work/autoloop -> #work/threadline，#work/trading -> #work/chainpulse
     const workMatch = /^work[\/-]([a-z0-9-]+)$/i.exec(clean);
     if (workMatch) {
       const rawSlug = workMatch[1].toLowerCase();
-      const slug = rawSlug === 'autoloop' ? 'threadline' : rawSlug;
+      const aliasMap = { autoloop: 'threadline', trading: 'chainpulse' };
+      const slug = aliasMap[rawSlug] || rawSlug;
       const idx = works.findIndex(w => w.kind === 'product' && w.slug === slug);
-      if (idx >= 0) return { type: 'work', id: idx, legacy: rawSlug !== slug };
+      if (idx >= 0) return { type: 'work', id: idx, seekSec, legacy: rawSlug !== slug || clean.includes('-') && !clean.includes('/') };
       return { type: 'invalid', raw: rawHash };
     }
     const photoMatch = /^photo[\/-]([a-z0-9-]+)(?:\/(\d+))?$/i.exec(clean);
     if (photoMatch) {
       const slug = photoMatch[1].toLowerCase();
-      // 旧分卷的链接按当时的照片编号定位，避免重新排片后跳到另一张图。
       const previous = {
-        'last-light':[3192,3108,3154,3141,3080],
-        'along-shore':[3567,3536,3458,3335],
-        'blue-distance':[3615,3780,3444]
+        'last-light': [3192, 3108, 3154, 3141, 3080],
+        'along-shore': [3567, 3536, 3458, 3335],
+        'blue-distance': [3615, 3780, 3444]
       };
       if (Object.hasOwn(previous, slug)) {
         const ids = previous[slug];
         const pid = ids[Math.min(Number(photoMatch[2] || 0), ids.length - 1)];
         const roll = works.find(w => w.kind === 'photo' && w.pics.includes(pid));
-        if (roll) return {type: 'work', id: roll.id, frame: roll.pics.indexOf(pid), legacy: true};
+        if (roll) return { type: 'work', id: roll.id, frame: roll.pics.indexOf(pid), legacy: true };
       }
       const idx = works.findIndex(w => w.kind === 'photo' && w.slug === slug);
-      if (idx >= 0) return { type: 'work', id: idx, frame: Math.min(works[idx].pics.length-1,Number(photoMatch[2] || 0)) };
+      if (idx >= 0) return { type: 'work', id: idx, frame: Math.min(works[idx].pics.length - 1, Number(photoMatch[2] || 0)) };
       return { type: 'invalid', raw: rawHash };
     }
     return { type: 'invalid', raw: rawHash };
@@ -1003,41 +1158,48 @@
   function updateBackButtonLabel() {
     const closeBtn = $('close');
     const goHomeBtn = $('go-home');
+    goHomeBtn.textContent = I18n.t('back.goHome');
     const top = navStack[navStack.length - 1];
     if (!top) {
-      closeBtn.textContent = '← 返回封面';
+      closeBtn.textContent = I18n.t('back.home');
       goHomeBtn.hidden = true;
       return;
     }
-    if (top.archive) {closeBtn.textContent='← 返回收藏室';goHomeBtn.hidden=false;} else if (top.source === 'work') {
-      closeBtn.textContent = top.viewMode === 'list' ? '← 返回产品列表' : '← 返回 AI 产品';
+    if (top.archive) { closeBtn.textContent = I18n.t('back.cabinet'); goHomeBtn.hidden = false; }
+    else if (top.source === 'work') {
+      closeBtn.textContent = top.viewMode === 'list' ? I18n.t('back.worksList') : I18n.t('back.works');
+      goHomeBtn.hidden = false;
+    } else if (top.source === 'outlook') {
+      closeBtn.textContent = I18n.t('back.outlook');
       goHomeBtn.hidden = false;
     } else if (top.source === 'photos') {
-      closeBtn.textContent = '← 返回卷架';
+      closeBtn.textContent = I18n.t('back.photos');
       goHomeBtn.hidden = false;
     } else if (top.source === 'finder') {
-      closeBtn.textContent = '← 返回底片索引';
+      closeBtn.textContent = I18n.t('back.finder');
       goHomeBtn.hidden = false;
     } else if (top.source === 'craft') {
-      closeBtn.textContent = '← 返回交互设计';
+      closeBtn.textContent = I18n.t('back.craft');
       goHomeBtn.hidden = false;
     } else if (top.source === 'about') {
-      closeBtn.textContent = '← 返回 About';
+      closeBtn.textContent = I18n.t('back.about');
       goHomeBtn.hidden = false;
     } else if (typeof top.source === 'number' && works[top.source]) {
-      closeBtn.textContent = `← 返回 ${works[top.source].shortTitle}`;
+      closeBtn.textContent = `← ${I18n.work(works[top.source]).shortTitle}`;
       goHomeBtn.hidden = false;
     } else if (top.source === 'direct') {
-      closeBtn.textContent = typeof activePage === 'number' && (isPhoto(activePage) || isFinder(activePage)) ? '← 摄影总览' : '← 作品总览';
+      closeBtn.textContent = typeof activePage === 'number' && (isPhoto(activePage) || isFinder(activePage))
+        ? I18n.t('back.photoAll')
+        : I18n.t('back.workAll');
       goHomeBtn.hidden = false;
     } else {
-      closeBtn.textContent = '← 返回封面';
+      closeBtn.textContent = I18n.t('back.home');
       goHomeBtn.hidden = true;
     }
   }
 
   // =====================================================================
-  // P0.1 · 高可靠视频放映机与章节定位控制器
+  // 视频放映机与章节定位控制器（移除 playing/seeked 同步 canvas.toDataURL 阻塞）
   // =====================================================================
   function mountProductPlayer(w, opts = {}) {
     const video = $('detail-video');
@@ -1049,7 +1211,7 @@
     const retryBtn = $('player-retry-btn');
     const handoffStill = $('handoff-still');
     const chapterBtns = [...contentEl.querySelectorAll('.chapter-btn[data-seek]')];
-    const inlineSeekBtns = [...contentEl.querySelectorAll('.inline-seek-btn[data-inline-seek]')];
+    const plateSeekBtns = [...contentEl.querySelectorAll('[data-plate-seek]')];
 
     const dismissHandoffStill = () => {
       if (!handoffStill || handoffStill.dataset.gone) return;
@@ -1066,11 +1228,6 @@
     let rangeUnsupported = false;
     let lastRequestedSeek = { targetSec: 0, label: '', chapterIdx: -1 };
     lastValidDetailFrameUrl = opts.handoffFrameUrl || null;
-
-    const refreshCachedFrame = () => {
-      const snap = captureDetailVideoFrame(true);
-      if (snap) lastValidDetailFrameUrl = snap;
-    };
 
     const setStatus = (msg, isWarn = false) => {
       if (!statusEl) return;
@@ -1089,10 +1246,7 @@
     };
 
     const syncChapterByTime = () => {
-      if (video.readyState < 1 || (!armed && video.currentTime === 0)) {
-        return;
-      }
-      // 无 Range 回退线性播时，刚从头起播（< 章节0）不假高亮；真实播到后续章节仍正常跟随
+      if (video.readyState < 1 || (!armed && video.currentTime === 0)) return;
       const t = video.currentTime;
       if (rangeUnsupported && t < (w.chapters[0]?.t ?? 4) - 0.5) return;
       let match = -1;
@@ -1105,16 +1259,16 @@
     const syncToggleText = () => {
       if (!toggleBtn) return;
       if (!armed) {
-        toggleBtn.textContent = `▶ 播放${w.videoKind || '实机录屏'}（${w.duration}）`;
+        toggleBtn.textContent = `${I18n.t('detail.playPrefix')}${w.videoKind || '实机录屏'}（${w.duration}）`;
         toggleBtn.setAttribute('aria-pressed', 'false');
       } else if (video.ended) {
-        toggleBtn.textContent = '▶ 再次播放';
+        toggleBtn.textContent = I18n.t('detail.replayDone');
         toggleBtn.setAttribute('aria-pressed', 'false');
       } else if (video.paused) {
-        toggleBtn.textContent = '▶ 继续播放';
+        toggleBtn.textContent = I18n.t('detail.resume');
         toggleBtn.setAttribute('aria-pressed', 'false');
       } else {
-        toggleBtn.textContent = 'Ⅱ 暂停';
+        toggleBtn.textContent = I18n.t('detail.pause');
         toggleBtn.setAttribute('aria-pressed', 'true');
       }
     };
@@ -1133,7 +1287,6 @@
       armed = true;
       video.controls = true;
       cinemaBox?.classList.add('is-armed');
-      // 激活原生 controls 后移除外层 button 语义，杜绝 nested-interactive 无障碍冲突
       cinemaBox?.removeAttribute('role');
       cinemaBox?.removeAttribute('tabindex');
       const cacheSuffix = (forceReload || broken) ? `?retry=${Date.now()}` : '';
@@ -1188,7 +1341,7 @@
           }
         }
       }
-      setStatus(label ? `正在定位：${label}...` : '正在加载实机录屏...');
+      setStatus(label ? `${I18n.isEn() ? 'Seeking: ' : '正在定位：'}${label}...` : (I18n.isEn() ? 'Loading demo...' : '正在加载演示...'));
       ensureArmed(false);
 
       try {
@@ -1200,7 +1353,9 @@
           rangeUnsupported = true;
           setChapterHighlight(-1);
           setStatus(
-            `当前静态服务未返回 HTTP 206 分段定位（仅支持顺序播放），无法直接跳至 ${label || safeTarget + 's'}，已从头开始播放。`,
+            I18n.isEn()
+              ? `Server lacks HTTP 206 range seeking; playing from start.`
+              : `当前静态服务未返回 HTTP 206 分段定位，已从头顺序播放。`,
             true
           );
           video.play().catch(() => {});
@@ -1217,28 +1372,23 @@
 
         const drift = Math.abs(video.currentTime - safeTarget);
         if (seekTimedOut || video.seeking) {
-          // 慢速缓冲尚未真正落帧时绝不假高亮，等待真实 seeked/timeupdate 落地后再点亮
           setChapterHighlight(-1);
-          setStatus(`正在缓冲 ${label || safeTarget.toFixed(1) + 's'}，帧到达后自动高亮...`);
+          setStatus(I18n.isEn() ? `Buffering ${label || safeTarget.toFixed(1) + 's'}...` : `正在缓冲 ${label || safeTarget.toFixed(1) + 's'}...`);
         } else if (safeTarget > 0.5 && drift > 0.8) {
           rangeUnsupported = true;
           setChapterHighlight(-1);
-          setStatus(`播放头位于 ${video.currentTime.toFixed(1)}s（未能定位至 ${label || safeTarget + 's'}），当前静态服务可能不支持 HTTP Range。`, true);
+          setStatus(I18n.isEn() ? `Playhead at ${video.currentTime.toFixed(1)}s.` : `播放头位于 ${video.currentTime.toFixed(1)}s。`, true);
         } else {
           if (chapterIdx >= 0) setChapterHighlight(chapterIdx);
           else syncChapterByTime();
-          if (label === '续播片段') {
-            setStatus(`正从 ${video.currentTime.toFixed(1)}s 续播`);
-          } else {
-            setStatus(label ? `已定位：${label}（${video.currentTime.toFixed(1)}s）` : `${w.videoKind || '实机录屏'}（${w.duration}）`);
-          }
+          setStatus(label ? `${label} (${video.currentTime.toFixed(1)}s)` : `${w.videoKind || '实机录屏'}（${w.duration}）`);
         }
 
         await video.play().catch(err => {
           if (signal.aborted || tok !== seekToken) return;
           if (err?.name === 'NotAllowedError') {
             dismissHandoffStill();
-            setStatus(`已定位至 ${video.currentTime.toFixed(1)}s，请点击播放器开始播放`);
+            setStatus(I18n.isEn() ? `Positioned at ${video.currentTime.toFixed(1)}s — click player to play.` : `已定位至 ${video.currentTime.toFixed(1)}s，请点播放继续`);
           }
         });
         syncToggleText();
@@ -1246,36 +1396,24 @@
         if (signal.aborted || tok !== seekToken || err?.message === 'cancelled') return;
         setChapterHighlight(-1);
         errorBox.hidden = false;
-        setStatus('视频加载失败，可点击重试或先阅读下方文字与开源仓库。', true);
+        setStatus(I18n.isEn() ? 'Video failed to load. Retry or use the interactive sandbox below.' : '视频加载失败，可点击重试或直接体验下方交互微沙盒。', true);
       }
     }
 
     toggleBtn?.addEventListener('click', e => {
       e.stopPropagation();
-      if (!armed) {
-        seekAndPlay(0, '', -1, false);
-        return;
-      }
-      if (video.ended) {
-        seekAndPlay(0, '从头开始', -1, false);
-        return;
-      }
-      if (video.paused) {
-        video.play().catch(() => {});
-      } else {
-        seekToken++; // 取消任何未落地的跳转意图
-        video.pause();
-      }
+      if (!armed) { seekAndPlay(0, '', -1, false); return; }
+      if (video.ended) { seekAndPlay(0, '', -1, false); return; }
+      if (video.paused) video.play().catch(() => {});
+      else { seekToken++; video.pause(); }
     }, { signal });
 
     replayBtn?.addEventListener('click', e => {
       e.stopPropagation();
-      seekAndPlay(0, '从头重播', -1, true);
+      seekAndPlay(0, I18n.isEn() ? 'Replay' : '从头重播', -1, true);
     }, { signal });
 
-    cinemaBox?.addEventListener('click', () => {
-      if (!armed) seekAndPlay(0, '', -1, false);
-    }, { signal });
+    cinemaBox?.addEventListener('click', () => { if (!armed) seekAndPlay(0, '', -1, false); }, { signal });
     cinemaBox?.addEventListener('keydown', e => {
       if (!armed && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
@@ -1292,42 +1430,29 @@
       }, { signal });
     });
 
-    inlineSeekBtns.forEach(btn => {
+    // 激活 Threadline 架构图版的 seekSec 联动跳转
+    plateSeekBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        const sec = Number(btn.dataset.inlineSeek);
-        const chIdx = Number(btn.dataset.inlineCh);
-        const code = btn.dataset.inlineCode || '';
-        const lbl = btn.dataset.inlineLabel || '';
-        seekAndPlay(sec, `${code} ${lbl}`.trim(), Number.isFinite(chIdx) ? chIdx : -1, true);
+        const sec = Number(btn.dataset.plateSeek);
+        const chIdx = Number(btn.dataset.plateCh);
+        const title = btn.dataset.plateTitle || '';
+        if (Number.isFinite(sec)) {
+          seekAndPlay(sec, title, Number.isFinite(chIdx) ? chIdx : -1, true);
+        }
       }, { signal });
     });
 
     retryBtn?.addEventListener('click', () => {
       ensureArmed(true);
-      seekAndPlay(
-        lastRequestedSeek.targetSec,
-        lastRequestedSeek.label || '重新加载',
-        lastRequestedSeek.chapterIdx,
-        false
-      );
+      seekAndPlay(lastRequestedSeek.targetSec, lastRequestedSeek.label, lastRequestedSeek.chapterIdx, false);
     }, { signal });
 
     video.addEventListener('play', syncToggleText, { signal });
-    video.addEventListener('loadeddata', () => {
-      if (video.readyState >= 2) dismissHandoffStill();
-    }, { signal });
-    video.addEventListener('canplay', () => {
-      if (video.readyState >= 2) dismissHandoffStill();
-    }, { signal });
+    video.addEventListener('loadeddata', () => { if (video.readyState >= 2) dismissHandoffStill(); }, { signal });
+    video.addEventListener('canplay', () => { if (video.readyState >= 2) dismissHandoffStill(); }, { signal });
     video.addEventListener('playing', () => {
       syncToggleText();
-      if (video.readyState >= 2) {
-        dismissHandoffStill();
-        refreshCachedFrame();
-      }
-    }, { signal });
-    video.addEventListener('seeked', () => {
-      if (video.readyState >= 2) refreshCachedFrame();
+      if (video.readyState >= 2) dismissHandoffStill();
     }, { signal });
     video.addEventListener('pause', () => {
       syncToggleText();
@@ -1335,7 +1460,7 @@
     }, { signal });
     video.addEventListener('ended', () => {
       syncToggleText();
-      setStatus('实机录屏已播完，可点「重播」或任选章节复看。');
+      setStatus(I18n.isEn() ? 'Finished — replay or pick any chapter.' : '演示已播完，可重播或点选任一章节。');
     }, { signal });
     video.addEventListener('timeupdate', () => {
       syncChapterByTime();
@@ -1350,18 +1475,17 @@
       dismissHandoffStill();
       setChapterHighlight(-1);
       errorBox.hidden = false;
-      setStatus('实机视频暂时无法加载，请重试或检查本地服务。', true);
+      setStatus(I18n.isEn() ? 'Video temporarily unavailable.' : '视频暂时无法加载，请重试。', true);
     }, { signal });
 
     syncToggleText();
 
-    // 若从播放中悬停预演或手记/章节直链进入，直接定位续播（视频已在首屏顶部，不触发突兀滚动）
     if (typeof opts.initialSeekSec === 'number') {
       const ch = opts.initialChapterIdx >= 0 ? w.chapters[opts.initialChapterIdx] : null;
       const lbl = ch ? `${ch.code} ${ch.label}` : `${opts.initialSeekSec}s`;
       seekAndPlay(opts.initialSeekSec, lbl, opts.initialChapterIdx ?? -1, false);
     } else if (typeof opts.handoffSec === 'number' && opts.handoffSec >= 0 && !reduced.matches) {
-      seekAndPlay(opts.handoffSec, '续播片段', -1, false);
+      seekAndPlay(opts.handoffSec, I18n.isEn() ? 'Resumed' : '续播片段', -1, false);
     }
 
     return () => {
@@ -1377,7 +1501,7 @@
   }
 
   // =====================================================================
-  // ACT 2 · 详情页、目录与 About 渲染
+  // 详情页、目录、独立 #outlook 专题与 About 渲染
   // =====================================================================
   let toastTimer = null;
   async function copyWithFeedback(value, message) {
@@ -1385,7 +1509,7 @@
       await navigator.clipboard.writeText(value);
       showToast(message);
     } catch {
-      showToast('请手动复制：' + value, true);
+      showToast((I18n.isEn() ? 'Copy manually: ' : '请手动复制：') + value, true);
     }
   }
 
@@ -1398,7 +1522,15 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), manual ? 12000 : 2500);
   }
 
-  function renderProductSpread(w, opts = {}) {
+  function renderLinkItem(l, primaryClass = 'primary-link') {
+    if (l.internalPage) {
+      return `<button type="button" class="u-line ${l.primary ? primaryClass : ''}" data-internal-page="${l.internalPage}">${l.label}</button>`;
+    }
+    return `<a class="u-line ${l.primary ? primaryClass : ''}" href="${l.href}" ${l.download ? 'download' : ''} ${l.external ? 'target="_blank" rel="noopener noreferrer"' : ''}>${l.label}</a>`;
+  }
+
+  function renderProductSpread(rawWork, opts = {}) {
+    const w = I18n.work(rawWork);
     Color.paint(dialog, workPalette(w.id));
     const productIds = works.filter(item => item.kind === 'product').map(item => item.id);
     const posInProducts = productIds.indexOf(w.id);
@@ -1409,69 +1541,59 @@
       || typeof opts.initialSeekSec === 'number';
     const actionsHTML = `
       <div class="spread-actions">
-        ${w.links.map(l => `<a class="u-line ${l.primary ? 'primary-link' : ''}" href="${l.href}" ${l.download ? 'download' : ''} ${l.external ? 'target="_blank" rel="noopener noreferrer"' : ''}>${l.label}</a>`).join('')}
-        <button type="button" class="u-line" id="copy-project-link">复制链接</button>
+        ${w.links.map(l => renderLinkItem(l, 'primary-link')).join('')}
+        <button type="button" class="u-line" id="copy-project-link">${I18n.t('detail.copyLink')}</button>
       </div>
-    `;
-    const briefStripHTML = `
-      <section class="brief-strip" aria-label="分工边界与快捷验证">
-        <div class="brief-cell">
-          <span>分工与边界</span>
-          <p>${w.roleSummary}</p>
-        </div>
-        <div class="brief-cell">
-          <span>直接验证</span>
-          <p>${w.verifySummary}${Array.isArray(w.verifyActions) && w.verifyActions.length ? `
-            <span class="inline-seek-row">
-              ${w.verifyActions.map(a => `<button type="button" class="u-line inline-seek-btn" data-inline-seek="${a.seekSec}" data-inline-ch="${a.chapterIdx}" data-inline-code="${a.code}" data-inline-label="${a.label}"><em>${a.code}</em> ${a.label} ▸</button>`).join('')}
-            </span>` : ''}</p>
-        </div>
-      </section>
     `;
     const playerStageHTML = `
       <section class="hero-plate screening-plate" id="hero-plate">
-        <div class="cinema-box" id="cinema-box" role="button" tabindex="0" aria-label="点击播放 ${w.title} ${w.videoKind || '实机录屏'}（${w.duration}）">
+        <div class="cinema-box" id="cinema-box" role="button" tabindex="0" aria-label="${I18n.t('detail.playPrefix')}${w.title}">
           <video id="detail-video" data-src="${w.film}" ${opts.handoffFrameUrl ? '' : `poster="${w.cover}"`} playsinline preload="none"></video>
           ${opts.handoffFrameUrl ? `<img class="handoff-still" id="handoff-still" src="${opts.handoffFrameUrl}" alt="" aria-hidden="true">` : ''}
         </div>
         <div class="player-error" id="player-error" hidden role="alert">
-          <span>视频加载异常，请检查网络或本地 Range 预览服务。</span>
-          <button type="button" class="u-line" id="player-retry-btn">重试加载 ↻</button>
+          <span>${I18n.isEn() ? 'Video load issue — retry or try the interactive sandbox below.' : '视频加载异常，请重试或直接体验下方交互沙盒。'}</span>
+          <button type="button" class="u-line" id="player-retry-btn">${I18n.isEn() ? 'Retry ↻' : '重试加载 ↻'}</button>
         </div>
       </section>
 
       <div class="chapter-strip">
         <div class="player-controls-row">
           <div class="player-primary-ops">
-            <button type="button" class="u-line play-text-cue" id="cinema-toggle-btn" aria-pressed="false">▶ 播放${w.videoKind || '实机录屏'}（${w.duration}）</button>
-            <button type="button" class="u-line replay-text-cue" id="cinema-replay-btn">↻ 从头重播</button>
-            ${videoFirst ? `<button type="button" class="u-line jump-brief-cue" id="jump-brief-btn">设计取舍 ↓</button>` : ''}
+            <button type="button" class="u-line play-text-cue" id="cinema-toggle-btn" aria-pressed="false">${I18n.t('detail.playPrefix')}${w.videoKind || '实机录屏'}（${w.duration}）</button>
+            <button type="button" class="u-line replay-text-cue" id="cinema-replay-btn">${I18n.t('detail.replay')}</button>
           </div>
-          <span class="player-status" id="player-status" role="status" aria-live="polite">点击章节从此处播放</span>
+          <span class="player-status" id="player-status" role="status" aria-live="polite">${I18n.t('detail.clickChapter')}</span>
         </div>
-        <div class="chapter-btns" aria-label="视频章节直达">
+        <div class="chapter-btns" aria-label="Video chapters">
           ${w.chapters.map(c => `<button type="button" class="u-line chapter-btn" data-seek="${c.t}" aria-pressed="false"><small>${c.code}</small><span>${c.label}</span></button>`).join('')}
         </div>
       </div>
     `;
 
     const platesGalleryHTML = Array.isArray(w.plates) && w.plates.length ? `
-      <section class="plate-gallery" aria-label="${w.title} 高清产品架构与交互图册">
+      <section class="plate-gallery" aria-label="${w.title} architecture plates">
         <div class="plate-gallery-head">
-          <span>ARCHITECTURE &amp; MECHANICS · 高清图册</span>
-          <small>点击任意图版查看 2× 原图 ↗</small>
+          <span>${I18n.t('detail.plateHead')}</span>
+          <small>${I18n.t('detail.plateSub')}</small>
         </div>
         <div class="plate-gallery-grid">
           ${w.plates.map(p => `
-            <a class="plate-tile" href="${p.src}" target="_blank" rel="noopener noreferrer">
-              <div class="plate-tile-media">
+            <div class="plate-tile">
+              <button type="button" class="plate-tile-media" data-plate-seek="${p.seekSec}" data-plate-ch="${p.chapterIdx ?? -1}" data-plate-title="${p.title}" aria-label="${I18n.t('detail.plateSeek')} ${p.title}">
                 <img src="${p.src}" alt="${p.title}" loading="lazy" decoding="async">
-              </div>
+              </button>
               <div class="plate-tile-cap">
-                <small>${p.code}</small>
+                <div class="plate-tile-cap-row">
+                  <small>${p.code}</small>
+                  <div class="plate-tile-ops">
+                    <button type="button" class="u-line plate-seek-link" data-plate-seek="${p.seekSec}" data-plate-ch="${p.chapterIdx ?? -1}" data-plate-title="${p.title}">${I18n.t('detail.plateSeek')} ${num(Math.floor(p.seekSec / 60))}:${num(Math.floor(p.seekSec % 60))}</button>
+                    <a class="u-line plate-raw-link" href="${p.src}" target="_blank" rel="noopener noreferrer">${I18n.t('detail.plateRaw')}</a>
+                  </div>
+                </div>
                 <strong>${p.title}</strong>
               </div>
-            </a>
+            </div>
           `).join('')}
         </div>
       </section>
@@ -1489,24 +1611,28 @@
           </div>
           <div class="project-film">${playerStageHTML}</div>
         </div>
-        <div id="brief-after-video">
-          <p class="product-hook">${w.hookQuestion}</p>
-          ${briefStripHTML}
-          ${platesGalleryHTML}
-        </div>
 
-        <!-- 第二幕：信息型小标题、设计取舍与代价、输入到输出实现链路、可展开技术细节与精准口径 -->
-        <section class="spread-columns">
+        ${w.disclaimer ? `<p class="product-disclaimer" role="note">${w.disclaimer}</p>` : ''}
+
+        <!-- 第二幕：10 秒零后端交互微沙盒 -->
+        <div id="sandbox-mount"></div>
+
+        <!-- 第三幕：去重四段式架构叙事 + 可核实口径台账 -->
+        <section class="spread-columns" id="brief-after-video">
           <div class="brief-col">
+            <div class="brief-section">
+              <p class="product-hook">${w.hookQuestion}</p>
+            </div>
+
             <div class="brief-section">
               <h2 class="brief-h2">${w.decisionHeading}</h2>
               <ul class="qa-list">
                 <li>
-                  <span class="qa-tag">设计决定</span>
+                  <span class="qa-tag">${I18n.t('detail.designDecision')}</span>
                   <p>${w.tradeoff.decision}</p>
                 </li>
                 <li>
-                  <span class="qa-tag">代价与限制</span>
+                  <span class="qa-tag">${I18n.t('detail.tradeoffCost')}</span>
                   <p>${w.tradeoff.cost}</p>
                 </li>
               </ul>
@@ -1527,7 +1653,7 @@
               </ol>
 
               <details class="deep-dive">
-                <summary class="u-line"><span class="summary-closed">展开技术边界、分工与核验细节 ↓</span><span class="summary-open">收起技术边界、分工与核验细节 ↑</span></summary>
+                <summary class="u-line"><span class="summary-closed">${I18n.t('detail.deepOpen')}</span><span class="summary-open">${I18n.t('detail.deepClose')}</span></summary>
                 <ul class="deep-dive-list">
                   ${w.deepDive.map(line => `<li>${line}</li>`).join('')}
                 </ul>
@@ -1537,7 +1663,7 @@
 
           <aside class="spec-col">
             <div class="ledger-box">
-              <div class="ledger-title">KEY EVIDENCE · 可核实口径</div>
+              <div class="ledger-title">${I18n.t('detail.evidenceTitle')}</div>
               <ul class="scoped-ledger">
                 ${w.metrics.map(m => `
                   <li>
@@ -1549,44 +1675,56 @@
             </div>
 
             <div class="ledger-box spec-box">
-              <div class="ledger-title">SOURCE &amp; NOTES · 源码与关联手记</div>
-              ${w.isPrivateWorkbench ? `<p class="private-note">私有研究工作台，详见上方 48 秒脱敏录屏与本页完整口径；单页简历聚焦另外三件可公开核验项目。</p>` : ''}
+              <div class="ledger-title">${I18n.t('detail.roleTitle')}</div>
+              <p class="private-note">${w.roleSummary}</p>
+            </div>
+
+            <div class="ledger-box spec-box">
+              <div class="ledger-title">${I18n.t('detail.sourceTitle')}</div>
               <div class="side-links">
-                ${(w.sideLinks || w.links).map(l => `<a class="u-line ${l.primary ? 'spec-link' : ''}" href="${l.href}" ${l.download ? 'download' : ''} ${l.external ? 'target="_blank" rel="noopener noreferrer"' : ''}>${l.label}</a>`).join('')}
-                ${w.relatedNoteId ? `<button type="button" class="u-line side-note-btn" data-open-note="${w.relatedNoteId}">体验交互动效 →</button>` : ''}
+                ${(w.sideLinks || w.links).map(l => renderLinkItem(l, 'spec-link')).join('')}
+                ${w.relatedNoteId ? `<button type="button" class="u-line side-note-btn" data-open-note="${w.relatedNoteId}">${I18n.t('detail.tryMotion')}</button>` : ''}
               </div>
             </div>
           </aside>
         </section>
 
+        ${platesGalleryHTML}
+
         <footer class="spread-foot">
-          <button type="button" class="u-line foot-prev" data-jump-work="${prevIdx}">← ${num(prevIdx + 1)} ${works[prevIdx].shortTitle}</button>
-          <button type="button" class="u-line foot-all" data-jump-page="work">全部 AI 产品</button>
-          <button type="button" class="u-line foot-next" data-jump-work="${nextIdx}">${num(nextIdx + 1)} ${works[nextIdx].shortTitle} →</button>
+          <button type="button" class="u-line foot-prev" data-jump-work="${prevIdx}">← ${num(prevIdx + 1)} ${I18n.work(works[prevIdx]).shortTitle}</button>
+          <button type="button" class="u-line foot-all" data-jump-page="work">${I18n.t('detail.allWorks')}</button>
+          <button type="button" class="u-line foot-next" data-jump-work="${nextIdx}">${num(nextIdx + 1)} ${I18n.work(works[nextIdx]).shortTitle} →</button>
         </footer>
       </article>
     `;
 
+    // 挂载 10 秒零后端交互微沙盒
+    window.PortfolioSandboxes?.mount(w.slug, $('sandbox-mount'));
     playerCleanup = mountProductPlayer(w, opts);
-
-    $('jump-brief-btn')?.addEventListener('click', () => {
-      $('brief-after-video')?.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
-    });
 
     $('copy-project-link')?.addEventListener('click', () => {
       const shareUrl = `${location.origin}${location.pathname}#work/${w.slug}`;
       const isLocal = /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
       const msg = isLocal
         ? `已复制本机直达地址：#work/${w.slug}（仅本机预览有效）`
-        : `已复制项目直达链接：#work/${w.slug}`;
+        : (I18n.isEn() ? `Copied link: #work/${w.slug}` : `已复制项目直达链接：#work/${w.slug}`);
       copyWithFeedback(shareUrl, msg);
     });
 
+    // 同级切换使用 replaceHash: true，彻底解决 navStack 与 pushState 脱节
     contentEl.querySelectorAll('[data-jump-work]').forEach(btn => {
-      btn.addEventListener('click', () => openDetail(Number(btn.dataset.jumpWork), btn, { keepStack: true }));
+      btn.addEventListener('click', () => openDetail(Number(btn.dataset.jumpWork), btn, { keepStack: true, replaceHash: true }));
     });
     contentEl.querySelectorAll('[data-jump-page]').forEach(btn => {
       btn.addEventListener('click', () => openDetail(btn.dataset.jumpPage, btn));
+    });
+    contentEl.querySelectorAll('[data-internal-page]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const snap = saveCurrentSnapshot(null);
+        if (snap) navStack.push(snap);
+        openDetail(btn.dataset.internalPage, btn, { keepStack: true });
+      });
     });
     contentEl.querySelectorAll('[data-open-note]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1600,114 +1738,119 @@
     });
   }
 
-  // 同源收藏室复用完整的抽片、光学与手势实现。主站只管理入口、历史和焦点。
-  function renderArchive(page,opts) {
-    const frame=document.createElement('iframe');
-    frame.id='film-room';
-    frame.title='胶卷收藏室';
-    albumFrame=opts.startFrame||0;
-    const state={keyboard:!!previousFocus?.matches?.(':focus-visible'),indexed:isFinder(page),roll:isPhoto(page)?PHOTO_INDICES.indexOf(page)+1:null,
-      frame:albumFrame,...opts.restoreSnap?.archive};
-    let playing=false,pushed=false,rewinding=false;
-    contentEl.innerHTML='<h1 id="heading" class="sr">胶卷收藏室</h1><div class="film-wait"><button id="film-cancel">← 返回</button><span role="status">正在打开卷架…</span></div>';
-    $('film-cancel').onclick=handleBack;
-    let timeout=setTimeout(()=>{
-      const msg=q('.film-wait span');
-      if(msg)msg.innerHTML='卷架暂时未能打开。<button id="film-retry">重试</button>';
-      if($('film-retry'))$('film-retry').onclick=()=>openNow(page,null,{...opts,keepStack:true,skipHash:true});
-    },8500);
-    const live=()=>frame.isConnected && dialog.open && $('film-room')===frame && passage?.entering!==false;
-    const host=frame.filmHost={
-      state,light:Color.light,
-      label:navStack.at(-1)?.source==='direct'?'返回封面':$('close').textContent.replace(/^← */,''),
-      dispose(){
+  function renderArchive(page, opts) {
+    const frame = document.createElement('iframe');
+    frame.id = 'film-room';
+    frame.title = I18n.t('nav.photos');
+    albumFrame = opts.startFrame || 0;
+    const state = {
+      keyboard: !!previousFocus?.matches?.(':focus-visible'),
+      indexed: isFinder(page),
+      roll: isPhoto(page) ? PHOTO_INDICES.indexOf(page) + 1 : null,
+      frame: albumFrame,
+      ...opts.restoreSnap?.archive
+    };
+    let playing = false, pushed = false, rewinding = false;
+    contentEl.innerHTML = `<h1 id="heading" class="sr">${I18n.t('nav.photos')}</h1><div class="film-wait"><button id="film-cancel">← ${I18n.isEn() ? 'Back' : '返回'}</button><span role="status">${I18n.isEn() ? 'Opening film room…' : '正在打开卷架…'}</span></div>`;
+    $('film-cancel').onclick = handleBack;
+    let timeout = setTimeout(() => {
+      const msg = q('.film-wait span');
+      if (msg) msg.innerHTML = `${I18n.isEn() ? 'Could not open film room.' : '卷架暂时未能打开。'}<button id="film-retry">${I18n.isEn() ? 'Retry' : '重试'}</button>`;
+      if ($('film-retry')) $('film-retry').onclick = () => openNow(page, null, { ...opts, keepStack: true, skipHash: true });
+    }, 8500);
+    const live = () => frame.isConnected && dialog.open && $('film-room') === frame && passage?.entering !== false;
+    const host = frame.filmHost = {
+      state, light: Color.light,
+      label: navStack.at(-1)?.source === 'direct' ? (I18n.isEn() ? 'Cover' : '返回封面') : $('close').textContent.replace(/^← */, ''),
+      dispose() {
         clearTimeout(timeout);
-        frame.filmHost=null;
-        if(dialog.open&&frame.classList.contains('visible')&&!reduced.matches){
+        frame.filmHost = null;
+        if (dialog.open && frame.classList.contains('visible') && !reduced.matches) {
           frame.removeAttribute('id');
-          frame.inert=true;
-          frame.className='leaving-film';
-          frame.animate([{opacity:1},{opacity:0}],{duration:530,easing:'ease-in-out',fill:'forwards'}).finished
-            .then(()=>frame.remove(),()=>frame.remove());
-        }else frame.remove();
+          frame.inert = true;
+          frame.className = 'leaving-film';
+          frame.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 530, easing: 'ease-in-out', fill: 'forwards' }).finished
+            .then(() => frame.remove(), () => frame.remove());
+        } else frame.remove();
       },
-      ready(){
+      ready() {
         clearTimeout(timeout);
-        if(!live())return;
+        if (!live()) return;
         q('.film-wait')?.remove();
         frame.classList.add('visible');
       },
-      view(indexed){
-        if(!live())return;
-        activePage=indexed?FINDER_IDX:'photos';
-        syncUrlHash(routeHashFor(activePage),true);
+      view(indexed) {
+        if (!live()) return;
+        activePage = indexed ? FINDER_IDX : 'photos';
+        syncUrlHash(routeHashFor(activePage), true);
       },
-      mark(roll,index){
-        if(!live()||roll.local||rewinding)return;
-        activePage=PHOTO_INDICES[roll.num-1];
-        albumFrame=index;
-        const push=!playing&&!state.roll;
-        if(push)pushed=true;
-        playing=true;
-        syncUrlHash(routeHashFor(activePage),!push);
+      mark(roll, index) {
+        if (!live() || roll.local || rewinding) return;
+        activePage = PHOTO_INDICES[roll.num - 1];
+        albumFrame = index;
+        const push = !playing && !state.roll;
+        if (push) pushed = true;
+        playing = true;
+        syncUrlHash(routeHashFor(activePage), !push);
       },
-      rest(indexed){
-        if(!live())return;
-        state.roll=null;
-        playing=false;
-        activePage=indexed?FINDER_IDX:'photos';
-        if(pushed&&!rewinding){
-          suppressNextPopstate=routeHashFor(activePage);
+      rest(indexed) {
+        if (!live()) return;
+        state.roll = null;
+        playing = false;
+        activePage = indexed ? FINDER_IDX : 'photos';
+        if (pushed && !rewinding) {
+          suppressNextPopstate = routeHashFor(activePage);
           history.back();
-        }else syncUrlHash(routeHashFor(activePage),true);
-        pushed=rewinding=false;
+        } else syncUrlHash(routeHashFor(activePage), true);
+        pushed = rewinding = false;
       },
-      rewindIfNeeded(route){
-        if(!playing||!pushed||!(route.page==='photos'||route.id===FINDER_IDX))return false;
-        rewinding=true;
-        historyDepth=history.state?.yuguangDepth||0;
+      rewindIfNeeded(route) {
+        if (!playing || !pushed || !(route.page === 'photos' || route.id === FINDER_IDX)) return false;
+        rewinding = true;
+        historyDepth = history.state?.yuguangDepth || 0;
         host.rewind();
         return true;
       },
-      back(){
-        if(!live())return;
-        if(navStack.at(-1)?.source==='direct')navStack.pop();
+      back() {
+        if (!live()) return;
+        if (navStack.at(-1)?.source === 'direct') navStack.pop();
         handleBack();
       },
-      projects(archive){
-        if(!live())return;
-        if(navStack.at(-1)?.source==='work'){handleBack();return}
-        if(navStack.at(-1)?.source==='direct')navStack.pop();
-        const snap=saveCurrentSnapshot(null);
-        snap.archive={...archive,returning:true};
+      projects(archive) {
+        if (!live()) return;
+        if (navStack.at(-1)?.source === 'work') { handleBack(); return; }
+        if (navStack.at(-1)?.source === 'direct') navStack.pop();
+        const snap = saveCurrentSnapshot(null);
+        snap.archive = { ...archive, returning: true };
         navStack.push(snap);
-        openDetail('work',frame,{keepStack:true});
+        openDetail('work', frame, { keepStack: true });
       }
     };
-    frame.src='cabinet-v/?portfolio=5';
+    frame.src = 'cabinet-v/?portfolio=5';
     dialog.append(frame);
   }
 
-  function renderCatalog(kind,restoreSnap=null) {
-    if(restoreSnap?.viewMode)worksViewMode=restoreSnap.viewMode;
-    const subset=works.filter(w=>w.kind==='product');
-    const defaultPal=restoreSnap?.entryId??0;
-    Color.paint(dialog,defaultPal);
-    contentEl.innerHTML=`
+  function renderCatalog(kind, restoreSnap = null) {
+    if (restoreSnap?.viewMode) worksViewMode = restoreSnap.viewMode;
+    const subset = works.filter(w => w.kind === 'product');
+    const defaultPal = restoreSnap?.entryId ?? 0;
+    Color.paint(dialog, defaultPal);
+    contentEl.innerHTML = `
       <section class="archive-room">
         <div class="spread-head">
-          <div><div class="spread-kicker">DINGGE GU　/　SELECTED WORKS</div><h1 id="heading">AI 产品 <i>Selected Works</i></h1></div>
-          <div class="hideaki-toggle" role="group" aria-label="视图模式切换">
-            <button type="button" class="u-line ht-btn" data-vmode="grid" aria-pressed="${worksViewMode==='grid'}">图版</button>
+          <div><div class="spread-kicker">DINGGE GU　/　SELECTED WORKS</div><h1 id="heading">${I18n.t('works.heading')} <i>Selected Works</i></h1></div>
+          <div class="hideaki-toggle" role="group" aria-label="View switch">
+            <button type="button" class="u-line ht-btn" data-vmode="grid" aria-pressed="${worksViewMode === 'grid'}">${I18n.t('works.grid')}</button>
             <span class="ht-sep" aria-hidden="true">/</span>
-            <button type="button" class="u-line ht-btn" data-vmode="list" aria-pressed="${worksViewMode==='list'}">列表</button>
+            <button type="button" class="u-line ht-btn" data-vmode="list" aria-pressed="${worksViewMode === 'list'}">${I18n.t('works.list')}</button>
           </div>
         </div>
         <div id="archive-body"></div>
         <div class="archive-foot-links">
           <a class="u-line" href="${profile.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <button type="button" class="u-line" id="catalog-to-photos">胶卷收藏室 →</button>
-          <button type="button" class="u-line" id="catalog-to-about">个人简历与联系 →</button>
+          <button type="button" class="u-line" id="catalog-to-outlook">${I18n.t('works.toOutlook')}</button>
+          <button type="button" class="u-line" id="catalog-to-photos">${I18n.t('works.toPhotos')}</button>
+          <button type="button" class="u-line" id="catalog-to-about">${I18n.t('works.toAbout')}</button>
         </div>
       </section>`;
 
@@ -1721,35 +1864,36 @@
       if (worksViewMode === 'list') {
         bodyWrap.innerHTML = `
           <div class="hideaki-list">
-            ${subset.map(w => `
-              <button type="button" class="hlist-row" data-entry="${w.id}">
-                <span class="mono-note">${num(w.id + 1)}</span>
-                <div class="hlist-main">
-                  <div class="hlist-title-row"><strong>${w.title}</strong>${w.catLabel ? `<em class="hlist-cat">${w.catLabel}</em>` : ''}</div>
-                  <span>${w.desc}</span>
-                </div>
-                <span class="hlist-proof">${w.listProof || w.metrics.slice(0, 2).map(m => m.v).join(' · ')}</span>
-                <span class="hlist-cue">${w.cardCue || '查看详情 →'}</span>
-              </button>
-            `).join('')}
+            ${subset.map(raw => {
+              const w = I18n.work(raw);
+              return `
+                <button type="button" class="hlist-row" data-entry="${w.id}">
+                  <span class="mono-note">${num(w.id + 1)}</span>
+                  <div class="hlist-main">
+                    <div class="hlist-title-row"><strong>${w.title}</strong>${w.catLabel ? `<em class="hlist-cat">${w.catLabel}</em>` : ''}</div>
+                    <span>${w.desc}</span>
+                  </div>
+                  <span class="hlist-proof">${w.listProof || w.metrics.slice(0, 2).map(m => m.v).join(' · ')}</span>
+                  <span class="hlist-cue">${w.cardCue || I18n.t('home.openCueDefault')}</span>
+                </button>
+              `;
+            }).join('')}
           </div>
         `;
       } else {
         bodyWrap.innerHTML = `
           <div class="catalog-grid">
-            ${subset.map(w => {
-              const desktopThumb = w.kind === 'photo' ? thumbSrc(w.pics[0]) : w.cover;
-              const mobileThumb = w.kind === 'product' ? w.mobileCover : desktopThumb;
-              const metaRight = w.kind === 'photo' ? `${num(w.pics.length)} 张实拍 →` : (w.cardCue || '查看详情 →');
+            ${subset.map(raw => {
+              const w = I18n.work(raw);
               return `
                 <button type="button" class="catalog-card" data-entry="${w.id}">
-                  <div class="catalog-tile ${w.kind === 'product' ? 'product-cover-tile' : ''}">
+                  <div class="catalog-tile product-cover-tile">
                     <picture>
-                      ${w.kind === 'product' ? `<source media="(max-width: 760px)" srcset="${mobileThumb}">` : ''}
-                      <img src="${desktopThumb}" alt="${w.title}" loading="lazy">
+                      <source media="(max-width: 760px)" srcset="${w.mobileCover}">
+                      <img src="${w.cover}" alt="${w.title}" loading="lazy">
                     </picture>
                   </div>
-                  <div class="catalog-meta"><span>${w.gridMeta || w.kicker}</span><span>${metaRight}</span></div>
+                  <div class="catalog-meta"><span>${w.gridMeta || w.kicker}</span><span>${w.cardCue || I18n.t('home.openCueDefault')}</span></div>
                   <h3>${w.title}</h3>
                   <p>${w.desc}</p>
                 </button>
@@ -1761,47 +1905,29 @@
 
       bindTouch(bodyWrap, dialogTouchKit || controlsKit);
 
-      const bindSingleEntry = btn => {
+      bodyWrap.querySelectorAll('[data-entry]').forEach(btn => {
         const id = Number(btn.dataset.entry);
         const pal = workPalette(id);
-
-        btn.addEventListener('pointerenter', e => {
-          if (e.pointerType !== 'mouse') return;
-          Color.paint(dialog, pal);
-        }, { signal });
-
-        btn.addEventListener('focus', () => {
-          if (btn.matches(':focus-visible')) Color.paint(dialog, pal);
-        }, { signal });
-
-        btn.addEventListener('pointerleave', () => {
-          Color.paint(dialog, defaultPal);
-        }, { signal });
-
+        btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') Color.paint(dialog, pal); }, { signal });
+        btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) Color.paint(dialog, pal); }, { signal });
+        btn.addEventListener('pointerleave', () => Color.paint(dialog, defaultPal), { signal });
         btn.addEventListener('click', () => {
           const snap = saveCurrentSnapshot(id);
           if (snap) navStack.push(snap);
           const tile = q('.catalog-tile', btn);
-          openDetail(id, btn, { sourceRect: tile ? Object.assign(tile.getBoundingClientRect(),{cover:tile.querySelector('img').currentSrc}) : null, keepStack: true });
+          openDetail(id, btn, { sourceRect: tile ? Object.assign(tile.getBoundingClientRect(), { cover: tile.querySelector('img').currentSrc }) : null, keepStack: true });
         }, { signal });
-      };
-
-      bodyWrap.querySelectorAll('[data-entry]').forEach(bindSingleEntry);
-
+      });
     }
 
     paintArchiveBody();
 
-    // 恢复滚动位置与键盘焦点（例如从 Autoloop 返回 Works List 时精准还原）
     if (restoreSnap) {
       requestAnimationFrame(() => {
-        if (typeof restoreSnap.scrollTop === 'number') {
-          dialog.scrollTop = restoreSnap.scrollTop;
-        }
-        if(restoreSnap.focusSel)contentEl.querySelector(restoreSnap.focusSel)?.focus({preventScroll:true});
+        if (typeof restoreSnap.scrollTop === 'number') dialog.scrollTop = restoreSnap.scrollTop;
+        if (restoreSnap.focusSel) contentEl.querySelector(restoreSnap.focusSel)?.focus({ preventScroll: true });
         if (restoreSnap.entryId !== null && restoreSnap.entryId !== undefined) {
-          const targetBtn = contentEl.querySelector(`[data-entry="${restoreSnap.entryId}"]`);
-          targetBtn?.focus({ preventScroll: true });
+          contentEl.querySelector(`[data-entry="${restoreSnap.entryId}"]`)?.focus({ preventScroll: true });
         }
       });
     }
@@ -1809,162 +1935,202 @@
     contentEl.querySelectorAll('[data-vmode]').forEach(btn => {
       btn.addEventListener('click', () => {
         worksViewMode = btn.dataset.vmode;
-        contentEl.querySelectorAll('[data-vmode]').forEach(b =>
-          b.setAttribute('aria-pressed', String(b.dataset.vmode === worksViewMode))
-        );
+        contentEl.querySelectorAll('[data-vmode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vmode === worksViewMode)));
         syncUrlHash(routeHashFor('work', { viewMode: worksViewMode }), true);
         paintArchiveBody();
       });
     });
 
-    $('catalog-to-craft')?.addEventListener('click', e => {
+    $('catalog-to-outlook')?.addEventListener('click', e => {
       const snap = saveCurrentSnapshot(null);
-      if (snap) {snap.focusSel='#'+e.currentTarget.id;navStack.push(snap)}
-      openDetail('craft', e.currentTarget, { keepStack: true });
+      if (snap) { snap.focusSel = '#catalog-to-outlook'; navStack.push(snap); }
+      openDetail('outlook', e.currentTarget, { keepStack: true });
     });
     $('catalog-to-about')?.addEventListener('click', e => {
       const snap = saveCurrentSnapshot(null);
-      if (snap) navStack.push(snap);
+      if (snap) { snap.focusSel = '#catalog-to-about'; navStack.push(snap); }
       openDetail('about', e.currentTarget, { keepStack: true });
     });
-    $('catalog-to-photos')?.addEventListener('click', e => {const snap=saveCurrentSnapshot(null);snap.focusSel='#catalog-to-photos';navStack.push(snap);openDetail('photos',e.currentTarget,{keepStack:true})});
-    $('catalog-to-works')?.addEventListener('click', e => openDetail('work', e.currentTarget));
+    $('catalog-to-photos')?.addEventListener('click', e => {
+      const snap = saveCurrentSnapshot(null);
+      if (snap) { snap.focusSel = '#catalog-to-photos'; navStack.push(snap); }
+      openDetail('photos', e.currentTarget, { keepStack: true });
+    });
   }
 
+  // 一等公民独立专题：#outlook（2027 宏观与 AI 产业展望，默认展开全文、双向互链 AFR & ChainPulse）
+  function renderOutlookSpread() {
+    Color.paint(dialog, 0.85);
+    const out = I18n.outlook(macroOutlook2027);
+    contentEl.innerHTML = `
+      <article class="outlook-standalone">
+        <header class="outlook-hero">
+          <div class="outlook-kicker">${out.kicker}</div>
+          <h1 id="heading">${out.title}</h1>
+          <p class="outlook-meta">${out.meta}</p>
+          <div class="outlook-method">
+            <span class="outlook-badge">${I18n.t('outlook.badge')}</span>
+            <p>${out.toolNote}</p>
+          </div>
+        </header>
+
+        <section class="outlook-theses" aria-label="Core Theses">
+          ${out.theses.map((th, idx) => `
+            <div class="outlook-thesis">
+              <span class="outlook-tag">${th.tag}</span>
+              <h3>${th.title}</h3>
+              <p>${th.summary}</p>
+              ${th.refUrl
+                ? `<a class="u-line outlook-ref-link" href="${th.refUrl}" target="_blank" rel="noopener noreferrer">${th.refLabel}</a>`
+                : `<button type="button" class="u-line outlook-ref-link" data-outlook-work="${th.refWorkId}" id="outlook-ref-${idx}">${th.refLabel}</button>`
+              }
+            </div>
+          `).join('')}
+        </section>
+
+        <div class="outlook-body">
+          <div class="outlook-chapters">
+            ${out.sections.map(sec => `
+              <section class="outlook-chapter">
+                <div class="outlook-ch-head">
+                  <span class="outlook-ch-num">${sec.num}</span>
+                  <h2>${sec.heading}</h2>
+                </div>
+                ${sec.paragraphs.map(p => `<p>${p}</p>`).join('')}
+              </section>
+            `).join('')}
+          </div>
+
+          <section class="outlook-ind-wrap">
+            <h3>${I18n.t('outlook.indicatorsTitle')}</h3>
+            <div class="outlook-indicators">
+              ${out.indicators.map((ind, idx) => `
+                <div class="outlook-ind">
+                  <strong>${num(idx + 1)} · ${ind.k}</strong>
+                  <span>${ind.v}</span>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <footer class="outlook-foot">
+            <p>${out.disclaimer}</p>
+            <div class="outlook-foot-ops">
+              <button type="button" class="u-line" id="outlook-to-afr">${I18n.t('outlook.toAfr')}</button>
+              <button type="button" class="u-line" id="outlook-to-cp">${I18n.t('outlook.toChainPulse')}</button>
+              <button type="button" class="u-line" id="outlook-to-about">${I18n.t('outlook.toAbout')}</button>
+            </div>
+          </footer>
+        </div>
+      </article>
+    `;
+
+    contentEl.querySelectorAll('[data-outlook-work]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const snap = saveCurrentSnapshot(null);
+        if (snap) { snap.focusSel = `#${btn.id}`; navStack.push(snap); }
+        openDetail(Number(btn.dataset.outlookWork), btn, { keepStack: true });
+      });
+    });
+    $('outlook-to-afr')?.addEventListener('click', e => {
+      const snap = saveCurrentSnapshot(null);
+      if (snap) { snap.focusSel = '#outlook-to-afr'; navStack.push(snap); }
+      openDetail(0, e.currentTarget, { keepStack: true });
+    });
+    $('outlook-to-cp')?.addEventListener('click', e => {
+      const snap = saveCurrentSnapshot(null);
+      if (snap) { snap.focusSel = '#outlook-to-cp'; navStack.push(snap); }
+      openDetail(1, e.currentTarget, { keepStack: true });
+    });
+    $('outlook-to-about')?.addEventListener('click', e => {
+      const snap = saveCurrentSnapshot(null);
+      if (snap) { snap.focusSel = '#outlook-to-about'; navStack.push(snap); }
+      openDetail('about', e.currentTarget, { keepStack: true });
+    });
+  }
+
+  // 精炼聚焦的 #about：个人介绍、时间线、单页简历与脱敏联系方式 + #outlook 专题入口
   function renderAboutSpread() {
     Color.paint(dialog, 2.65);
-    const out = macroOutlook2027;
-    const bioHtml = (profile.bio || []).map(p => `<p class="about-lead">${p}</p>`).join('');
+    const p = I18n.profile(profile);
+    const bioHtml = (p.bio || []).map(line => `<p class="about-lead">${line}</p>`).join('');
     contentEl.innerHTML = `
       <article>
         <div class="about-spread">
           <figure class="about-figure">
-            <img src="${photoSrc(3458)}" alt="通向雪山和赛里木湖的红色跑道 · DSCF3458">
+            <img src="${photoSrc(3458)}" alt="赛里木湖通向雪山的红跑道 · DSCF3458" loading="lazy">
             <figcaption>
-              <span>赛里木湖 · 通向雪山的红跑道 · DSCF3458</span>
+              <span>${I18n.isEn() ? 'Sayram Lake · Red Track to Snow Peaks · DSCF3458' : '赛里木湖 · 通向雪山的红跑道 · DSCF3458'}</span>
               <span>XINJIANG · 35MM</span>
             </figcaption>
           </figure>
 
           <div class="about-bio">
-            <div class="spread-kicker">ABOUT · ${profile.city}</div>
-            <h1 id="heading">${profile.nameZh}　${profile.nameEn}</h1>
+            <div class="spread-kicker">ABOUT · ${p.city}</div>
+            <h1 id="heading">${p.nameZh}　${p.nameEn}</h1>
             <div class="about-bio-copy">${bioHtml}</div>
             <ul class="chrono">
-              ${profile.chronology.map(c => `<li><strong>${c.year}</strong><span>${c.text}</span></li>`).join('')}
+              ${p.chronology.map(c => `<li><strong>${c.year}</strong><span>${c.text}</span></li>`).join('')}
             </ul>
-            <p class="about-avail">${profile.availability}</p>
+            <p class="about-avail">${p.availability}</p>
           </div>
         </div>
 
-        ${out ? `
-        <section class="outlook-section" aria-labelledby="outlook-title">
-          <div class="outlook-head">
-            <div class="outlook-kicker">${out.kicker}</div>
-            <h2 id="outlook-title">${out.title}</h2>
-            <p class="outlook-meta">${out.meta}</p>
+        <!-- 独立 2027 展望专题引流卡 -->
+        <section class="outlook-promo-card" aria-label="2027 Outlook">
+          <div>
+            <span class="outlook-kicker">${I18n.t('about.outlookPromoKicker')}</span>
+            <h2>${I18n.t('about.outlookPromoTitle')}</h2>
+            <p>${I18n.t('about.outlookPromoDesc')}</p>
           </div>
-
-          <div class="outlook-method">
-            <span class="outlook-badge">BUILT WITH AFR 5.0</span>
-            <p>${out.toolNote}</p>
-          </div>
-
-          <div class="outlook-theses">
-            ${out.theses.map(th => `
-              <div class="outlook-thesis">
-                <span class="outlook-tag">${th.tag}</span>
-                <h3>${th.title}</h3>
-                <p>${th.summary}</p>
-              </div>
-            `).join('')}
-          </div>
-
-          <div class="outlook-actions">
-            <button type="button" class="u-line outlook-toggle-btn" id="outlook-toggle" aria-expanded="false" aria-controls="outlook-body">展开阅读完整研报 ↓</button>
-            <button type="button" class="u-line" id="outlook-to-afr">了解制作工具 · AFR 5.0 →</button>
-          </div>
-
-          <div class="outlook-body" id="outlook-body" hidden>
-            <div class="outlook-chapters">
-              ${out.sections.map(sec => `
-                <section class="outlook-chapter">
-                  <div class="outlook-ch-head">
-                    <span class="outlook-ch-num">${sec.num}</span>
-                    <h3>${sec.heading}</h3>
-                  </div>
-                  ${sec.paragraphs.map(p => `<p>${p}</p>`).join('')}
-                </section>
-              `).join('')}
-            </div>
-
-            <div class="outlook-ind-wrap">
-              <h4>2027 领先验证指标清单（持续跟踪）</h4>
-              <div class="outlook-indicators">
-                ${out.indicators.map((ind, idx) => `
-                  <div class="outlook-ind">
-                    <strong>${num(idx + 1)} · ${ind.k}</strong>
-                    <span>${ind.v}</span>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-
-            <footer class="outlook-foot">
-              <p>${out.disclaimer}</p>
-              <div class="outlook-foot-ops">
-                <button type="button" class="u-line" id="outlook-collapse">收起研报正文 ↑</button>
-                <button type="button" class="u-line" id="outlook-to-afr-foot">查看 AFR 5.0 架构与开源代码 →</button>
-              </div>
-            </footer>
-          </div>
-        </section>` : ''}
+          <button type="button" class="u-line outlook-toggle-btn" id="about-to-outlook">${I18n.t('about.outlookPromoCta')}</button>
+        </section>
 
         <section class="resume-section">
           <div class="doc-col">
             <div class="doc-block">
-              <h2>SINGLE-PAGE RESUME · 单页简历</h2>
-              ${profile.resumes.map(r => `
+              <h2>${I18n.t('about.resumeTitle')}</h2>
+              ${p.resumes.map(r => `
                 <div class="doc-row">
                   <div><strong>${r.title}</strong><small>${r.sub}</small></div>
                   <div class="doc-ops">
-                    <a class="u-line" href="${r.preview || r.pdf}" target="_blank" rel="noopener noreferrer">在线查看 (PDF) ↗</a>
-                    <a class="u-line" href="${r.pdf}" download>下载 PDF ↓</a>
+                    <a class="u-line" href="${r.preview || r.pdf}" target="_blank" rel="noopener noreferrer">${I18n.t('about.viewPdf')}</a>
+                    <a class="u-line" href="${r.pdf}" download>${I18n.t('about.downloadPdf')}</a>
                   </div>
                 </div>
               `).join('')}
             </div>
 
             <div class="doc-block doc-block-gap">
-              <h2>EXPLORE · 交互与摄影</h2>
+              <h2>${I18n.t('about.exploreTitle')}</h2>
               <div class="doc-row">
-                <div><strong>UI/UX · 交互设计</strong><small>换一张摄影集封面，试试五件交互作品，带走我的动效 Skill</small></div>
-                <div class="doc-ops"><button type="button" class="u-line" id="about-to-craft">体验交互设计 →</button></div>
+                <div><strong>${I18n.t('about.craftTitle')}</strong><small>${I18n.t('about.craftSub')}</small></div>
+                <div class="doc-ops"><button type="button" class="u-line" id="about-to-craft">${I18n.t('about.craftBtn')}</button></div>
               </div>
               <div class="doc-row">
-                <div><strong>Photography · 胶卷收藏室</strong><small>三卷新疆实拍照片，按山野、村落与湖泊编排</small></div>
-                <div class="doc-ops"><button type="button" class="u-line" id="about-to-finder">打开卷架 →</button></div>
+                <div><strong>${I18n.t('about.filmTitle')}</strong><small>${I18n.t('about.filmSub')}</small></div>
+                <div class="doc-ops"><button type="button" class="u-line" id="about-to-finder">${I18n.t('about.filmBtn')}</button></div>
               </div>
             </div>
           </div>
 
           <div class="doc-block">
-            <h2>CONTACT &amp; LINKS · 联系与主页</h2>
+            <h2>${I18n.t('about.contactTitle')}</h2>
             <div class="doc-row">
-              <div><strong>Email</strong><small>点击一键复制邮箱</small></div>
-              <div class="doc-ops"><button type="button" class="u-line" id="copy-email">${profile.email}</button></div>
+              <div><strong>Email</strong><small>${I18n.t('about.copyEmailSub')}</small></div>
+              <div class="doc-ops"><button type="button" class="u-line" id="copy-email">${p.email}</button></div>
             </div>
             <div class="doc-row">
-              <div><strong>Phone</strong><small>深圳 · 点击一键复制号码</small></div>
-              <div class="doc-ops"><button type="button" class="u-line" id="copy-phone" style="font-variant-numeric:tabular-nums">${profile.phone}</button></div>
+              <div><strong>GitHub</strong><small>${I18n.t('about.githubSub')}</small></div>
+              <div class="doc-ops"><a class="u-line" href="${p.github}" target="_blank" rel="noopener noreferrer">github.com/dinggegu-dot ↗</a></div>
             </div>
             <div class="doc-row">
-              <div><strong>GitHub</strong><small>开源与公开项目仓库</small></div>
-              <div class="doc-ops"><a class="u-line" href="${profile.github}" target="_blank" rel="noopener noreferrer">github.com/dinggegu-dot ↗</a></div>
+              <div><strong>${I18n.t('about.chainpulseTitle')}</strong><small>${I18n.t('about.chainpulseSub')}</small></div>
+              <div class="doc-ops"><a class="u-line" href="${p.chainpulse}" target="_blank" rel="noopener noreferrer">${I18n.t('about.openDemo')}</a></div>
             </div>
             <div class="doc-row">
-              <div><strong>WearWise 在线试玩</strong><small>12 件实拍白底衣橱免密钥在线体验（GitHub Pages）</small></div>
-              <div class="doc-ops"><a class="u-line" href="${profile.wearwise}" target="_blank" rel="noopener noreferrer">打开在线试玩 ↗</a></div>
+              <div><strong>${I18n.t('about.wearwiseTitle')}</strong><small>${I18n.t('about.wearwiseSub')}</small></div>
+              <div class="doc-ops"><a class="u-line" href="${p.wearwise}" target="_blank" rel="noopener noreferrer">${I18n.t('about.openPlay')}</a></div>
             </div>
           </div>
         </section>
@@ -1972,43 +2138,23 @@
     `;
 
     $('copy-email').addEventListener('click', () => {
-      copyWithFeedback(profile.email, '已复制邮箱：' + profile.email);
+      copyWithFeedback(p.email, I18n.t('toast.emailCopied') + p.email);
     });
-    $('copy-phone').addEventListener('click', () => {
-      copyWithFeedback(profile.phone, '已复制手机号：' + profile.phone);
+    $('about-to-outlook')?.addEventListener('click', e => {
+      const snap = saveCurrentSnapshot(null);
+      if (snap) { snap.focusSel = '#about-to-outlook'; navStack.push(snap); }
+      openDetail('outlook', e.currentTarget, { keepStack: true });
     });
     $('about-to-craft').addEventListener('click', e => {
       const snap = saveCurrentSnapshot(null);
-      if (snap) {snap.focusSel='#'+e.currentTarget.id;navStack.push(snap)}
+      if (snap) { snap.focusSel = '#about-to-craft'; navStack.push(snap); }
       openDetail('craft', e.currentTarget, { keepStack: true });
     });
     $('about-to-finder').addEventListener('click', e => {
       const snap = saveCurrentSnapshot(null);
-      if(snap){snap.focusSel='#about-to-finder';navStack.push(snap)}
+      if (snap) { snap.focusSel = '#about-to-finder'; navStack.push(snap); }
       openDetail('photos', e.currentTarget, { keepStack: true });
     });
-
-    const toggleBtn = $('outlook-toggle');
-    const bodyBox = $('outlook-body');
-    const setOutlookOpen = (open, scrollBack = false) => {
-      if (!toggleBtn || !bodyBox) return;
-      bodyBox.hidden = !open;
-      toggleBtn.setAttribute('aria-expanded', String(open));
-      toggleBtn.textContent = open ? '收起研报正文 ↑' : '展开阅读完整研报 ↓';
-      if (scrollBack) {
-        toggleBtn.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center' });
-        toggleBtn.focus({ preventScroll: true });
-      }
-    };
-    toggleBtn?.addEventListener('click', () => setOutlookOpen(bodyBox.hidden));
-    $('outlook-collapse')?.addEventListener('click', () => setOutlookOpen(false, true));
-    const openAfrFromOutlook = e => {
-      const snap = saveCurrentSnapshot(null);
-      if (snap) { snap.focusSel = '#' + e.currentTarget.id; navStack.push(snap); }
-      openDetail(0, e.currentTarget, { keepStack: true });
-    };
-    $('outlook-to-afr')?.addEventListener('click', openAfrFromOutlook);
-    $('outlook-to-afr-foot')?.addEventListener('click', openAfrFromOutlook);
   }
 
   function clearPassage() {
@@ -2030,10 +2176,10 @@
   }
 
   function runFlight(entering, sourceRect = null, handoffFrameUrl = null) {
-    if (!entering && dialog.classList.contains('with-film') && !reduced.matches){
+    if (!entering && dialog.classList.contains('with-film') && !reduced.matches) {
       home.classList.remove('behind-film');
-      const out=dialog.animate([{opacity:1},{opacity:0}],{duration:460,easing:'ease-in-out'});
-      out.onfinish=()=>{if(dialog.classList.contains('with-film'))closeDialogCleanly()};
+      const out = dialog.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 460, easing: 'ease-in-out' });
+      out.onfinish = () => { if (dialog.classList.contains('with-film')) closeDialogCleanly(); };
       return;
     }
     if (reduced.matches) {
@@ -2042,11 +2188,10 @@
     }
     const i = activePage;
     const isPlateWork = isProduct(i);
-    const fromEl = isPlateWork ? q('.plate-screen',plateFrames[i]) : null;
+    const fromEl = isPlateWork ? q('.plate-screen', plateFrames[i]) : null;
     const toEl = isPlateWork ? $('cinema-box') : null;
     const first = sourceRect || fromEl?.getBoundingClientRect();
     const end = toEl?.getBoundingClientRect();
-    // 退回封面时仅当底层封面确实停在当前同一作品时才执行共享元素反飞，否则平滑淡出
     const exitVisibleMatch = entering || (i === originWork && mix[i] > 0.5);
     const canFly = Boolean(exitVisibleMatch && toEl && first && end && first.width > 0 && end.width > 0 && end.top < innerHeight && end.bottom > 0);
 
@@ -2064,13 +2209,13 @@
       return a;
     };
 
-    if(!sourceRect){
-      const chrome=[q('header',home),listEl,$('controls'),$('hint'),q('.preview-caption',layers[originWork]),q('.mobile-plate-copy',layers[originWork])];
-      for(const el of chrome)if(el){
-        anim(el,[{opacity:getComputedStyle(el).opacity},{opacity:0,offset:.32},{opacity:0}]);
+    if (!sourceRect) {
+      const chrome = [q('header', home), listEl, $('controls'), $('hint'), q('.preview-caption', layers[originWork]), q('.mobile-plate-copy', layers[originWork])];
+      for (const el of chrome) if (el) {
+        anim(el, [{ opacity: getComputedStyle(el).opacity }, { opacity: 0, offset: .32 }, { opacity: 0 }]);
       }
     }
-    anim(stockEl,[{opacity:sourceRect?1:0},{opacity:1,offset:.86},{opacity:1}]);
+    anim(stockEl, [{ opacity: sourceRect ? 1 : 0 }, { opacity: 1, offset: .86 }, { opacity: 1 }]);
     anim(q('.bar', dialog), [{ opacity: 0 }, { opacity: 0, offset: 0.38 }, { opacity: 1 }]);
     anim(contentEl, [{ opacity: 0 }, { opacity: 0, offset: 0.34 }, { opacity: 1 }]);
 
@@ -2078,11 +2223,10 @@
       const clone = document.createElement('div');
       clone.className = 'flight';
       clone.setAttribute('aria-hidden', 'true');
-      // 只让一张真实画面越过层级，避免复制播放器和拉伸移动端竖版封面。
-      const img=new Image();
-      img.alt='';
-      img.src=handoffFrameUrl || (sourceRect?.cover || fromEl.querySelector('img').currentSrc || works[i].cover);
-      img.style.cssText='display:block;width:100%;height:100%;object-fit:cover';
+      const img = new Image();
+      img.alt = '';
+      img.src = handoffFrameUrl || (sourceRect?.cover || fromEl.querySelector('img')?.currentSrc || works[i].cover);
+      img.style.cssText = 'display:block;width:100%;height:100%;object-fit:cover';
       clone.append(img);
       Object.assign(clone.style, {
         left: `${end.left}px`, top: `${end.top}px`, width: `${end.width}px`, height: `${end.height}px`
@@ -2093,19 +2237,18 @@
       if (fromEl && !sourceRect) fromEl.style.visibility = 'hidden';
       toEl.style.visibility = 'hidden';
 
-      const scale=first.width/end.width;
-      const dy=first.top-end.top+(first.height-scale*end.height)/2;
-      anim(clone,[
-        {transform:`translate3d(${first.left-end.left}px,${dy}px,0) scale(${scale})`},
-        {transform:'none'}
+      const scale = first.width / end.width;
+      const dy = first.top - end.top + (first.height - scale * end.height) / 2;
+      anim(clone, [
+        { transform: `translate3d(${first.left - end.left}px,${dy}px,0) scale(${scale})` },
+        { transform: 'none' }
       ]);
-      // 最后一段让实时播放器接过预演停帧。返回时按相反次序退回封面。
-      toEl.style.visibility='';
-      anim(toEl,[{opacity:0},{opacity:0,offset:.73},{opacity:1}]);
-      anim(img,[{opacity:1},{opacity:1,offset:.77},{opacity:0}]);
-      if (fromEl&&!sourceRect) {
-        fromEl.style.visibility='';
-        anim(fromEl,[{opacity:1},{opacity:0,offset:.19},{opacity:0}]);
+      toEl.style.visibility = '';
+      anim(toEl, [{ opacity: 0 }, { opacity: 0, offset: .73 }, { opacity: 1 }]);
+      anim(img, [{ opacity: 1 }, { opacity: 1, offset: .77 }, { opacity: 0 }]);
+      if (fromEl && !sourceRect) {
+        fromEl.style.visibility = '';
+        anim(fromEl, [{ opacity: 1 }, { opacity: 0, offset: .19 }, { opacity: 0 }]);
       }
     }
 
@@ -2117,33 +2260,22 @@
   }
 
   function teardownSubViews() {
-    q('.flight.returning',dialog)?.remove();
+    q('.flight.returning', dialog)?.remove();
     catalogLife?.abort();
-    if (playerCleanup) {
-      playerCleanup();
-      playerCleanup = null;
-    }
-    if (cleanupCraft) {
-      cleanupCraft();
-      cleanupCraft = null;
-    }
-    if (dialogTouchKit) {
-      dialogTouchKit.destroy();
-      dialogTouchKit = null;
-    }
+    if (playerCleanup) { playerCleanup(); playerCleanup = null; }
+    if (cleanupCraft) { cleanupCraft(); cleanupCraft = null; }
+    if (dialogTouchKit) { dialogTouchKit.destroy(); dialogTouchKit = null; }
     $('film-room')?.filmHost?.dispose();
   }
 
   function openNow(page, trigger, opts = {}) {
-    // 详情返回作品总览时，取可见的播放帧收回原图版，列表视图只恢复焦点。
-    const returning = page==='work' && isProduct(activePage) &&
-      opts.restoreSnap?.entryId===activePage && opts.restoreSnap.viewMode==='grid' && !reduced.matches;
-    const start = returning && (q('.flight',dialog) || $('cinema-box'))?.getBoundingClientRect();
-    const still = start && start.bottom>60 && start.top<innerHeight
-      ? {rect:start,src:captureDetailVideoFrame()||works[activePage].cover,id:activePage} : null;
+    const returning = page === 'work' && isProduct(activePage) &&
+      opts.restoreSnap?.entryId === activePage && opts.restoreSnap.viewMode === 'grid' && !reduced.matches;
+    const start = returning && (q('.flight', dialog) || $('cinema-box'))?.getBoundingClientRect();
+    const still = start && start.bottom > 60 && start.top < innerHeight
+      ? { rect: start, src: captureDetailVideoFrame() || works[activePage].cover, id: activePage } : null;
     clearPassage();
     teardownSubViews();
-    // 保留停帧供 runFlight 克隆，克隆完成后再清理动态预演态
     stopAllMotionPreviews(false, true);
 
     const initial = !dialog.open;
@@ -2153,7 +2285,6 @@
       dialog.showModal();
       if (!opts.keepStack) {
         navStack.length = 0;
-        // 仅冷直达单个作品详情时压入 'direct'（展示「← 作品总览 / 封面」）；冷直达顶层栏目直接「← 返回封面」
         if (opts.fromDirect && typeof page === 'number') {
           navStack.push({ source: 'direct', homeWork: DEFAULT_HOME_IDX });
         }
@@ -2163,55 +2294,42 @@
     }
 
     activePage = page;
+    activeOpts = opts;
     updateBackButtonLabel();
+    updateBarNavCurrent(page);
+    updatePageTitle(page);
 
     const single = typeof page === 'number';
     $('pager').hidden = !(single && !isFinder(page));
-    let posText = 'DINGGE GU · PHOTOGRAPHY';
-    if (single) {
-      const w = works[page];
-      if (w.kind === 'finder') {
-        posText = 'PHOTOGRAPHY · INDEX';
-      } else {
-        const sameKind = works.filter(item => item.kind === w.kind);
-        const kIdx = sameKind.findIndex(item => item.id === w.id);
-        posText = `${num(kIdx + 1)} / ${num(sameKind.length)} · ${w.kind === 'product' ? 'AI PRODUCTS' : 'PHOTOGRAPHY'}`;
-      }
-    } else if (page === 'craft') {
-      posText = 'DINGGE GU · UI / UX';
-    } else if (page === 'work') {
-      posText = 'DINGGE GU · AI PRODUCTS';
-    } else if (page === 'about') {
-      posText = 'DINGGE GU · ABOUT';
-    }
-    $('position').textContent = posText;
     dialog.scrollTop = 0;
-    reflected.style.opacity='0';
+    reflected.style.opacity = '0';
 
     dialogTouchKit = MotionKit.mount(contentEl);
     dialogTouchKit.setPace(1 / buttonRate);
 
-    const inArchive = page==='photos'||isPhoto(page)||isFinder(page);
-    dialog.classList.toggle('with-film',inArchive);
-    home.classList.toggle('behind-film',inArchive);
+    const inArchive = page === 'photos' || isPhoto(page) || isFinder(page);
+    dialog.classList.toggle('with-film', inArchive);
+    home.classList.toggle('behind-film', inArchive);
     if (inArchive) {
-      dialog.classList.toggle('from-inside',!initial);
-      renderArchive(page,opts);
+      dialog.classList.toggle('from-inside', !initial);
+      renderArchive(page, opts);
     } else if (single) {
-      const w = works[page];
-      renderProductSpread(w,opts);
+      renderProductSpread(works[page], opts);
+      bindTouch(contentEl, dialogTouchKit);
+    } else if (page === 'outlook') {
+      renderOutlookSpread();
       bindTouch(contentEl, dialogTouchKit);
     } else if (page === 'craft') {
-      cleanupCraft=window.YuguangCraft.mount(dialog,contentEl,dialogTouchKit,(workId,button)=>{
-        const snap=saveCurrentSnapshot(workId);
-        snap.demo=cleanupCraft.snapshot();
-        snap.focusSel=`[data-goto-work="${workId}"]`;
+      cleanupCraft = window.YuguangCraft.mount(dialog, contentEl, dialogTouchKit, (workId, button) => {
+        const snap = saveCurrentSnapshot(workId);
+        snap.demo = cleanupCraft.snapshot();
+        snap.focusSel = `[data-goto-work="${workId}"]`;
         navStack.push(snap);
-        openDetail(workId,button,{keepStack:true});
-      },{
-        anchor:opts.anchor,
-        state:opts.restoreSnap?.demo,
-        change:key=>syncUrlHash('#'+key,true)
+        openDetail(workId, button, { keepStack: true });
+      }, {
+        anchor: opts.anchor,
+        state: opts.restoreSnap?.demo,
+        change: key => syncUrlHash('#' + key, true)
       });
     } else if (page === 'about') {
       renderAboutSpread();
@@ -2221,19 +2339,15 @@
       bindTouch(contentEl, dialogTouchKit);
     }
 
-    // 非目录页（Finder / Craft / About / Product）同样支持返回时恢复滚动位置与键盘焦点
     if (opts.restoreSnap && page !== 'work' && page !== 'photos') {
       requestAnimationFrame(() => {
-        if (typeof opts.restoreSnap.scrollTop === 'number') {
-          dialog.scrollTop = opts.restoreSnap.scrollTop;
-        }
+        if (typeof opts.restoreSnap.scrollTop === 'number') dialog.scrollTop = opts.restoreSnap.scrollTop;
         const sel = opts.restoreSnap.focusSel
           || (opts.restoreSnap.entryId != null ? `[data-open-photo="${opts.restoreSnap.entryId}"], [data-goto-work="${opts.restoreSnap.entryId}"]` : null);
         const focusTarget = sel ? contentEl.querySelector(sel) : null;
         focusTarget?.focus({ preventScroll: true });
       });
     } else if (!opts.restoreSnap) {
-      // 打开或切换视图时将焦点移至主标题（无障碍播报且避免鼠标点开给左上返回键画生硬焦点框）
       const h = $('heading');
       if (h) {
         h.setAttribute('tabindex', '-1');
@@ -2246,38 +2360,37 @@
       syncUrlHash(targetHash, Boolean(opts.replaceHash || opts.replaceCurrent));
     }
 
-    if(inArchive)return;
-    if(still){
-      dialog.scrollTop=opts.restoreSnap.scrollTop||0;
-      const tile=q(`[data-entry="${still.id}"] .catalog-tile`,contentEl);
-      const dest=tile?.getBoundingClientRect();
-      if(dest?.width&&dest.bottom>0&&dest.top<innerHeight){
-        const img=new Image();
-        img.alt='';img.className='flight returning';img.src=still.src;
-        Object.assign(img.style,{left:dest.x+'px',top:dest.y+'px',width:dest.width+'px',height:dest.height+'px',objectFit:'cover'});
+    if (inArchive) return;
+    if (still) {
+      dialog.scrollTop = opts.restoreSnap.scrollTop || 0;
+      const tile = q(`[data-entry="${still.id}"] .catalog-tile`, contentEl);
+      const dest = tile?.getBoundingClientRect();
+      if (dest?.width && dest.bottom > 0 && dest.top < innerHeight) {
+        const img = new Image();
+        img.alt = ''; img.className = 'flight returning'; img.src = still.src;
+        Object.assign(img.style, { left: dest.x + 'px', top: dest.y + 'px', width: dest.width + 'px', height: dest.height + 'px', objectFit: 'cover' });
         dialog.append(img);
-        const {x,y,width}=still.rect;
-        const move=img.animate([
-          {transform:`translate(${x-dest.x}px,${y-dest.y}px) scale(${width/dest.width})`,opacity:1},
-          {transform:'none',opacity:1,offset:.8},{transform:'none',opacity:0}
-        ],{duration:660,easing:'cubic-bezier(.25,.64,.26,1)'});
-        move.onfinish=()=>img.remove();
-        contentEl.animate([{opacity:0},{opacity:1}],{duration:480,easing:'ease-in-out'});
+        const { x, y, width } = still.rect;
+        const move = img.animate([
+          { transform: `translate(${x - dest.x}px,${y - dest.y}px) scale(${width / dest.width})`, opacity: 1 },
+          { transform: 'none', opacity: 1, offset: .8 }, { transform: 'none', opacity: 0 }
+        ], { duration: 660, easing: 'cubic-bezier(.25,.64,.26,1)' });
+        move.onfinish = () => img.remove();
+        contentEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 480, easing: 'ease-in-out' });
         return;
       }
     }
     if ((initial && !opts.fromDirect) || opts.sourceRect) runFlight(true, opts.sourceRect || null, opts.handoffFrameUrl || null);
     else if (!reduced.matches && !opts.fromDirect) {
-      contentEl.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:430,easing:'cubic-bezier(.22,.7,.18,1)'});
+      contentEl.animate([{ opacity: 0, transform: 'translateY(7px)' }, { opacity: 1, transform: 'none' }], { duration: 430, easing: 'cubic-bezier(.22,.7,.18,1)' });
     }
-    // 克隆完成后清理首页预演层的 playing 态
     stopAllMotionPreviews(false, false);
   }
 
   function openDetail(page, trigger, opts = {}) {
     clearTimeout(hoverTimer);
     pinHover();
-    if (!dialog.open && typeof page === 'number' && page!==current) choose(page);
+    if (!dialog.open && typeof page === 'number' && page !== current) choose(page);
     const req = ++openingSeq;
 
     if (!dialog.open && !opts.fromDirect && typeof page === 'number' && !isPhoto(page) && !reduced.matches && mix[page] < 0.96) {
@@ -2302,7 +2415,7 @@
         c.width = Math.min(v.videoWidth, 960);
         c.height = Math.min(v.videoHeight, 540);
         c.getContext('2d')?.drawImage(v, 0, 0, c.width, c.height);
-        return c.toDataURL('image/jpeg', 0.88);
+        return c.toDataURL('image/jpeg', 0.85);
       } catch {}
     }
     return liveOnly ? null : lastValidDetailFrameUrl;
@@ -2311,7 +2424,6 @@
   function closeToHome(skipHash = false) {
     openingSeq++;
     navStack.length = 0;
-    // 先截取当前播放帧供反飞克隆，立刻暂停防残音，再启动退场飞行并清理视频源
     const exitFrameUrl = captureDetailVideoFrame();
     const curVid = $('detail-video');
     if (curVid && !curVid.paused) {
@@ -2320,8 +2432,8 @@
 
     if (!skipHash) {
       const curDepth = typeof history.state?.yuguangDepth === 'number' ? history.state.yuguangDepth : 0;
-      if (curDepth > 0) {
-        suppressNextPopstate = startedAtHome ? true : '';
+      if (curDepth > 0 && startedAtHome) {
+        suppressNextPopstate = true;
         historyDepth = 0;
         history.go(-curDepth);
       } else {
@@ -2350,13 +2462,9 @@
       return;
     }
     runFlight(false, null, exitFrameUrl);
-    if (playerCleanup) {
-      playerCleanup();
-      playerCleanup = null;
-    }
+    if (playerCleanup) { playerCleanup(); playerCleanup = null; }
   }
 
-  // 来源感知返回：优先原生 history.go 回退对应深度（杜绝幽灵历史），冷直达或栈顶无深度时平滑原位恢复
   function handleBack() {
     openingSeq++;
     if (passage && passage.entering) {
@@ -2382,8 +2490,8 @@
       history.go(top.historyDepth - curDepth);
       return;
     }
-    if (top.archive) {openNow(top.source,null,{keepStack:true,restoreSnap:top,replaceHash:true});return}
-    if (top.source === 'work' || top.source === 'photos' || top.source === 'craft' || top.source === 'about') {
+    if (top.archive) { openNow(top.source, null, { keepStack: true, restoreSnap: top, replaceHash: true }); return; }
+    if (top.source === 'work' || top.source === 'outlook' || top.source === 'photos' || top.source === 'craft' || top.source === 'about') {
       openNow(top.source, $('close'), { keepStack: true, restoreSnap: top, replaceHash: true });
       return;
     }
@@ -2402,7 +2510,6 @@
   $('go-home').addEventListener('click', () => closeToHome(false));
   dialog.addEventListener('cancel', e => { e.preventDefault(); handleBack(); });
   dialog.addEventListener('close', () => {
-    // HTML <dialog>.close() 的 close 事件异步派发：若极快重新打开弹窗（dialog.open 已为 true），严禁旧事件清空新内容
     if (dialog.open) return;
     clearPassage();
     teardownSubViews();
@@ -2411,18 +2518,20 @@
     dialog.classList.remove('with-film');
     home.classList.remove('behind-film');
     activePage = '';
+    updatePageTitle('');
     previousFocus?.focus({ preventScroll: true });
     choose(originWork);
   });
 
+  // 同级上一件/下一件使用 replaceHash: true 保持 navStack 与浏览器历史一致
   $('back').addEventListener('click', () => {
     if (typeof activePage === 'number' && !isFinder(activePage)) {
-      openDetail(stepSameKind(activePage, -1), $('back'), { keepStack: true });
+      openDetail(stepSameKind(activePage, -1), $('back'), { keepStack: true, replaceHash: true });
     }
   });
   $('forward').addEventListener('click', () => {
     if (typeof activePage === 'number' && !isFinder(activePage)) {
-      openDetail(stepSameKind(activePage, 1), $('forward'), { keepStack: true });
+      openDetail(stepSameKind(activePage, 1), $('forward'), { keepStack: true, replaceHash: true });
     }
   });
 
@@ -2444,17 +2553,16 @@
         return;
       }
     }
-    if (destPage === 'work' || destPage === 'photos' || destPage === 'craft' || destPage === 'about') {
+    if (destPage === 'work' || destPage === 'outlook' || destPage === 'photos' || destPage === 'craft' || destPage === 'about') {
       navStack.length = 0;
     }
   }
 
-  // 浏览器前进 / 后退与直接输入 Hash 同步
   function applyRouteFromLocation(isInitial = false) {
-    if (!isInitial && suppressNextPopstate!==false) {
-      const restored=suppressNextPopstate;
+    if (!isInitial && suppressNextPopstate !== false) {
+      const restored = suppressNextPopstate;
       suppressNextPopstate = false;
-      if(typeof restored==="string")syncUrlHash(restored,true);
+      if (typeof restored === 'string') syncUrlHash(restored, true);
       if (typeof history.state?.yuguangDepth === 'number') historyDepth = history.state.yuguangDepth;
       return;
     }
@@ -2465,11 +2573,12 @@
 
     const parsed = parseRoute(location.hash);
     if (parsed.legacy) {
-      const hash = parsed.type === 'work' ? routeHashFor(parsed.id)
-        : '#photo/' + works[parsed.id].slug + (parsed.frame ? '/' + parsed.frame : '');
+      const hash = parsed.type === 'work'
+        ? (isPhoto(parsed.id) ? '#photo/' + works[parsed.id].slug + (parsed.frame ? '/' + parsed.frame : '') : routeHashFor(parsed.id))
+        : routeHashFor(parsed.page);
       syncUrlHash(hash, true);
     }
-    const film=$('film-room')?.filmHost;
+    const film = $('film-room')?.filmHost;
     if (film?.rewindIfNeeded(parsed)) return;
     const queuedSnap = pendingBackRestore;
     pendingBackRestore = null;
@@ -2482,14 +2591,14 @@
         return;
       }
       if (parsed.type === 'invalid') {
-        showToast('未找到对应页面，已为你打开作品总览');
+        showToast(I18n.isEn() ? 'Route not found — opened AI Works.' : '未找到对应页面，已为你打开 AI 产品总览');
         worksViewMode = 'grid';
         navStack.length = 0;
         suppressHashSync = false;
         openNow('work', null, { fromDirect: isInitial, replaceHash: true });
         return;
       }
-      if (dialog.open && activePage==='craft' && parsed.page==='craft') {
+      if (dialog.open && activePage === 'craft' && parsed.page === 'craft') {
         cleanupCraft?.select(parsed.anchor);
         return;
       }
@@ -2522,6 +2631,7 @@
           skipHash: true,
           keepStack: !isInitial,
           startFrame: parsed.frame || 0,
+          initialSeekSec: parsed.seekSec ?? undefined,
           restoreSnap: snap
         });
       }
@@ -2532,6 +2642,7 @@
 
   window.addEventListener('popstate', () => applyRouteFromLocation(false));
 
+  // 移除产品详情阅读时的裸 ArrowLeft/ArrowRight 翻页劫持，仅保留首页方向键切换
   document.addEventListener('keydown', e => {
     if (e.altKey || e.metaKey || e.ctrlKey) return;
     if (['INPUT', 'TEXTAREA', 'SELECT', 'VIDEO', 'AUDIO'].includes(e.target.tagName) || e.target.closest?.('video, audio')) return;
@@ -2541,31 +2652,22 @@
       if (drag) endDrag(true);
       return;
     }
+    if (dialog.open) return;
     const d = (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : 0;
     if (!d) return;
-    if (dialog.open) {
-      if (typeof activePage === 'number') {
-        if (isProduct(activePage) && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-          e.preventDefault();
-          openDetail(stepSameKind(activePage, d), null, { keepStack: true });
-        }
-      }
-    } else {
-      e.preventDefault();
-      pinHover();
-      choose(current + d);
-      rows[current]?.focus({ preventScroll: true });
-    }
+    e.preventDefault();
+    pinHover();
+    choose(current + d);
+    rows[current]?.focus({ preventScroll: true });
   });
 
   bindTouch(q('.bar', dialog));
+  updatePageTitle('');
 
-  // 启动时解析初始 Hash（支持 #work/autoloop、#work-trading、#works/list、#craft、#check 等直达）
   if (location.hash && location.hash !== '#check') {
     requestAnimationFrame(() => applyRouteFromLocation(true));
   }
 
-  // #check 本地量化验收探针（同时兼容 ?check=1）
   if (location.hash === '#check' || new URLSearchParams(location.search).get('check') === '1') {
     const probe = document.createElement('button');
     probe.id = 'check-probe';
@@ -2576,7 +2678,7 @@
     probe.addEventListener('click', async () => {
       if (probe.disabled) return;
       probe.disabled = true;
-      await Promise.all(readyPromises);
+      await Promise.all(works.map((_, idx) => ensureLayerLoaded(idx)));
       probe.textContent = '回放中...';
       const schedule = [[0, 5], [560, 0], [800, 1], [1020, 2], [1240, 3], [1460, 7], [1700, 6], [1940, 4]];
       let start, prev, frames = [], maxGap = 0;
