@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="ChainPulse · 链脉 — 产业认知与实时市场观察系统">
+  <defs>
+    <linearGradient id="cpBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d141b"/>
+      <stop offset="58%" stop-color="#141e27"/>
+      <stop offset="100%" stop-color="#1b242c"/>
+    </linearGradient>
+    <pattern id="cpGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(224,179,94,0.08)" stroke-width="1"/>
+    </pattern>
+    <style>
+      .f-sans { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .f-mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#cpBg)"/>
+  <rect width="1600" height="900" fill="url(#cpGrid)"/>
+
+  <!-- Top Eyebrow & Title -->
+  <text x="80" y="92" fill="#e0b35e" font-size="18" font-weight="700" letter-spacing="2" class="f-mono">02 · CHAINPULSE · 链脉 · 开源产业认知 × 实时市场观察与量化证伪架构（V7.2）</text>
+  <text x="80" y="152" fill="#ffffff" font-size="44" font-weight="800" class="f-sans">先以产业链变迁认知世界增量，再用实证与实时总线连接市场脉搏</text>
+
+  <!-- Right Top Pill -->
+  <rect x="1156" y="64" width="364" height="44" rx="22" fill="rgba(14,116,144,0.28)" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="1338" y="92" text-anchor="middle" fill="#e0f2fe" font-size="17" font-weight="700" class="f-sans">MIT 开源 Skills · 在线展厅 · 私有内核隔离</text>
+
+  <!-- Card 1: Open Industry Cognition -->
+  <rect x="80" y="206" width="456" height="568" rx="16" fill="#f6f4ee"/>
+  <rect x="80" y="206" width="456" height="62" rx="16" fill="#0e7490"/>
+  <rect x="80" y="250" width="456" height="18" fill="#0e7490"/>
+  <text x="108" y="246" fill="#ffffff" font-size="22" font-weight="700" class="f-sans">① 产业认知层（MIT 开源 3 Skills）</text>
+
+  <rect x="108" y="294" width="400" height="118" rx="10" fill="#ffffff" stroke="#d5cfc0" stroke-width="1.4"/>
+  <text x="128" y="326" fill="#0e7490" font-size="15" font-weight="700" class="f-mono">a-share-industrial-chain-selection</text>
+  <text x="128" y="356" fill="#0f1419" font-size="19" font-weight="700" class="f-sans">主要矛盾 → 性能反推 → 上游两层穿刺</text>
+  <text x="128" y="388" fill="#525d69" font-size="16" class="f-sans">L1–L5 实锤 · 100 分 8 维 + 乘法一票否决</text>
+
+  <rect x="108" y="432" width="400" height="118" rx="10" fill="#ffffff" stroke="#d5cfc0" stroke-width="1.4"/>
+  <text x="128" y="464" fill="#b4832c" font-size="15" font-weight="700" class="f-mono">sector-chain-evolution</text>
+  <text x="128" y="494" fill="#0f1419" font-size="19" font-weight="700" class="f-sans">六大商业本质原型 × 活逻辑五态状态机</text>
+  <text x="128" y="526" fill="#525d69" font-size="16" class="f-sans">具身智能 / AI 算力互联 / AIDC 电网样板</text>
+
+  <rect x="108" y="570" width="400" height="118" rx="10" fill="#ffffff" stroke="#d5cfc0" stroke-width="1.4"/>
+  <text x="128" y="602" fill="#0f1419" font-size="15" font-weight="700" class="f-mono">policy-news-grading</text>
+  <text x="128" y="632" fill="#0f1419" font-size="17.5" font-weight="700" class="f-sans">L1–L4 信源 × S/A/B/N 漏斗拦截 90% 噪音</text>
+  <text x="128" y="664" fill="#525d69" font-size="16" class="f-sans">强制锚定 P→F→B→O→E→C 产业兑现链</text>
+
+  <rect x="108" y="708" width="400" height="44" rx="8" fill="#ecfeff" stroke="#a5f3fc"/>
+  <text x="308" y="736" text-anchor="middle" fill="#0e7490" font-size="15" font-weight="700" class="f-mono">board-schema · chain-state · catalyst JSON</text>
+
+  <!-- Card 2: Dual-Speed Real-Time Observation Bus -->
+  <rect x="572" y="206" width="456" height="568" rx="16" fill="rgba(255,255,255,0.05)" stroke="rgba(224,179,94,0.42)" stroke-width="1.5"/>
+  <rect x="572" y="206" width="456" height="62" rx="16" fill="rgba(224,179,94,0.16)"/>
+  <rect x="572" y="250" width="456" height="18" fill="rgba(224,179,94,0.16)"/>
+  <text x="600" y="246" fill="#e0b35e" font-size="22" font-weight="700" class="f-sans">② 双速实时总线与观察架构（v7.2）</text>
+
+  <rect x="600" y="294" width="400" height="142" rx="10" fill="rgba(15,20,25,0.78)" stroke="rgba(255,255,255,0.14)"/>
+  <text x="622" y="328" fill="#38bdf8" font-size="15" font-weight="700" class="f-mono">ZERO-DISK IN-MEMORY BUS (~4MB)</text>
+  <text x="622" y="366" fill="#ffffff" font-size="30" font-weight="800" class="f-mono">2s 焦点  /  15s 全市场</text>
+  <text x="622" y="398" fill="#cbd5e1" font-size="16" class="f-sans">5,581 股实时脉冲 · 隐藏 60s 降频 · 休市 0 CPU</text>
+  <text x="622" y="422" fill="#e0b35e" font-size="15" class="f-sans">官方因子 + 昨收双保险前复权 · 1m–月K 九周期缝合</text>
+
+  <rect x="600" y="456" width="400" height="148" rx="10" fill="rgba(15,20,25,0.78)" stroke="rgba(255,255,255,0.14)"/>
+  <text x="622" y="488" fill="#e0b35e" font-size="15" font-weight="700" class="f-mono">THREE-LAYER OBSERVATION</text>
+  <text x="622" y="520" fill="#ffffff" font-size="18" font-weight="700" class="f-sans">• 宏观七大实体产业阵营资金份额迁移</text>
+  <text x="622" y="552" fill="#ffffff" font-size="18" font-weight="700" class="f-sans">• 链内子环节传棒：先锋 → 主攻 → 上游蓄势</text>
+  <text x="622" y="584" fill="#ffffff" font-size="18" font-weight="700" class="f-sans">• 单标的客观档案 + 公告/估值买前红队排雷</text>
+
+  <rect x="600" y="624" width="400" height="128" rx="10" fill="#090d11" stroke="#e0b35e" stroke-dasharray="6 4" stroke-width="1.4"/>
+  <text x="622" y="658" fill="#e0b35e" font-size="16" font-weight="800" class="f-mono">🔒 BYOS · PRIVATE SIGNAL KERNEL</text>
+  <text x="622" y="692" fill="#e2e8f0" font-size="16" class="f-sans">私有量化指标公式、择时阀门与个人实盘</text>
+  <text x="622" y="720" fill="#94a3b8" font-size="15" class="f-sans">经 SignalPlugin 协议物理隔离于本机，零泄露</text>
+
+  <!-- Card 3: Empirical Backtest Proof -->
+  <rect x="1064" y="206" width="456" height="568" rx="16" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+  <rect x="1064" y="206" width="456" height="62" rx="16" fill="rgba(255,255,255,0.10)"/>
+  <rect x="1064" y="250" width="456" height="18" fill="rgba(255,255,255,0.10)"/>
+  <text x="1092" y="246" fill="#ffffff" font-size="22" font-weight="700" class="f-sans">③ 全样本证伪实录（非投资收益）</text>
+
+  <rect x="1092" y="294" width="400" height="114" rx="10" fill="rgba(194,51,51,0.14)" stroke="rgba(248,113,113,0.45)"/>
+  <text x="1114" y="328" fill="#fecaca" font-size="16" font-weight="700" class="f-sans">事后人工精选 130 股池（896 交易日）</text>
+  <text x="1114" y="378" fill="#fca5a5" font-size="38" font-weight="800" class="f-mono">+21.33%</text>
+  <text x="1470" y="376" text-anchor="end" fill="#fecaca" font-size="16" class="f-mono">Sharpe +0.42</text>
+
+  <rect x="1092" y="428" width="400" height="114" rx="10" fill="rgba(14,116,144,0.18)" stroke="rgba(56,189,248,0.45)"/>
+  <text x="1114" y="462" fill="#bae6fd" font-size="16" font-weight="700" class="f-sans">放进 5,191 全市场（含 153 退市股八折清算）</text>
+  <text x="1114" y="512" fill="#7dd3fc" font-size="38" font-weight="800" class="f-mono">+2.79%</text>
+  <text x="1470" y="510" text-anchor="end" fill="#bae6fd" font-size="16" class="f-mono">Sharpe -0.10</text>
+
+  <rect x="1092" y="562" width="400" height="190" rx="10" fill="rgba(15,20,25,0.78)" stroke="rgba(224,179,94,0.40)"/>
+  <text x="1114" y="596" fill="#e0b35e" font-size="16" font-weight="700" class="f-mono">ANTI-OVERFITTING GATES</text>
+  <text x="1114" y="636" fill="#ffffff" font-size="26" font-weight="800" class="f-sans">揭露选池水分 +18.54 pp</text>
+  <text x="1114" y="672" fill="#cbd5e1" font-size="16" class="f-sans">六道硬门七项检验：9 套候选 → 0 套直接放行</text>
+  <text x="1114" y="702" fill="#94a3b8" font-size="15" class="f-sans">76,144 条公告日 PIT 财报 · Purged CPCV · 千次置换</text>
+  <text x="1114" y="732" fill="#e0b35e" font-size="15" class="f-mono">Py3.12 216+ 项单测通过 · 严格 CSP 0 违例</text>
+
+  <!-- Footer -->
+  <text x="80" y="844" fill="#94a3b8" font-size="18" class="f-sans">纯本地研究工具与开源架构（零资金托管 · 零自动交易） · dinggegu-dot.github.io/chainpulse/</text>
+  <text x="1520" y="844" text-anchor="end" fill="#e0b35e" font-size="18" font-weight="700" class="f-mono">个人独立 · MIT 开源架构 × 本地实证</text>
+</svg>
