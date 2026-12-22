@@ -1,0 +1,229 @@
+/* 四大 AI 产品 10 秒可交互微沙盒（零后端、竹尾棉纸视觉语言、遵守 prefers-reduced-motion） */
+.sandbox-wrap{
+  margin:clamp(26px,4vh,42px) 0 6px;
+  padding:clamp(18px,2.4vw,28px);
+  background:color-mix(in srgb,var(--scene-card,#faf8f2) 86%,#fff);
+  border:1px solid var(--scene-rule-strong,rgba(28,47,56,.26));
+  border-radius:4px;
+  box-shadow:0 16px 42px rgba(16,28,36,.06);
+}
+.sb-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;
+  padding-bottom:14px;margin-bottom:16px;
+  border-bottom:1px solid var(--scene-rule,rgba(28,47,56,.15));
+}
+.sb-eyebrow{
+  display:block;font:500 .76rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--scene-accent,#985032);margin-bottom:4px;
+}
+.sb-head h2{
+  font:500 clamp(1.08rem,.98rem + .32vw,1.34rem)/1.32 var(--serif);
+  color:var(--scene-ink,#1c2f38);margin:0;
+}
+.sb-sub{
+  font-size:.86rem;line-height:1.55;color:var(--scene-muted,#4a5e67);margin-top:4px;
+}
+.sb-tabs{
+  display:inline-flex;align-items:center;gap:4px;padding:3px;
+  background:color-mix(in srgb,var(--scene-mat,#e4e6e0) 72%,transparent);
+  border-radius:4px;
+}
+.sb-tab{
+  min-height:36px;padding:0 12px;border-radius:3px;font:500 .82rem/1 var(--sans);
+  color:var(--scene-muted);white-space:nowrap;
+}
+.sb-tab[aria-pressed=true]{
+  background:var(--scene-ink,#1c2f38);color:#faf8f2;
+}
+
+.sb-grid-2{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:stretch;
+}
+.sb-panel{
+  background:rgba(255,255,255,.68);
+  border:1px solid var(--scene-rule,rgba(28,47,56,.15));
+  border-radius:3px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:10px;
+}
+.sb-panel-title{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font:500 .76rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--scene-muted);padding-bottom:8px;border-bottom:1px solid var(--scene-rule);
+}
+
+/* AFR 5.0 沙盒 */
+.sb-card-list{display:flex;flex-direction:column;gap:8px}
+.sb-arg-card{
+  width:100%;text-align:left;padding:11px 13px;border-radius:3px;
+  border:1px solid var(--scene-rule);background:#fff;
+  display:flex;flex-direction:column;gap:4px;
+  transition:border-color 180ms var(--ease),transform 180ms var(--ease),background-color 180ms var(--ease);
+}
+.sb-arg-card:hover{border-color:var(--scene-rule-strong)}
+.sb-arg-card[aria-pressed=true]{
+  border-color:var(--scene-accent);
+  background:color-mix(in srgb,var(--scene-accent) 6%,#fff);
+  box-shadow:inset 3px 0 0 var(--scene-accent);
+}
+.sb-arg-top{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font:500 .74rem/1.2 var(--mono);color:var(--scene-accent);
+}
+.sb-arg-card strong{font:600 .92rem/1.4 var(--sans);color:var(--scene-ink)}
+.sb-arg-card small{font-size:.82rem;line-height:1.5;color:var(--scene-muted)}
+.sb-source-para{
+  padding:10px 12px;border-radius:3px;border:1px solid transparent;
+  font-size:.86rem;line-height:1.68;color:var(--scene-muted);
+  transition:background-color 220ms var(--ease),border-color 220ms var(--ease),color 220ms var(--ease);
+}
+.sb-source-para.is-hit{
+  background:color-mix(in srgb,var(--scene-accent) 10%,#fff);
+  border-color:color-mix(in srgb,var(--scene-accent) 45%,transparent);
+  color:var(--scene-ink);
+}
+.sb-anchor-tag{
+  display:inline-block;margin-right:6px;padding:1px 6px;border-radius:2px;
+  font:600 .74rem/1.3 var(--mono);
+  background:color-mix(in srgb,var(--scene-ink) 9%,transparent);
+  color:var(--scene-ink);
+}
+.sb-source-para.is-hit .sb-anchor-tag{
+  background:var(--scene-accent);color:#fff;
+}
+.sb-toolbar{
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--scene-rule);
+  display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;
+}
+.sb-btn-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sb-btn{
+  min-height:38px;padding:0 14px;border-radius:3px;
+  border:1px solid var(--scene-rule-strong);background:#fff;
+  font:500 .84rem/1.2 var(--sans);color:var(--scene-ink);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.sb-btn:hover{border-color:var(--scene-accent);color:var(--scene-accent)}
+.sb-btn.primary{background:var(--scene-ink);border-color:var(--scene-ink);color:#faf8f2}
+.sb-btn.primary:hover{background:var(--scene-accent);border-color:var(--scene-accent);color:#fff}
+.sb-btn[aria-pressed=true]{
+  background:color-mix(in srgb,var(--scene-accent) 14%,#fff);
+  border-color:var(--scene-accent);color:var(--scene-accent);
+}
+.sb-status{
+  font:500 .82rem/1.45 var(--mono);color:var(--scene-ink);
+  padding:6px 10px;border-radius:3px;background:rgba(28,47,56,.06);
+}
+.sb-status.is-warn{background:rgba(152,80,50,.14);color:#7c2d12}
+.sb-status.is-ok{background:rgba(14,116,144,.12);color:#0e5a6d}
+
+/* ChainPulse 幸存者偏差沙盒 */
+.sb-switch-bar{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px;
+}
+.sb-universe-btn{
+  text-align:left;padding:12px 14px;border-radius:4px;
+  border:1.5px solid var(--scene-rule-strong);background:#fff;
+  display:flex;flex-direction:column;gap:3px;
+}
+.sb-universe-btn small{font:500 .74rem/1.2 var(--mono);color:var(--scene-muted)}
+.sb-universe-btn strong{font:600 .96rem/1.35 var(--sans);color:var(--scene-ink)}
+.sb-universe-btn[aria-pressed=true]{
+  border-color:var(--scene-accent);
+  background:color-mix(in srgb,var(--scene-accent) 7%,#fff);
+}
+.sb-kpi-row{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px;
+}
+.sb-kpi{
+  padding:12px 14px;border-radius:3px;background:#fff;border:1px solid var(--scene-rule);
+}
+.sb-kpi span{display:block;font:500 .74rem/1.3 var(--mono);color:var(--scene-muted)}
+.sb-kpi strong{
+  display:block;margin-top:4px;font:600 clamp(1.32rem,1.1rem + .6vw,1.72rem)/1.15 var(--mono);
+  font-variant-numeric:tabular-nums;color:var(--scene-ink);
+}
+.sb-kpi strong.is-danger{color:#9a3412}
+.sb-kpi strong.is-good{color:#0e7490}
+.sb-bar-track{
+  height:7px;border-radius:4px;background:rgba(28,47,56,.1);overflow:hidden;margin-top:8px;
+}
+.sb-bar-fill{
+  height:100%;border-radius:4px;background:var(--scene-accent);
+  transition:width 360ms var(--ease),background-color 240ms var(--ease);
+}
+.sb-gates{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+}
+.sb-gate{
+  padding:9px 11px;border-radius:3px;border:1px solid var(--scene-rule);background:#fff;
+  display:flex;flex-direction:column;gap:3px;
+}
+.sb-gate-top{display:flex;justify-content:space-between;align-items:center;font:600 .74rem/1.2 var(--mono)}
+.sb-gate small{font-size:.78rem;line-height:1.4;color:var(--scene-muted)}
+.sb-badge{padding:2px 6px;border-radius:2px;font:600 .7rem/1.2 var(--mono)}
+.sb-badge.pass{background:rgba(14,116,144,.13);color:#0e5a6d}
+.sb-badge.fail{background:rgba(154,52,18,.14);color:#8a2c0f}
+.sb-badge.warn{background:rgba(180,131,44,.16);color:#785312}
+
+.sb-skill-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sb-skill-card{
+  padding:13px 14px;border-radius:3px;background:#fff;border:1px solid var(--scene-rule);
+  display:flex;flex-direction:column;gap:5px;
+}
+.sb-skill-card code{font:600 .74rem/1.3 var(--mono);color:#0e7490;word-break:break-word}
+.sb-skill-card strong{font:600 .92rem/1.4 var(--sans);color:var(--scene-ink)}
+.sb-skill-card p{font-size:.82rem;line-height:1.55;color:var(--scene-muted)}
+
+/* Threadline 6 轮复核与盲审沙盒 */
+.sb-round-track{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px;
+}
+.sb-round-node{
+  padding:8px 6px;border-radius:3px;border:1px solid var(--scene-rule);background:#fff;
+  text-align:center;font:500 .76rem/1.3 var(--mono);color:var(--scene-muted);
+}
+.sb-round-node[aria-pressed=true]{
+  border-color:var(--scene-accent);background:var(--scene-ink);color:#faf8f2;
+}
+.sb-round-node.done{border-color:rgba(14,116,144,.45);color:#0e5a6d}
+.sb-log-box{
+  padding:12px 14px;border-radius:3px;background:#162027;color:#eef2f5;
+  font:400 .8rem/1.65 var(--mono);overflow-x:auto;
+}
+.sb-log-box b{color:#ffdfa8;font-weight:600}
+.sb-log-box em{color:#7dd3fc;font-style:normal}
+.sb-engines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sb-engine{
+  padding:10px 12px;border-radius:3px;background:#fff;border:1px solid var(--scene-rule);
+  display:flex;flex-direction:column;gap:4px;
+}
+.sb-engine-head{display:flex;justify-content:space-between;align-items:center;font:600 .84rem/1.3 var(--sans)}
+.sb-engine small{font-size:.8rem;line-height:1.45;color:var(--scene-muted)}
+
+/* WearWise 三层记忆隔离沙盒 */
+.sb-outfit-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sb-slot{
+  padding:11px 12px;border-radius:3px;background:#fff;border:1.5px solid var(--scene-rule);
+  display:flex;flex-direction:column;gap:4px;transition:border-color 220ms var(--ease),background-color 220ms var(--ease);
+}
+.sb-slot.is-locked{background:rgba(28,47,56,.03)}
+.sb-slot.is-swapped{
+  border-color:var(--scene-accent);
+  background:color-mix(in srgb,var(--scene-accent) 8%,#fff);
+}
+.sb-slot small{font:500 .72rem/1.2 var(--mono);color:var(--scene-muted)}
+.sb-slot strong{font:600 .9rem/1.35 var(--sans);color:var(--scene-ink)}
+.sb-mem-layers{display:flex;flex-direction:column;gap:8px}
+.sb-mem-row{
+  padding:9px 12px;border-radius:3px;background:#fff;border:1px solid var(--scene-rule);
+  display:flex;flex-direction:column;gap:3px;
+}
+.sb-mem-row.is-active{border-color:var(--scene-accent);box-shadow:inset 3px 0 0 var(--scene-accent)}
+.sb-mem-row.is-sealed{border-color:rgba(14,116,144,.45);box-shadow:inset 3px 0 0 #0e7490}
+.sb-mem-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 .78rem/1.3 var(--mono)}
+.sb-mem-row p{font-size:.82rem;line-height:1.5;color:var(--scene-muted)}
+
+@media(max-width:860px){
+  .sb-grid-2,.sb-kpi-row,.sb-gates,.sb-skill-cards,.sb-outfit-slots{grid-template-columns:1fr}
+  .sb-switch-bar,.sb-engines{grid-template-columns:1fr}
+  .sb-round-track{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

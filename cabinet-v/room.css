@@ -540,7 +540,8 @@ footer{padding-bottom:2vh}
  .emulsion{z-index:-1}
 }
 
-/* 仅作品集内嵌时显示跨栏目导航。 */
+/* 仅作品集内嵌时显示跨栏目导航，并隐藏仅本机生效的新建胶卷按钮。 */
+.in-portfolio #add{display:none!important}
 .in-portfolio #brand{font:inherit;letter-spacing:.04em}
 .in-portfolio #brand svg{transform:rotate(180deg);width:20px}
 @media(max-width:800px){

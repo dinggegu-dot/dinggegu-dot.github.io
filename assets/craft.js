@@ -21,20 +21,27 @@ window.YuguangCraft = (() => {
     const $=s=>root.querySelector(s), all=s=>Array.from(root.querySelectorAll(s));
     const state=options.state||{};
     const first=indexOf(options.anchor||state.key);
+    const I18n = window.PortfolioI18n;
+    const isEn = () => I18n?.isEn?.() === true;
+    const displayNames = isEn() ? ['Collect', 'Daylight', 'Files', 'Review', 'Folio'] : items.map(d => d.name);
+    const displayNotes = isEn()
+      ? ['Snowline & Shore / Select prints into folder', 'Photo Plan / Daylight & timing simulation', '4 AI Works / Pull out or click folder', atlasName + ' Film / Frame-accurate playback', 'Mountains & Lake / Open folio for plates']
+      : [items[0].note, items[1].note, items[2].note, items[3].note, '山湖之间　/　点书看原片'];
     root.innerHTML=`<article class="ix motion-ui">
-      <header class="ix-head"><div class="ix-title"><h1 id="heading">交互设计 <small>五件作品</small></h1>
+      <header class="ix-head"><div class="ix-title"><h1 id="heading">${I18n ? I18n.t('craft.title') : '交互设计'} <small>${I18n ? I18n.t('craft.sub') : '五件作品'}</small></h1>
         ${MotionSheet.link()}</div>
-        <nav class="ix-tabs" aria-label="五件独立交互作品">${sequence.map((i,n)=>`<button data-demo="${i}" aria-controls="ix-exhibit"><small>${two(n+1)}</small>${items[i].name}</button>`).join('')}<i aria-hidden="true"></i></nav>
+        <div class="ix-tabs" role="tablist" aria-label="${isEn() ? 'Five interactive craft studies' : '五件独立交互作品'}">${sequence.map((i,n)=>`<button role="tab" id="ix-tab-${i}" data-demo="${i}" aria-controls="ix-panel-${i}" aria-selected="false" tabindex="-1"><small>${two(n+1)}</small>${displayNames[i]}</button>`).join('')}<i aria-hidden="true"></i></div>
       </header>
+      <p class="ix-intro">${I18n ? I18n.t('craft.intro') : ''}</p>
       <div id="ix-exhibit">
-      <div class="at-page" hidden>
+      <div class="at-page" id="ix-panel-4" role="tabpanel" aria-labelledby="ix-tab-4" hidden>
         <div class="at-desk"></div>
 
       </div>
-      ${items.slice(0,4).map(d=>`<section class="studio-scene" aria-label="${d.name}" hidden></section>`).join('')}
+      ${items.slice(0,4).map((d,idx)=>`<section class="studio-scene" id="ix-panel-${idx}" role="tabpanel" aria-labelledby="ix-tab-${idx}" aria-label="${displayNames[idx]}" hidden></section>`).join('')}
       </div><footer class="ix-footer">
         <div class="ix-steps">
-        <button class="ix-slow" role="switch" aria-checked="false"><i></i><span>放慢动效</span></button>
+        <button class="ix-slow" role="switch" aria-checked="false"><i></i><span>${I18n ? I18n.t('craft.slow') : '放慢动效'}</span></button>
         <span class="ix-note"></span>
         <button class="ix-onward"><span></span>${arrow}</button>
         </div>
@@ -58,7 +65,7 @@ window.YuguangCraft = (() => {
       page.style.setProperty('--ix-rate',rate);
       slowControl.setAttribute('aria-checked',useSlow);
       slowControl.disabled=reduced.matches;
-      slowControl.querySelector('span').textContent=reduced.matches?'已减少动效':useSlow?'慢放 0.4×':'放慢动效';
+      slowControl.querySelector('span').textContent=reduced.matches?(I18n?I18n.t('craft.reduced'):'已减少动效'):useSlow?(I18n?I18n.t('craft.slowOn'):'慢放 0.4×'):(I18n?I18n.t('craft.slow'):'放慢动效');
       kit.setPace(rate);
       press.setPace(rate/.75);
     }
@@ -99,8 +106,8 @@ window.YuguangCraft = (() => {
       settle?.cancel();
       active=i;
       const item=items[i];
-      $('.ix-note').textContent=item.note||'山湖之间　/　点书看原片';
-      tabs.forEach((tab,k)=>tab.setAttribute('aria-label',items[k].name+'，作品 '+two(sequence.indexOf(k)+1)));
+      $('.ix-note').textContent=displayNotes[i];
+      tabs.forEach((tab,k)=>tab.setAttribute('aria-label',displayNames[k]+'，'+two(sequence.indexOf(k)+1)));
       const from=old===4?studio:panels[old],into=i===4?studio:panels[i];
       if(old===4)desk.show(false);
       else instances[old]?.hide?.();
@@ -118,9 +125,13 @@ window.YuguangCraft = (() => {
       }
       into.getAnimations().forEach(a=>a.cancel());into.classList.remove('ix-out');into.inert=false;into.hidden=false;
       if(i===4)desk.show(true);else instances[i].show();
-      tabs.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+      tabs.forEach((b,n)=>{
+        const on = n===i;
+        b.setAttribute('aria-selected',String(on));
+        b.tabIndex=on?0:-1;
+      });
       $('.ix-tabs i').style.transform='translateX('+sequence.indexOf(i)*100+'%)';
-      $('.ix-onward span').textContent=i===3?'回到制册':'下一件 · '+items[(i+1)%5].name;
+      $('.ix-onward span').textContent=i===3?(I18n?I18n.t('craft.backToFirst'):'回到制册'):((I18n?I18n.t('craft.nextPrefix'):'下一件 · ')+displayNames[(i+1)%5]);
       Daylight.paint(dialog,[.22,2.42,1.6,3,1.52][i]);
       if(old>=0)kit.play(into,[{opacity:resume?oldOpacity:0},{opacity:1}],450,0,'cubic-bezier(.3,.1,.18,1)');
       const height=exhibit.offsetHeight;

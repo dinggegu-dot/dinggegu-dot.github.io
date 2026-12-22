@@ -467,7 +467,13 @@
      }
    });
    addEventListener('keydown',e=>{
-     if(e.key!=='Escape'||$('dialog[open]')||e.target.matches('input,textarea'))return;
+     if(e.key!=='Escape'||$('dialog[open]'))return;
+     if(e.target.matches('input,textarea')){
+       e.preventDefault();
+       if(e.target.value){e.target.value='';e.target.dispatchEvent(new Event('input',{bubbles:true}))}
+       else e.target.blur();
+       return;
+     }
      e.preventDefault();if(indexed)switchView(false);else host.back();
    });
    host.rewind=()=>$('#leave')?.click();

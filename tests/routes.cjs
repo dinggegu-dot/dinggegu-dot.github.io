@@ -19,32 +19,78 @@ async function main() {
       page.setDefaultTimeout(7000);
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
-      page.on('response', res => { if (res.status() >= 400) errors.push(res.url()); });
+      page.on('response', res => { if (res.status() >= 400) errors.push(`${res.status()} ${res.url()}`); });
       await page.route('**/*', route => route.request().url().startsWith(origin + '/') ? route.continue() : route.abort());
       await page.addInitScript(block => {
         Object.defineProperty(navigator, 'clipboard', { value: undefined });
         if (block) Object.defineProperty(window, 'sessionStorage', { get() { throw new DOMException('disabled', 'SecurityError'); } });
       }, width === 390);
-      for (const hash of ['#work-autoloop', '#work/autoloop', '#photo/last-light/1', '#about', '#craft', '#works/list']) {
-        await page.goto(origin + '/' + hash, {waitUntil:'domcontentloaded'});
+
+      // 1. 首屏检查：默认展示 AI 产品（AFR 5.0），且惰性加载不会拉取 env/ 或多张无关封面
+      const coldAssets = [];
+      const onReq = req => coldAssets.push(req.url());
+      page.on('request', onReq);
+      await page.goto(origin + '/', { waitUntil: 'networkidle' });
+      page.off('request', onReq);
+      assert.equal(coldAssets.some(u => u.includes('/env/')), false, 'must not fetch deleted env/ images');
+      assert.equal(coldAssets.some(u => u.includes('DSCF3192.JPG')), false, 'must not eagerly load photography cover on AI-first home');
+      const activeIdx = await page.locator('#list .item[aria-current="true"]').getAttribute('data-id');
+      assert.equal(activeIdx, '0', 'home default must be AFR 5.0 (index 0)');
+
+      // 2. 全量路由与旧链接兼容回归
+      for (const hash of ['#work-autoloop', '#work/autoloop', '#work-trading', '#work/trading', '#work/chainpulse', '#outlook', '#photo/last-light/1', '#about', '#craft', '#works/list']) {
+        await page.goto(origin + '/' + hash, { waitUntil: 'domcontentloaded' });
         await page.locator('#detail[open]').waitFor();
         const canonical = new URL(page.url()).hash;
         if (hash.includes('autoloop')) assert.equal(canonical, '#work/threadline');
+        if (hash.includes('trading')) assert.equal(canonical, '#work/chainpulse');
         if (hash.includes('last-light')) assert.match(canonical, /^#photo\/(?!last-light)/);
-        await page.reload({waitUntil:'domcontentloaded'});
+        await page.reload({ waitUntil: 'domcontentloaded' });
         await page.locator('#detail[open]').waitFor();
         assert.equal(new URL(page.url()).hash, canonical);
+
         if (hash.includes('autoloop')) {
           await page.locator('#copy-project-link').click();
           assert.match(await page.locator('#toast').textContent(), /#work\/threadline/);
         }
-        if (hash.includes('autoloop') || hash.includes('last-light')) {
+        if (hash === '#work/chainpulse') {
+          await page.locator('#sandbox-mount .sandbox-wrap').waitFor();
+          await page.locator('[data-cp-uni="curated"]').click();
+          assert.match(await page.locator('#sandbox-mount').textContent(), /\+21\.33%/);
+          await page.locator('[data-cp-uni="full"]').click();
+          assert.match(await page.locator('#sandbox-mount').textContent(), /\+2\.79%/);
+        }
+        if (hash === '#about') {
+          const aboutText = await page.locator('#content').textContent();
+          assert.equal(aboutText.includes('13984316897'), false, 'phone number must not appear in public DOM');
+        }
+        if (hash.includes('last-light')) {
+          await page.locator('#film-room.visible').waitFor();
+        }
+        if (hash.includes('autoloop') || hash.includes('trading') || hash === '#work/chainpulse' || hash.includes('last-light')) {
           await page.keyboard.press('Escape');
-          await page.waitForURL(hash.includes('autoloop') ? /#works$/ : /#photos$/);
+          await page.waitForURL(hash.includes('last-light') ? /#photos$/ : /#works$/);
         }
         await page.keyboard.press('Escape');
-        await page.locator('#detail[open]').waitFor({state:'detached'});
+        await page.locator('#detail[open]').waitFor({ state: 'detached' });
       }
+
+      // 3. 中英双语切换验证（含弹窗内切语言保持 #craft 分栏与 #works/list 视图模式）
+      const langBtn = width >= 761 ? page.locator('#lang-toggle') : page.locator('#mobile-lang-toggle');
+      await langBtn.click();
+      assert.equal(await page.evaluate(() => document.documentElement.lang), 'en');
+      await page.goto(origin + '/#works/list', { waitUntil: 'domcontentloaded' });
+      await page.locator('#detail[open]').waitFor();
+      await page.locator('#detail-lang-toggle').click();
+      assert.equal(await page.evaluate(() => document.documentElement.lang), 'zh-CN');
+      assert.equal(await page.locator('.hideaki-list').count(), 1, 'list mode must survive language toggle');
+      await page.goto(origin + '/#craft-drag', { waitUntil: 'domcontentloaded' });
+      await page.locator('#detail[open]').waitFor();
+      await page.locator('#detail-lang-toggle').click();
+      assert.equal(await page.locator('[data-demo="1"]').getAttribute('aria-selected'), 'true', 'craft active tab must survive language toggle');
+      await page.locator('#detail-lang-toggle').click();
+      assert.equal(await page.evaluate(() => document.documentElement.lang), 'zh-CN');
+
       assert.deepEqual(errors, []);
       await page.close();
       console.log('Chrome OK', width);

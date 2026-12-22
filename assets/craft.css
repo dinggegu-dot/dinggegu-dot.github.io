@@ -7,11 +7,11 @@
 .ix-head{align-items:baseline;border-bottom:1px solid var(--scene-rule-strong);gap:16px}
 .ix #heading{font:400 clamp(32px,3.2vw,52px)/1.25 var(--serif);letter-spacing:.045em;margin:0 0 23px}
 .ix #heading i{font:italic .53em Georgia,serif;letter-spacing:-.035em;margin-left:.36em;color:var(--red);white-space:nowrap}
-.ix-tabs{position:relative;align-self:stretch;display:grid;grid-template-columns:repeat(4,1fr);width:min(46%,510px)}
+.ix-tabs{position:relative;align-self:stretch;display:grid;grid-template-columns:repeat(5,1fr);width:min(53%,594px)}
 .ix-tabs button{height:100%;letter-spacing:.065em;font-size:15px;color:var(--muted);padding-bottom:6px}
 .ix-tabs small,.pick-pager span,.pick-tray,.play-row,.play-chapters small{font:400 12px/1.3 var(--mono);letter-spacing:.055em;font-variant-numeric:tabular-nums}
-.ix-tabs button[aria-pressed=true],.ix-tabs button:hover,.ix-onward:hover,.ix-slow[aria-checked=true]{color:var(--red)}
-.ix-tabs i{position:absolute;width:25%;height:2px;bottom:-1px;left:0;transition:transform var(--ix-time) var(--ease)}
+.ix-tabs button[aria-selected=true],.ix-tabs button:hover,.ix-onward:hover,.ix-slow[aria-checked=true]{color:var(--red)}
+.ix-tabs i{position:absolute;width:20%;height:2px;bottom:-1px;left:0;transition:transform var(--ix-time) var(--ease)}
 .ix-tabs i:after{content:"";display:block;width:72%;margin:auto;height:100%;background:var(--red)}
 .ix-footer{padding-top:14px;border-top:1px solid var(--scene-rule-strong);font-size:14px;gap:12px}
 .ix-note{font-size:13px;color:var(--muted);letter-spacing:.035em}
@@ -100,7 +100,7 @@
 .lake-watch strong{font:400 clamp(37px,9cqw,76px)/1.1 Georgia,serif;display:block;font-variant-numeric:tabular-nums}
 .lake-ticks{bottom:4%;font:11px var(--mono);letter-spacing:0;padding-top:6px;border-top:1px solid #fff6}
 .lake-ticks:before{content:"";position:absolute;left:calc((var(--sun-x) - 6%) / .88);bottom:100%;height:10px;width:2px;background:white}
-.sun-time,.cut-seek{margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:8;touch-action:none}
+.sun-time,.cut-seek{margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:8;touch-action:pan-y}
 .lake:has(:focus-visible),.cut-line:has(.cut-seek:focus-visible){outline:2px solid var(--red);outline-offset:4px}
 .trip-top,.trip-options,.trip-picks{display:flex;align-items:center;justify-content:space-between}
 .trip-top{gap:12px}
