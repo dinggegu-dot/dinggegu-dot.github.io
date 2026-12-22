@@ -1,6 +1,7 @@
 /* 主站 · 首页 AI 优先舞台、惰性图层加载、常驻导航、独立 #outlook 专题、来源感知返回与中英双语同步。 */
 (() => {
-  const { works, photos, profile, macroOutlook2027, photoSrc, thumbSrc } = window.YUGUANG_DATA;
+  const { works, photos, profile, macroOutlook2027, macroOutlooks2027, photoSrc, thumbSrc } = window.YUGUANG_DATA;
+  const OUTLOOKS = Array.isArray(macroOutlooks2027) && macroOutlooks2027.length ? macroOutlooks2027 : [macroOutlook2027];
   const I18n = window.PortfolioI18n;
   const Color = window.Daylight;
   const $ = id => document.getElementById(id);
@@ -77,6 +78,7 @@
   let activeOpts = {};
   let albumFrame = 0;
   let worksViewMode = 'grid';
+  let activeOutlookId = OUTLOOKS[0]?.id || 'ai';
   let hoverTimer = null;
   let exitDelay = null;
   let dwellCancelTimer = null;
@@ -121,6 +123,7 @@
   function canonicalSnapshotKey(rawHash) {
     const clean = (rawHash || '').replace(/^#/, '').split('?')[0].trim();
     if (clean === 'craft' || clean.startsWith('craft-') || clean.startsWith('note-')) return '#craft';
+    if (clean === 'outlook' || clean.startsWith('outlook/')) return '#outlook';
     return clean ? `#${clean}` : '';
   }
 
@@ -615,6 +618,8 @@
       if (curPage === 'craft' && craftSnap) {
         cleanOpts.anchor = craftSnap.key;
         cleanOpts.restoreSnap = { demo: craftSnap, scrollTop: savedScroll };
+      } else if (curPage === 'outlook') {
+        cleanOpts.outlookId = activeOutlookId;
       }
       openNow(curPage, null, cleanOpts);
       requestAnimationFrame(() => { dialog.scrollTop = savedScroll; });
@@ -1053,9 +1058,11 @@
       document.title = `${w.title} — ${en ? 'Dingge Gu' : '顾丁阁 Dingge Gu'}`;
       return;
     }
+    const activeOut = OUTLOOKS.find(item => item.id === activeOutlookId) || OUTLOOKS[0];
+    const activeOutLoc = I18n.outlook(activeOut);
     const labels = {
       work: en ? 'AI Works' : 'AI 产品',
-      outlook: en ? '2027 AI Apps & Embodied AI Monograph' : '跨越硬件阈值：2027 AI 应用与具身智能研报',
+      outlook: activeOutLoc?.title || (en ? '2027 Macro & Industry Monographs' : '2027 年度宏观与产业双专题'),
       craft: en ? 'Interaction Craft & MotionKit' : '交互设计与 MotionKit',
       photos: en ? 'Film Room · Photography' : '胶卷收藏室',
       about: en ? 'About & Resume' : '关于顾丁阁与简历'
@@ -1076,7 +1083,10 @@
   function routeHashFor(page, extra = {}) {
     if (page === '' || page === 'home') return '';
     if (page === 'work') return (extra.viewMode || worksViewMode) === 'list' ? '#works/list' : '#works';
-    if (page === 'outlook') return '#outlook';
+    if (page === 'outlook') {
+      const tid = extra.outlookId || activeOutlookId;
+      return tid && tid !== 'ai' ? `#outlook/${tid}` : '#outlook';
+    }
     if (page === 'photos') return '#photos';
     if (page === 'craft') return extra.anchor ? `#${extra.anchor}` : extra.demo ? '#' + extra.demo.key : '#craft';
     if (page === 'about') return '#about';
@@ -1101,7 +1111,12 @@
     if (clean === 'check') return { type: 'home', check: true };
     if (clean === 'works') return { type: 'page', page: 'work', viewMode: 'grid' };
     if (clean === 'works/list') return { type: 'page', page: 'work', viewMode: 'list' };
-    if (clean === 'outlook' || clean === '2027') return { type: 'page', page: 'outlook', legacy: clean !== 'outlook' };
+    if (clean === 'outlook' || clean === 'outlook/ai' || clean === '2027') {
+      return { type: 'page', page: 'outlook', outlookId: 'ai', legacy: clean !== 'outlook' };
+    }
+    if (clean === 'outlook/embodied' || clean === 'outlook/physical') {
+      return { type: 'page', page: 'outlook', outlookId: 'embodied', legacy: clean !== 'outlook/embodied' };
+    }
     if (clean === 'photos') return { type: 'page', page: 'photos' };
     if (clean === 'about') return { type: 'page', page: 'about' };
     if (clean === 'craft' || clean.startsWith('craft-') || clean.startsWith('note-')) {
@@ -1170,6 +1185,7 @@
     const snap = {
       source: activePage,
       viewMode: worksViewMode,
+      outlookId: activeOutlookId,
       scrollTop: dialog.scrollTop,
       entryId,
       homeWork: originWork,
@@ -1995,91 +2011,145 @@
     });
   }
 
-  // 一等公民独立专题：#outlook（2027 宏观与 AI 产业展望，默认展开全文、双向互链 AFR & ChainPulse）
-  function renderOutlookSpread() {
+  // 一等公民独立双专题：#outlook（#outlook = 专题一算力之后，#outlook/embodied = 专题二物理 AI 的 2027）
+  function renderOutlookSpread(requestedId = null) {
     Color.paint(dialog, 0.85);
-    const out = I18n.outlook(macroOutlook2027);
+    const resolvedId = OUTLOOKS.some(item => item.id === requestedId)
+      ? requestedId
+      : (OUTLOOKS.some(item => item.id === activeOutlookId) ? activeOutlookId : OUTLOOKS[0].id);
+    activeOutlookId = resolvedId;
+    const rawOut = OUTLOOKS.find(item => item.id === activeOutlookId) || OUTLOOKS[0];
+    const out = I18n.outlook(rawOut);
+    const localizedTabs = OUTLOOKS.map(item => I18n.outlook(item));
+    const badgeText = out.badge || I18n.t('outlook.badge');
+    const indTitle = out.indicatorsTitle || I18n.t('outlook.indicatorsTitle');
+
     contentEl.innerHTML = `
-      <article class="outlook-standalone">
-        <header class="outlook-hero">
-          <div class="outlook-kicker">${out.kicker}</div>
-          <h1 id="heading">${out.title}</h1>
-          <p class="outlook-meta">${out.meta}</p>
-          <div class="outlook-method">
-            <span class="outlook-badge">${I18n.t('outlook.badge')}</span>
-            <p>${out.toolNote}</p>
-          </div>
-        </header>
+      <article class="outlook-standalone" data-outlook-id="${out.id}">
+        <div class="outlook-switcher" role="tablist" aria-label="${I18n.t('outlook.switcherLabel')}">
+          ${localizedTabs.map(tab => {
+            const on = tab.id === out.id;
+            return `
+              <button
+                type="button"
+                class="outlook-tab${on ? ' is-active' : ''}"
+                id="outlook-tab-${tab.id}"
+                role="tab"
+                aria-selected="${on}"
+                aria-controls="outlook-panel"
+                tabindex="${on ? '0' : '-1'}"
+                data-outlook-tab="${tab.id}"
+              >
+                <span class="outlook-tab-eyebrow">${tab.tabEyebrow}</span>
+                <strong class="outlook-tab-title">${tab.tabTitle}</strong>
+              </button>
+            `;
+          }).join('')}
+        </div>
 
-        <section class="outlook-theses" aria-label="Core Theses">
-          ${out.theses.map((th, idx) => `
-            <div class="outlook-thesis">
-              <span class="outlook-tag">${th.tag}</span>
-              <h3>${th.title}</h3>
-              <p>${th.summary}</p>
-              ${th.refUrl
-                ? `<a class="u-line outlook-ref-link" href="${th.refUrl}" target="_blank" rel="noopener noreferrer">${th.refLabel}</a>`
-                : `<button type="button" class="u-line outlook-ref-link" data-outlook-work="${th.refWorkId}" id="outlook-ref-${idx}">${th.refLabel}</button>`
-              }
+        <div id="outlook-panel" role="tabpanel" aria-labelledby="outlook-tab-${out.id}">
+          <header class="outlook-hero">
+            <div class="outlook-kicker">${out.kicker}</div>
+            <h1 id="heading">${out.title}</h1>
+            <p class="outlook-meta">${out.meta}</p>
+            <div class="outlook-method">
+              <span class="outlook-badge">${badgeText}</span>
+              <p>${out.toolNote}</p>
             </div>
-          `).join('')}
-        </section>
+          </header>
 
-        ${Array.isArray(out.matrixRows) && out.matrixRows.length ? `
-        <section class="outlook-matrix-wrap" aria-label="${out.matrixTitle}">
-          <h2 class="outlook-matrix-title">${out.matrixTitle}</h2>
-          <div class="outlook-matrix" role="table" aria-label="${out.matrixTitle}">
-            <div class="om-head" role="row">
-              ${out.matrixCols.map(col => `<span role="columnheader">${col}</span>`).join('')}
-            </div>
-            ${out.matrixRows.map(row => `
-              <div class="om-row" role="row">
-                <div class="om-cell om-topic" role="cell" data-col="${out.matrixCols[0]}"><strong>${row.topic}</strong></div>
-                <div class="om-cell" role="cell" data-col="${out.matrixCols[1]}">${row.bull}</div>
-                <div class="om-cell" role="cell" data-col="${out.matrixCols[2]}">${row.bear}</div>
-                <div class="om-cell om-model" role="cell" data-col="${out.matrixCols[3]}">${row.model}</div>
+          <section class="outlook-theses" aria-label="Core Theses">
+            ${out.theses.map((th, idx) => `
+              <div class="outlook-thesis">
+                <span class="outlook-tag">${th.tag}</span>
+                <h3>${th.title}</h3>
+                <p>${th.summary}</p>
+                ${th.refUrl
+                  ? `<a class="u-line outlook-ref-link" href="${th.refUrl}" target="_blank" rel="noopener noreferrer">${th.refLabel}</a>`
+                  : `<button type="button" class="u-line outlook-ref-link" data-outlook-work="${th.refWorkId}" id="outlook-ref-${idx}">${th.refLabel}</button>`
+                }
               </div>
             `).join('')}
-          </div>
-        </section>
-        ` : ''}
-
-        <div class="outlook-body">
-          <div class="outlook-chapters">
-            ${out.sections.map(sec => `
-              <section class="outlook-chapter">
-                <div class="outlook-ch-head">
-                  <span class="outlook-ch-num">${sec.num}</span>
-                  <h2>${sec.heading}</h2>
-                </div>
-                ${sec.paragraphs.map(p => `<p>${p}</p>`).join('')}
-              </section>
-            `).join('')}
-          </div>
-
-          <section class="outlook-ind-wrap">
-            <h3>${I18n.t('outlook.indicatorsTitle')}</h3>
-            <div class="outlook-indicators">
-              ${out.indicators.map((ind, idx) => `
-                <div class="outlook-ind">
-                  <strong>${num(idx + 1)} · ${ind.k}</strong>
-                  <span>${ind.v}</span>
-                </div>
-              `).join('')}
-            </div>
           </section>
 
-          <footer class="outlook-foot">
-            <p>${out.disclaimer}</p>
-            <div class="outlook-foot-ops">
-              <button type="button" class="u-line" id="outlook-to-afr">${I18n.t('outlook.toAfr')}</button>
-              <button type="button" class="u-line" id="outlook-to-cp">${I18n.t('outlook.toChainPulse')}</button>
-              <button type="button" class="u-line" id="outlook-to-about">${I18n.t('outlook.toAbout')}</button>
+          <div class="outlook-body">
+            <div class="outlook-chapters">
+              ${out.sections.map(sec => `
+                <section class="outlook-chapter">
+                  <div class="outlook-ch-head">
+                    <span class="outlook-ch-num">${sec.num}</span>
+                    <h2>${sec.heading}</h2>
+                  </div>
+                  ${sec.paragraphs.map(p => `<p>${p}</p>`).join('')}
+                </section>
+              `).join('')}
             </div>
-          </footer>
+
+            <section class="outlook-ind-wrap">
+              <h3>${indTitle}</h3>
+              <div class="outlook-indicators">
+                ${out.indicators.map((ind, idx) => `
+                  <div class="outlook-ind">
+                    <strong>${num(idx + 1)} · ${ind.k}</strong>
+                    <span>${ind.v}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+
+            <footer class="outlook-foot">
+              <p>${out.disclaimer}</p>
+              <div class="outlook-foot-ops">
+                ${out.nextTopicId ? `<button type="button" class="u-line outlook-switch-next" id="outlook-switch-next" data-outlook-jump="${out.nextTopicId}">${out.nextTopicLabel}</button>` : ''}
+                <button type="button" class="u-line" id="outlook-to-afr">${I18n.t('outlook.toAfr')}</button>
+                <button type="button" class="u-line" id="outlook-to-cp">${I18n.t('outlook.toChainPulse')}</button>
+                <button type="button" class="u-line" id="outlook-to-about">${I18n.t('outlook.toAbout')}</button>
+              </div>
+            </footer>
+          </div>
         </div>
       </article>
     `;
+
+    updatePageTitle('outlook');
+
+    const switchTopic = (nextId, focusTab = false, scrollTopReset = true) => {
+      if (!nextId || nextId === activeOutlookId) return;
+      renderOutlookSpread(nextId);
+      bindTouch(contentEl, dialogTouchKit);
+      syncUrlHash(routeHashFor('outlook', { outlookId: activeOutlookId }), true);
+      if (scrollTopReset) dialog.scrollTop = 0;
+      if (focusTab) {
+        $(`outlook-tab-${activeOutlookId}`)?.focus({ preventScroll: true });
+      } else if (scrollTopReset) {
+        const h = $('heading');
+        if (h) {
+          h.setAttribute('tabindex', '-1');
+          h.focus({ preventScroll: true });
+        }
+      }
+      if (!reduced.matches) {
+        const panel = $('outlook-panel');
+        panel?.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.22,.7,.18,1)' });
+      }
+    };
+
+    const tabEls = [...contentEl.querySelectorAll('[data-outlook-tab]')];
+    tabEls.forEach((btn, idx) => {
+      btn.addEventListener('click', e => switchTopic(btn.dataset.outlookTab, e.detail === 0, false));
+      btn.addEventListener('keydown', e => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        const nextIdx = e.key === 'Home' ? 0
+          : e.key === 'End' ? tabEls.length - 1
+          : (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabEls.length) % tabEls.length;
+        switchTopic(tabEls[nextIdx].dataset.outlookTab, true, false);
+      });
+    });
+
+    $('outlook-switch-next')?.addEventListener('click', e => {
+      switchTopic(e.currentTarget.dataset.outlookJump, false, true);
+    });
 
     contentEl.querySelectorAll('[data-outlook-work]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2377,7 +2447,7 @@
       renderProductSpread(works[page], opts);
       bindTouch(contentEl, dialogTouchKit);
     } else if (page === 'outlook') {
-      renderOutlookSpread();
+      renderOutlookSpread(opts.outlookId || opts.restoreSnap?.outlookId || null);
       bindTouch(contentEl, dialogTouchKit);
     } else if (page === 'craft') {
       cleanupCraft = window.YuguangCraft.mount(dialog, contentEl, dialogTouchKit, (workId, button) => {
@@ -2416,7 +2486,7 @@
     }
 
     if (!opts.skipHash) {
-      const targetHash = routeHashFor(page, { viewMode: worksViewMode, anchor: opts.anchor, demo: opts.restoreSnap?.demo });
+      const targetHash = routeHashFor(page, { viewMode: worksViewMode, outlookId: activeOutlookId, anchor: opts.anchor, demo: opts.restoreSnap?.demo });
       syncUrlHash(targetHash, Boolean(opts.replaceHash || opts.replaceCurrent));
     }
 
@@ -2635,7 +2705,7 @@
     if (parsed.legacy) {
       const hash = parsed.type === 'work'
         ? (isPhoto(parsed.id) ? '#photo/' + works[parsed.id].slug + (parsed.frame ? '/' + parsed.frame : '') : routeHashFor(parsed.id))
-        : routeHashFor(parsed.page);
+        : routeHashFor(parsed.page, { outlookId: parsed.outlookId });
       syncUrlHash(hash, true);
     }
     const film = $('film-room')?.filmHost;
@@ -2662,6 +2732,12 @@
         cleanupCraft?.select(parsed.anchor);
         return;
       }
+      if (dialog.open && activePage === 'outlook' && parsed.page === 'outlook') {
+        renderOutlookSpread(parsed.outlookId || 'ai');
+        bindTouch(contentEl, dialogTouchKit);
+        dialog.scrollTop = 0;
+        return;
+      }
       const snap = queuedSnap || routeSnapshots.get(canonicalSnapshotKey(location.hash)) || null;
       const restoreHistoryNav = destPage => {
         if (isInitial) return;
@@ -2675,10 +2751,12 @@
       if (parsed.type === 'page') {
         restoreHistoryNav(parsed.page);
         if (parsed.page === 'work' && parsed.viewMode) worksViewMode = parsed.viewMode;
+        if (parsed.page === 'outlook' && parsed.outlookId) activeOutlookId = parsed.outlookId;
         openNow(parsed.page, null, {
           fromDirect: isInitial,
           skipHash: true,
           keepStack: !isInitial,
+          outlookId: parsed.outlookId || null,
           anchor: parsed.anchor || null,
           restoreSnap: snap
         });

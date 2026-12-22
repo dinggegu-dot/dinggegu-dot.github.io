@@ -46,7 +46,7 @@ async function main() {
         e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().bottom <= innerHeight)));
 
       // 2. 全量路由与旧链接兼容回归
-      for (const hash of ['#work-autoloop', '#work/autoloop', '#work-trading', '#work/trading', '#work/chainpulse', '#outlook', '#photo/last-light/1', '#about', '#craft', '#works/list']) {
+      for (const hash of ['#work-autoloop', '#work/autoloop', '#work-trading', '#work/trading', '#work/chainpulse', '#outlook', '#outlook/embodied', '#photo/last-light/1', '#about', '#craft', '#works/list']) {
         await page.goto(origin + '/' + hash, { waitUntil: 'domcontentloaded' });
         await page.locator('#detail[open]').waitFor();
         const canonical = new URL(page.url()).hash;
@@ -67,6 +67,19 @@ async function main() {
           assert.match(await page.locator('#sandbox-mount').textContent(), /\+21\.33%/);
           await page.locator('[data-cp-uni="full"]').click();
           assert.match(await page.locator('#sandbox-mount').textContent(), /\+2\.79%/);
+        }
+        if (hash === '#outlook') {
+          assert.equal(canonical, '#outlook');
+          assert.equal(await page.locator('#outlook-tab-ai').getAttribute('aria-selected'), 'true');
+        }
+        if (hash === '#outlook/embodied') {
+          assert.equal(canonical, '#outlook/embodied');
+          assert.equal(await page.locator('#outlook-tab-embodied').getAttribute('aria-selected'), 'true');
+          await page.locator('#outlook-ref-0').click();
+          await page.waitForURL(/#work\/afr$/);
+          await page.keyboard.press('Escape');
+          await page.waitForURL(/#outlook\/embodied$/);
+          assert.equal(await page.locator('#outlook-tab-embodied').getAttribute('aria-selected'), 'true');
         }
         if (hash === '#about') {
           const aboutText = await page.locator('#content').textContent();
@@ -96,7 +109,11 @@ async function main() {
       await page.locator('#detail[open]').waitFor();
       await page.locator('#detail-lang-toggle').click();
       assert.equal(await page.locator('[data-demo="1"]').getAttribute('aria-selected'), 'true', 'craft active tab must survive language toggle');
+      await page.goto(origin + '/#outlook/embodied', { waitUntil: 'domcontentloaded' });
+      await page.locator('#detail[open]').waitFor();
+      assert.equal(await page.locator('#outlook-tab-embodied').getAttribute('aria-selected'), 'true');
       await page.locator('#detail-lang-toggle').click();
+      assert.equal(await page.locator('#outlook-tab-embodied').getAttribute('aria-selected'), 'true', 'outlook active tab must survive language toggle');
       assert.equal(await page.evaluate(() => document.documentElement.lang), 'zh-CN');
 
       assert.deepEqual(errors, []);
