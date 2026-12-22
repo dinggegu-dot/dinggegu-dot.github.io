@@ -1031,7 +1031,7 @@
     }
     const labels = {
       work: en ? 'AI Works' : 'AI 产品',
-      outlook: en ? '2027 Macro & AI Outlook' : '2027 宏观与 AI 产业展望',
+      outlook: en ? '2027 AI Apps & Embodied AI Monograph' : '跨越硬件阈值：2027 AI 应用与具身智能研报',
       craft: en ? 'Interaction Craft & MotionKit' : '交互设计与 MotionKit',
       photos: en ? 'Film Room · Photography' : '胶卷收藏室',
       about: en ? 'About & Resume' : '关于顾丁阁与简历'
@@ -1987,6 +1987,25 @@
             </div>
           `).join('')}
         </section>
+
+        ${Array.isArray(out.matrixRows) && out.matrixRows.length ? `
+        <section class="outlook-matrix-wrap" aria-label="${out.matrixTitle}">
+          <h2 class="outlook-matrix-title">${out.matrixTitle}</h2>
+          <div class="outlook-matrix" role="table" aria-label="${out.matrixTitle}">
+            <div class="om-head" role="row">
+              ${out.matrixCols.map(col => `<span role="columnheader">${col}</span>`).join('')}
+            </div>
+            ${out.matrixRows.map(row => `
+              <div class="om-row" role="row">
+                <div class="om-cell om-topic" role="cell" data-col="${out.matrixCols[0]}"><strong>${row.topic}</strong></div>
+                <div class="om-cell" role="cell" data-col="${out.matrixCols[1]}">${row.bull}</div>
+                <div class="om-cell" role="cell" data-col="${out.matrixCols[2]}">${row.bear}</div>
+                <div class="om-cell om-model" role="cell" data-col="${out.matrixCols[3]}">${row.model}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+        ` : ''}
 
         <div class="outlook-body">
           <div class="outlook-chapters">

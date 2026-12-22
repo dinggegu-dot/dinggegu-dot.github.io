@@ -5,11 +5,11 @@
 ## 站点内容
 
 - **AI 产品（Selected Works · 均附零后端 10 秒可交互微沙盒）**
-  - **Atom Flow Research 5.0（AFR）**：本地优先 AI 研报知识库（257 篇归档资料 / 100 活主题 / 固定 `#^eN` 段号回链 / 手写批注保护 / 16 只读 MCP，[MIT 开源](https://github.com/dinggegu-dot/atom-flow-research-public)）
+  - **Atom Flow Research 5.0（AFR）**：本地优先 AI 研报知识库（264 篇归档资料 / 100 活主题 / 固定 `#^eN` 段号回链 / 手写批注保护 / 16 只读 MCP，[MIT 开源](https://github.com/dinggegu-dot/atom-flow-research-public)）
   - **ChainPulse · 链脉**：开源产业认知 Agent Skills（3 项 Skills + 3 份 JSON Schema + 在线交互展厅，[MIT 开源](https://github.com/dinggegu-dot/chainpulse) · [在线展厅](https://dinggegu-dot.github.io/chainpulse/)）× 本机 v7.2 零落盘双速实时观察总线与含 153 只退市股的 5,191 股全样本策略证伪架构（纯本地研究工具，零资金托管、零自动交易）
   - **Threadline**：多软件通用原生 AI 直连协同总线（零第三方网页壳，零依赖纯 Python 标准库直连 Antigravity / Codex / Claude Code / DeepSeek 并支持 `harnesses.json` 零代码扩展，[MIT 开源](https://github.com/dinggegu-dot/threadline)）
   - **WearWise**：多模态 AI 智能衣橱（三层记忆隔离状态机 + 浏览器端 ONNX 抠图 + 12 件实拍白底衣橱免密钥在线试玩，[在线体验](https://dinggegu-dot.github.io/wearwise/) · [GitHub](https://github.com/dinggegu-dot/wearwise)）
-- **2027 宏观与 AI 产业展望（`#outlook`）**：由本机 AFR 5.0 知识库跨篇综合 257 篇归档资料而成的独立年度专题，与 AFR 5.0 及 ChainPulse 三条 AI 实体产业链样板双向互链
+- **跨越硬件资本开支阈值：2027 AI 应用与具身智能商业模式研报（`#outlook`）**：依托本机 AFR 5.0 知识库跨篇调取 264 份公开与机构研究资料撰写的年度深度观察（附跨篇多空分歧与商业模式矩阵及 6 项可证伪观察路标）
 - **交互设计（`#craft`）**：自研轻量物理引擎 `MotionKit` 驱动的五件连续动效习作与可复用动效 Skill（`skill/dingge-motion/`）
 - **胶卷收藏室（`#photos`）**：三卷新疆实拍照片（21 张富士 X-T5 作品，支持皮套卷架、印样与灯箱放映）
 - **中英双语（`中 / EN`）**：零依赖就地双语切换，覆盖全站导航、四件作品与 2027 展望

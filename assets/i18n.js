@@ -10,7 +10,7 @@ window.PortfolioI18n = (() => {
   const UI = {
     zh: {
       'nav.works': 'AI 产品',
-      'nav.outlook': '2027 展望',
+      'nav.outlook': '2027 研报',
       'nav.craft': '交互设计',
       'nav.photos': '胶卷收藏室',
       'nav.photosShort': '胶卷',
@@ -32,7 +32,7 @@ window.PortfolioI18n = (() => {
       'home.tapEnter': '点图进入 →',
       'home.findPhotos': '查找照片 →',
       'menu.works': 'Works · AI 产品',
-      'menu.outlook': '2027 Outlook · 宏观与 AI 产业展望',
+      'menu.outlook': '2027 Monograph · AI 应用与具身智能宏观研报',
       'menu.craft': 'UI/UX · 交互设计与动效 Skill',
       'menu.photos': 'Photography · 胶卷收藏室',
       'menu.about': 'About · 关于我与简历',
@@ -44,7 +44,7 @@ window.PortfolioI18n = (() => {
       'back.cabinet': '← 返回收藏室',
       'back.worksList': '← 返回产品列表',
       'back.works': '← 返回 AI 产品',
-      'back.outlook': '← 返回 2027 展望',
+      'back.outlook': '← 返回 2027 研报',
       'back.photos': '← 返回卷架',
       'back.finder': '← 返回底片索引',
       'back.craft': '← 返回交互设计',
@@ -74,19 +74,19 @@ window.PortfolioI18n = (() => {
       'works.heading': 'AI 产品',
       'works.grid': '图版',
       'works.list': '列表',
-      'works.toOutlook': '2027 宏观与 AI 产业展望 →',
+      'works.toOutlook': '2027 AI 应用与具身智能研报 →',
       'works.toPhotos': '胶卷收藏室 →',
       'works.toAbout': '个人简历与联系 →',
-      'outlook.headingSub': '2027 宏观与 AI 产业展望',
-      'outlook.badge': 'BUILT WITH AFR 5.0 · 跨篇锚点合成',
-      'outlook.indicatorsTitle': '2027 领先验证指标清单（持续跟踪）',
-      'outlook.toAfr': '了解制作工具 · AFR 5.0 →',
-      'outlook.toChainPulse': '查看产业追踪架构 · ChainPulse →',
-      'outlook.toAbout': '关于顾丁阁与简历 →',
-      'about.outlookPromoKicker': 'FEATURED MONOGRAPH · 独立专题',
-      'about.outlookPromoTitle': '2027 宏观与 AI 产业展望：从智力生产力到物理 AI 与具身智能',
-      'about.outlookPromoDesc': '由本机 AFR 5.0 知识库跨篇综合 257 篇归档资料，梳理全球 AI 周期、中国开源/电力纵深、具身智能四大工程硬关与 6 项领先验证指标。',
-      'about.outlookPromoCta': '阅读完整专题报告 →',
+      'outlook.headingSub': '2027 宏观与产业深度研报',
+      'outlook.badge': 'POWERED BY AFR 5.0 · 264 篇跨篇锚点实证',
+      'outlook.indicatorsTitle': '2027 六项可证伪领先观察路标（持续跟踪）',
+      'outlook.toAfr': '查看研究底座 · AFR 5.0 →',
+      'outlook.toChainPulse': '查看产业认知架构 · ChainPulse →',
+      'outlook.toAbout': '关于顾丁阁与单页简历 →',
+      'about.outlookPromoKicker': '2027 RESEARCH MONOGRAPH · 年度深度研报',
+      'about.outlookPromoTitle': '跨越硬件资本开支阈值：2027 AI 应用与具身智能的商业模式突围',
+      'about.outlookPromoDesc': '基于本机 AFR 5.0 跨篇调取 264 份公开与机构研究资料：拆解纯硬件扩张触及回报阈值后的“量涨支出平”剪刀差，推演 AI 应用三种高留存商业模式与具身智能三级落地账本。',
+      'about.outlookPromoCta': '阅读完整深度研报 →',
       'about.resumeTitle': 'SINGLE-PAGE RESUME · 单页简历',
       'about.exploreTitle': 'EXPLORE · 专题、交互与摄影',
       'about.contactTitle': 'CONTACT & LINKS · 联系与公开主页',
@@ -120,7 +120,7 @@ window.PortfolioI18n = (() => {
     },
     en: {
       'nav.works': 'AI Works',
-      'nav.outlook': '2027 Outlook',
+      'nav.outlook': '2027 Report',
       'nav.craft': 'Interaction',
       'nav.photos': 'Film Room',
       'nav.photosShort': 'Film',
@@ -142,7 +142,7 @@ window.PortfolioI18n = (() => {
       'home.tapEnter': 'Open →',
       'home.findPhotos': 'Search →',
       'menu.works': 'Works · AI Engineering Products',
-      'menu.outlook': '2027 Outlook · Macro & AI Monograph',
+      'menu.outlook': '2027 Monograph · AI Apps & Embodied AI',
       'menu.craft': 'UI/UX · MotionKit & Motion Skill',
       'menu.photos': 'Photography · Fujifilm Film Room',
       'menu.about': 'About · Bio, Resume & Contact',
@@ -154,7 +154,7 @@ window.PortfolioI18n = (() => {
       'back.cabinet': '← Film Room',
       'back.worksList': '← Works List',
       'back.works': '← AI Works',
-      'back.outlook': '← 2027 Outlook',
+      'back.outlook': '← 2027 Report',
       'back.photos': '← Film Shelf',
       'back.finder': '← Contact Index',
       'back.craft': '← Interaction',
@@ -184,19 +184,19 @@ window.PortfolioI18n = (() => {
       'works.heading': 'AI Works',
       'works.grid': 'Grid',
       'works.list': 'List',
-      'works.toOutlook': '2027 Macro & AI Outlook →',
+      'works.toOutlook': '2027 AI Apps & Embodied AI Report →',
       'works.toPhotos': 'Film Room →',
       'works.toAbout': 'Resume & Contact →',
-      'outlook.headingSub': '2027 Macro & AI Outlook',
-      'outlook.badge': 'BUILT WITH AFR 5.0 · CROSS-REPORT SYNTHESIS',
-      'outlook.indicatorsTitle': '2027 Leading Verification Indicators',
-      'outlook.toAfr': 'Built with AFR 5.0 →',
-      'outlook.toChainPulse': 'Explore ChainPulse Architecture →',
-      'outlook.toAbout': 'About & Resume →',
-      'about.outlookPromoKicker': 'FEATURED MONOGRAPH',
-      'about.outlookPromoTitle': '2027 Macro & AI Outlook: From Cognitive Productivity to Physical AI',
-      'about.outlookPromoDesc': 'Synthesized locally via AFR 5.0 across 257 archived reports & 100 active topics — mapping the global AI cycle, China open-source & grid infrastructure, Physical AI bottlenecks, and 6 leading indicators.',
-      'about.outlookPromoCta': 'Read Full 2027 Outlook →',
+      'outlook.headingSub': '2027 Macro & Industry Monograph',
+      'outlook.badge': 'POWERED BY AFR 5.0 · 264-REPORT EMPIRICAL SYNTHESIS',
+      'outlook.indicatorsTitle': 'Six Falsifiable 2027 Leading Signposts',
+      'outlook.toAfr': 'Research Engine · AFR 5.0 →',
+      'outlook.toChainPulse': 'Industry Framework · ChainPulse →',
+      'outlook.toAbout': 'About & Single-Page CV →',
+      'about.outlookPromoKicker': '2027 RESEARCH MONOGRAPH',
+      'about.outlookPromoTitle': 'Beyond the Hardware CapEx Threshold: 2027 AI Applications & Embodied Intelligence',
+      'about.outlookPromoDesc': 'Backed by AFR 5.0 across 264 archived reports — analyzing why pure hardware CapEx has hit an ROI threshold and how Agent Swarms, ZDR guardrails, and Embodied AI unlock real-world business models.',
+      'about.outlookPromoCta': 'Read Full 2027 Monograph →',
       'about.resumeTitle': 'SINGLE-PAGE RESUME',
       'about.exploreTitle': 'EXPLORE · MONOGRAPH, CRAFT & FILM',
       'about.contactTitle': 'CONTACT & PUBLIC LINKS',
@@ -232,15 +232,15 @@ window.PortfolioI18n = (() => {
 
   const WORK_EN = {
     afr: {
-      homeTag: 'Local Research Canvas · 257 Reports / 16 MCP',
-      lead: 'Decomposes cross-topic research reports into minimal atomic topics and rebuilds traceable Obsidian canvases.',
+      homeTag: 'Local Research Canvas · 264 Reports / 16 MCP',
+      lead: 'Breaks hundreds of cross-topic reports into atomic arguments you can trace back to exact source paragraphs on a local canvas.',
       catLabel: 'Local-First AI Research Knowledge Base',
       kicker: '01 / LOCAL-FIRST AI RESEARCH KB',
       gridMeta: '01 / Local-First AI Research KB · MIT',
       roleChips: ['Solo Architect & Builder', 'MIT Open Source', '2026.09–12'],
       cardCue: 'Interactive Sandbox & Source →',
       desc: 'Deterministic Python archives reports, stamps fixed #^eN paragraph anchors, and renders Obsidian canvases while LLMs focus solely on semantic synthesis.',
-      mobileHook: '257 archived reports / 100 active topics · Fixed #^eN source backlinks & 16 read-only MCP tools.',
+      mobileHook: '264 archived reports / 100 active topics · Fixed #^eN source backlinks & 16 read-only MCP tools.',
       videoKind: 'Live Demo',
       hookQuestion: 'Long financial and policy reports span multiple industries, making folder-by-file filing blind to cross-month evolution. AFR 5.0 breaks the single-document boundary: deterministic Python handles archiving, fixed paragraph anchors (#^eN), and canvas geometry, while LLMs decompose minimal complete topics and track divergence — stopping immediately if manual notes are detected on re-layout.',
       roleSummary: 'Solo end-to-end build: ingestion, fixed paragraph anchors, cross-report synthesis, deterministic Obsidian canvas engine, and 16 read-only MCP tools.',
@@ -254,15 +254,15 @@ window.PortfolioI18n = (() => {
       essence: [
         { title: 'Unified Archive + Fixed Paragraph Anchors (^eN)', detail: 'Ingests PDF/DOCX/MD with SHA-256 dedup, reconstructs multi-column tables, stamps ^eN per paragraph, and files topics into 6 domains / 22 categories.' },
         { title: 'Traceable Obsidian Canvas + Hand-Edit Guard', detail: 'Generates single-report trees and cross-month divergence timelines; quotes are verified against source text, click-back jumps directly to #^eN, and hash checks protect manual edits.' },
-        { title: 'Local SQLite FTS5 + 16 Read-Only MCP Tools', detail: 'Custom Chinese bigram tokenization + bilingual entity aliases (e.g., NVIDIA / 英伟达) power 16 read-only MCP tools across 257 reports and 100 live topics.' }
+        { title: 'Local SQLite FTS5 + 16 Read-Only MCP Tools', detail: 'Custom Chinese bigram tokenization + bilingual entity aliases (e.g., NVIDIA / 英伟达) power 16 read-only MCP tools across 264 reports and 100 live topics.' }
       ],
       deepDive: [
-        'Production Corpus: 257 archived materials (118 v5.0 newly issued + 139 historical verbatim files, all indexed in local SQLite FTS5) across 6 domains, 22 categories, and 100 evolving topics. The 2027 Macro & AI Outlook on this site was synthesized directly via these 16 read-only MCP tools.',
+        'Production Corpus: 264 archived materials (125 v5.0 newly curated + 139 historical verbatim files, all indexed in local SQLite FTS5) across 6 domains, 22 categories, and 100 evolving topics. The 2027 AI Applications & Embodied Intelligence Monograph on this site was researched directly via these 16 read-only MCP tools.',
         'Safety & Model-Free Re-layout: Files settle 2s before SHA-256 dedup; local authorization uses chmod 0600; refresh-views recalculates coordinates with zero LLM calls and halts with user_edit_conflict if manual canvas edits are detected.'
       ],
-      listProof: 'Solo · 257 Reports / 100 Active Topics · 16 Read-Only MCP · 238 Tests',
+      listProof: 'Solo · 264 Reports / 100 Active Topics · 16 Read-Only MCP · 238 Tests',
       metrics: [
-        { k: 'Local Active Corpus', v: '257 Docs / 100 Topics', scope: '118 v5.0 curated + 139 historical verbatim docs with fixed anchors & FTS5 index' },
+        { k: 'Local Active Corpus', v: '264 Docs / 100 Topics', scope: '125 v5.0 curated + 139 historical verbatim docs with fixed anchors & FTS5 index' },
         { k: 'Read-Only MCP Interface', v: '16 Read-Only Tools', scope: 'Local SQLite FTS5 Chinese tokenizer + alias graph; zero write permissions' },
         { k: 'Offline Unit Tests', v: '238 Passing', scope: 'Covers ingestion, #^eN anchoring, layout engine, hand-edit guard & MCP tools' }
       ],
@@ -282,7 +282,7 @@ window.PortfolioI18n = (() => {
       title: 'ChainPulse · 链脉',
       shortTitle: 'ChainPulse',
       homeTag: 'MIT Industry Skills × Live Bus & Full-Universe Verification',
-      lead: 'Understand structural growth through industrial-chain shifts first, then verify against the live market and full-universe backtests.',
+      lead: 'Trace upstream industrial bottlenecks to find real structural growth, then test ideas on a zero-disk live bus and full-universe backtests.',
       catLabel: 'Open Industry Cognition × Market Observation & Falsification',
       kicker: '02 / INDUSTRY COGNITION × MARKET OBSERVATION',
       gridMeta: '02 / MIT Skills × Local v7.2 Empirical Proof',
@@ -337,7 +337,7 @@ window.PortfolioI18n = (() => {
     },
     threadline: {
       homeTag: 'Native 4-Client MCP Bus · Zero Wrapper / Zero Deps',
-      lead: 'Reconnects siloed conversations across AI coding clients into one shared thread of context and truth.',
+      lead: 'No third-party web wrappers — connect four native AI coding clients over one shared context for in-place multi-round reviews.',
       catLabel: 'Multi-Client Native AI Collaboration Bus',
       kicker: '03 / NATIVE MULTI-CLIENT MCP BUS',
       gridMeta: '03 / Zero-Dep Python Stdlib MCP Bus · MIT',
@@ -448,22 +448,22 @@ window.PortfolioI18n = (() => {
 
   const PROFILE_EN = {
     bio: [
-      'I am Dingge Gu (顾丁阁), based in Shenzhen and pursuing my MSc in Information Management & Business Analytics at The Chinese University of Hong Kong, Shenzhen.',
-      'I believe AI’s transformation of cognitive productivity is only at its opening act — reshaping research and coding first, embedding into real workflows via Agents next, and stepping into factories and daily environments through Physical AI. I prefer building tools I rely on every day: letting deterministic code guard accuracy, isolation, and falsification, while reserving LLMs for genuine semantic judgment.',
-      'I also love photography, color, and tactile interfaces — caring equally about natural light in a Xinjiang landscape and the damping curve when your finger lets go of a card.'
+      'I’m Dingge Gu, an MSc student in Information Management & Business Analytics at CUHK-Shenzhen. I’m endlessly curious about AI — spending most days reading new model papers, dissecting Agent protocols, and testing open-source tools. The fastest way I learn anything new is to build something I actually need every day: when hundreds of industry reports became impossible to track across months, I built a local-first knowledge engine with paragraph backlinks; when juggling four AI coding clients got fragmented, I wrote a native stdlib MCP bus without UI wrappers.',
+      'Alongside engineering, I spend serious time on macro and industrial research. Breakthrough models still have to clear capital-expenditure thresholds, supply-chain bottlenecks, and real unit economics. That habit led me to curate a 264-report knowledge graph, open-source ChainPulse’s industrial-chain methodology, and write my 2027 Macro Monograph on how AI applications and embodied intelligence expand AI’s real-world commercial boundaries.',
+      'Away from the terminal, I travel with a Fujifilm camera waiting for light along snowlines and alpine lakes. Photography trained my eye for restraint, proportion, and negative space — the same taste I bring to software. I avoid cookie-cutter templates, care about typographic breathing room, and tune spring physics until every gesture feels calm and natural.'
     ],
-    availability: 'Actively seeking AI Product / AI Builder / FinTech & Analytics internships (open to onsite nationwide). Feel free to reach out via email — full contact details are included in the PDF resume.',
+    availability: 'Actively seeking AI Product / AI Native Builder / Agent Engineering & Business Analytics internships (based in Shenzhen, open to onsite nationwide). Always happy to talk AI products, macro research, or photography via email — full contact details and 4-project verification metrics are in my single-page PDF resume.',
     chronology: [
-      { year: '2026.09–Now', text: 'CUHK-Shenzhen · MSc in Information Management & Business Analytics (English-taught)' },
-      { year: '2026.12', text: 'Open-sourced ChainPulse · 链脉 (MIT 3 Industry Skills + Live Showcase + local v7.2 bus & 5,191-stock falsification)' },
-      { year: '2026.11–12', text: 'Solo-built native multi-client MCP bus Threadline (MIT); led 7-person MSc team to ship WearWise keyless live edition' },
-      { year: '2026.09–12', text: 'Solo-built local-first AI research knowledge base Atom Flow Research 5.0 (MIT · 257 docs / 100 topics / 16 MCP)' },
+      { year: '2026.09–Now', text: 'CUHK-Shenzhen · Shenzhen Finance Institute · MSc in Information Management & Business Analytics (English-taught)' },
+      { year: '2026.12', text: 'Open-sourced ChainPulse · 链脉 (MIT 3 Industry Skills + Live Showcase + local v7.2 bus & 5,191-stock falsification); published 2027 AI Apps & Embodied AI Monograph' },
+      { year: '2026.11–12', text: 'Solo-built native 4-client MCP bus Threadline (MIT); led 7-person MSc team to ship WearWise keyless live edition' },
+      { year: '2026.09–12', text: 'Solo-built local-first AI research engine Atom Flow Research 5.0 (MIT · 264 docs / 100 topics / 16 read-only MCP tools)' },
       { year: '2022.09–2026.07', text: 'SWUFE · BSc in Management Science (GPA 3.67 / 5.0 · TOEFL 95)' }
     ],
     resumes: [
       {
-        title: 'Dingge Gu · Single-Page Resume (PDF)',
-        sub: 'Education, open-source builds, verified metrics & contact details',
+        title: 'Dingge Gu · AI Native Single-Page Resume (PDF)',
+        sub: '4 shipped AI systems, 725+ automated tests, education & full contact details',
         pdf: 'resume/顾丁阁_简历.pdf',
         preview: 'resume/顾丁阁_简历.pdf'
       }
@@ -471,79 +471,107 @@ window.PortfolioI18n = (() => {
   };
 
   const OUTLOOK_EN = {
-    kicker: '2027 MACRO & AI OUTLOOK · SYNTHESIZED LOCALLY VIA AFR 5.0',
-    title: '2027 Macro & AI Industry Outlook: From Cognitive Productivity to Physical AI',
-    meta: 'Dingge Gu · Dec 2026 · AFR 5.0 Synthesis (257 Archived Reports · 100 Live Topics · 16 Read-Only MCP Tools)',
-    toolNote: 'Synthesized locally using Atom Flow Research 5.0 (AFR): 16 read-only MCP tools retrieved 257 institutional strategy notes, closed-door transcripts, and industry reports (Oct–Dec 2026) via fixed source anchors, cross-checked against ChainPulse’s three industrial-chain blueprints.',
+    kicker: '2027 MACRO & INDUSTRY MONOGRAPH · EMPIRICALLY SYNTHESIZED VIA AFR 5.0 (264 REPORTS)',
+    title: 'Beyond the Hardware CapEx Threshold: 2027 AI Applications & Embodied Intelligence Business Models',
+    meta: 'Dingge Gu · Dec 2026 · Evidence Base: Atom Flow Research 5.0 (264 Archived Reports & Notes · 16 Read-Only MCP Tools)',
+    toolNote: 'For three years, global AI narratives revolved around compute arms races. Standing at the end of 2026, my core thesis is that pure hardware investment has reached a macro valuation and ROI threshold. What decides the depth of the 2027 cycle is no longer who stockpiles more GPUs, but whether AI applications and embodied intelligence prove durable business models that expand AI’s boundary into real enterprise workflows and the physical world. Using my local research engine AFR 5.0 (16 read-only MCP tools indexing 264 institutional notes from J.P. Morgan, Industrial Securities, Best Ideas, Tashanzhishi, Penghua, MIT HAN Lab, and MIIT), I cross-checked bull/bear evidence by fixed paragraph anchors to map where real commercial value settles in 2027.',
     theses: [
       {
-        tag: '01 · Global AI Cycle',
-        title: 'From Hardware Surge to Agent Retention & Monetization Proof',
-        summary: 'Foundation models are shifting from luxury margin goods to affordable utilities. 2027 hinges on real workflow retention and outcome-based billing while navigating off-balance-sheet financing stress.',
-        refLabel: 'Built with · AFR 5.0 Research KB →',
+        tag: '01 · Macro Inflection: Hardware CapEx Threshold',
+        title: 'Compute Expansion Hits the ROI Audit — Reselling Cheap Tokens Cannot Underwrite 2-Year CapEx',
+        summary: 'With NVIDIA peaking at 8.5% of the S&P 500 and AI CapEx driving 30%–40% of global GDP growth, rapid intelligence deflation and enterprise model down-routing create “rising volume, flat spend” — forcing leadership to shift downstream from hardware piling to monetization.',
+        refLabel: 'Research Base · AFR 5.0 Knowledge Engine →',
         refWorkId: 0
       },
       {
-        tag: '02 · China AI Depth',
-        title: 'Open-Source Parity, Full-Stack Inference & Grid Power Moat',
-        summary: 'Under high-end chip constraints, China AI closes gaps via open-source ecosystems, full-stack inference efficiency, optical/liquid-cooling buildout, and abundant power infrastructure.',
-        refLabel: 'Tracked in · ChainPulse Compute & Grid Chains →',
-        refWorkId: 1
+        tag: '02 · Digital Breakthrough: 3 Real AI App Models',
+        title: 'Beyond Thin Wrappers: Agent Swarms on Outcome/SLA Billing, ZDR Compliance & Legacy UI Hands',
+        summary: 'Pure foundation models face ~6-month shelf lives and price wars. Sustainable 2027 margins converge on three models: 100+ Agent Swarms billed on outcomes or annual risk premiums, Zero Data Retention (ZDR) enterprise governance, and stateful multimodal agents operating legacy software.',
+        refLabel: 'Engineering Proof · Threadline Multi-Agent Bus →',
+        refWorkId: 2
       },
       {
-        tag: '03 · Physical AI & Embodied Intelligence',
-        title: 'Approaching the “GPT Moment” — Decided by Data & Yield Gates',
-        summary: 'Humanoid robots move from demos to factory & public pilots in 2027; scaling to 10k+ units depends on real-world data flywheels, dexterous hand/sensor yield, dedicated battery thermals, and cost-life curves.',
-        refLabel: 'Reference Blueprint · ChainPulse Showcase ↗',
+        tag: '03 · Physical Frontier: Embodied AI Unit Economics',
+        title: 'From Stage Demos to Rigid Inspection & RaaS Leasing — Value Settles at Component Gates & Scene Loops',
+        summary: 'Screen hours are finite; physical labor deficits are vast. Robotics scales in 2027 via “grid/factory inspection → retail RaaS leasing + insurance → early home pilots,” while simulation RL breakthroughs squeeze 10%–20% GM assemblers in favor of 40%–70% GM bottleneck parts and scene operators.',
+        refLabel: 'Industry Blueprint · ChainPulse Embodied Chain ↗',
         refUrl: 'https://dinggegu-dot.github.io/chainpulse/'
+      }
+    ],
+    matrixTitle: 'AFR 5.0 Cross-Report Evidence Matrix: Bull/Bear Divergence & 2027 Commercial Models',
+    matrixCols: ['Proposition', 'Supporting Signals in AFR 5.0', 'Constraints & Counter-Evidence', '2027 Winning Business Model'],
+    matrixRows: [
+      {
+        topic: 'Hardware CapEx Threshold',
+        bull: 'NA data-center vacancy <1%, resilient A100/H100 rentals; Volcano Engine paused external inference sales due to internal tightness; 24/7 Agent swarms lift inference demand.',
+        bear: 'NVIDIA hit 8.5% S&P 500 weight; AMD MI455X & TPU7x close $/Token gaps with new-chip porting cut from 6–12m to 3 days; secondary GPU rental softness & SPV credit leverage.',
+        model: 'Hardware pivots from multiple expansion to full-stack inference/power efficiency; downstream apps & robotics must generate real cash flow to underwrite 2028 CapEx.'
+      },
+      {
+        topic: 'Enterprise & Consumer AI Apps',
+        bull: 'Anthropic active concurrent Agents reached 43k, with 10+ clusters jumping from 1% to 72% (100+ swarms at 38%); AI Coding anchors ~$100B+ frontier ARR.',
+        bear: 'Ramp & Vercel telemetry shows big enterprises route 80%–90% routine tasks to 500B MoE/Flash (“+40% volume, flat spend”); 5-step serial Agent drift (>20%) blocks zero-fault industrial loops.',
+        model: 'Exit raw token resale: (1) Outcome & annual risk-underwriting premiums (e.g., cyber SLA); (2) Zero Data Retention (ZDR) enterprise premiums; (3) Deterministic code guardrails + LLM semantics.'
+      },
+      {
+        topic: 'Legacy Software & New UX',
+        bull: 'Continuous stateful UI agents (Skydive paradigm) operate legacy GUIs without API rewrites; full-duplex live audio-video already onboards non-technical 60–70yo seniors & wet-lab novices.',
+        bear: 'Traditional factories & offline retail lack code-like dense standardized data, making heavy on-site custom integration low-margin; C-end content apps bleed margin to ad acquisition.',
+        model: 'Data-dense verticals (Coding, AI Pharma, IC Design, DBs) breed high-margin AI-native software; legacy sectors adopt non-invasive “digital dexterous hands” + MCP connectors.'
+      },
+      {
+        topic: 'Embodied & Physical AI',
+        bull: 'Optimus targets 2027Q4 mass production; China 9-ministry 100+ humanoid standards; grid/DC inspection contracts signed; retail unlocked via leasing+insurance; MIT PEAR pure-sim RL hits 60% zero-shot.',
+        bear: 'Next-gen robotics needs ~19.7M hours vs ~2.4M today; if cross-embodiment brains reduce real-data moats, pure OEMs (10%–20% GM) risk manufacturing price wars.',
+        model: 'Dumbbell profit pool: upstream 40%–70% GM bottlenecks (dexterous hands, roller screws, 6-axis/tactile sensors, 300Wh/kg+ solid cells) + downstream RaaS SLA & post-deployment RL operators.'
       }
     ],
     sections: [
       {
         num: 'I',
-        heading: 'Global AI in 2027: Cognitive Productivity Meets the Monetization Test',
+        heading: 'Why AI Hardware Investment Hit a Threshold: The Return Equation Changed',
         paragraphs: [
-          'Across late-2026 macro strategy conferences indexed in AFR 5.0, AI CapEx has shifted from a sector theme into a primary macroeconomic engine (estimated at 30%–40% of global growth contribution, with organizations shifting from headcount-based hiring to task-and-agent density scheduling).',
-          'Commercial reality remains sharply concentrated in four scaled arenas: AI Coding (consuming ~70%–80% of tokens while human architects still guard production gates), automated enterprise meeting governance, AIGC, and AI for Science. Software pricing is structurally migrating from per-seat licenses to token and outcome billing.',
-          'The core 2027 debate asks whether AI hardware is peaking. Bears flag softening GPU rental pockets and off-balance-sheet credit risks; bulls cite <1% North American data-center vacancy and 24/7 Agent inference tightening. Crossing from hundreds of billions to a trillion-dollar industry ARR remains the decisive milestone.'
+          'Lining up Q4 2026 macro strategy notes, J.P. Morgan’s Icarus Dossier, and closed-door industry transcripts inside AFR 5.0 reveals a clear inflection: the three-year AI cycle driven purely by hardware CapEx acceleration has hit a structural threshold. At the macro level, AI CapEx already accounts for an estimated 30%–40% of global GDP growth (~66% of US growth), while NVIDIA’s S&P 500 weight climbed from 1% in late 2022 to 8.5% in mid-2026. At that concentration, markets inevitably shift from cheering raw GPU orders to auditing the second derivative of 2027–2028 ROI and vendor-financing credit chains.',
+          'Beneath the macro numbers lies a sharper micro scissors gap: rapid intelligence deflation. On the supply side, standalone foundation models remain a fragile business — frontier weights carry a ~6-month shelf life with near-zero switching friction, domestic API channel prices have dropped to ~20% of cost, and labs cut specific RL training costs by 90% in six months. Meanwhile, hardware monopoly rents are narrowing: Epoch AI and SemiAnalysis late-2026 benchmarks show AMD MI455X and Google TPU7x matching or beating $/Token economics in key regimes, while AI-assisted kernel engineering compressed new-chip adaptation from 6–12 months to 3 days.',
+          'Demand-side billing telemetry confirms the squeeze. Late-2026 Ramp and Vercel enterprise data reveals a striking “rising volume, flat spend” pattern: large enterprises actively route 80%–90% of routine workloads away from trillion-parameter flagships down to 500B MoE or Flash models, growing request volume 40%+ while keeping total dollar bills flat. With 70%–80% of high-value tokens still concentrated in AI Coding and industry ARR (~$200B scale) far below the $1T ARR needed to justify multi-year CapEx, reselling cheap tokens cannot close the loop. Even where inference capacity stays locally tight (<1% NA data-center vacancy; Volcano Engine halting external inference sales), only downstream business-model breakthroughs can unlock the next leg.'
         ]
       },
       {
         num: 'II',
-        heading: 'China AI in 2027: Open-Source Democratization, Full-Chain Inference & Power',
+        heading: 'AI Applications in 2027: Escaping the Token-Resale Trap via Three Durable Models',
         paragraphs: [
-          'While frontier closed models face a 6–12 month compute window under chip restrictions, AFR’s cross-month timeline reveals a resilient counterweight: cost-efficient Chinese open-source models reaching practical thresholds in coding, routine research, and industrial simulation, democratizing cognitive tools for SMBs and solo builders.',
-          'Hardware competition is pivoting from single-chip peak specs to full-stack inference economics — chip interconnect, servers, compilers, optical networking, and liquid cooling entering volume delivery alongside non-GPU NPU exploration.',
-          'Beneath tokens lies electricity. Grid-forming energy storage, solid-state transformers (SST), and manufacturing scale form China’s long-term compute moat, while enterprise data security favors local-first deployment, MCP connectors, and AI-maintained deterministic software over handing zero-fault control loops to probabilistic models.'
+          'If per-token API markup cannot sustain margins, how do 2027 AI applications capture real value? AFR’s cross-report synthesis first rules out two dead ends: thin consumer entertainment wrappers whose profits are eaten by user-acquisition traffic costs, and heavy on-site custom integration inside unstandardized traditional factories — where sparse non-digital workflows and compounding multi-agent drift (1% single-step error snowballing past 20% across 5 chained agents) explain why leading collaboration platforms stick strictly to standardized software.',
+          'Once false paths are stripped away, profitable 2027 applications converge onto three distinct models. First is “Agent Swarms + Outcome or Risk-Underwriting Pricing.” Anthropic’s October 2026 telemetry documents a steep structural shift: active concurrent Agents climbed from 30k to 43k in two months; solo-agent runs plunged from 53% in March to 8% in October, while 10+ Agent teams surged from 1% to 72% and 100+ Agent swarms reached 38% (from 0% in May). When coordinated swarms deliver complete projects across data-dense verticals — Coding, AI Pharma/Science, IC Design, and Databases — pricing breaks past human seat caps into outcome billing and even fixed annual risk-underwriting premiums (such as annual cybersecurity coverage).',
+          'Second is “Paying High-Margin Premiums for Zero Data Retention (ZDR) and Deterministic Guardrails.” North American field checks show large enterprises paying top-tier API margins primarily for ZDR compliance and governance; architecturally, winning enterprise apps pair local-first privacy and MCP connectors with deterministic code rather than handing zero-fault loops to stochastic models. Third is the “Digital Dexterous Hand” for legacy worlds: continuous stateful audio-video agents operating existing GUIs without backend rewrites, paired with full-duplex live camera guidance — already onboarding non-technical 60–70-year-old seniors onto daily Personal Agents and guiding laboratory SOPs in real time.'
         ]
       },
       {
         num: 'III',
-        heading: 'Physical AI & Embodied Intelligence: Four Engineering Hard Gates',
+        heading: 'Embodied & Physical AI: Expanding Commercial Boundaries Beyond the Screen Ceiling',
         paragraphs: [
-          '2026 marked foundation model labs entering robotics in force, with industry leaders anticipating an embodied “GPT moment” around 2027 alongside Optimus 2027Q4 mass-production targets and CES 2027 humanoid showcases.',
-          'Repo evidence captures healthy pacing divergence: optimistic buy-side trackers map gradual rollouts from factory & hazardous posts → retail/airport/museum pilots via leasing+insurance → early home exploration, whereas cautious voices emphasize small-batch validation and strict ROI/safety certification hurdles.',
-          'Upstream core components consistently capture higher barriers and gross margins (~40%–70% vs ~10%–20% assembly). Reaching 10,000-unit mass production requires clearing four hard gates: (1) 10M–100M hour real-deployment data flywheels, (2) zero-drift mass yield in dexterous hands, planetary roller screws, 6-axis force sensors & tactile skin, (3) 300Wh/kg dedicated battery cells & joint thermal convergence, and (4) cost curves plus 3-year reliability.'
+          'Human screen hours and public text corpora have hard ceilings, whereas physical robots process orders-of-magnitude richer real-world interaction streams and directly address multi-trillion-dollar labor shortages across power grids, logistics, manufacturing, and aging societies. With foundation labs entering robotics en masse in 2026, Tesla targeting Optimus mass production around 2027Q4, and China’s nine ministries issuing a 100+ humanoid standards roadmap alongside 100+ real-scene training mandates, 2027 marks the transition from stage acrobatics to unit-economics verification.',
+          'Commercially, AFR evidence points to a disciplined three-rung ladder rather than instant household adoption. Rung 1 targets rigid B2B labor-deficit loops — notably power-grid and data-center inspection (where infrastructure CapEx rises while headcount shrinks, already yielding commercial contracts) alongside structured factory stations. Rung 2 unlocks public retail, pharmacies, airports, and museums (e.g., Galbot pilots) via “RaaS (Robot-as-a-Service) Leasing + Municipal Scenario Lists + Commercial Liability Insurance,” converting risky upfront CapEx into auditable hourly OpEx. Rung 3 explores early household companionship inflections around late 2027.',
+          'Most revealing is a December 2026 architectural divergence tracked in AFR: while one camp emphasizes a ~19.7M-hour robotics data requirement (vs ~2.4M hours today) driving US labs to procure physical hardware from Asian dexterous-hand supply chains, late-2026 experiments show general slow-thinking models directly controlling rigid-body robots and MIT HAN Lab’s PEAR lifting bimanual zero-shot success from 0% to 60.0% via pure simulation curriculum RL with zero real-robot data. The commercial corollary is profound: if foundation brains become portable across bodies, pure OEM assemblers (~10%–20% gross margin) risk manufacturing price wars, concentrating durable profits at two poles — upstream bottleneck components (~40%–70% gross margin: dexterous hands at ~30% of BOM, planetary roller screws, zero-drift 6-axis force & visuo-tactile skin, 300–430Wh/kg solid-state robotics cells + joint thermals, bridged by China’s EV supply chain) and vertical operators owning workflow SLAs and post-deployment RL loops.'
         ]
       },
       {
         num: 'IV',
-        heading: 'Personal Builder Coordinates',
+        heading: 'Bringing Macro Observation Back to My Own Builder Coordinates',
         paragraphs: [
-          'Macro observation matters most when it guides where to invest personal craft. If 2027 rewards democratized models, workflow-native Agents, and deterministic engineering guardrails, the highest-leverage path for an individual builder is crafting sharp, verifiable tools for real daily friction.',
-          'That shared thread connects all four builds on this portfolio: AFR 5.0 distills local research truth (producing this very outlook), ChainPulse connects industrial-chain cognition with full-universe market falsification, Threadline unifies multi-client AI sessions without wrappers, and WearWise keeps multimodal assistance respectful of human memory.'
+          'I study macro and industrial cycles not to predict market indices on paper, but to know where an individual AI Builder should invest scarce craft when technological regimes shift. Once raw compute piling hits an ROI threshold and thin API wrappers get wiped out by model deflation, the highest-leverage frontier is entering real workflows and solving the last-mile trust gap between probabilistic intelligence and deterministic reliability.',
+          'Every project in this portfolio answers that same thesis from a concrete angle: AFR 5.0 preserves paragraph-verifiable truth across 264 evolving reports (powering this very monograph); ChainPulse codifies upstream bottleneck tracing into MIT Agent Skills while falsifying backtest illusions across 5,191 stocks; Threadline coordinates multi-client coding agents into zero-defect convergence without UI wrappers; and WearWise keeps multimodal assistance respectful of human memory boundaries. In 2027, I will keep tracking how AI applications and embodied intelligence expand real-world boundaries — and keep turning sharp questions into verifiable software.'
         ]
       }
     ],
     indicators: [
-      { k: 'Agent Renewal & Retention', v: 'Track recurring token/outcome billing in coding, research, and enterprise ops rather than novelty traffic.' },
-      { k: 'Compute Supply-Demand Pulse', v: 'Monitor NA data-center vacancy, inference rental pricing, and hyperscaler internal capacity deficits.' },
-      { k: 'Open-Source & Non-GPU Scale', v: 'Track long-horizon reasoning parity in Chinese open-source models and scaled NPU deployments.' },
-      { k: 'Humanoid Delivery Execution', v: 'Verify Optimus 2027Q4 and leading domestic vendors transitioning from prototypes to 10k-unit shipments.' },
-      { k: 'Component Design-Wins & Yield', v: 'Follow first mass-production awards and zero-drift yield for 6-axis force sensors, roller screws & dexterous hands.' },
-      { k: 'Battery & Thermal Convergence', v: 'Watch volume delivery of 300Wh/kg robotics cells alongside runtime and motor heat-dissipation maturity.' }
+      { k: 'Enterprise Net Dollar Spend & Outcome Billing', v: 'Track whether 100+ Agent Swarms and outcome/annual-premium pricing overcome down-routing deflation and push industry ARR toward $1T.' },
+      { k: 'Compute CapEx 2nd Derivative & Inference Handoff', v: 'Cross-check NA/China data-center vacancy, inference rental rates, hyperscaler internal capacity squeeze, and secondary SPV financing spreads.' },
+      { k: 'Stateful “Digital Dexterous Hand” Retention', v: 'Measure weekly retention and task-completion rates of continuous GUI agents and full-duplex multimodal guidance across enterprise ops and non-technical users.' },
+      { k: 'Verified Embodied Shipments & RaaS Renewal', v: 'Filter out trade-show prototypes to verify 10k-unit commercial deliveries and “RaaS leasing + insurance” cash renewals in grid inspection, factories & retail.' },
+      { k: 'Pure-Sim RL Ceiling vs. Real-Data Moat', v: 'Monitor Sim-to-Real zero-shot accuracy on deformable objects and precision assembly to gauge whether OEM moats lie in real-machine flywheels or manufacturing cost.' },
+      { k: '10k-Unit Component Yield & 300Wh/kg+ Solid Cells', v: 'Track mass-production design wins and zero-drift yield in dexterous hands, roller screws, 6-axis/tactile sensors, and high-density robotics battery thermals.' }
     ],
-    disclaimer: 'Data cutoff: Dec 2026 · Synthesized locally via Atom Flow Research 5.0 across 257 archived documents (118 v5.0 curated + 139 historical verbatim files). Cited institutional estimates retain original boundaries; presented solely as personal research and engineering practice — not investment advice.'
+    disclaimer: 'Research cutoff: Dec 22, 2026 · Authored independently using local Atom Flow Research 5.0 (AFR) across 264 archived documents (125 v5.0 curated notes + 139 historical documents, covering J.P. Morgan Icarus Dossier, Industrial Securities 2027 Strategy, Best Ideas AI Signal Notes, Tashanzhishi AI Commercialization Closed-Door Notes, Penghua Robotics Notes, MIT HAN Lab PEAR, and China 9-Ministry Humanoid Standards Guidelines). Cited institutional figures retain original boundaries; presented solely as personal macro research and engineering practice — not investment advice.'
   };
 
   function getLang() { return lang; }

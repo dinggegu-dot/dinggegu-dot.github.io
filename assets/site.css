@@ -184,8 +184,8 @@
   color:var(--scene-accent);text-transform:uppercase;
 }
 .outlook-hero h1{
-  margin-top:10px;font:400 clamp(1.75rem,1.4rem + 1.35vw,2.75rem)/1.18 var(--serif);
-  letter-spacing:-.015em;color:var(--scene-ink);
+  margin-top:10px;font:400 clamp(1.75rem,1.4rem + 1.35vw,2.75rem)/1.22 var(--serif);
+  letter-spacing:-.015em;color:var(--scene-ink);text-wrap:balance;
 }
 .outlook-meta{
   margin-top:10px;font:400 .82rem/1.6 var(--mono);color:var(--scene-muted);
@@ -216,6 +216,35 @@
 .outlook-ref-link{margin-top:4px;font-size:.84rem;color:var(--scene-accent);font-weight:500;min-height:34px;align-self:flex-start}
 
 .outlook-toggle-btn{color:var(--scene-accent);font-weight:500;min-height:42px;white-space:nowrap}
+
+/* AFR 5.0 跨篇多空分歧与商业模式矩阵 */
+.outlook-matrix-wrap{
+  margin-top:30px;padding-top:24px;border-top:1px solid var(--scene-rule-strong);
+}
+.outlook-matrix-title{
+  font:500 .82rem/1.4 var(--mono);letter-spacing:.12em;color:var(--scene-accent);
+  text-transform:uppercase;margin-bottom:14px;
+}
+.outlook-matrix{
+  border:1px solid var(--scene-rule-strong);border-radius:4px;
+  background:rgba(255,255,255,.58);overflow:hidden;
+}
+.om-head{
+  display:grid;grid-template-columns:.88fr 1.32fr 1.32fr 1.28fr;
+  gap:16px;padding:11px 16px;
+  background:color-mix(in srgb,var(--scene-accent) 7%,rgba(255,255,255,.72));
+  border-bottom:1px solid var(--scene-rule-strong);
+  font:600 .78rem/1.4 var(--mono);letter-spacing:.05em;color:var(--scene-ink);
+}
+.om-row{
+  display:grid;grid-template-columns:.88fr 1.32fr 1.32fr 1.28fr;
+  gap:16px;padding:14px 16px;
+  border-bottom:1px solid var(--scene-rule);
+  font-size:.86rem;line-height:1.68;color:var(--scene-ink);
+}
+.om-row:last-child{border-bottom:0}
+.om-topic strong{font:600 .91rem/1.48 var(--sans);color:var(--scene-ink)}
+.om-model{color:var(--scene-ink);font-weight:500}
 
 .outlook-body{margin-top:32px;padding-top:28px;border-top:1px solid var(--scene-rule-strong)}
 .outlook-chapters{display:flex;flex-direction:column;gap:30px;max-width:76ch}
@@ -268,4 +297,12 @@
 @media(max-width:860px){
   .outlook-theses{grid-template-columns:minmax(0,1fr);gap:14px}
   .outlook-indicators{grid-template-columns:minmax(0,1fr)}
+  .om-head{display:none}
+  .om-row{grid-template-columns:minmax(0,1fr);gap:10px;padding:15px 14px}
+  .om-cell::before{
+    content:attr(data-col);display:block;
+    font:600 .73rem/1.35 var(--mono);letter-spacing:.06em;
+    color:var(--scene-accent);margin-bottom:3px;
+  }
+  .om-topic::before{display:none}
 }
