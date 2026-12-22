@@ -19,7 +19,7 @@
   const PHOTO_INDICES = works.map((w, i) => (w.kind === 'photo' ? i : -1)).filter(i => i >= 0);
   const FIRST_PHOTO_IDX = PHOTO_INDICES[0] ?? 4;
   const FINDER_IDX = works.findIndex(w => w.kind === 'finder');
-  const DEFAULT_HOME_IDX = 0; // 首屏默认聚焦 AI Builder 旗舰作品 AFR 5.0
+  const DEFAULT_HOME_IDX = FIRST_PHOTO_IDX; // 先看雪山，选中作品后再加载项目封面。
 
   const home = $('home');
   const screenEl = $('screen');
@@ -229,8 +229,9 @@
         : i === FIRST_PHOTO_IDX
           ? `<h2>${I18n.t('home.secPhoto')}</h2>`
           : '';
+      // 小屏按原文分隔符换行，保持“257 篇”等词组完整。
       const tagHtml = w.kind === 'product' && w.homeTag
-        ? `<small class="item-sub">${w.homeTag}</small>`
+        ? `<small class="item-sub">${w.homeTag.replace(/^(.+?) ([·×]) (.+)$/, '<span>$1 $2</span> <span>$3</span>')}</small>`
         : '';
       return `${heading}<button class="item ${w.kind === 'product' ? 'item-product' : ''}" data-id="${i}"><span class="item-main">${w.shortTitle}<em>, ${w.year}</em></span>${tagHtml}</button>`;
     }).join('');
@@ -298,6 +299,11 @@
   function updateHintText() {
     const hint = $('hint');
     if (!hint) return;
+    $('start').setAttribute('aria-label', I18n.isEn() ? 'Return to Snowmelt' : '回到首页雪山照');
+    if (reduced.matches) {
+      hint.textContent = isPhoto(current) ? (I18n.isEn() ? 'Open roll' : '点击看整卷') : (I18n.isEn() ? 'Open project' : '点击看详情');
+      return;
+    }
     hint.textContent = isPhoto(current) ? I18n.t('home.hintPhoto') : I18n.t('home.hintProduct');
   }
 
@@ -559,12 +565,15 @@
       const c = document.createElement('canvas');
       c.width = Math.min(vid.videoWidth, 960);
       c.height = Math.min(vid.videoHeight, 540);
+      // 只复制已揭开的画面，避免在进入详情的第一帧突然换图。
       const ctx = c.getContext('2d');
-      const opacity = Number(getComputedStyle(vid).opacity);
+      const inset = getComputedStyle(vid).clipPath.match(/inset\(0(?:px|%)? ([\d.]+)%/);
       const cover = q('.cover-img', layers[i]);
-      if (opacity < 1 && cover?.naturalWidth) {
+      if (inset && cover?.naturalWidth) {
         ctx.drawImage(cover, 0, 0, c.width, c.height);
-        ctx.globalAlpha = opacity;
+        ctx.beginPath();
+        ctx.rect(0, 0, c.width*(1-Number(inset[1])/100), c.height);
+        ctx.clip();
       }
       ctx.drawImage(vid, 0, 0, c.width, c.height);
       frameUrl = c.toDataURL('image/jpeg', 0.88);
@@ -630,6 +639,9 @@
       menuToggleBtn?.focus({ preventScroll: true });
     }
   }
+  window.addEventListener('resize', () => {
+    if (menuOpen && !menuToggleBtn.offsetWidth) setMobileMenu(false, false);
+  });
   menuToggleBtn?.addEventListener('click', () => setMobileMenu(!menuOpen));
   menuCloseBtn?.addEventListener('click', () => setMobileMenu(false));
   mobileMenu?.addEventListener('click', e => {
@@ -777,8 +789,8 @@
       el.classList.toggle('active', weight > .0001);
       const plate = plateFrames[i];
       if (!plate) return;
-      const envelope = smoothstep(.14, .67, amount);
-      const bloom = isFinder(i) ? smoothstep(.12, .86, amount) : lerp(1, envelope, photoSum ** .45);
+      // 两张信息图在过渡中点交接，文字不会重叠。
+      const bloom = smoothstep(.5, .82, amount);
       plate.style.opacity = String(bloom);
       const zoom = lerp(isFinder(i) ? .985 : .962, 1, smoothstep(.1, .94, amount));
       plate.style.transform = amount >= .999 || reduced.matches ? 'none' : `scale(${zoom.toFixed(5)})`;
@@ -848,6 +860,7 @@
     });
   }
 
+  syncSourcePhoto(DEFAULT_HOME_IDX);
   Color.paint(home, workPalette(DEFAULT_HOME_IDX));
   mark(DEFAULT_HOME_IDX, true);
   drawLayers();
@@ -873,7 +886,13 @@
         cancelPendingMotionDwell();
       }, COVER_CROSSING_MS);
     }
-    // 首页默认即为 AI 作品展示，不再悬停离开后跳回风景照
+    if (!hoverPreview || dialog.open || drag) return;
+    exitDelay = setTimeout(() => {
+      if (hoverPreview && !dialog.open && !drag && !isPhoto(current)) {
+        hoverPreview = false;
+        choose(sourcePhotoWork);
+      }
+    }, 520);
   }
 
   $('controls').addEventListener('pointerenter', stayHover);
@@ -902,7 +921,10 @@
     };
     pauseAtmosphere();
     stopAllMotionPreviews(false, Boolean(handoffAtPress));
-    if (reduced.matches || !canBlend) return;
+    if (reduced.matches || !canBlend) {
+      surface.setPointerCapture(e.pointerId);
+      return;
+    }
     clearTimeout(hoverTimer);
     epoch++;
     axes.forEach(a => a.stop());
@@ -954,6 +976,7 @@
     resumeAtmosphere();
     const savedHandoffSec = pressInfo?.handoffSec ?? null;
     const savedHandoffFrame = pressInfo?.handoffFrameUrl ?? null;
+    if (pressInfo && e && pressInfo.id !== e.pointerId) return;
     const clickCandidate = pressInfo && pressInfo.maxOffset < 7 && !cancel && e &&
       e.pointerId === pressInfo.id && (e.timeStamp - pressInfo.t < 420) && !dialog.open;
     pressInfo = null;
@@ -1003,6 +1026,7 @@
   });
 
   function applyReducedMotion() {
+    updateHintText();
     if (reduced.matches) {
       photoPushes.forEach(a => a?.finish());
       endDrag(true);
@@ -1523,10 +1547,19 @@
   }
 
   function renderLinkItem(l, primaryClass = 'primary-link') {
-    if (l.internalPage) {
-      return `<button type="button" class="u-line ${l.primary ? primaryClass : ''}" data-internal-page="${l.internalPage}">${l.label}</button>`;
+    const en = I18n.isEn();
+    let label = l.label;
+    if (primaryClass === 'primary-link') {
+      if (l.internalPage === 'outlook') label = en ? 'Report' : '研报';
+      else if (l.href?.endsWith('.pdf')) label = en ? 'CV ↗' : '简历 ↗';
+      else if (l.href?.startsWith('https://github.com/')) label = en ? 'Code ↗' : '源码 ↗';
+      else if (l.href?.endsWith('/chainpulse/')) label = en ? 'Demo ↗' : '展厅 ↗';
+      else if (l.href?.endsWith('/wearwise/')) label = en ? 'Try it ↗' : '试玩 ↗';
     }
-    return `<a class="u-line ${l.primary ? primaryClass : ''}" href="${l.href}" ${l.download ? 'download' : ''} ${l.external ? 'target="_blank" rel="noopener noreferrer"' : ''}>${l.label}</a>`;
+    if (l.internalPage) {
+      return `<button title="${l.label}" aria-label="${l.label}" type="button" class="u-line ${l.primary ? primaryClass : ''}" data-internal-page="${l.internalPage}">${label}</button>`;
+    }
+    return `<a title="${l.label}" aria-label="${l.label}" class="u-line ${l.primary ? primaryClass : ''}" href="${l.href}" ${l.download ? 'download' : ''} ${l.external ? 'target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`;
   }
 
   function renderProductSpread(rawWork, opts = {}) {
@@ -1548,7 +1581,11 @@
     const playerStageHTML = `
       <section class="hero-plate screening-plate" id="hero-plate">
         <div class="cinema-box" id="cinema-box" role="button" tabindex="0" aria-label="${I18n.t('detail.playPrefix')}${w.title}">
-          <video id="detail-video" data-src="${w.film}" ${opts.handoffFrameUrl ? '' : `poster="${w.cover}"`} playsinline preload="none"></video>
+          <picture>
+            <source media="(max-width: 760px)" srcset="${w.mobileCover}">
+            <img class="detail-cover" src="${w.cover}" alt="${w.title} · ${w.lead}" decoding="async">
+          </picture>
+          <video id="detail-video" data-src="${w.film}" playsinline preload="none"></video>
           ${opts.handoffFrameUrl ? `<img class="handoff-still" id="handoff-still" src="${opts.handoffFrameUrl}" alt="" aria-hidden="true">` : ''}
         </div>
         <div class="player-error" id="player-error" hidden role="alert">
@@ -1600,7 +1637,7 @@
     ` : '';
 
     contentEl.innerHTML = `
-      <article class="product-spread ${videoFirst ? 'intent-video' : 'intent-summary'}" data-entry-intent="${videoFirst ? 'video' : 'summary'}">
+      <article data-slug="${w.slug}" class="product-spread ${videoFirst ? 'intent-video' : 'intent-summary'}" data-entry-intent="${videoFirst ? 'video' : 'summary'}">
         <div class="opening">
           <div class="introduction">
             <div class="work-type"><i></i>${w.kicker}</div>
@@ -1886,11 +1923,11 @@
             ${subset.map(raw => {
               const w = I18n.work(raw);
               return `
-                <button type="button" class="catalog-card" data-entry="${w.id}">
+                <button type="button" class="catalog-card" data-slug="${w.slug}" data-entry="${w.id}">
                   <div class="catalog-tile product-cover-tile">
                     <picture>
                       <source media="(max-width: 760px)" srcset="${w.mobileCover}">
-                      <img src="${w.cover}" alt="${w.title}" loading="lazy">
+                      <img class="catalog-img" src="${w.cover}" alt="${w.title}" loading="lazy">
                     </picture>
                   </div>
                   <div class="catalog-meta"><span>${w.gridMeta || w.kicker}</span><span>${w.cardCue || I18n.t('home.openCueDefault')}</span></div>
@@ -2088,11 +2125,14 @@
             <div class="spread-kicker">ABOUT · ${p.city}</div>
             <h1 id="heading">${p.nameZh}　${p.nameEn}</h1>
             <div class="about-bio-copy">${bioHtml}</div>
+            <p class="about-avail">${p.availability}</p>
+          </div>
+        </div>
+        <div class="experience">
+            <h2>${I18n.isEn() ? 'Timeline' : '经历 <i>Timeline</i>'}</h2>
             <ul class="chrono">
               ${p.chronology.map(c => `<li><strong>${c.year}</strong><span>${c.text}</span></li>`).join('')}
             </ul>
-            <p class="about-avail">${p.availability}</p>
-          </div>
         </div>
 
         <!-- 独立 2027 展望专题引流卡 -->
@@ -2245,7 +2285,7 @@
       const img = new Image();
       img.alt = '';
       img.src = handoffFrameUrl || (sourceRect?.cover || fromEl.querySelector('img')?.currentSrc || works[i].cover);
-      img.style.cssText = 'display:block;width:100%;height:100%;object-fit:cover';
+      img.style.cssText = 'display:block;width:100%;height:100%;object-fit:contain';
       clone.append(img);
       Object.assign(clone.style, {
         left: `${end.left}px`, top: `${end.top}px`, width: `${end.width}px`, height: `${end.height}px`
@@ -2292,12 +2332,13 @@
       opts.restoreSnap?.entryId === activePage && opts.restoreSnap.viewMode === 'grid' && !reduced.matches;
     const start = returning && (q('.flight', dialog) || $('cinema-box'))?.getBoundingClientRect();
     const still = start && start.bottom > 60 && start.top < innerHeight
-      ? { rect: start, src: captureDetailVideoFrame() || works[activePage].cover, id: activePage } : null;
+      ? { rect: start, src: captureDetailVideoFrame(true) || q('#cinema-box .detail-cover')?.currentSrc || works[activePage].cover, id: activePage } : null;
     clearPassage();
     teardownSubViews();
     stopAllMotionPreviews(false, true);
 
     const initial = !dialog.open;
+    toastEl.classList.remove('show');
     if (initial) {
       previousFocus = trigger || document.activeElement;
       originWork = current;
@@ -2387,7 +2428,7 @@
       if (dest?.width && dest.bottom > 0 && dest.top < innerHeight) {
         const img = new Image();
         img.alt = ''; img.className = 'flight returning'; img.src = still.src;
-        Object.assign(img.style, { left: dest.x + 'px', top: dest.y + 'px', width: dest.width + 'px', height: dest.height + 'px', objectFit: 'cover' });
+        Object.assign(img.style, { left: dest.x + 'px', top: dest.y + 'px', width: dest.width + 'px', height: dest.height + 'px', objectFit: 'contain' });
         dialog.append(img);
         const { x, y, width } = still.rect;
         const move = img.animate([
@@ -2610,11 +2651,11 @@
         return;
       }
       if (parsed.type === 'invalid') {
-        showToast(I18n.isEn() ? 'Route not found — opened AI Works.' : '未找到对应页面，已为你打开 AI 产品总览');
         worksViewMode = 'grid';
         navStack.length = 0;
         suppressHashSync = false;
         openNow('work', null, { fromDirect: isInitial, replaceHash: true });
+        showToast(I18n.isEn() ? 'Route not found — opened AI Works.' : '未找到对应页面，已为你打开 AI 产品总览');
         return;
       }
       if (dialog.open && activePage === 'craft' && parsed.page === 'craft') {
