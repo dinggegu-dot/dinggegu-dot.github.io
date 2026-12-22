@@ -493,8 +493,9 @@
      const title=$('.head h1');
      title.tabIndex=-1;title.style.outline='none';title.focus({preventScroll:true});
    }
+   // 直达单张照片时，先让放映窗口接管键盘，再将收藏室标为可交互。
+   if(take)present(selected,Math.min(frame,selected.frames.length-1),null);
    host.ready();
-   if(take)requestAnimationFrame(()=>present(selected,Math.min(frame,selected.frames.length-1),null));
  },{once:true});
  // 透光预览直达指定内置卷的第一格。普通入口仍从卷架开始。
  const preview=new URLSearchParams(location.search).get('film-light');

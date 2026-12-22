@@ -26,16 +26,24 @@ async function main() {
         if (block) Object.defineProperty(window, 'sessionStorage', { get() { throw new DOMException('disabled', 'SecurityError'); } });
       }, width === 390);
 
-      // 1. 首屏检查：默认展示 AI 产品（AFR 5.0），且惰性加载不会拉取 env/ 或多张无关封面
+      // 1. 首屏检查：默认展示《雪脊最后一束光》，且惰性加载不会拉取 env/ 或多张无关封面
       const coldAssets = [];
       const onReq = req => coldAssets.push(req.url());
       page.on('request', onReq);
       await page.goto(origin + '/', { waitUntil: 'networkidle' });
       page.off('request', onReq);
       assert.equal(coldAssets.some(u => u.includes('/env/')), false, 'must not fetch deleted env/ images');
-      assert.equal(coldAssets.some(u => u.includes('DSCF3192.JPG')), false, 'must not eagerly load photography cover on AI-first home');
+      assert.equal(coldAssets.some(u => u.includes('DSCF3192.JPG')), true, 'load the Snowmelt photograph');
+      assert.ok(!coldAssets.some(u => u.includes('-plate') || u.endsWith('.mp4')), 'defer product previews');
       const activeIdx = await page.locator('#list .item[aria-current="true"]').getAttribute('data-id');
-      assert.equal(activeIdx, '0', 'home default must be AFR 5.0 (index 0)');
+      assert.equal(activeIdx, '4', 'home should open on Snowmelt');
+
+      const captions = page.locator('#list .item-sub:visible');
+      assert.equal(await captions.count(), 4);
+      assert.deepEqual(await captions.allTextContents(), await page.evaluate(() =>
+        window.YUGUANG_DATA.works.filter(w => w.kind === 'product').map(w => w.homeTag)));
+      assert.ok(await captions.evaluateAll(list => list.every(e =>
+        e.scrollWidth <= e.clientWidth + 1 && e.getBoundingClientRect().bottom <= innerHeight)));
 
       // 2. 全量路由与旧链接兼容回归
       for (const hash of ['#work-autoloop', '#work/autoloop', '#work-trading', '#work/trading', '#work/chainpulse', '#outlook', '#photo/last-light/1', '#about', '#craft', '#works/list']) {
@@ -62,7 +70,7 @@ async function main() {
         }
         if (hash === '#about') {
           const aboutText = await page.locator('#content').textContent();
-          assert.equal(aboutText.includes('13984316897'), false, 'phone number must not appear in public DOM');
+          assert.equal(/(?:^|\D)1[3-9]\d{9}(?!\d)/.test(aboutText), false, 'phone number must not appear in public DOM');
         }
         if (hash.includes('last-light')) {
           await page.locator('#film-room.visible').waitFor();

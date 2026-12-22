@@ -95,30 +95,30 @@
   }
   </script>
 
-  <!-- 首屏默认 AI 作品封面预加载 -->
-  <link rel="preload" as="image" href="covers/afr-plate.jpg" media="(min-width: 761px)">
-  <link rel="preload" as="image" href="covers/afr-plate-mobile.jpg" media="(max-width: 760px)">
+  <!-- 首屏优先加载《雪脊最后一束光》 -->
+  <link rel="preload" as="image" href="photos/DSCF3192.JPG" fetchpriority="high">
 
   <!-- 全部样式表集中置于脚本之前，避免渲染阻塞交错 -->
-  <link rel="stylesheet" href="assets/motion.css?v=100x-02">
-  <link rel="stylesheet" href="assets/yuguang.css?v=100x-02">
-  <link rel="stylesheet" href="assets/site.css?v=100x-02">
-  <link rel="stylesheet" href="assets/craft.css?v=100x-02">
-  <link rel="stylesheet" href="assets/book.css?v=100x-02">
-  <link rel="stylesheet" href="assets/folio.css?v=100x-02">
-  <link rel="stylesheet" href="assets/sandboxes.css?v=100x-02">
+  <link rel="stylesheet" href="assets/motion.css?v=snow-22g">
+  <link rel="stylesheet" href="assets/yuguang.css?v=snow-22g">
+  <link rel="stylesheet" href="assets/site.css?v=snow-22g">
+  <link rel="stylesheet" href="assets/craft.css?v=snow-22g">
+  <link rel="stylesheet" href="assets/book.css?v=snow-22g">
+  <link rel="stylesheet" href="assets/folio.css?v=snow-22g">
+  <link rel="stylesheet" href="assets/sandboxes.css?v=snow-22g">
 
   <!-- 全部脚本延后按依赖顺序执行 -->
-  <script defer src="assets/motion.js?v=100x-02"></script>
-  <script defer src="assets/data.js?v=100x-02"></script>
-  <script defer src="assets/i18n.js?v=100x-02"></script>
-  <script defer src="assets/sandboxes.js?v=100x-02"></script>
-  <script defer src="assets/book.js?v=100x-02"></script>
-  <script defer src="assets/scenes.js?v=100x-02"></script>
-  <script defer src="assets/editions.js?v=100x-02"></script>
-  <script defer src="assets/craft.js?v=100x-02"></script>
-  <script defer src="assets/daylight.js?v=100x-02"></script>
-  <script defer src="assets/stage.js?v=100x-02"></script>
+  <link rel="stylesheet" href="assets/layout.css?v=snow-22g">
+  <script defer src="assets/motion.js?v=snow-22g"></script>
+  <script defer src="assets/data.js?v=snow-22g"></script>
+  <script defer src="assets/i18n.js?v=snow-22g"></script>
+  <script defer src="assets/sandboxes.js?v=snow-22g"></script>
+  <script defer src="assets/book.js?v=snow-22g"></script>
+  <script defer src="assets/scenes.js?v=snow-22g"></script>
+  <script defer src="assets/editions.js?v=snow-22g"></script>
+  <script defer src="assets/craft.js?v=snow-22g"></script>
+  <script defer src="assets/daylight.js?v=snow-22g"></script>
+  <script defer src="assets/stage.js?v=snow-22g"></script>
 </head>
 <body>
   <main id="home" class="motion-ui">
@@ -133,10 +133,10 @@
 
     <div class="shade" aria-hidden="true"></div>
     <div id="surface" aria-hidden="true"></div>
-    <div id="hint">左右切换作品　·　点击画面看详情</div>
+    <div id="hint">左右拖动　·　点击看整卷</div>
 
     <header>
-      <button type="button" class="wordmark u-line" id="start" aria-label="回到首屏默认作品 AFR 5.0">
+      <button type="button" class="wordmark u-line" id="start" aria-label="回到首页雪山照">
         <svg class="imprint" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#ac412f"/><path d="M1 22l9 -6 3 2 6 -7 8 9 3 -3 5 5 -14 -2 -3 -3 -4 4 -4 -1z" fill="#f5eee1"/><path d="M5 25h26M9 28h18" stroke="#f5eee1" stroke-width="1.3"/></svg>Dingge Gu<span id="wordmark-sub">顾丁阁　/　AI Builder</span>
       </button>
 

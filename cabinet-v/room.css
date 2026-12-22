@@ -665,3 +665,46 @@ footer{padding-bottom:2vh}
  .boxed .slot.inspect .take{outline:2px solid var(--red)}
  .boxed .take .cartridge{translate:0}
 }
+
+/* 嵌入主站时优先让人看见放映入口，独立收藏室沿用原景深。 */
+.in-portfolio{--margin:clamp(20px,4.5vw,84px)}
+.in-portfolio .nav{min-height:64px;padding-block:10px}
+.in-portfolio .head{padding-top:clamp(16px,3.6vh,42px)}
+.in-portfolio .head h1{letter-spacing:.08em}
+.in-portfolio #room:not(.catalogue) #stack{padding-block:clamp(15px,4vh,60px) 44px}
+.in-portfolio .shelf.boxed{--size:min(25vw,34svh,390px)}
+@media(max-width:750px){
+ .in-portfolio #room:not(.catalogue) .shelf.boxed{--size:clamp(84px,calc(100svh - 631px),280px)}
+ .in-portfolio .nav{padding-block:4px}
+ .in-portfolio #room:not(.catalogue) .head{gap:5px}
+}
+@media(orientation:landscape) and (max-height:610px){
+ .in-portfolio #room:not(.catalogue) .nav{min-height:48px;padding:2px 0;flex-wrap:nowrap}
+ .in-portfolio #room:not(.catalogue) nav{width:auto;gap:16px}
+ .in-portfolio #room:not(.catalogue) .head{padding-top:2px;flex-direction:row;align-items:center;gap:5px}
+ .in-portfolio #room:not(.catalogue) h1{font-size:22px;letter-spacing:.04em}
+ .in-portfolio #room:not(.catalogue) h1 i{display:none}
+ .in-portfolio #room:not(.catalogue) .cat{gap:14px}
+ .in-portfolio #room:not(.catalogue) #stack{justify-content:flex-start;padding:0}
+ .in-portfolio #room:not(.catalogue) .shelf.boxed{--size:clamp(38px,calc(100svh - 290px),240px);--case:min(34vw,225px);width:92vw}
+ .in-portfolio .shelf.boxed .dock{padding:0 0 0 42%;gap:2px}
+ .in-portfolio .shelf.boxed .tag{grid-template-columns:44px minmax(0,1fr) auto;gap:5px}
+ .in-portfolio .shelf.boxed .tag strong{font-size:15px;letter-spacing:.02em}
+ .in-portfolio .shelf.boxed .sample{width:42px;height:32px}
+ .in-portfolio .shelf.boxed .tag small{padding:0;font-size:11px}
+ .in-portfolio .boxed .start{font-size:0;min-width:44px}
+ .in-portfolio .touch-note{display:none}
+ .in-portfolio .boxed .box-turn{left:0;right:auto;top:calc(.44 * var(--case) + 20px);width:var(--case)}
+}
+@media(min-width:751px) and (max-width:960px) and (orientation:portrait){
+ .in-portfolio #room:not(.catalogue) #stack{justify-content:center}
+ .in-portfolio .shelf.boxed{--size:min(40svh,430px)}
+}
+@media(max-width:750px) and (max-height:680px) and (orientation:portrait){
+ .in-portfolio #room:not(.catalogue) .head{padding-top:4px}
+ .in-portfolio #room:not(.catalogue) #stack{padding-top:10px}
+ .in-portfolio .shelf.boxed{--case:clamp(194px,60vw,234px)}
+}
+@media(max-height:680px){
+ .in-portfolio .sky:after{background:linear-gradient(#ecf1f0dc,#f8f6edf2 48%,#fbfaf255 86%)}
+}
