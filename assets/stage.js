@@ -1065,7 +1065,7 @@
       outlook: activeOutLoc?.title || (en ? '2027 Macro & Industry Monographs' : '2027 年度宏观与产业双专题'),
       craft: en ? 'Interaction Craft & MotionKit' : '交互设计与 MotionKit',
       photos: en ? 'Film Room · Photography' : '胶卷收藏室',
-      about: en ? 'About & Resume' : '关于顾丁阁与简历'
+      about: en ? 'About' : '关于我'
     };
     const lbl = labels[page];
     document.title = lbl ? `${lbl} — ${en ? 'Dingge Gu' : '顾丁阁 Dingge Gu'}` : brand;
