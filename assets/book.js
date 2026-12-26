@@ -1,18 +1,21 @@
 /* 一张照片始终只对应一个可操作的节点。照片换位、版式、镜头都在桌面坐标内求解。 */
-window.PrintDesk=({desk,dialog,kit,press,on,svg,arrow,signal,initial})=>{
-  const {photos,photoSrc}=YUGUANG_DATA;
-  const images=[3780,3108,3458,3567,3192].map(id=>photos.find(p=>p.id===id));
+window.PrintDesk=({desk,dialog,kit,control,on,svg,arrow,signal,initial})=>{
+  const {photos,photoSrc,thumbSrc}=YUGUANG_DATA;
+  const en=window.PortfolioI18n?.isEn?.()===true;
+  const L=(zh,english)=>en?english:zh;
+  const images=(initial?.pictures||[3780,3108,3458,3567,3192]).map(id=>photos.find(p=>p.id===id));
+  const label=p=>en?(YuguangWall.names[p.id]||p.title):p.title;
   const order=initial?.order?.slice()||[0,1,2,3,4];
   let layout=initial?.layout??0,last=initial?.last??-1,redo=!!initial?.redo;
   const marks=['<rect x="4" y="6" width="16" height="12" rx="1"/>','<rect x="5" y="5" width="14" height="14" rx="1"/>','<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>'];
   desk.innerHTML=`
     <div class="at-tools">
-      <div class="at-intro"><h2>给摄影集选一张封面</h2>
-        <p>拿起一张相片，放到书上。也可以直接点选。</p></div>
+      <div class="at-intro"><h2>${L('给摄影集选一张封面','Choose a cover')}</h2>
+        <p>${L('拿起一张相片，放到书上。也可以直接点选。','Drag a print onto the book, or tap to choose.')}</p></div>
       <div class="at-hand">${order.slice(1).map(()=>'<i></i>').join('')}</div>
-      <div class="at-options" role="group" aria-label="封面版式">${['横幅','方幅','满版'].map((t,i)=>'<button>'+svg(marks[i],17)+t+'</button>').join('')}</div>
+      <div class="at-options" role="group" aria-label="${L('封面版式','Cover layout')}">${(en?['Wide','Square','Full']:['横幅','方幅','满版']).map((t,i)=>'<button>'+svg(marks[i],17)+t+'</button>').join('')}</div>
       <div class="at-buttons">
-        <button class="at-view">${svg('<path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',19)}看原片</button>
+        <button class="at-view">${svg('<path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',19)}${L('看原片','View print')}</button>
         <button class="at-undo">${svg('<path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12" transform="translate(0 -1)"/>',17)}<span>换回上一张</span></button>
       </div>
     </div>
@@ -24,7 +27,7 @@ window.PrintDesk=({desk,dialog,kit,press,on,svg,arrow,signal,initial})=>{
     </div>
     <div class="at-dark"></div>
     ${images.map(p=>`<button class="at-print" draggable="false"><img alt="" src="${photoSrc(p.id)}" draggable="false" decoding="async"></button>`).join('')}
-    <div class="at-controls"><div><b></b><small></small></div><button class="at-close">${arrow} 收回相片</button></div>
+    <div class="at-controls"><div><b></b><small></small></div><button class="at-close">${arrow} ${L('收回相片','Back to cover')}</button></div>
     <span class="sr at-status" role="status"></span>`;
   const $=s=>desk.querySelector(s),all=s=>[...desk.querySelectorAll(s)];
   const book=$('.at-book'),slots=all('.at-hand i'),undo=$('.at-undo'),view=$('.at-view');
@@ -145,12 +148,13 @@ window.PrintDesk=({desk,dialog,kit,press,on,svg,arrow,signal,initial})=>{
   function update(){
     const image=images[order[0]],num=('0'+(order[0]+1)).slice(-2);
     $('.at-count').textContent='PL. '+num+'   /   05';
-    $('.at-controls b').textContent=image.title;$('.at-controls small').textContent=image.place;
-    $('.at-status').textContent='封面 · '+image.title;
-    undo.disabled=last<1;undo.querySelector('span').textContent=redo?'重新使用':'换回上一张';
+    $('.at-controls b').textContent=label(image);
+    $('.at-controls small').textContent=en?YUGUANG_DATA.works[image.album].title:image.place;
+    $('.at-status').textContent=L('封面 · ','Cover · ')+label(image);
+    undo.disabled=last<1;undo.querySelector('span').textContent=redo?L('重新使用','Redo'):L('换回上一张','Previous cover');
     undo.classList.toggle('redo',redo);
     prints.forEach((p,i)=>{
-      p.el.setAttribute('aria-label',(p.slot?'选为封面 · ':'看原片 · ')+images[i].title);
+      p.el.setAttribute('aria-label',(p.slot?L('选为封面 · ','Use as cover · '):L('看原片 · ','View print · '))+label(images[i]));
       p.el.classList.toggle('on-book',!p.slot);
     });
   }
@@ -174,6 +178,46 @@ window.PrintDesk=({desk,dialog,kit,press,on,svg,arrow,signal,initial})=>{
     old.el.style.zIndex=++z;p.el.style.zIndex=++z;
     retarget(old,s);retarget(p,0);
     receive.to(0);update();flush();
+  }
+  // 只接受访客明确带来的首幅。普通切页不改封面，换下的那一幅仍能撤回。
+  function usePrint({id,rect:source}){
+    const shot=photos.find(p=>p.id===id);
+    if(!shot||!size||!shown)return false;
+    let i=images.findIndex(p=>p.id===id);
+    if(i<0){
+      // 手记里的雪脊始终可以在三件作品间对照。新相片使用靠后的其他候选位。
+      i=order.slice(1).reverse().find(j=>images[j].id!==3192);
+      images[i]=shot;
+    }
+    const p=prints[i],slot=p.slot;
+    if(slot){
+      const previous=prints[order[0]];
+      order[slot]=order[0];order[0]=i;
+      last=slot;redo=false;
+      previous.slot=slot;p.slot=0;
+    }
+    for(const q of prints){
+      q.move.to(1,true);q.lift.to(0,true);q.drift.forEach(s=>s.to(0,true));
+      q.origin=null;q.release=null;
+    }
+    // 先沿用墙上的同一张缩略图。大图解码完成时重新核对槽位，避免迟到的照片覆盖新选择。
+    const fullSrc=photoSrc(id);
+    if(p.img.getAttribute('src')!==fullSrc||!p.img.naturalWidth){
+      p.img.src=thumbSrc(id);
+      const high=new Image();
+      high.onload=()=>{if(!signal.aborted&&images[i].id===id)p.img.src=fullSrc};
+      high.src=fullSrc;
+    }
+    p.el.style.zIndex=++z;
+    update();
+    const travel=source&&kit.speed()>0;
+    if(travel){
+      retarget(p,0,[source.left-size.left+source.width/2,source.top-size.top+source.height/2,
+        source.width,source.height,0,0]);
+      p.move.to(1,false,1.2,12.2,1);
+    }
+    render();
+    return !!travel;
   }
   function viewPhoto(flag,instant=false){
     if(drag||!shown)return;
@@ -210,7 +254,7 @@ window.PrintDesk=({desk,dialog,kit,press,on,svg,arrow,signal,initial})=>{
   on(view,'click',()=>viewPhoto(true));on(close,'click',()=>viewPhoto(false));
   on(undo,'click',()=>{if(last>0)swap(order[last],true)});
   on(dark,'click',()=>viewPhoto(false));
-  for(const el of [undo,close,view])press.touch(el);
+  for(const el of [undo,close,view])control(el);
 
   function start(e,p,i){
     p.handled=false;
@@ -301,6 +345,7 @@ window.PrintDesk=({desk,dialog,kit,press,on,svg,arrow,signal,initial})=>{
       shown=value;
       if(value){rail.sync();measure()}
     },
-    snapshot:()=>({order:order.slice(),layout,last,redo})
+    usePrint,
+    snapshot:()=>({order:order.slice(),pictures:images.map(p=>p.id),layout,last,redo})
   };
 };
