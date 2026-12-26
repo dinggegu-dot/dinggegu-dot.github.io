@@ -171,7 +171,7 @@ window.MotionKit = {
           node.style.transformOrigin='0 0'
           node.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+(sw/w)+','+(sh/h)+')'
           if(ink&&front){
-            ink.style.clipPath='inset('+y+'px calc(100% - '+(x+sw)+'px) calc(100% - '+(y+sh)+'px) '+x+'px round 11px)'
+            ink.style.clipPath='inset('+y+'px calc(100% - '+(x+sw)+'px) calc(100% - '+(y+sh)+'px) '+x+'px round '+(opts.radius??11)+'px)'
           }
         }
       }
@@ -215,7 +215,7 @@ window.MotionKit = {
     function set(i,snap=false){
       if(!buttons[i])return
       active=i
-      buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
+      buttons.forEach((b,k)=>b.setAttribute(b.getAttribute('role')==='tab'?'aria-selected':'aria-pressed',String(k===i)))
       if(!geo[i]?.[2])measure()
       track(geo[i],snap);shade()
     }
@@ -277,7 +277,7 @@ window.MotionKit = {
         if(Math.abs(e.clientY-g.y)>Math.abs(dx)*1.3)return finish(e,true)
         g.moved=true;el.dataset.dragging=''
         contacts.get(buttons[g.i])?.cancel()
-        el.setPointerCapture(g.id)
+        try{el.setPointerCapture(g.id)}catch{ /* 兼容系统刚接管滚动时丢失的指针 */ }
         const initial=track.center()-underFinger(g,e)
         g.bridge=spring(initial,n=>follow(g,n),65,.97)
         g.bridge.to(0,!speed(),clamp(-initial*15,-1500,1500))
@@ -307,7 +307,7 @@ window.MotionKit = {
         hover(geo[i],hot<0);hot=i;shade()
       })
       on(btn,'pointerdown',e=>{
-        if(e.button!==0||!e.isPrimary||btn.disabled||btn.ariaDisabled==='true')return
+        if(gesture||e.button!==0||!e.isPrimary||btn.disabled||btn.ariaDisabled==='true')return
         blocked=null
         if(!draggable){
           heldAt=i
@@ -346,7 +346,7 @@ window.MotionKit = {
       on(el,'lostpointercapture',e=>{if(e.target===el)finish(e,true)})
       on(window,'blur',()=>finish(null,true))
       on(document,'visibilitychange',()=>{if(document.hidden)finish(null,true)})
-      on(window,'keydown',e=>{if(e.key==='Escape')finish(null,true)})
+      on(window,'keydown',e=>{if(gesture&&e.key==='Escape'){e.preventDefault();finish(null,true)}})
     }
     const obs=new ResizeObserver(sync)
     obs.observe(el);buttons.forEach(b=>obs.observe(b))

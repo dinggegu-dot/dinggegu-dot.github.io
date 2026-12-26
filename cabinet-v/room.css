@@ -708,3 +708,102 @@ footer{padding-bottom:2vh}
 @media(max-height:680px){
  .in-portfolio .sky:after{background:linear-gradient(#ecf1f0dc,#f8f6edf2 48%,#fbfaf255 86%)}
 }
+
+/* 放映台。保留一根细刻度，交互面扩至 40 像素。纸边与齿孔沿用片窗的暖色。 */
+#cinema .meter {
+  pointer-events:auto; touch-action:none; user-select:none; height:40px;
+  margin:-18px 0 0; background:none; cursor:ew-resize; --light:#ffda9c;
+  -webkit-tap-highlight-color:transparent;
+}
+#cinema .meter::before, #cinema .meter i {
+  position:absolute; top:calc(50% - .5px); left:0; right:0; height:1px; pointer-events:none;
+}
+#cinema .meter::before { content:''; background:#fffdf265; }
+#cinema .meter i { background:var(--spark,#ffda9c); }
+#cinema .meter button { height:100%; min-height:0; transform:none; cursor:inherit; touch-action:none; }
+#cinema .meter button::before {
+  height:9px; background:#fffbf2bf; width:1px;
+  transition:height 170ms cubic-bezier(.17,.82,.27,1.32),background 140ms;
+}
+#cinema .meter button[aria-current=true]::before {
+  width:7px; height:7px; border-radius:50%; box-shadow:0 0 0 4px #f7bd681c,0 1px 4px #190a0145;
+  background:var(--light);
+}
+#cinema .meter button.is-pointed:not([aria-current=true])::before { height:16px; background:var(--light); }
+#cinema .meter button:focus-visible { outline:1px solid var(--light); outline-offset:-5px; border-radius:7px; }
+#cinema .meter .meter-pin {
+  position:absolute; z-index:2; left:0; top:0; width:1px; height:31px; background:var(--light);
+  opacity:0; transition:opacity .13s; pointer-events:none;
+}
+#cinema .meter .meter-pin::before { content:''; position:absolute; top:0; left:-3px; border-top:5px solid var(--light); border-inline:3.5px solid transparent; }
+#cinema .film-peek {
+  position:absolute; left:0; bottom:calc(100% + 5px); z-index:3;
+  width:min(100%,clamp(154px,14vw,232px)); pointer-events:none; text-shadow:none;
+}
+#cinema .proof-card {
+  opacity:0; transform-origin:50% 100%; transform:translateY(6px) scale(.97);
+  transition:transform .18s ease-out,opacity .13s;
+  padding:6px; color:#f9efda; background:#241d18;
+  box-shadow:inset 0 0 0 1px #ffdeab47,0 3px 6px #0a060632,0 12px 42px #07050955;
+  border-radius:5px;
+}
+#cinema .meter.has-peek .proof-card {
+  opacity:1; transform:none; transition:transform .26s cubic-bezier(.2,1.22,.39,1),opacity .1s;
+}
+#cinema .meter.has-peek .meter-pin { opacity:1; }
+#cinema .proof-card img { display:block; width:100%; aspect-ratio:3/2; object-fit:cover; background:#31271e; border-radius:1px; }
+#cinema .proof-card > div { display:flex; align-items:center; padding:8px 3px 3px; gap:9px; }
+#cinema .proof-card > div > div { min-width:0; }
+#cinema .proof-card em { font:italic 23px/1 Georgia,serif; padding-right:8px; color:var(--light); border-right:1px solid #ffdcaa40; }
+#cinema .proof-card strong, #cinema .proof-card small { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#cinema .proof-card strong { font:500 14px/1.5 var(--serif); letter-spacing:.08em; }
+#cinema .proof-card small { font:10px/1.5 var(--mono); color:#dfcbb4; letter-spacing:.04em; }
+#cinema.threading:not(.grip) .meter, #cinema.aligning .meter { pointer-events:none; }
+#cinema .pctl button:active svg { transform:scale(.88); }
+#cinema .pctl button svg { transition:transform .21s cubic-bezier(.21,1.5,.49,1); }
+@media(max-height:580px) {
+  #cinema .meter { height:32px; }
+  #cinema .film-peek { width:136px; }
+  #cinema .proof-card strong { font-size:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #cinema .meter *, #cinema .pctl button svg { transition:none!important; }
+  #cinema .proof-card { transform:none; }
+}
+
+/* 底片索引用相片上已有的关键词组合筛选。留足题材和照片的原始点击范围。 */
+.find{gap:12px;transition:border-color 140ms ease}
+.find:focus-within{border-color:var(--red)}
+.find input:focus-visible{outline:0;box-shadow:inset 0 -2px var(--red)}
+#found{font:13px var(--mono);font-variant-numeric:tabular-nums;min-width:5ch;text-align:right}
+.find-tags{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(5px,1.1vw,18px)}
+.find-tags button{position:relative;min-width:40px;font-size:13px;color:var(--mute);letter-spacing:.03em}
+.find-tags button:before{content:"";background:var(--red);position:absolute;bottom:6px;height:1px;inset-inline:6px;transform:scaleX(0);transition:transform 190ms var(--ease)}
+.find-tags button[aria-pressed=true],.find-tags button:hover{color:var(--red)}
+.find-tags button[aria-pressed=true]:before{transform:scaleX(1)}
+.find-tags [data-reset]{margin-left:auto;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:480px){
+  .catalogue .find{margin-top:12px}
+  .find input{font-size:16px}
+  .find input::placeholder{font-size:13px}
+  .find-tags{column-gap:3px}
+  .catalogue #stack.index{padding-top:5px}
+}
+@media(prefers-reduced-motion:reduce){.find,.find-tags button:before{transition:none}}
+
+/* 竖屏下的片名落在片窗与刻度之间，预选时给放大镜让位。 */
+#cinema .frame-caption{display:none}
+@media(max-width:700px) and (min-height:660px) and (max-aspect-ratio:2/3){
+  #cinema .frame-caption{
+    display:grid;gap:6px;position:absolute;inset-inline:0;bottom:calc(100% + clamp(10px,5vh,62px));
+    justify-items:center;pointer-events:none;transition:opacity 110ms ease;overflow:hidden
+  }
+  #cinema .frame-caption b{font:400 20px/1.4 var(--serif);letter-spacing:.12em}
+  #cinema .frame-caption small{font:11px/1.6 var(--mono);color:var(--spark,#f6debb);letter-spacing:.055em}
+  #cinema .frame-caption>*{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #cinema .frame-caption.in-transit{opacity:.25}
+  #cinema .transport:has(.has-peek) .frame-caption,
+  #cinema:is(.aligning,.threading) .frame-caption,
+  #cinema:has(#endmark:not([hidden])) .frame-caption{visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){#cinema .frame-caption{transition:none}}

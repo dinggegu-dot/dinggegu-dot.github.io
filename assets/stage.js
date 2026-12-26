@@ -249,6 +249,7 @@
 
   function refreshHomeLanguage() {
     I18n.applyStaticDOM(document);
+    endPreview();
     renderListMarkup();
     measureRows();
     cursorSpring.to(rowCenters[current], true);
@@ -420,8 +421,83 @@
   }, 36, 0.92, 0.06);
   cursorSpring.to(rowCenters[current], true);
 
-  $('number').innerHTML = `<span id="value"></span> <i>—</i> ${num(works.length)}`;
+  $('number').innerHTML = `<span class="count-mask" aria-hidden="true"><span id="value"></span></span> <i>—</i> ${num(works.length)}`;
   $('value').textContent = num(current + 1);
+
+  // 首页目录只在松手时更换作品。细分线直接跟指，数字只翻到已选中的那一件。
+  const guide = document.createElement('div');
+  guide.id = 'work-scale';
+  guide.tabIndex = 0;
+  guide.setAttribute('role', 'slider');
+  guide.setAttribute('aria-valuemin', '1');
+  guide.setAttribute('aria-valuemax', String(works.length));
+  guide.innerHTML = works.map(() => '<i aria-hidden="true"></i>').join('') +
+    '<em aria-hidden="true"></em><span aria-hidden="true"></span>';
+  $('controls').prepend(guide);
+  const scaleCursor = q('em', guide), scaleCaption = q('span', guide);
+  const guideSpring = kit.spring(current, i => {
+    scaleCursor.style.transform = `translate3d(${i * 100}%,0,0)`;
+  }, 33, .86, .001);
+  let previewAt = null, countRun;
+  const labelAt = i => {
+    const w = I18n.work(works[i]);
+    return num(i + 1) + '　' + (isPhoto(i) && !I18n.isEn() ? w.desc : w.shortTitle || w.title);
+  };
+  function syncScale(i, snap = false) {
+    guide.setAttribute('aria-label', I18n.isEn() ? 'Select work' : '滑动选择作品');
+    guide.setAttribute('aria-valuenow', String(i+1));
+    guide.setAttribute('aria-valuetext', labelAt(i));
+    if (previewAt === null) {
+      scaleCaption.textContent = labelAt(i);
+      guideSpring.to(i, snap);
+    }
+  }
+  function endPreview() {
+    previewAt = null;
+    guide.classList.remove('pointing');
+    syncScale(current);
+  }
+  DinggeGesture.track(guide, {
+    blocked: () => dialog.open || menuOpen || !!pressInfo,
+    start() { pinHover(); clearTimeout(hoverTimer); guide.focus({ preventScroll: true }); },
+    move(p, held) {
+      if (!p.inside) { endPreview(); return; }
+      const i = Math.min(works.length-1, Math.floor(p.fraction*works.length));
+      if (previewAt !== i) {
+        scaleCaption.textContent = labelAt(i);
+        guide.classList.add('pointing');
+        previewAt = i;
+      }
+      guideSpring.to(held ? clamp(p.fraction * works.length - .5, 0, works.length-1) : i, held);
+    },
+    hide: endPreview,
+    end(p) {
+      if (p) choose(Math.min(works.length-1, Math.floor(p.fraction*works.length)));
+      endPreview();
+    }
+  });
+  guide.addEventListener('keydown', e => {
+    if (dialog.open || e.altKey || e.metaKey || e.ctrlKey) return;
+    const i = ({ Home:0, End:works.length-1, ArrowLeft:current-1, ArrowRight:current+1, ArrowUp:current+1, ArrowDown:current-1 })[e.key];
+    if (i == null && !['Enter',' '].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    endPreview();
+    if (i != null) choose(clamp(i, 0, works.length-1));
+    else if (!e.repeat) $('open').click();
+  });
+  function flipNumber(i, prev, snap) {
+    const value = $('value'), sign = wrap(i-prev) <= works.length/2 ? 1 : -1;
+    countRun?.cancel();
+    delete value.dataset.previous;
+    value.textContent = num(i+1);
+    if (reduced.matches || snap) return;
+    value.dataset.previous = num(prev+1);
+    value.dataset.direction = sign > 0 ? 'next' : 'prev';
+    countRun = value.animate([{ transform:`translateY(${sign*100}%)` },{ transform:'translateY(0)' }],
+      { duration:270, easing:'cubic-bezier(.18,.83,.24,1.06)' });
+    countRun.onfinish = () => { delete value.dataset.previous; };
+  }
 
   let measureRaf = 0;
   function measureAnchors() {
@@ -606,8 +682,27 @@
   });
   syncPreviewToggleUI();
 
-  // 语言切换按钮（首页桌面/移动 + 详情顶栏）：消毒重绘参数，保留当前滚动位置、craft 活动分栏与 works 视图模式
+  // 语言改变会重新排版，优先恢复同一段或同一交互区的位置。
+  function readingAnchor(page) {
+    const selector = isProduct(page) ? '.sandbox-wrap, .brief-section h2, .brief-section p, .deep-dive summary, .deep-dive-list li'
+      : page === 'outlook' ? '.outlook-method, .outlook-thesis, .outlook-chapter p, .outlook-chapter h2' : '';
+    if (!selector || dialog.scrollTop < 8) return;
+    const line = (q('.bar', dialog)?.getBoundingClientRect().bottom || 60) + 12;
+    const nodes = Array.from(dialog.querySelectorAll(selector));
+    const index = nodes.findIndex(node => {
+      const rect = node.getBoundingClientRect();
+      return rect.height && rect.top <= line + 40 && rect.bottom > line - 4;
+    });
+    if (index < 0) return;
+    const top = nodes[index].getBoundingClientRect().top;
+    return () => {
+      const next = dialog.querySelectorAll(selector)[index];
+      if (next) return dialog.scrollTop + next.getBoundingClientRect().top - top;
+    };
+  }
   function handleLangToggle() {
+    const anchor = dialog.open ? readingAnchor(activePage) : null;
+    const keepFocus = document.activeElement === $('detail-lang-toggle');
     I18n.toggleLang();
     refreshHomeLanguage();
     if (dialog.open) {
@@ -615,14 +710,26 @@
       const curPage = activePage;
       const craftSnap = curPage === 'craft' ? cleanupCraft?.snapshot?.() : null;
       const cleanOpts = { keepStack: true, skipHash: true, fromDirect: true };
-      if (curPage === 'craft' && craftSnap) {
+      if (isProduct(curPage)) {
+        cleanOpts.expanded = !!q('.deep-dive[open]', dialog);
+        cleanOpts.sandboxState = window.PortfolioSandboxes?.snapshot?.($('sandbox-mount'));
+        const video = $('detail-video');
+        if (video?.currentTime > 0 && !video.ended) {
+          cleanOpts.playhead = { time:video.currentTime, playing:!video.paused, muted:video.muted, volume:video.volume, rate:video.playbackRate };
+        }
+        cleanOpts.videoFirst = !!q('.product-spread.intent-video', dialog);
+      } else if (curPage === 'craft' && craftSnap) {
         cleanOpts.anchor = craftSnap.key;
         cleanOpts.restoreSnap = { demo: craftSnap, scrollTop: savedScroll };
       } else if (curPage === 'outlook') {
         cleanOpts.outlookId = activeOutlookId;
       }
       openNow(curPage, null, cleanOpts);
-      requestAnimationFrame(() => { dialog.scrollTop = savedScroll; });
+      requestAnimationFrame(() => {
+        if (!dialog.open || activePage !== curPage) return;
+        dialog.scrollTop = anchor?.() ?? savedScroll;
+        if (keepFocus && document.activeElement === $('heading')) $('detail-lang-toggle')?.focus({preventScroll:true});
+      });
     }
     showToast(I18n.t('toast.langSwitched'));
   }
@@ -832,7 +939,8 @@
 
     rows.forEach((r, k) => r.setAttribute('aria-current', String(k === i)));
     cursorSpring.to(rowCenters[i], snap);
-    if (prev !== i) $('value').textContent = num(i + 1);
+    if (prev !== i) flipNumber(i, prev, snap);
+    syncScale(i, snap);
 
     home.classList.toggle('is-product', !isPhoto(i));
     const w = I18n.work(works[i]);
@@ -917,20 +1025,21 @@
   }
 
   surface.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0 || drag || dialog.open || menuOpen) return;
+    if (!e.isPrimary || e.button !== 0 || pressInfo || drag || dialog.open || menuOpen) return;
     const handoffAtPress = captureActivePreviewHandoff(current);
     pressInfo = {
       x: e.clientX, y: e.clientY, id: e.pointerId, t: e.timeStamp, maxOffset: 0,
+      sample: DinggeGesture.sampler(e.clientX, e.timeStamp),
       handoffSec: handoffAtPress?.sec ?? null,
       handoffFrameUrl: handoffAtPress?.frameUrl ?? null
     };
     pauseAtmosphere();
     stopAllMotionPreviews(false, Boolean(handoffAtPress));
+    clearTimeout(hoverTimer);
     if (reduced.matches || !canBlend) {
-      surface.setPointerCapture(e.pointerId);
+      try { surface.setPointerCapture(e.pointerId); } catch { /* 无可捕获的指针 */ }
       return;
     }
-    clearTimeout(hoverTimer);
     epoch++;
     axes.forEach(a => a.stop());
     cursorSpring.stop();
@@ -938,16 +1047,19 @@
     if (isPhoto(from)) morphStartScale = readLiveCoverScale(from);
     const alt = majorIndex(mix.map((v, k) => (k === goal ? -1 : v)));
     const pair = mix[alt] > 0.005 ? [alt, goal].sort((a, b) => a - b) : null;
+    // 最后一件与第一件在环上相邻。跨过接缝再按住时，拖动方向仍与下一件一致。
+    if (pair && pair[0] === 0 && pair[1] === works.length - 1) pair.reverse();
     drag = {
       id: e.pointerId, x: e.clientX, base: mix.slice(), cursorY: cursorSpring.value,
       pair, from, restore: current, dist: Math.min(480, innerWidth * 0.62), moved: false
     };
-    surface.setPointerCapture(e.pointerId);
+    try { surface.setPointerCapture(e.pointerId); } catch { /* 无可捕获的指针 */ }
     home.classList.add('holding');
   });
 
-  surface.addEventListener('pointermove', e => {
+  function moveCover(e) {
     if (pressInfo && pressInfo.id === e.pointerId) {
+      pressInfo.sample.push(e.clientX, e.timeStamp);
       pressInfo.maxOffset = Math.max(pressInfo.maxOffset, Math.hypot(e.clientX - pressInfo.x, e.clientY - pressInfo.y));
     }
     if (!drag && hoverPreview && !isPhoto(current)) {
@@ -962,11 +1074,11 @@
     }
     if (!drag || e.pointerId !== drag.id) return;
     const dx = drag.x - e.clientX;
-    if (Math.abs(dx) < 5 && !drag.moved) return;
+    if (!drag.moved && (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - pressInfo.y))) return;
     drag.moved = true;
     $('hint').classList.add('used');
     const to = drag.pair ? drag.pair[dx > 0 ? 1 : 0] : wrap(drag.from + (dx > 0 ? 1 : -1));
-    ensureLayerLoaded(to);
+    if (drag.to !== to) { drag.to = to; ensureLayerLoaded(to); }
     const t = clamp(Math.abs(dx) / drag.dist);
     axes.forEach((axis, k) => axis.to(drag.base[k] * (1 - t) + Number(k === to) * t, true));
     const lead = majorIndex(mix);
@@ -975,38 +1087,48 @@
     else if (Math.abs(to - drag.from) === 1) cursorSpring.to(rowCenters[drag.from] * (1 - t) + rowCenters[to] * t, true);
     else cursorSpring.to(rowCenters[lead], true);
     drawLayers();
-  });
+  }
+  surface.addEventListener('pointermove', moveCover);
 
   function endDrag(cancel, e) {
-    resumeAtmosphere();
-    const savedHandoffSec = pressInfo?.handoffSec ?? null;
-    const savedHandoffFrame = pressInfo?.handoffFrameUrl ?? null;
-    if (pressInfo && e && pressInfo.id !== e.pointerId) return;
-    const clickCandidate = pressInfo && pressInfo.maxOffset < 7 && !cancel && e &&
-      e.pointerId === pressInfo.id && (e.timeStamp - pressInfo.t < 420) && !dialog.open;
-    pressInfo = null;
-
-    if (drag) {
-      const { id, restore, moved } = drag;
-      drag = null;
-      if (surface.hasPointerCapture(id)) surface.releasePointerCapture(id);
-      home.classList.remove('holding');
-      const target = (!moved || cancel) ? restore : majorIndex(mix);
-      if (!clickCandidate) stopAllMotionPreviews(false, false);
+    if (!pressInfo || (e && pressInfo.id !== e.pointerId)) return;
+    // 浏览器可能把最后一次反向移动和抬手合成一帧。方向、速度和目标都取自这一帧。
+    if (!cancel && e && drag) moveCover(e);
+    const p = pressInfo, d = drag;
+    const dx = p.x - (e?.clientX ?? p.x), dy = (e?.clientY ?? p.y) - p.y;
+    const distance = Math.max(p.maxOffset, Math.hypot(dx, dy));
+    const tap = !cancel && !d?.moved && distance < 6 && e && e.timeStamp - p.t < 420 && !dialog.open;
+    pressInfo = drag = null;
+    if (surface.hasPointerCapture(p.id)) surface.releasePointerCapture(p.id);
+    home.classList.remove('holding');
+    if (d) {
+      let target = d.restore;
+      if (!cancel && d.moved) {
+        const velocity = -p.sample.velocity(e.timeStamp);
+        const projection = dx + clamp(velocity*.095, -d.dist*.32, d.dist*.32);
+        // 短促甩动和慢拖过半都能翻页。最后一小段回拉不把上一段速度带进来。
+        const advance = Math.sign(projection) === Math.sign(dx) &&
+          Math.abs(projection) > d.dist*.42 && Math.abs(dx) > 16;
+        target = advance ? d.to : d.pair ? majorIndex(mix) : d.from;
+      }
+      if (!tap) stopAllMotionPreviews(false, false);
       mark(target);
       aim(target, true);
-    }
-    if (clickCandidate) {
-      openDetail(current, $('open'), { handoffSec: savedHandoffSec, handoffFrameUrl: savedHandoffFrame });
-    } else if (!isProduct(current)) {
-      stopAllMotionPreviews(false, false);
-    }
+    } else if (!cancel && Math.abs(dx) > Math.max(36,innerWidth*.09) && Math.abs(dx)>Math.abs(dy)) {
+      choose(current + Math.sign(dx));
+    } else if (!tap) scheduleMotionPreview(current);
+    resumeAtmosphere();
+    if (tap) {
+      openDetail(current, $('open'), { handoffSec: p.handoffSec, handoffFrameUrl: p.handoffFrameUrl });
+    } else if (!isProduct(current)) stopAllMotionPreviews(false, false);
   }
 
   surface.addEventListener('pointerup', e => endDrag(false, e));
-  surface.addEventListener('pointercancel', () => endDrag(true));
-  surface.addEventListener('lostpointercapture', () => endDrag(true));
-  window.addEventListener('blur', () => endDrag(true));
+  surface.addEventListener('pointercancel', e => endDrag(true, e));
+  surface.addEventListener('lostpointercapture', e => endDrag(true, e));
+  window.addEventListener('blur', () => { endDrag(true); endPreview(); });
+  window.addEventListener('resize', () => endDrag(true));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) endDrag(true); });
 
   $('start').addEventListener('click', () => { pinHover(); choose(DEFAULT_HOME_IDX); });
   $('prev').addEventListener('click', () => { pinHover(); choose(current - 1); });
@@ -1104,7 +1226,8 @@
     const rawStr = (rawHash || '').replace(/^#/, '').trim();
     const [pathPart, hashQuery] = rawStr.split('?');
     const clean = (pathPart || '').trim();
-    const tParam = new URLSearchParams(hashQuery || '').get('t') || new URLSearchParams(location.search).get('t');
+    const hashOptions = new URLSearchParams(hashQuery || '');
+    const tParam = hashOptions.get('t') || new URLSearchParams(location.search).get('t');
     const seekSec = tParam !== null && Number.isFinite(Number(tParam)) && Number(tParam) >= 0 ? Number(tParam) : null;
 
     if (!clean) return { type: 'home' };
@@ -1132,7 +1255,7 @@
       const aliasMap = { autoloop: 'threadline', trading: 'chainpulse' };
       const slug = aliasMap[rawSlug] || rawSlug;
       const idx = works.findIndex(w => w.kind === 'product' && w.slug === slug);
-      if (idx >= 0) return { type: 'work', id: idx, seekSec, legacy: rawSlug !== slug || clean.includes('-') && !clean.includes('/') };
+      if (idx >= 0) return { type: 'work', id: idx, seekSec, tryProject: seekSec === null && hashOptions.get('try') === '1', legacy: rawSlug !== slug || clean.includes('-') && !clean.includes('/') };
       return { type: 'invalid', raw: rawHash };
     }
     const photoMatch = /^photo[\/-]([a-z0-9-]+)(?:\/(\d+))?$/i.exec(clean);
@@ -1269,6 +1392,130 @@
     let lastRequestedSeek = { targetSec: 0, label: '', chapterIdx: -1 };
     lastValidDetailFrameUrl = opts.handoffFrameUrl || null;
 
+    // 共用原播放器，不为预览创建第二条视频流。游标只预选，真正的播放头由媒体事件驱动。
+    const ruler = $('chapter-ruler');
+    const tick = q('.chapter-pin', ruler), played = q('.chapter-played', ruler);
+    const flag = q('.chapter-flag', ruler), timing = q('.chapter-clock', ruler);
+    const stops = [...ruler.querySelectorAll('.chapter-stop')];
+    let duration = parseFloat(w.duration) || w.chapters.at(-1).t + 1;
+    let preview = null, offset = 0, onKeys = false, motionFrame = 0, lastTime = -1;
+    const clock = t => {
+      const seconds = Math.round(t);
+      return num(Math.floor(seconds/60)) + ':' + num(seconds%60);
+    };
+    const chapterFor = t => w.chapters.reduce((best, c, i) => t + .001 >= c.t ? i : best, -1);
+    const titleFor = t => w.chapters[chapterFor(t)]?.label || (I18n.isEn() ? 'Introduction' : '开场');
+    function positionStops() {
+      if (Number.isFinite(video.duration) && video.duration > 0) duration = video.duration;
+      ruler.setAttribute('aria-valuemax', String(duration));
+      stops.forEach((s, i) => { s.style.left = clamp(w.chapters[i].t / duration) * 100 + '%'; });
+    }
+    function position(t, exploring = false) {
+      const progress = clamp(t / duration);
+      tick.style.left = progress * 100 + '%';
+      const whole = Math.round(t);
+      if (lastTime !== whole || exploring) {
+        timing.textContent = clock(t);
+        lastTime = whole;
+      }
+      ruler.setAttribute('aria-valuenow', String(Math.round(t*10)/10));
+      ruler.setAttribute('aria-valuetext', clock(t) + ' · ' + titleFor(t));
+      if (exploring) {
+        flag.textContent = clock(t) + '　' + titleFor(t);
+        flag.style.left = progress * 100 + '%';
+        flag.style.transform = `translateX(-${progress*100}%)`;
+        const i = chapterFor(t);
+        chapterBtns.forEach((b,k) => b.classList.toggle('at-preview',i===k));
+        ruler.classList.add('exploring');
+      }
+    }
+    function syncProgress() {
+      const t = video.currentTime || 0;
+      played.style.transform = `scaleX(${clamp(t/duration)})`;
+      if (preview === null) position(t);
+    }
+    function stopProgress() { cancelAnimationFrame(motionFrame); motionFrame=0; }
+    function progress() {
+      motionFrame=0;
+      if (signal.aborted || video.paused || video.ended || document.hidden || reduced.matches) return;
+      // 原生 timeupdate 负责读数，逐帧仅改变两处视觉位置。
+      const p = clamp(video.currentTime / duration);
+      played.style.transform = `scaleX(${p})`;
+      if (preview === null) tick.style.left = p*100 + '%';
+      motionFrame=requestAnimationFrame(progress);
+    }
+    function resumeProgress() { if (!motionFrame) progress(); }
+    function clear() {
+      onKeys=false; preview=null; offset=0;
+      chapterBtns.forEach(b => b.classList.remove('at-preview'));
+      ruler.classList.remove('exploring');
+      syncProgress();
+    }
+    function commitPreview(t) {
+      const resume = !video.paused && !video.ended;
+      const label = titleFor(t);
+      clear();
+      if (signal.aborted) return;
+      seekAndPlay(t, label, -1, false, resume);
+    }
+    function timeAt(p) {
+      const t = clamp(p.fraction - offset) * duration;
+      const snap = w.chapters.find(c => Math.abs((c.t-t)*p.width/duration) <= 4);
+      return snap ? snap.t : t;
+    }
+    const chapterInput = DinggeGesture.track(ruler, {
+      start(p) {
+        onKeys=false;
+        ruler.focus({preventScroll:true});
+        // 抓住已有播放头时保留手指偏移。点击空白轨道才立即对齐。
+        const diff = p.fraction - video.currentTime / duration;
+        offset = Math.abs(diff * p.width) < 7 ? diff : 0;
+      },
+      move(p, held) {
+        if (onKeys) return;
+        if (!p.inside) { if (!held) clear(); return; }
+        const t = timeAt(p);
+        if (held) { preview = t; position(t, true); }
+        else {
+          const i = chapterFor(t);
+          flag.textContent = clock(t) + '　' + titleFor(t);
+          flag.style.left = t/duration*100 + '%';
+          flag.style.transform = `translateX(-${t/duration*100}%)`;
+          ruler.classList.add('exploring');
+          chapterBtns.forEach((b,k) => b.classList.toggle('at-preview',i===k));
+        }
+      },
+      hide() { if (!onKeys) clear(); },
+      end(p) { if (p) commitPreview(timeAt(p)); else clear(); }
+    }, signal);
+    const seekKeys = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown'];
+    ruler.addEventListener('keydown', e => {
+      if (e.altKey || e.ctrlKey || e.metaKey || chapterInput.active) return;
+      if (e.key==='Escape' && onKeys) { e.preventDefault(); e.stopPropagation(); clear(); return; }
+      if (!seekKeys.includes(e.key)) return;
+      e.preventDefault(); e.stopPropagation();
+      const t = preview ?? video.currentTime;
+      const step = e.shiftKey ? 5 : 1;
+      const next = { ArrowRight:t+step, ArrowUp:t+step, ArrowLeft:t-step, ArrowDown:t-step,
+        Home:0, End:duration-.1, PageUp:w.chapters.find(c=>c.t>t+.1)?.t??duration-.1,
+        PageDown:w.chapters.filter(c=>c.t<t-.1).at(-1)?.t??0 };
+      preview=clamp(next[e.key],0,duration-.1);
+      onKeys=true;
+      position(preview,true);
+    },{signal});
+    ruler.addEventListener('keyup',e=>{
+      if (onKeys && seekKeys.includes(e.key)) commitPreview(preview);
+    },{signal});
+    ruler.addEventListener('blur',()=>{if (onKeys) clear();},{signal});
+    video.addEventListener('loadedmetadata', () => {positionStops();syncProgress();}, {signal});
+    video.addEventListener('playing', resumeProgress, {signal});
+    ['pause','ended','waiting','seeking','error'].forEach(type=>video.addEventListener(type,stopProgress,{signal}));
+    ['timeupdate','seeked','ended'].forEach(type=>video.addEventListener(type,syncProgress,{signal}));
+    document.addEventListener('visibilitychange', () => { if(document.hidden) stopProgress(); else resumeProgress(); }, {signal});
+    reduced.addEventListener('change',()=>{ if(reduced.matches) stopProgress(); else resumeProgress(); },{signal});
+    signal.addEventListener('abort',stopProgress,{once:true});
+    positionStops();syncProgress();
+
     const setStatus = (msg, isWarn = false) => {
       if (!statusEl) return;
       statusEl.textContent = msg;
@@ -1291,7 +1538,7 @@
       if (rangeUnsupported && t < (w.chapters[0]?.t ?? 4) - 0.5) return;
       let match = -1;
       for (let k = 0; k < w.chapters.length; k++) {
-        if (t + 0.35 >= w.chapters[k].t) match = k;
+        if (t + .001 >= w.chapters[k].t) match = k;
       }
       if (match !== activeChapterIdx) setChapterHighlight(match);
     };
@@ -1368,9 +1615,31 @@
       signal.addEventListener('abort', onAbort, { once: true });
     });
 
-    async function seekAndPlay(targetSec, label = '', chapterIdx = -1, bringIntoView = true) {
+    // 元数据可能先于可定位区间到达。语言切换期间不能因暂时缺少区间而从头播放。
+    const awaitRange = (tok, time) => new Promise(resolve => {
+      const events = ['loadeddata','progress','canplay','error'];
+      const done = () => {
+        clearTimeout(timer);
+        events.forEach(name => video.removeEventListener(name, checkRange));
+        signal.removeEventListener('abort', done);
+        resolve();
+      };
+      const checkRange = () => {
+        if (video.error || tok !== seekToken || isTimeSeekable(time)) done();
+      };
+      const timer = setTimeout(done, 1800);
+      events.forEach(name => video.addEventListener(name, checkRange));
+      signal.addEventListener('abort', done, {once:true});
+      checkRange();
+    });
+
+    async function seekAndPlay(targetSec, label = '', chapterIdx = -1, bringIntoView = true, playAfter = true, restoring = false) {
       const tok = ++seekToken;
-      lastRequestedSeek = { targetSec, label, chapterIdx };
+      const request = { targetSec, label, chapterIdx, playAfter, restoring };
+      lastRequestedSeek = request;
+      // 原生播放器在定位中也能被暂停。只为从静止启动的明确播放操作补发 play。
+      const startPaused = video.paused;
+      const wantsPlay = () => request.playAfter && (startPaused || !video.paused);
       rangeUnsupported = false;
       if (bringIntoView) {
         const plate = $('hero-plate');
@@ -1389,16 +1658,30 @@
         if (signal.aborted || tok !== seekToken) return;
 
         const safeTarget = clamp(targetSec, 0, Math.max(0, (video.duration || targetSec) - 0.1));
+        if (restoring && !isTimeSeekable(safeTarget)) {
+          await awaitRange(tok, safeTarget);
+          if (signal.aborted || tok !== seekToken) return;
+          if (!isTimeSeekable(safeTarget)) {
+            const at = safeTarget.toFixed(1);
+            errorBox.hidden = false;
+            setStatus(I18n.isEn() ? `Cannot resume at ${at}s yet. Retry to keep your place.` : `暂时无法定位到 ${at} 秒。请重试以回到原位置。`, true);
+            return;
+          }
+        }
         if (safeTarget > 0.25 && !isTimeSeekable(safeTarget)) {
           rangeUnsupported = true;
           setChapterHighlight(-1);
+          if (!wantsPlay()) {
+            setStatus(I18n.isEn() ? 'Seeking is unavailable.' : '当前视频暂不支持跳转。', true);
+            return;
+          }
           setStatus(
             I18n.isEn()
               ? `Server lacks HTTP 206 range seeking; playing from start.`
               : `当前静态服务未返回 HTTP 206 分段定位，已从头顺序播放。`,
             true
           );
-          video.play().catch(() => {});
+          if (video.paused) video.play().catch(() => {});
           return;
         }
 
@@ -1412,6 +1695,7 @@
 
         const drift = Math.abs(video.currentTime - safeTarget);
         if (seekTimedOut || video.seeking) {
+          request.buffering=true;
           setChapterHighlight(-1);
           setStatus(I18n.isEn() ? `Buffering ${label || safeTarget.toFixed(1) + 's'}...` : `正在缓冲 ${label || safeTarget.toFixed(1) + 's'}...`);
         } else if (safeTarget > 0.5 && drift > 0.8) {
@@ -1424,6 +1708,10 @@
           setStatus(label ? `${label} (${video.currentTime.toFixed(1)}s)` : `${w.videoKind || '实机录屏'}（${w.duration}）`);
         }
 
+        if (restoring && (seekTimedOut || video.seeking || drift > 0.8)) {
+          syncToggleText(); syncProgress(); return;
+        }
+        if (!wantsPlay() || !video.paused) { syncToggleText(); syncProgress(); return; }
         await video.play().catch(err => {
           if (signal.aborted || tok !== seekToken) return;
           if (err?.name === 'NotAllowedError') {
@@ -1445,7 +1733,7 @@
       if (!armed) { seekAndPlay(0, '', -1, false); return; }
       if (video.ended) { seekAndPlay(0, '', -1, false); return; }
       if (video.paused) video.play().catch(() => {});
-      else { seekToken++; video.pause(); }
+      else { lastRequestedSeek.playAfter=false; video.pause(); }
     }, { signal });
 
     replayBtn?.addEventListener('click', e => {
@@ -1484,7 +1772,7 @@
 
     retryBtn?.addEventListener('click', () => {
       ensureArmed(true);
-      seekAndPlay(lastRequestedSeek.targetSec, lastRequestedSeek.label, lastRequestedSeek.chapterIdx, false);
+      seekAndPlay(lastRequestedSeek.targetSec, lastRequestedSeek.label, lastRequestedSeek.chapterIdx, false, lastRequestedSeek.playAfter, lastRequestedSeek.restoring);
     }, { signal });
 
     video.addEventListener('play', syncToggleText, { signal });
@@ -1495,6 +1783,7 @@
       if (video.readyState >= 2) dismissHandoffStill();
     }, { signal });
     video.addEventListener('pause', () => {
+      if (video.paused) lastRequestedSeek.playAfter=false;
       syncToggleText();
       if (armed && video.currentTime > 0) lastDetailPlayTime.set(w.slug, video.currentTime);
     }, { signal });
@@ -1507,6 +1796,10 @@
       if (armed && video.currentTime > 0) lastDetailPlayTime.set(w.slug, video.currentTime);
     }, { signal });
     video.addEventListener('seeked', () => {
+      if (lastRequestedSeek.buffering && !video.seeking) {
+        lastRequestedSeek.buffering=false;
+        setStatus(titleFor(video.currentTime)+' ('+video.currentTime.toFixed(1)+'s)');
+      }
       syncChapterByTime();
       if (video.readyState >= 2) dismissHandoffStill();
     }, { signal });
@@ -1520,7 +1813,13 @@
 
     syncToggleText();
 
-    if (typeof opts.initialSeekSec === 'number') {
+    if (opts.playhead) {
+      const {time, playing, muted, volume, rate} = opts.playhead;
+      video.muted = muted;
+      video.volume = volume;
+      video.defaultPlaybackRate = rate;
+      seekAndPlay(time, I18n.isEn() ? 'Same position' : '原播放位置', -1, false, playing, true);
+    } else if (typeof opts.initialSeekSec === 'number') {
       const ch = opts.initialChapterIdx >= 0 ? w.chapters[opts.initialChapterIdx] : null;
       const lbl = ch ? `${ch.code} ${ch.label}` : `${opts.initialSeekSec}s`;
       seekAndPlay(opts.initialSeekSec, lbl, opts.initialChapterIdx ?? -1, false);
@@ -1543,23 +1842,41 @@
   // =====================================================================
   // 详情页、目录、独立 #outlook 专题与 About 渲染
   // =====================================================================
-  let toastTimer = null;
+  let toastTimer = null, feedbackId=0, receipt;
+  function dismissToast(){
+    ++feedbackId;
+    clearTimeout(toastTimer);
+    receipt?.cancel();
+    toastEl.classList.remove('show');
+    toastEl.setAttribute('aria-hidden','true');
+  }
   async function copyWithFeedback(value, message) {
+    const seq=++feedbackId;
+    // 上一次提示的退场只能隐藏它自己，不能撤销下一次还没返回的复制。
+    clearTimeout(toastTimer);
+    if(toastEl.classList.contains('show'))toastTimer=setTimeout(()=>toastEl.classList.remove('show'),1000);
     try {
       await navigator.clipboard.writeText(value);
-      showToast(message);
+      if(seq===feedbackId)showToast(message);
     } catch {
-      showToast((I18n.isEn() ? 'Copy manually: ' : '请手动复制：') + value, true);
+      if(seq===feedbackId)showToast((I18n.isEn() ? 'Copy manually: ' : '请手动复制：') + value, true);
     }
   }
 
   function showToast(msg, manual = false) {
-    (dialog.open ? dialog : document.body).appendChild(toastEl);
+    const repeat=toastEl.classList.contains('show');
+    const parent=dialog.open ? dialog : document.body;
+    if(toastEl.parentElement!==parent)parent.appendChild(toastEl);
+    receipt?.cancel();
+    toastEl.removeAttribute('aria-hidden');
     toastEl.classList.toggle('manual', manual);
     toastEl.textContent = msg;
     toastEl.classList.add('show');
+    if(repeat&&!reduced.matches)receipt=controlsKit.play(toastEl,[
+      {scale:'.98',opacity:.78},{scale:'1.012',opacity:1,offset:.46},{scale:'1',opacity:1}
+    ],175);
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove('show'), manual ? 12000 : 2500);
+    toastTimer = setTimeout(dismissToast, manual ? 12000 : 2500);
   }
 
   function renderLinkItem(l, primaryClass = 'primary-link') {
@@ -1586,10 +1903,11 @@
     const prevIdx = productIds[(posInProducts - 1 + productIds.length) % productIds.length];
     const nextIdx = productIds[(posInProducts + 1) % productIds.length];
 
-    const videoFirst = (typeof opts.handoffSec === 'number' && opts.handoffSec >= 0 && !reduced.matches)
+    const videoFirst = opts.videoFirst || (typeof opts.handoffSec === 'number' && opts.handoffSec >= 0 && !reduced.matches)
       || typeof opts.initialSeekSec === 'number';
     const actionsHTML = `
       <div class="spread-actions">
+        <button type="button" class="u-line primary-link" id="try-project" aria-controls="sandbox-mount">${I18n.isEn() ? 'Try it here ↓' : '亲手试一试 ↓'}</button>
         ${w.links.map(l => renderLinkItem(l, 'primary-link')).join('')}
         <button type="button" class="u-line" id="copy-project-link">${I18n.t('detail.copyLink')}</button>
       </div>
@@ -1617,6 +1935,15 @@
             <button type="button" class="u-line replay-text-cue" id="cinema-replay-btn">${I18n.t('detail.replay')}</button>
           </div>
           <span class="player-status" id="player-status" role="status" aria-live="polite">${I18n.t('detail.clickChapter')}</span>
+        </div>
+        <div class="chapter-time">
+          <div id="chapter-ruler" role="slider" tabindex="0" aria-valuemin="0" aria-label="${I18n.isEn() ? 'Seek the recording' : '拖动定位录屏章节'}">
+            <span class="chapter-played"></span>
+            ${w.chapters.map(() => '<span class="chapter-stop"></span>').join('')}
+            <span class="chapter-pin"></span>
+            <span class="chapter-flag" aria-hidden="true"></span>
+            <span class="chapter-clock" aria-hidden="true"></span>
+          </div>
         </div>
         <div class="chapter-btns" aria-label="Video chapters">
           ${w.chapters.map(c => `<button type="button" class="u-line chapter-btn" data-seek="${c.t}" aria-pressed="false"><small>${c.code}</small><span>${c.label}</span></button>`).join('')}
@@ -1657,9 +1984,9 @@
         <div class="opening">
           <div class="introduction">
             <div class="work-type"><i></i>${w.kicker}</div>
-            <h1 id="heading">${w.title}</h1>
-            <p class="lead">${w.lead}</p>
-            <p class="byline">${w.roleChips.join('　/　')}</p>
+            <h1 id="heading" class="ut-title">${w.title}</h1>
+            <p class="lead ut-intro">${w.lead}</p>
+            <p class="byline ut-caption">${w.roleChips.join('　/　')}</p>
             ${actionsHTML}
           </div>
           <div class="project-film">${playerStageHTML}</div>
@@ -1674,7 +2001,7 @@
         <section class="spread-columns" id="brief-after-video">
           <div class="brief-col">
             <div class="brief-section">
-              <p class="product-hook">${w.hookQuestion}</p>
+              <p class="product-hook ut-intro">${w.hookQuestion}</p>
             </div>
 
             <div class="brief-section">
@@ -1682,11 +2009,11 @@
               <ul class="qa-list">
                 <li>
                   <span class="qa-tag">${I18n.t('detail.designDecision')}</span>
-                  <p>${w.tradeoff.decision}</p>
+                  <p class="ut-prose">${w.tradeoff.decision}</p>
                 </li>
                 <li>
                   <span class="qa-tag">${I18n.t('detail.tradeoffCost')}</span>
-                  <p>${w.tradeoff.cost}</p>
+                  <p class="ut-prose">${w.tradeoff.cost}</p>
                 </li>
               </ul>
             </div>
@@ -1699,13 +2026,13 @@
                     <span class="essence-idx">0${idx + 1}</span>
                     <div>
                       <h3>${item.title}</h3>
-                      <p>${item.detail}</p>
+                      <p class="ut-prose">${item.detail}</p>
                     </div>
                   </li>
                 `).join('')}
               </ol>
 
-              <details class="deep-dive">
+              <details class="deep-dive"${opts.expanded ? ' open' : ''}>
                 <summary class="u-line"><span class="summary-closed">${I18n.t('detail.deepOpen')}</span><span class="summary-open">${I18n.t('detail.deepClose')}</span></summary>
                 <ul class="deep-dive-list">
                   ${w.deepDive.map(line => `<li>${line}</li>`).join('')}
@@ -1753,14 +2080,26 @@
     `;
 
     // 挂载 10 秒零后端交互微沙盒
-    window.PortfolioSandboxes?.mount(w.slug, $('sandbox-mount'));
+    window.PortfolioSandboxes?.mount(w.slug, $('sandbox-mount'), dialogTouchKit, opts.sandboxState);
     playerCleanup = mountProductPlayer(w, opts);
+    const proof=$('sandbox-mount').querySelector('.sandbox-wrap');
+    const enterProof = direct => {
+      if (!proof?.isConnected || !dialog.open) return;
+      const bar = q('.bar', dialog);
+      const top = dialog.scrollTop + proof.getBoundingClientRect().top - bar.getBoundingClientRect().bottom - 12;
+      proof.tabIndex=-1;
+      proof.focus({preventScroll:true});
+      dialog.scrollTo({top,behavior:direct||reduced.matches?'instant':'smooth'});
+    };
+    $('try-project').hidden=!proof;
+    $('try-project').addEventListener('click',()=>enterProof(false));
+    if (opts.tryProject && !opts.restoreSnap) requestAnimationFrame(()=>enterProof(true));
 
     $('copy-project-link')?.addEventListener('click', () => {
       const shareUrl = `${location.origin}${location.pathname}#work/${w.slug}`;
       const isLocal = /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
       const msg = isLocal
-        ? `已复制本机直达地址：#work/${w.slug}（仅本机预览有效）`
+        ? (I18n.isEn() ? `Local link copied · #work/${w.slug} (this device only)` : `已复制本机直达地址：#work/${w.slug}（仅本机预览有效）`)
         : (I18n.isEn() ? `Copied link: #work/${w.slug}` : `已复制项目直达链接：#work/${w.slug}`);
       copyWithFeedback(shareUrl, msg);
     });
@@ -1879,7 +2218,7 @@
         openDetail('work', frame, { keepStack: true });
       }
     };
-    frame.src = 'cabinet-v/?portfolio=5';
+    frame.src = 'cabinet-v/?portfolio=6';
     dialog.append(frame);
   }
 
@@ -1893,9 +2232,9 @@
         <div class="spread-head">
           <div><div class="spread-kicker">DINGGE GU　/　SELECTED WORKS</div><h1 id="heading">${I18n.t('works.heading')} <i>Selected Works</i></h1></div>
           <div class="hideaki-toggle" role="group" aria-label="View switch">
-            <button type="button" class="u-line ht-btn" data-vmode="grid" aria-pressed="${worksViewMode === 'grid'}">${I18n.t('works.grid')}</button>
+            <button type="button" class="u-line ht-btn" data-vmode="grid" aria-pressed="${worksViewMode === 'grid'}">${I18n.t('works.grid')}<span class="view-line" aria-hidden="true"></span></button>
             <span class="ht-sep" aria-hidden="true">/</span>
-            <button type="button" class="u-line ht-btn" data-vmode="list" aria-pressed="${worksViewMode === 'list'}">${I18n.t('works.list')}</button>
+            <button type="button" class="u-line ht-btn" data-vmode="list" aria-pressed="${worksViewMode === 'list'}">${I18n.t('works.list')}<span class="view-line" aria-hidden="true"></span></button>
           </div>
         </div>
         <div id="archive-body"></div>
@@ -1909,7 +2248,53 @@
 
     const bodyWrap = $('archive-body');
 
-    function paintArchiveBody() {
+    // 只记录可见的作品封面。连点时从当下的几何位置接手，文字和整行的点击区域保持在新布局。
+    function coversNow() {
+      const tiles = new Map();
+      if (reduced.matches) return tiles;
+      for (const tile of bodyWrap.querySelectorAll('.catalog-tile')) {
+        const b = tile.getBoundingClientRect(), img = tile.querySelector('img');
+        if (b.width && b.bottom > 0 && b.top < innerHeight && img?.naturalWidth) {
+          tiles.set(tile.closest('[data-entry]').dataset.entry, b);
+        }
+      }
+      return tiles;
+    }
+
+    function carryCovers(previous, signal) {
+      if (!previous || reduced.matches || !previous.size) return;
+      const cards = Array.from(bodyWrap.querySelectorAll('[data-entry]'), btn => {
+        const tile = btn.querySelector('.catalog-tile');
+        return { btn, tile, a: previous.get(btn.dataset.entry), b: tile.getBoundingClientRect() };
+      });
+      const animations = [];
+      for (const { btn, tile, a, b } of cards) {
+        if (!b.width || !b.height || b.top > innerHeight || b.bottom < 0) continue;
+        const distance = a ? Math.hypot(a.left-b.left, a.top-b.top) : 0;
+        if (a && (distance > 1 || Math.abs(a.width-b.width) > 1)) {
+          const start = `translate3d(${a.left-b.left}px,${a.top-b.top}px,0) scale(${a.width/b.width},${a.height/b.height})`;
+          const animation = tile.animate([{transform:start}, {transform:'none'}],
+            {duration: 335 + Math.min(110,distance*.15), easing:'cubic-bezier(.22,.84,.24,1)'});
+          tile.classList.add('carrying');
+          animation.onfinish = () => tile.classList.remove('carrying');
+          animations.push(animation);
+        } else if (!a) {
+          animations.push(tile.animate([{opacity:.45},{opacity:1}], {duration:195}));
+        }
+        for (const el of btn.children) {
+          if (el === tile) continue;
+          animations.push(el.animate([{ opacity: .06, transform:'translateY(4px)' }, {opacity:1, transform:'none'}],
+            {duration:205, delay: a ? 65 : 0, fill:'backwards', easing:'cubic-bezier(.18,.83,.23,1)'}));
+        }
+      }
+      const finish = () => animations.forEach(a => a.finish());
+      const cleanup = () => animations.forEach(a => a.cancel());
+      signal.addEventListener('abort', cleanup, { once:true });
+      reduced.addEventListener('change', finish, { signal, once:true });
+      window.addEventListener('resize', finish, { signal, once:true });
+    }
+
+    function paintArchiveBody(previous) {
       catalogLife?.abort();
       catalogLife = new AbortController();
       const { signal } = catalogLife;
@@ -1920,8 +2305,12 @@
             ${subset.map(raw => {
               const w = I18n.work(raw);
               return `
-                <button type="button" class="hlist-row" data-entry="${w.id}">
+                <button type="button" class="hlist-row" data-slug="${w.slug}" data-entry="${w.id}">
                   <span class="mono-note">${num(w.id + 1)}</span>
+                  <span class="catalog-tile product-cover-tile catalog-stamp"><picture>
+                    <source media="(max-width: 760px)" srcset="${w.mobileCover}">
+                    <img class="catalog-img" src="${w.cover}" alt="" loading="lazy">
+                  </picture></span>
                   <div class="hlist-main">
                     <div class="hlist-title-row"><strong>${w.title}</strong>${w.catLabel ? `<em class="hlist-cat">${w.catLabel}</em>` : ''}</div>
                     <span>${w.desc}</span>
@@ -1956,6 +2345,7 @@
         `;
       }
 
+      carryCovers(previous, signal);
       bindTouch(bodyWrap, dialogTouchKit || controlsKit);
 
       bodyWrap.querySelectorAll('[data-entry]').forEach(btn => {
@@ -1987,10 +2377,21 @@
 
     contentEl.querySelectorAll('[data-vmode]').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (worksViewMode === btn.dataset.vmode) return;
+        const previous = coversNow();
+        const marker = contentEl.querySelector('[data-vmode][aria-pressed="true"] .view-line');
+        const old = marker?.getBoundingClientRect();
         worksViewMode = btn.dataset.vmode;
         contentEl.querySelectorAll('[data-vmode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vmode === worksViewMode)));
         syncUrlHash(routeHashFor('work', { viewMode: worksViewMode }), true);
-        paintArchiveBody();
+        paintArchiveBody(previous);
+        const next = btn.querySelector('.view-line');
+        if (old && next && !reduced.matches) {
+          next.getAnimations().forEach(a => a.cancel());
+          const b = next.getBoundingClientRect();
+          next.animate([{transform:`translateX(${old.left-b.left}px)`},{transform:'none'}],
+            {duration:290,easing:'cubic-bezier(.18,.95,.25,1.09)'});
+        }
       });
     });
 
@@ -2012,6 +2413,7 @@
   }
 
   // 一等公民独立双专题：#outlook（#outlook = 专题一算力之后，#outlook/embodied = 专题二物理 AI 的 2027）
+  let outlookRail=null;
   function renderOutlookSpread(requestedId = null) {
     Color.paint(dialog, 0.85);
     const resolvedId = OUTLOOKS.some(item => item.id === requestedId)
@@ -2022,10 +2424,27 @@
     const out = I18n.outlook(rawOut);
     const localizedTabs = OUTLOOKS.map(item => I18n.outlook(item));
     const badgeText = out.badge || I18n.t('outlook.badge');
+    // 只对出版时确定的中文短标题标记语义停顿。宽屏连续排，空间不足再整组换行。
+    const phrase = text => {
+      const span = document.createElement('span');
+      span.className = 'ut-phrase';
+      span.textContent = text;
+      return span.outerHTML;
+    };
+    const typeset = title => {
+      if (I18n.isEn()) return title;
+      const cut = title.match(/，|：|(?=全链推理)|(?=纯仿真)|(?=高毛利卡口)/);
+      if (!cut) return title;
+      const pos = cut.index + cut[0].length;
+      return phrase(title.slice(0, pos)) + phrase(title.slice(pos));
+    };
+    const markCount = text => text.replace(/(?:\d{4} 年 \d+ 月|（?\d+ (?:篇归档资料|条事件|活主题|只读 MCP 检索）?)|AFR 5\.0)/g, phrase);
     const indTitle = out.indicatorsTitle || I18n.t('outlook.indicatorsTitle');
 
-    contentEl.innerHTML = `
-      <article class="outlook-standalone" data-outlook-id="${out.id}">
+    const existing=outlookRail && contentEl.querySelector('.outlook-standalone');
+    const page=document.createElement('template');
+    page.innerHTML = `
+      <article class="outlook-standalone motion-ui" data-outlook-id="${out.id}">
         <div class="outlook-switcher" role="tablist" aria-label="${I18n.t('outlook.switcherLabel')}">
           ${localizedTabs.map(tab => {
             const on = tab.id === out.id;
@@ -2041,7 +2460,7 @@
                 data-outlook-tab="${tab.id}"
               >
                 <span class="outlook-tab-eyebrow">${tab.tabEyebrow}</span>
-                <strong class="outlook-tab-title">${tab.tabTitle}</strong>
+                <strong class="outlook-tab-title">${typeset(tab.tabTitle)}</strong>
               </button>
             `;
           }).join('')}
@@ -2049,12 +2468,12 @@
 
         <div id="outlook-panel" role="tabpanel" aria-labelledby="outlook-tab-${out.id}">
           <header class="outlook-hero">
-            <div class="outlook-kicker">${out.kicker}</div>
-            <h1 id="heading">${out.title}</h1>
-            <p class="outlook-meta">${out.meta}</p>
+            <div class="outlook-kicker">${out.kicker.split(' · ').map((s,i,a)=>phrase(s+(i<a.length-1?' · ':''))).join('')}</div>
+            <h1 id="heading" class="ut-title">${typeset(out.title)}</h1>
+            <p class="outlook-meta">${markCount(out.meta)}</p>
             <div class="outlook-method">
-              <span class="outlook-badge">${badgeText}</span>
-              <p>${out.toolNote}</p>
+              <span class="outlook-badge">${badgeText.split(' · ').map((s,i,a)=>phrase(s+(i<a.length-1?' · ':''))).join('')}</span>
+              <p class="ut-prose">${out.toolNote}</p>
             </div>
           </header>
 
@@ -2062,8 +2481,8 @@
             ${out.theses.map((th, idx) => `
               <div class="outlook-thesis">
                 <span class="outlook-tag">${th.tag}</span>
-                <h3>${th.title}</h3>
-                <p>${th.summary}</p>
+                <h3 class="ut-section">${typeset(th.title)}</h3>
+                <p class="ut-summary">${th.summary}</p>
                 ${th.refUrl
                   ? `<a class="u-line outlook-ref-link" href="${th.refUrl}" target="_blank" rel="noopener noreferrer">${th.refLabel}</a>`
                   : `<button type="button" class="u-line outlook-ref-link" data-outlook-work="${th.refWorkId}" id="outlook-ref-${idx}">${th.refLabel}</button>`
@@ -2078,9 +2497,9 @@
                 <section class="outlook-chapter">
                   <div class="outlook-ch-head">
                     <span class="outlook-ch-num">${sec.num}</span>
-                    <h2>${sec.heading}</h2>
+                    <h2 class="ut-section">${typeset(sec.heading)}</h2>
                   </div>
-                  ${sec.paragraphs.map(p => `<p>${p}</p>`).join('')}
+                  ${sec.paragraphs.map(p => `<p class="ut-prose">${p}</p>`).join('')}
                 </section>
               `).join('')}
             </div>
@@ -2111,6 +2530,20 @@
       </article>
     `;
 
+    // 专题切换保留导航节点。按住、重按、焦点和选中底板都沿当前的位置接续。
+    if(existing){
+      existing.dataset.outlookId=out.id;
+      existing.querySelector('#outlook-panel').replaceWith(page.content.querySelector('#outlook-panel'));
+    }else contentEl.replaceChildren(page.content);
+    const tabEls = [...contentEl.querySelectorAll('[data-outlook-tab]')];
+    const target=tabEls.findIndex(btn=>btn.dataset.outlookTab===out.id);
+    tabEls.forEach((btn,i)=>{
+      btn.classList.toggle('is-active',i===target);
+      btn.tabIndex=i===target?0:-1;
+      btn.setAttribute('aria-selected',String(i===target));
+    });
+    if(!existing)outlookRail=dialogTouchKit.rail(tabEls[0].parentElement,tabEls,target,{frequency:33});
+    else outlookRail?.set(target);
     updatePageTitle('outlook');
 
     const switchTopic = (nextId, focusTab = false, scrollTopReset = true) => {
@@ -2130,21 +2563,12 @@
       }
       if (!reduced.matches) {
         const panel = $('outlook-panel');
-        panel?.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.22,.7,.18,1)' });
+        dialogTouchKit.play(panel,[{ opacity: .45, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], 170);
       }
     };
 
-    const tabEls = [...contentEl.querySelectorAll('[data-outlook-tab]')];
-    tabEls.forEach((btn, idx) => {
-      btn.addEventListener('click', e => switchTopic(btn.dataset.outlookTab, e.detail === 0, false));
-      btn.addEventListener('keydown', e => {
-        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
-        e.preventDefault();
-        const nextIdx = e.key === 'Home' ? 0
-          : e.key === 'End' ? tabEls.length - 1
-          : (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabEls.length) % tabEls.length;
-        switchTopic(tabEls[nextIdx].dataset.outlookTab, true, false);
-      });
+    if(!existing)tabEls.forEach(btn=>{
+      btn.addEventListener('click',()=>switchTopic(btn.dataset.outlookTab,true,false));
     });
 
     $('outlook-switch-next')?.addEventListener('click', e => {
@@ -2179,7 +2603,7 @@
   function renderAboutSpread() {
     Color.paint(dialog, 2.65);
     const p = I18n.profile(profile);
-    const bioHtml = (p.bio || []).map(line => `<p class="about-lead">${line}</p>`).join('');
+    const bioHtml = (p.bio || []).map(line => `<p class="about-lead ut-prose">${line}</p>`).join('');
     contentEl.innerHTML = `
       <article>
         <div class="about-spread">
@@ -2389,6 +2813,8 @@
   }
 
   function teardownSubViews() {
+    dismissToast();
+    outlookRail=null;
     q('.flight.returning', dialog)?.remove();
     catalogLife?.abort();
     if (playerCleanup) { playerCleanup(); playerCleanup = null; }
@@ -2770,6 +3196,7 @@
           keepStack: !isInitial,
           startFrame: parsed.frame || 0,
           initialSeekSec: parsed.seekSec ?? undefined,
+          tryProject: parsed.tryProject,
           restoreSnap: snap
         });
       }
@@ -2783,11 +3210,11 @@
   // 移除产品详情阅读时的裸 ArrowLeft/ArrowRight 翻页劫持，仅保留首页方向键切换
   document.addEventListener('keydown', e => {
     if (e.altKey || e.metaKey || e.ctrlKey) return;
-    if (['INPUT', 'TEXTAREA', 'SELECT', 'VIDEO', 'AUDIO'].includes(e.target.tagName) || e.target.closest?.('video, audio')) return;
+    if (e.defaultPrevented || e.isComposing || ['INPUT', 'TEXTAREA', 'SELECT', 'VIDEO', 'AUDIO'].includes(e.target.tagName) || e.target.closest?.('video, audio')) return;
     if (menuOpen) return;
     if (e.key === 'Escape' && !dialog.open) {
       openingSeq++;
-      if (drag) endDrag(true);
+      if (pressInfo) endDrag(true);
       return;
     }
     if (dialog.open) return;
