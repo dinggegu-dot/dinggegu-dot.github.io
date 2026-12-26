@@ -148,7 +148,7 @@
 }
 .sb-bar-fill{
   height:100%;border-radius:4px;background:var(--scene-accent);
-  transition:width 360ms var(--ease),background-color 240ms var(--ease);
+  transform-origin:left;transition:transform 320ms var(--ease),background-color 200ms var(--ease);
 }
 .sb-gates{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
@@ -225,5 +225,82 @@
 @media(max-width:860px){
   .sb-grid-2,.sb-kpi-row,.sb-gates,.sb-skill-cards,.sb-outfit-slots{grid-template-columns:1fr}
   .sb-switch-bar,.sb-engines{grid-template-columns:1fr}
-  .sb-round-track{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sb-round-track{gap:3px}
+  .sb-panel{padding:12px}
+  .sb-slot{display:grid;grid-template-columns:74px 1fr;align-items:center;column-gap:14px;row-gap:1px;padding:7px 10px}
+  .sb-slot small{align-self:end}
+  .sb-slot strong{align-self:start}
+  .sb-slot .sb-plate{grid-row:span 2;height:54px}
+}
+
+/* 在棉纸底上只移动一层反白。保留原按钮命中区域和键盘焦点。 */
+#sandbox-mount .sb-panel,#sandbox-mount .sb-panel-title>*{min-width:0;overflow-wrap:anywhere}
+#sandbox-mount .sb-panel-title>span:last-child{flex-shrink:0;max-width:45%;text-align:right}
+#sandbox-mount [data-runner] :is(.m-thumb,.m-aim){border-radius:4px}
+#sandbox-mount [data-slide] .m-thumb{background:transparent;box-shadow:none}
+#sandbox-mount [data-slide] .m-ink{background:var(--scene-ink,#1c2f38);color:#fffdf7}
+#sandbox-mount [data-slide] :is(button.sb-tab,button.sb-round-node){background:transparent;color:var(--scene-ink)}
+#sandbox-mount [data-slide] .m-face{background:transparent;color:inherit;border-color:transparent}
+#sandbox-mount [data-slide] button{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+#sandbox-mount [data-dragging] button{cursor:grabbing}
+#sandbox-mount .sb-round-node{display:flex;gap:.6em;align-items:center;justify-content:center;min-width:0;min-height:41px}
+.sb-round-node .round-rem{font-size:.92em;letter-spacing:0}
+#sandbox-mount .sb-round-track[data-slide] button.done{color:#0e5a6d}
+#sandbox-mount .sb-switch-bar[data-runner] .m-thumb{background:color-mix(in srgb,var(--scene-accent) 9%,#fff);box-shadow:inset 0 0 0 1px var(--scene-accent)}
+#sandbox-mount .sb-switch-bar[data-runner] button{background:transparent}
+#sandbox-mount :is(.sb-gate,.sb-kpi,.sb-engine,.sb-mem-row,.sb-slot){overflow-wrap:anywhere;min-width:0}
+#sandbox-mount .sb-mem-head .sb-badge{flex-shrink:0}
+.sb-hand-mark{background:#f5e5bd;color:#694422;padding:1px 6px;transform:rotate(-1deg);letter-spacing:.04em}
+.sb-anchor-tag{position:relative;z-index:1}
+#sb-afr-hand{min-width:11em;justify-content:center}
+.sb-outfit-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.sb-outfit-actions .sb-btn{padding:7px 6px;justify-content:center}
+#sb-ww-save{grid-column:1/-1}
+.sb-plate{position:relative;height:86px;overflow:hidden}
+.sb-sketch{width:100%;height:100%;position:absolute;inset:0;transform-origin:50% 78%}
+.sb-sketch.boots,.is-swapped .sb-sketch.sneaker{opacity:0;transform:translateX(-12px) rotate(-5deg) scale(.91)}
+.is-swapped .sb-sketch.boots{opacity:1;transform:none}
+.is-swapped .sb-sketch.sneaker{transform:translateX(14px) rotate(5deg) scale(.91)}
+#sb-ww-shoe-slot .sb-sketch{transition:opacity 115ms ease-out,transform 205ms var(--ease)}
+#sb-ww-shoe-slot.is-swapped .boots,#sb-ww-shoe-slot:not(.is-swapped) .sneaker{
+  transition:opacity 165ms 58ms ease-out,transform 322ms 28ms cubic-bezier(.24,1.29,.35,1)
+}
+@media(min-width:861px){
+  .sb-slot small{min-height:2.4em}
+  .sb-slot strong{min-height:2.7em}
+}
+@media(max-width:720px){
+  #sandbox-mount .sb-round-node{flex-direction:column;gap:4px;padding:7px 1px;font-size:.74rem;min-height:48px}
+  .sb-round-node .round-rem{font-size:.82em;white-space:nowrap}
+  #sandbox-mount .sb-tab{font-size:clamp(11px,3vw,13px);white-space:nowrap;min-width:0;min-height:42px;padding:0 clamp(4px,1.6vw,9px)}
+  .sb-tabs{gap:2px;max-width:100%}
+  .sandbox-wrap{padding:clamp(10px,3.5vw,18px)}
+  #sandbox-mount .sb-btn{min-height:42px;padding-block:7px}
+  .sb-toolbar .sb-btn-group{display:grid;width:100%;grid-template-columns:1fr}
+  .sb-toolbar .sb-btn{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  #sandbox-mount *,#sb-ww-shoe-slot .sb-sketch{transition:none!important;animation:none!important}
+}
+
+/* 既有六轮记录，按剩余四项逐步熄灭。轨道拖过时读数与反白边缘一起显现。 */
+.sb-head>div:first-child{flex:1 1 440px}
+.sb-tally{display:inline-flex;align-items:center;gap:2px;height:14px}
+.sb-tally i{display:block;width:3px;height:10px;background:currentColor;border-radius:1px;opacity:.16}
+.sb-tally i.open{opacity:.84}
+#sandbox-mount .sb-round-node{min-height:46px;gap:clamp(6px,1vw,12px)}
+#sandbox-mount .sb-round-node>span:first-child{font-size:1.12em;font-weight:600}
+#sandbox-mount .sb-round-node .round-rem{font-variant-numeric:tabular-nums}
+#sandbox-mount .sb-round-node.done .sb-tally{color:var(--scene-accent)}
+#sandbox-mount .sb-round-node[data-preview]{border-color:var(--scene-accent)}
+#sandbox-mount .sb-log-box{white-space:normal;overflow-wrap:anywhere}
+#sandbox-mount .sb-log-box em{font-style:normal}
+#sb-tl-meta{font-variant-numeric:tabular-nums}
+@media(max-width:1030px){#sandbox-mount .sb-round-node{gap:5px}.sb-tally i{width:2px}}
+@media(max-width:860px){.sb-tally{display:none}}
+@media(max-width:490px){
+  .sb-head h2{font-size:1.15rem}
+  .sb-head>div:first-child{min-width:0}
+  .sb-head .sb-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  #sandbox-mount .sb-slot{column-gap:8px}
 }

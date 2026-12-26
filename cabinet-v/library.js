@@ -88,11 +88,34 @@
    $('#catalog').setAttribute('aria-current',indexed?'page':'false');
    desk.innerHTML=`<div class="head wrap"><h1>${indexed?'底片索引<i>Contact Sheets</i>':'胶卷陈列室<i>Film Archive</i>'}</h1>
     <div class="cat" aria-label="按题材选卷">${['',...categories()].map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===filter}">${esc(c||'全部')}<sup>${pad(rolls.filter(r=>!c||r.category===c).length)}</sup></button>`).join('')}</div></div>
-    ${indexed?'<div class="find wrap"><input type="search" aria-label="查找照片" placeholder="搜索照片、地点、日期或卷名" maxlength="80"><span id="found" role="status"></span></div>':''}
+    ${indexed?`<div class="find wrap">
+      <input type="search" aria-label="查找照片" aria-controls="stack" placeholder="搜索照片、地点、日期或卷名" maxlength="80" autocomplete="off">
+      <span id="found" role="status" aria-atomic="true"></span>
+    </div>
+    <div class="find-tags wrap" aria-label="按关键词查找" role="group">
+      ${['雪山','木屋','飞鸟','红色'].map(tag=>`<button type="button" data-find="${tag}" aria-pressed="false">${tag}</button>`).join('')}
+      <button type="button" data-reset hidden>清除筛选</button>
+    </div>`:''}
     <section id="stack" aria-label="${indexed?'底片索引':'胶卷架'}"></section>`;
    if(indexed){
      const field=$('.find input');field.value=query;
-     field.oninput=()=>{query=field.value;fill()};
+     let composing=false;
+     const commit=()=>{
+       if(composing||field.value===query)return;
+       query=field.value;fill();
+     };
+     field.addEventListener('compositionstart',()=>{composing=true});
+     field.addEventListener('compositionend',()=>{composing=false;commit()});
+     field.oninput=e=>{if(!e.isComposing)commit()};
+     field.onkeydown=e=>{
+       if(e.isComposing||composing||e.keyCode===229){e.stopPropagation();return}
+       if(e.key==='ArrowDown'||e.key==='Enter'){
+         const first=$('#stack .print');
+         if(first){e.preventDefault();first.focus()}
+       }else if(e.key==='Escape'&&field.value){
+         e.stopPropagation();e.preventDefault();field.value='';commit();
+       }
+     };
    }
    fill();
  }
@@ -104,21 +127,43 @@
     <button class="start" aria-label="放映《${esc(r.title)}》"><span>${icon('tri')}</span>放映</button></div></article>`;
  }
  const print=(p,i)=>`<button class="print" data-i="${i}" aria-label="第 ${i+1} 格，${esc(p.title)}"><img src="${p.thumb}" loading="lazy" alt=""><small>${pad(i+1)} <span>${esc(p.title)}</span></small></button>`;
+ const contactKey=btn=>btn.closest('[data-roll]').dataset.roll+'-'+btn.dataset.i;
+ const toTerms=s=>s.trim().toLowerCase().split(/\s+/).filter(Boolean);
  function fill(){
    const stack=$('#stack');
+   const before=new Map();
+   if(indexed&&!quiet()&&stack.classList.contains('index')){
+     for(const button of stack.querySelectorAll('.print')){
+       const box=button.getBoundingClientRect();
+       if(box.bottom>0&&box.top<innerHeight)before.set(contactKey(button),box);
+     }
+   }
 
    group=rolls.filter(r=>!filter||r.category===filter);
    let html='';
    if(indexed){
+     const terms=toTerms(query);
+     for(const b of desk.querySelectorAll('[data-find]'))b.setAttribute('aria-pressed',String(terms.includes(b.dataset.find)));
+     desk.querySelector('[data-reset]').hidden=!terms.length&&!filter;
      let total=0;
      for(const r of group){
-       const matches=r.frames.map((p,i)=>[p,i]).filter(([p])=>[p.title,p.place,p.tags,p.date,p.id,r.title,r.en,r.category].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+       const matches=r.frames.map((p,i)=>[p,i]).filter(([p])=>{
+         const words=[p.title,p.place,p.tags,p.date,p.id,r.title,r.en,r.category].join(' ').toLowerCase();
+         return terms.every(term=>words.includes(term));
+       });
        if(!matches.length)continue;
        total+=matches.length;
        html+=`<article class="wrap" data-roll="${r.num}"><div class="rowTitle"><button class="openRoll"><span class="dot" style="background:${tones[r.style]}"></span>${pad(r.num)}　${esc(r.title)} ${icon('arr')}</button><button class="start">${icon('tri')} 放映整卷</button></div>
         <div class="prints">${matches.map(([p,i])=>print(p,i)).join('')}</div></article>`;
      }
-     $('#found').textContent=total+' 张';
+     const found=$('#found');
+     if(found.textContent!==total+' 张'){
+       if(found.textContent&&!quiet()){
+         found.getAnimations().forEach(a=>a.cancel());
+         found.animate([{translate:'0 3px',opacity:.45},{translate:'none',opacity:1}],{duration:160,easing:'ease-out'});
+       }
+       found.textContent=total+' 张';
+     }
      if(!total)html='<p class="wrap">没有找到相符的照片。试试其他关键词或题材。</p>';
    }else{
      const pages=Math.max(1,Math.ceil(group.length/capacity));
@@ -144,6 +189,17 @@
      const first=prints.length?fromButton(prints[0]):null;
      reflect(first);
      for(const btn of prints){
+       // 保留照片在印样纸上的移动方向。只动图像，标题和点击范围直接到位。
+       if(before.size){
+         const old=before.get(contactKey(btn)),now=btn.getBoundingClientRect();
+         if(now.bottom>0&&now.top<innerHeight){
+           const x=old?old.left-now.left:0, y=old?old.top-now.top:10;
+           const scale=Math.min(1,22/Math.max(1,Math.hypot(x,y)));
+           if(x||y)btn.querySelector('img').animate([
+             {translate:`${x*scale}px ${y*scale}px`,opacity:old ? .68 : .15},{translate:'none',opacity:1}
+           ],{duration:218,easing:'cubic-bezier(.2,.78,.22,1)'});
+         }
+       }
        btn.onpointerenter=e=>{if(e.pointerType==='mouse')reflect(fromButton(btn))};
        btn.onpointerleave=()=>reflect(first);
        btn.onfocus=()=>reflect(fromButton(btn));
@@ -230,7 +286,24 @@
  }
  desk.onclick=e=>{
    const btn=e.target.closest('button');if(!btn)return;
+   if(indexed&&btn.matches('[data-find],[data-reset]')){
+     const field=$('.find input');
+     if(btn.hasAttribute('data-reset')){
+       filter='';query='';
+       for(const b of desk.querySelectorAll('[data-cat]'))b.setAttribute('aria-pressed',String(!b.dataset.cat));
+       field.focus({preventScroll:true});
+     }else{
+       const tag=btn.dataset.find;
+       const terms=query.trim().split(/\s+/).filter(Boolean);
+       const next=terms.includes(tag)?terms.filter(w=>w!==tag):terms.concat(tag);
+       const value=next.join(' ');
+       if(value.length>field.maxLength){field.focus();return}
+       query=value;
+     }
+     field.value=query;fill();return;
+   }
    if(btn.hasAttribute('data-cat')){
+     if(btn.dataset.cat===filter)return;
      boxPage=0;filter=btn.dataset.cat;
      for(const b of desk.querySelectorAll('[data-cat]'))b.setAttribute('aria-pressed',b===btn);
      fill();return;
@@ -467,7 +540,10 @@
      }
    });
    addEventListener('keydown',e=>{
-     if(e.key!=='Escape'||$('dialog[open]'))return;
+     if(e.key!=='Escape'||e.defaultPrevented||e.isComposing||$('dialog[open]'))return;
+     if(indexed&&e.target.closest('#stack .print')){
+       e.preventDefault();$('.find input').focus();return;
+     }
      if(e.target.matches('input,textarea')){
        e.preventDefault();
        if(e.target.value){e.target.value='';e.target.dispatchEvent(new Event('input',{bubbles:true}))}

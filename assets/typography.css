@@ -1,0 +1,104 @@
+/* 局部排版。给外层加 ut-scope，按需使用下列角色。继承产品字体、色彩和主题。 */
+:where(.ut-scope) {
+  --ut-meta: .75rem;
+  --ut-control: .875rem;
+  --ut-panel: 1rem;
+  --ut-body: 1rem;
+  --ut-lead: 1.125rem;
+  --ut-display: clamp(1.75rem, 1.15rem + 2.6vw, 3.5rem);
+  --ut-metric: 1.5rem;
+  --ut-tight: .375rem;
+  --ut-break: 1.5rem;
+  --ut-reading: 1.78;
+  --ut-zh: 40em;
+  --ut-en: 65ch;
+}
+@supports (width: 1ic) {
+  :where(.ut-scope) { --ut-zh: 40ic; }
+}
+:where(.ut-scope) .ut-caption {
+  font-size: var(--ut-meta);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+:where(.ut-scope) .ut-action {
+  font-size: var(--ut-control);
+  line-height: 1.4;
+}
+:where(.ut-scope) :is(.ut-title, .ut-section) {
+  font-size: var(--ut-display);
+  line-height: var(--ut-heading-line, 1.18);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+:where(.ut-scope) .ut-section { font-size: var(--ut-panel); line-height: 1.42; }
+:where(.ut-scope) :is(.ut-prose, .ut-intro) {
+  font-size: var(--ut-body);
+  max-inline-size: min(100%, var(--ut-zh));
+  line-height: var(--ut-reading);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+:where(.ut-scope) .ut-intro { font-size: var(--ut-lead); line-height: 1.63; }
+:where(.ut-scope) :is(.ut-prose, .ut-intro):lang(en) {
+  max-inline-size: min(100%, var(--ut-en));
+  line-height: var(--ut-reading-en, 1.62);
+}
+:where(.ut-scope) :is(.ut-prose, .ut-intro, .ut-summary):lang(zh) { text-autospace: normal; }
+:where(.ut-scope) :is(.ut-prose, .ut-intro, .ut-summary) :is(code, kbd, samp, pre) {
+  text-autospace: no-autospace;
+  font-size: var(--ut-code-size, .92em);
+}
+:where(.ut-scope) :is(.ut-prose, .ut-intro, .ut-summary) pre :is(code, samp) { font-size: inherit; }
+:where(.ut-scope) .ut-summary { min-inline-size: 0; text-wrap: pretty; overflow-wrap: anywhere; }
+:where(.ut-scope) .ut-phrase { display:inline-block; max-inline-size:100%; vertical-align:baseline; text-wrap:balance; overflow-wrap:anywhere; }
+:where(.ut-scope) .ut-unit { white-space: nowrap; }
+:where(.ut-scope) :is(.ut-number, .ut-value, .ut-numeric) {
+  font-variant-numeric: lining-nums tabular-nums;
+  text-autospace: no-autospace;
+  letter-spacing: normal;
+}
+:where(.ut-scope) .ut-value {
+  font-size: var(--ut-metric);
+  font-weight: var(--ut-emphasis, 600);
+  line-height: 1.24;
+}
+:where(.ut-scope) .ut-numeric { text-align: end; }
+:where(.ut-scope) .ut-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ut-tight);
+  min-inline-size: 0;
+}
+:where(.ut-scope) .ut-stack > :where(h1,h2,h3,h4,p,dl,dd,figure,ul,ol) { margin-block: 0; }
+:where(.ut-scope) .ut-stack > .ut-stack + .ut-stack { margin-block-start: max(0px, calc(var(--ut-break) - var(--ut-tight))); }
+:where(.ut-scope) .ut-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ut-field-min, 8rem)), 1fr));
+  gap: 1rem var(--ut-break);
+  margin-block: 0;
+}
+:where(.ut-scope) .ut-field {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  min-inline-size: 0;
+  gap: .2em;
+  overflow-wrap: anywhere;
+}
+:where(.ut-scope) .ut-field > :where(dt, dd) { margin: 0; }
+:where(.ut-scope) .ut-field > :where(dt, .ut-label) { font-size: var(--ut-meta); line-height: 1.4; }
+:where(.ut-scope) .ut-evidence > summary { cursor: pointer; font-size: var(--ut-control); line-height: 1.6; }
+:where(.ut-scope) .ut-evidence[open] > summary { margin-block-end: var(--ut-tight); }
+/* 可选地把原有动效组件接入同一套文字角色。 */
+:where(.ut-scope) .m-search [cmdk-item], :where(.ut-scope) .m-sort > li > div {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--ut-control);
+  line-height: 1.5;
+}
+:where(.ut-scope) :is(.m-transfer, .m-hint) { overflow-wrap: anywhere; line-height: 1.5; }
+:where(.ut-scope) .m-table :is(th, td)[data-kind="number"] {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}

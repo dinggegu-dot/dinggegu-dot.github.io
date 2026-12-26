@@ -58,13 +58,16 @@ window.makeStrip=function(canvas,photos,redraw,light){
  // 片头缺口只在未曝光的边缘。第一格两侧始终是同一套矩形坐标。
  const leader=new Path2D('M-6000 0H-12Q0 0 0 11V119Q0 131 -10 132L-46 134Q-72 134 -72 163V270Q-72 280 -84 280H-6000Z');
  const clamp=x=>Math.min(1,Math.max(0,x));
+ function lens(focus) {
+   const f=focus*focus*(3-2*focus),flat=view?.pitch||pitch;
+   return {width:flat+(Math.min(height*.79*1.26/.804,width*.94/.958)-flat)*f,
+     x:view?.x??width/2,y:(view?.y??cy)*(1-f)+height/2*f};
+ }
  function draw(pos,focus){
    last=[pos,focus];
    if(!width||!height)return;
    const v=view,f=focus*focus*(3-2*focus);
-   const flat=v?v.pitch:pitch;
-   const w=flat+(Math.min(height*.79*1.26/.804,width*.94/.958)-flat)*f;
-   const h=w/1.26,x=v?v.x:width/2,y=(v?v.y:cy)*(1-f)+height/2*f;
+   const {width:w,x,y}=lens(focus),h=w/1.26;
    const top=y-h/2,base=Math.round(pos),offset=x+(base-pos)*w;
    // 给背景传递实际片边与齿孔位置，光层不读取照片，也不控制过片。
    light?.(pos,{width,height,x,y,pitch:w,focus:f,left:v?.mouth,right:v?.tip,open:v?.open});
@@ -106,11 +109,12 @@ window.makeStrip=function(canvas,photos,redraw,light){
  }
  return {size,warm,draw,
    scene(v,track){view=v;if(last&&!track?.(v))draw(...last)},
-   position(anchor,x){return anchor-(x-(view?.x??width/2))/(view?.pitch||pitch)},
-   hit(x,y){const w=view?.pitch||pitch;return {s:last[0]+(x-(view?.x??width/2))/w,inside:Math.abs(y-(view?.y??cy))<w/2.52}},
+   // 点击、拖动与实际放映共用可见片宽，推近途中也能抓住同一个画面点。
+   position(anchor,x,zoom=last?.[1]||0){const v=lens(zoom);return anchor-(x-v.x)/v.width},
+   hit(x,y){const v=lens(last[1]);return {s:last[0]+(x-v.x)/v.width,inside:Math.abs(y-v.y)<v.width/2.52}},
    failed:i=>frames[wrap(i)].src?.failed&&frames[wrap(i)].thumb?.failed,
    ready:i=>frames[wrap(i)].src?.ready||frames[wrap(i)].thumb?.ready,
    retry(i){frames[wrap(i)]={};warm(i);redraw()},
-   get pitch(){return pitch},get centerY(){return cy},get visiblePitch(){return view?.pitch||pitch}
+   get pitch(){return pitch},get centerY(){return cy},get visiblePitch(){return lens(last?.[1]||0).width}
  };
 };
