@@ -1,12 +1,12 @@
 /* 各场景只在可见时测量。离开页面要结束手势、停止播放，保留已经确认的结果。 */
-window.StudioScenes=({kit,press,on,signal,dialog,openWork,svg,arrow,two,state})=>{
+window.StudioScenes=({kit,control,on,signal,dialog,openWork,svg,arrow,two,state})=>{
 const {works,photos,photoSrc,thumbSrc}=YUGUANG_DATA;
 const clip=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const fade=t=>clip(t)**2*(3-2*clip(t));
 function scene(root){
   const $=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
   return {$,all,bind(){
-    for(const b of all('button'))if(!b.hasAttribute('data-physical'))(b.closest('[data-runner]')?kit:press).touch(b);
+    for(const b of all('button'))control(b);
   }};
 }
 function resize(el,fn){
@@ -33,7 +33,7 @@ function proofs(root){
         <button class="proof-folder"><span>底片选集</span><small>SELECTED　/　<b></b></small></button>
       </div>
     </div>
-    <div class="proof-actions"><button class="proof-all"></button><button class="proof-take"><span></span>${arrow}</button><button class="proof-undo">${undoIcon}撤销</button></div>
+    <div class="proof-actions"><button class="proof-all"><span></span></button><button class="proof-take"><span></span>${arrow}</button><button class="proof-undo">${undoIcon}撤销</button></div>
     <span class="sr" role="status"></span></div>
     `;
   const {$,all,bind}=scene(root),pocket=$('.proof-pocket'),folder=$('.proof-folder'),take=$('.proof-take'),undo=$('.proof-undo'),choose=$('.proof-all');
@@ -83,7 +83,7 @@ function proofs(root){
     folder.setAttribute('aria-expanded',String(viewing));
     take.disabled=!viewing&&!draft.length&&!saved.length;
     take.querySelector('span').textContent=viewing?'返回底片':draft.length?`收进选集 · ${draft.length}`:saved.length?'查看选集':'收进选集';
-    choose.textContent=viewing?'全部放回':allSelected?'取消全选':'全选';
+    choose.querySelector('span').textContent=viewing?'全部放回':allSelected?'取消全选':'全选';
     choose.disabled=!viewing&&saved.length===ids.length;
     undo.disabled=!history.length||viewing;
     prints.forEach((p,i)=>{
@@ -172,7 +172,7 @@ function sunrise(root){
     const time=stamp(minutes);
     nudges[0].setAttribute('aria-disabled',minutes===low);
     nudges[1].setAttribute('aria-disabled',minutes===high);
-    $('.minute span').textContent='到达 '+time+'　± 1 分钟';
+    $('.minute [role=status]').textContent='到达 '+time+'　± 1 分钟';
     $('.lake-watch strong').textContent=time;
     $('.lake-watch>span').textContent=minutes<1080?'午后':minutes<1170?'斜阳':minutes<=1210?'日落前后':'蓝调';
     const [a,b]=all('.trip-top b');const leave=minutes-cost[mode];

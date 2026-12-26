@@ -1,0 +1,87 @@
+/* 默认播放 0.75×，时长系数由 MotionKit 在调速时接管。 */
+/* 稳定外框 + 一层可动表面。仅对显式标注的入口生效。可单用，contact.js 提供连续接管。
+   solid / quiet / icon 的底色边框交给 --f-fill 和 --f-edge。item 保留原组件，line 用于文内链接。 */
+:where([data-feel]:not([data-feel=off])) {
+  --f-over:0;--f-press:0;--f-x:0;--f-y:0;--f-still:0;
+  --f-lift:1.5px;--f-push:1.2px;--f-depth:.035;--f-bias:.75px;
+  --f-fill:transparent;--f-edge:transparent;--f-wash:currentColor;
+  --f-ink:.085;--f-shadow:rgb(25 30 45 / .15);--f-origin:50%;
+  --f-a:clamp(0,var(--f-over),1);--f-p:clamp(0,var(--f-press),1);
+  --f-t:calc(1 - var(--f-still));
+  --f-open:calc(var(--f-a) * (1 - var(--f-p)) * var(--f-t));
+  --f-width:calc(1 - var(--f-press) * min(var(--f-depth),var(--f-depth-limit,1)) * var(--f-t));
+  --f-dx:calc(var(--f-x) * var(--f-bias) * var(--f-open));
+  --f-dy:calc(((var(--f-y) * var(--f-bias) * .48 - var(--f-lift)) * var(--f-open)) + (var(--f-press) * var(--f-push) * var(--f-t)));
+  --f-tone-time:calc(140ms * var(--m-factor,1.33333333));--f-transition:calc(185ms * var(--m-factor,1.33333333)) cubic-bezier(.2,.76,.22,1);
+  -webkit-tap-highlight-color:transparent
+}
+:where([data-feel=icon]){--f-lift:1px;--f-depth:.065;--f-bias:1.25px}
+:where([data-feel=item]){--f-lift:1px;--f-push:.85px;--f-bias:0px;--f-depth:.018}
+:where([data-feel=solid]){--f-ink:.115;--f-lift:1.9px}
+:where([data-feel=quiet],[data-feel=""]){--f-shadow:transparent;--f-lift:.9px}
+:where([data-feel=solid],[data-feel=quiet],[data-feel=icon],[data-feel=""],[data-feel=line]){position:relative;isolation:isolate}
+:where([data-feel=solid],[data-feel=quiet],[data-feel=icon],[data-feel=""])::before {
+  content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;border-radius:inherit;
+  background:radial-gradient(ellipse 83% 165% at calc(50% + 47% * var(--f-x)) calc(50% + 44% * var(--f-y)),
+    color-mix(in srgb,var(--f-wash) calc(100% * (var(--f-ink) * var(--f-a) + .09 * var(--f-p))),transparent),
+    color-mix(in srgb,var(--f-wash) calc(100% * (.32 * var(--f-ink) * var(--f-a) + .06 * var(--f-p))),transparent)) var(--f-fill);
+  box-shadow:inset 0 0 0 1px var(--f-edge),
+    inset 0 0 0 1px color-mix(in srgb,var(--f-wash) calc(16% * var(--f-a)),transparent),
+    0 calc(5px * var(--f-open)) calc(12px * var(--f-open)) -3px color-mix(in srgb,var(--f-shadow) calc(100% * var(--f-open)),transparent);
+  transform:translate3d(var(--f-dx),var(--f-dy),0) scale(var(--f-width),calc(1 - var(--f-press) * .046 * var(--f-t)));
+  transform-origin:var(--f-origin) 55%;
+  transition:transform var(--f-transition),box-shadow var(--f-transition),background-color var(--f-tone-time) ease-out
+}
+:where([data-feel=line])::before{
+  content:"";position:absolute;inset:auto 0 -.12em;height:1.5px;pointer-events:none;
+  background:currentColor;opacity:var(--f-a);transform-origin:var(--f-origin) 50%;
+  transform:scaleX(calc(1 - (1 - var(--f-open)) * .9 * var(--f-t)));
+  transition:transform var(--f-transition),opacity var(--f-transition)
+}
+:where([data-feel]:not([data-feel=line],[data-feel=custom],[data-feel=off])) > [data-press-face]{
+  display:inline-flex;align-items:center;justify-content:center;pointer-events:none;
+  transform-origin:var(--f-origin) 55%;
+  translate:0 calc((-1 * var(--f-lift) * var(--f-open)) + (var(--f-press) * var(--f-push) * var(--f-t)));
+  scale:var(--f-width);
+  transition:translate var(--f-transition),scale var(--f-transition)
+}
+:where([data-feel]:not([data-feel=off])):focus-visible{outline:2px solid var(--f-ring,currentColor);outline-offset:3px}
+:where([data-feel]:not([data-feel=off]):not(:disabled,[aria-disabled=true])):focus-visible{--f-over:1}
+@media (any-hover:hover) and (any-pointer:fine){
+ :where([data-feel]:not([data-feel=off]):not(:disabled,[aria-disabled=true])):hover{--f-over:1;--f-transition:calc(125ms * var(--m-factor,1.33333333)) cubic-bezier(.2,.77,.22,1)}
+}
+:where([data-feel]:not([data-feel=off]):not(:disabled,[aria-disabled=true])):active{--f-press:1;--f-transition:calc(60ms * var(--m-factor,1.33333333)) ease-out}
+/* JS 取走同一组属性的驱动权，不在逐帧值外再叠 transition。 */
+[data-feel-root] [data-feel]{--f-over:0;--f-press:0;--f-transition:0ms}
+:where([data-feel][data-intent=next]){--cue-x:3px}
+:where([data-feel][data-intent=back]){--cue-x:-3px}
+:where([data-feel][data-intent=open]){--cue-y:-2px}
+:where([data-feel][data-intent=expand]){--cue-y:2px}
+:where([data-feel][data-intent=close]){--cue-turn:12deg}
+:where([data-feel][data-intent=add]){--cue-size:1.15}
+:where([data-feel][data-intent=remove]){--cue-size:.88}
+:where([data-feel][data-intent=select]){--cue-y:-2px}
+:is(.motion-ui,[data-feel-root],html) [data-feel][data-intent]:not([data-feel=off]) [data-cue]{
+  display:inline-flex;align-items:center;justify-content:center;pointer-events:none;
+  translate:calc(var(--cue-x,0px) * var(--f-open)) calc(var(--cue-y,0px) * var(--f-open));
+  rotate:calc(var(--cue-turn,0deg) * var(--f-open));
+  scale:calc(1 + (var(--cue-size,1) - 1) * var(--f-open));
+  transition:translate var(--f-transition),scale var(--f-transition),rotate var(--f-transition)
+}
+[data-motion=off] [data-feel],[data-feel][data-feel-still]{--f-still:1;--f-transition:0ms;--f-tone-time:0ms}
+@media (prefers-reduced-motion:reduce){[data-feel]{--f-still:1!important;--f-transition:0ms!important;--f-tone-time:0ms!important}}
+/* item 的表现可能只有位移。静止时仍给出一个独立、不挤布局的指向标记。 */
+:where([data-feel=item][data-feel-still][data-feel-hot]){box-shadow:inset 0 0 0 2px currentColor}
+@media (forced-colors:active){
+ [data-feel]:is([data-feel-hot],[data-held],:focus-visible){outline:2px solid Highlight;outline-offset:2px}
+ [data-feel=solid]::before,[data-feel=icon]::before{border:1px solid ButtonText}
+}
+
+/* 让常态文字、预演与不可交互的量尺共用一格。隐藏量尺仍按项目字号、边线与内边距参与布局。 */
+:where([data-feel-slot]){display:grid;grid-template-columns:minmax(0,1fr);min-inline-size:0;align-items:center}
+:where([data-feel-slot]) > :where(*){grid-area:1/1;min-inline-size:0;overflow-wrap:anywhere}
+[data-feel-slot] > [data-feel-space]{
+  visibility:hidden!important;pointer-events:none!important;user-select:none;animation:none!important;transition:none!important
+}
+:where([data-feel][data-intent=sort]){--cue-y:-2px}
+:where([data-feel][data-feel-hot]) [data-cue]{color:var(--cue-color,currentColor)}
