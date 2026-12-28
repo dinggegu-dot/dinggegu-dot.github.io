@@ -283,45 +283,45 @@ window.PortfolioI18n = (() => {
     chainpulse: {
       title: 'ChainPulse · 链脉',
       shortTitle: 'ChainPulse',
-      homeTag: 'MIT Industry Skills × Live Bus & Full-Universe Verification',
-      lead: 'Trace upstream industrial bottlenecks to find real structural growth, then test ideas on a zero-disk live bus and full-universe backtests.',
-      catLabel: 'Open Industry Cognition × Market Observation & Falsification',
-      kicker: '02 / INDUSTRY COGNITION × MARKET OBSERVATION',
-      gridMeta: '02 / MIT Skills × Local v7.2 Empirical Proof',
-      roleChips: ['Solo Architect & Builder', 'MIT Open Skills + Local Empirical Engine', '2026.10–12'],
-      cardCue: 'Live Showcase & Bias Sandbox →',
-      desc: 'MIT-licensed 3 industrial-chain Agent Skills & zero-disk dual-speed observation architecture; local v7.2 exposes +18.54 pp selection bias on 5,191 A-shares (153 delisted).',
-      mobileHook: 'MIT 3 Industry Skills + Live Showcase; local 5,191-stock backtest exposes +18.54 pp selection bias.',
+      homeTag: 'Dynamic Industry & Market Observation · 3 MIT Skills',
+      lead: 'Static industry maps age quickly — ChainPulse pairs upstream chain breakdowns with live market signals to track how both evolve together.',
+      catLabel: 'Dynamic Industry & Market Observation System',
+      kicker: '02 / DYNAMIC INDUSTRY & MARKET OBSERVATION',
+      gridMeta: '02 / 3 MIT Skills × Local Live Observation Workbench',
+      roleChips: ['Solo Design & Build', 'MIT Open Skills + Local Workbench', '2026.10–12'],
+      cardCue: 'Live Showcase & Workbench Details →',
+      desc: 'Packages 3 open-source Agent Skills for noise filtering and living-logic evolution, paired with dual-speed in-memory market ticks and anomaly-triggered blind-spot checks.',
+      mobileHook: 'MIT 3 Industry Skills + Live Showcase; dual-speed in-memory market watch & anomaly blind-spot checks.',
       videoKind: 'Local Workbench Demo',
-      disclaimer: 'Notice: ChainPulse is an open-source, local-first research methodology, Agent Skills suite, and observation architecture (MIT). Non-custodial, zero auto-trading, unrelated to any identically named investment platform; empirical metrics demonstrate survivor/selection bias and are not investment returns.',
-      hookQuestion: 'In an AI-restructured economy, understanding upstream industrial bottlenecks precedes market noise — yet validating ideas on curated surviving stocks produces dangerous illusions. ChainPulse physically decouples both layers: it open-sources 3 industrial-chain Agent Skills, JSON Schemas, and a dual-speed market observation blueprint under MIT, while keeping proprietary signal formulas isolated locally via a BYOS SignalPlugin protocol and testing strategies against 5,191 A-shares (including 153 delisted stocks).',
-      roleSummary: 'Solo design and build of public ChainPulse (3 MIT Skills, 3 JSON Schemas, interactive showcase, BYOS SignalPlugin protocol) + local v7.2 zero-disk 2s/15s bus & 5,191-stock falsification engine.',
-      verifySummary: 'Open the live ChainPulse showcase & MIT repo, or test the 130-stock vs 5,191-stock bias toggle above (48s demo shows the local empirical workbench):',
-      decisionHeading: 'Why open-source industry cognition while isolating private signals and rejecting glossy backtests',
+      disclaimer: 'Notice: ChainPulse is an open-source, local-first industry research methodology, Agent Skills suite, and observation architecture (MIT). Non-custodial, zero auto-trading, unrelated to any identically named investment platform; historical verification metrics are purely methodological and not investment advice.',
+      hookQuestion: 'Static industrial-chain maps quickly go stale while daily news is flooded with conceptual noise. I built ChainPulse to package chain decomposition, four-tier noise filtering, and living-logic tracking into 3 MIT Agent Skills (with Compute, Embodied AI, and Power examples) that evolve theses across five states without overwriting prior judgments, paired with a local dual-speed market workbench that flags blind spots when off-core tickers move abnormally.',
+      roleSummary: 'Solo design and build of public ChainPulse (3 MIT Skills, 3 JSON Schemas, interactive showcase) + local dual-speed in-memory market observation & historical verification workbench.',
+      verifySummary: 'Open the live ChainPulse showcase & MIT repo; the 48s recording below demonstrates the companion local workbench (sector rotation, research logs & historical verification):',
+      decisionHeading: 'Why treat industrial chains as living state and use market anomalies to catch research blind spots',
       tradeoff: {
-        decision: 'Open-sourced the reusable cognition layer (upstream bottleneck tracing, 6-archetype living-logic state machine, L1–L4 / S-A-B-N noise funnel) and observation bus design under MIT, while isolating private formulas via SignalPlugin. On identical strategy L2R|P3 over 896 trading days, curated 130 stocks return +21.33% (Sharpe +0.42), collapsing to +2.79% (Sharpe -0.10) across 5,191 stocks including 153 delisted firms — exposing +18.54 pp of selection & survivorship inflation.',
-        cost: 'Strict 6 anti-overfitting hard gates (7 checks) pass 0 of 9 candidates directly (2 watch, 7 rejected); public repo omits proprietary formulas and licensed local market feeds (BYOS); daily T+1 matrix replay trades away intraday tick fill precision and discloses 3 residual data limits (current-snapshot ST exclusion, no daily historical PE/PB, pre-2025-05 ETF share proxy).'
+        decision: 'Reading only reports misses emerging supply-chain branches the market starts pricing early, while watching only prices invites hype. ChainPulse open-sources 3 reusable Skills (4-tier noise filter, L1–L5 commercialization evidence, 5-state thesis evolution without overwriting history) while keeping private signals isolated locally behind SignalPlugin and using a Core Pool × Off-Core Anomaly radar to trigger fresh fundamental checks.',
+        cost: 'The rule set is built for high-frequency personal research and has a learning curve for casual users; inputs rely on public reports, filings, and market data rather than primary supply-chain field interviews; public repo omits local licensed market feeds and private watchlists, and historical checks disclose current-snapshot ST limits.'
       },
-      howHeading: 'Three-layer loop: Industry Skills, Zero-Disk Live Bus & Anti-Overfitting Gates',
+      howHeading: 'Three-layer structure: Open Industry Skills, Dual-Speed Observation & Historical Checks',
       essence: [
-        { title: 'Industry Cognition Layer · 3 MIT Agent Skills', detail: 'Ships a-share-industrial-chain-selection (bottleneck tracing + L1–L5 evidence + veto scoring), sector-chain-evolution (6 archetypes × 5-state living logic with 3 AI reference chains), and policy-news-grading (S/A/B/N funnel filtering ~90% noise into P→F→B→O→E→C milestones).' },
-        { title: 'Real-Time Observation Layer · v7.2 Zero-Disk Bus & BYOS', detail: '~4MB in-memory bus runs 2s focus / 15s full-market (5,581 stocks) ticks, 60s hidden-tab throttle, 0 CPU off-hours, dual-safe forward adjustment, and 9-timeframe minute stitching; private signals stay strictly local behind SignalPlugin.' },
-        { title: 'Empirical Falsification · 5,191 Universe & 6 Hard Gates', detail: '5,191 non-ST A-shares (153 delisted liquidated at 80% last close) + 76,144 PIT financials (ann_date <= trade_date); NumPy matrix replay enforces dual benchmarks, MaxDD ≤ 12%, 3×3 parameter plateau, 15-split Purged CPCV (PBO < 0.35), DSR ≥ 0.95 & 1,000× permutation tests.' }
+        { title: '3 MIT Agent Skills · Noise Filtering & Living Logic', detail: 'Ships a-share-industrial-chain-selection, sector-chain-evolution (with Compute, Embodied AI & Power examples), and policy-news-grading; distinguishes R&D from mass production via L1–L5 evidence and evolves theses across proposed/strengthened/revised/contested/invalidated states.' },
+        { title: 'Dual-Speed In-Memory Watch & Core × Anomaly Radar', detail: '~4MB pure in-memory bus refreshes focus tickers every 2s and full market every 15s (0 CPU off-hours); Core Pool locks the baseline while off-core anomalies prompt blind-spot checks, keeping private signals isolated behind SignalPlugin.' },
+        { title: 'Daily Workflow Integration & Full-Market Verification', detail: 'Runs daily inside my AI research workflow alongside a local 5,191-stock (incl. 153 delisted) PIT historical verification engine to guard against local sample bias; core engine passes 159+ automated unit tests.' }
       ],
       deepDive: [
         'Clean-Room Security Audit: The public repository (dinggegu-dot/chainpulse) passed 12 red-team audit checks and automated anti-leak verification — zero private indicators, zero personal holdings, zero host paths, zero API keys.',
-        'Attribution Boundary & Residual Limits: The +18.54 pp gap (2023-04-07 to 2026-12-16, 896 trading days) blends ex-post stock selection and delisting survivorship; 80% delisting liquidation is conservative. Three disclosed limits remain: current-snapshot ST filter, missing daily PE/PB archive, and pre-2025-05 ETF share proxy.',
-        'Verification Suite: Local backtest kernel and v7.2 observation workbench pass 216+ Python 3.12 unit tests covering PIT anti-lookahead, adjustment stitching, off-hours sleep, DNS retry backoff, and strict CSP with 0 violations.'
+        'Historical Verification & Disclosed Limits: On identical strategy L2R|P3 over 896 trading days, the local historical check exposed +18.54 pp selection/survivorship bias between curated 130 stocks (+21.33%) and 5,191 full-market stocks (+2.79%, not investment returns), with 6 anti-overfitting hard gates (0/9 pass). Three disclosed limits remain: current-snapshot ST filter, missing daily PE/PB archive, and pre-2025-05 ETF share proxy.',
+        'Verification Suite: Local backtest kernel and v7.2 observation workbench pass 216+ Python 3.12 unit tests (159 core kernel tests plus live bus, lock-contention, DNS retry backoff & CSP checks).'
       ],
-      listProof: 'MIT 3 Skills · v7.2 Dual-Speed Bus · 5,191-Stock Proof (+18.54 pp Bias)',
+      listProof: 'MIT 3 Skills · Core × Anomaly Dual-Track · 2s/15s In-Memory · 159+ Core Tests',
       metrics: [
-        { k: 'MIT Open-Source Assets', v: '3 Skills + 3 Schemas', scope: 'Chain selection, living-logic evolution, S/A/B/N grading + 3 AI chain examples & live showcase' },
-        { k: 'Composite Selection Bias', v: '+18.54 pp (0/9 Pass)', scope: 'L2R|P3 · 896d: curated 130 (+21.33%) vs 5,191 incl. 153 delisted (+2.79%, not investment return)' },
-        { k: 'Live Bus & Test Suite', v: '2s/15s · 216+ Tests', scope: '~4MB zero-disk bus (0 CPU off-hours) · 76,144 PIT financials · Py3.12 green & CSP 0 violations' }
+        { k: 'MIT Open-Source Skills', v: '3 Skills + 3 Schemas', scope: 'Chain decomposition, 4-tier noise filter & living-logic evolution with Compute / Embodied AI / Power examples' },
+        { k: 'Live Observation Engine', v: '2s / 15s Dual-Speed', scope: '~4MB in-memory bus (0 CPU off-hours) with Core Pool × Off-Core Anomaly blind-spot radar' },
+        { k: 'Automated Tests & Usage', v: '159+ Core Unit Tests', scope: '216+ total workbench tests green in Python 3.12; actively running in daily AI workflows' }
       ],
       chapters: [
-        { t: 5.5, code: '00:06', label: '5,191-stock backtest & gate rejections' },
-        { t: 15.2, code: '00:15', label: '134-sector rotation & factor board' },
+        { t: 5.5, code: '00:06', label: 'Full-market historical verification' },
+        { t: 15.2, code: '00:15', label: '134-sector rotation & watch board' },
         { t: 24.3, code: '00:24', label: '24-book methodology falsification log' },
         { t: 29.6, code: '00:30', label: '510300 ETF options archive' }
       ],
@@ -455,18 +455,18 @@ window.PortfolioI18n = (() => {
       'Technology ultimately has to enter the real world and stand the test of business and time. Beyond engineering, I do long-term macro and industry research, following capital flows and the evolution of industrial chains, and watching how a new technology grows into a business model that truly works. I have also written these thoughts up as my observations on AI applications and embodied intelligence in 2027.',
       'In my spare time, I love photography. Light and composition are how I see the world, and they are also what I care about most in UI design. Good products need solid engineering, and an aesthetic of their own.'
     ],
-    availability: 'Actively seeking AI Product / AI Native Builder / Agent Engineering & Business Analytics internships (based in Shenzhen, open to onsite nationwide). Always happy to talk AI products, macro research, or photography via email — full contact details and 4-project verification metrics are in my single-page PDF resume.',
+    availability: 'Actively seeking AI Product Manager internships (focused on AI applications and embodied AI software/interaction; based in Shenzhen, open to onsite nationwide). Always happy to discuss AI products, physical AI, or photography via email — full details in my single-page PDF resume.',
     chronology: [
       { year: '2026.09–Now', text: 'CUHK-Shenzhen · Shenzhen Finance Institute · MSc in Information Management & Business Analytics (English-taught)' },
-      { year: '2026.12', text: 'Open-sourced ChainPulse · 链脉 (MIT 3 Industry Skills + Live Showcase + local v7.2 bus & 5,191-stock falsification); published 2027 standalone monographs After Compute & Physical AI in 2027' },
-      { year: '2026.11–12', text: 'Solo-built native 4-client MCP bus Threadline (MIT); led 7-person MSc team to ship WearWise keyless live edition' },
-      { year: '2026.09–12', text: 'Solo-built local-first AI research engine Atom Flow Research 5.0 (MIT · 264 docs / 100 topics / 16 read-only MCP tools)' },
+      { year: '2026.12', text: 'Open-sourced ChainPulse · 链脉 dynamic industry & market observation system (3 MIT Skills + Live Showcase + local workbench); published 2027 monographs After Compute & Physical AI in 2027' },
+      { year: '2026.11–12', text: 'Solo-built native multi-AI collaboration engine Threadline (MIT); led 7-person team to ship WearWise keyless live edition' },
+      { year: '2026.09–12', text: 'Solo-built local AI research knowledge base Atom Flow Research 5.0 (MIT · 264 docs / 100 topics / 16 read-only MCP tools)' },
       { year: '2022.09–2026.07', text: 'SWUFE · BSc in Management Science (GPA 3.67 / 5.0 · TOEFL 95)' }
     ],
     resumes: [
       {
-        title: 'Dingge Gu · AI Native Single-Page Resume (PDF)',
-        sub: '4 shipped AI systems, 725+ automated tests, education & full contact details',
+        title: 'Dingge Gu · AI Product Manager Resume (PDF)',
+        sub: '4 shipped AI products, 725+ automated tests, education & full contact details',
         pdf: 'resume/顾丁阁_简历.pdf',
         preview: 'resume/顾丁阁_简历.pdf'
       }

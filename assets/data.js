@@ -37,21 +37,21 @@ window.YUGUANG_DATA = (() => {
       kind: 'product',
       slug: 'afr',
       homeTag: '本地研报白板 · 264 篇 / 16 只读 MCP',
-      lead: '把散落在几百份跨主题研报里的线索拆成最小完整话题，在本地白板上随时点回原文核对。',
+      lead: '不另建独立网页看板，直接将桌面研报文件夹整理为可追溯、可演进的本地 Obsidian 研究库。',
       title: 'Atom Flow Research 5.0',
       shortTitle: 'AFR 5.0',
       mobileTitle: 'Atom Flow Research 5.0',
-      catLabel: '本地优先 AI 研报知识库',
+      catLabel: '本地 AI 研报知识库',
       year: '2026',
-      kicker: '01 / 本地优先 AI 研报知识库',
-      gridMeta: '01 / 本地优先 AI 研报知识库 · MIT 开源',
-      roleChips: ['个人独立设计研发', 'MIT 开源', '2026.09–12'],
-      role: '个人独立设计研发 · 2026.09–12',
+      kicker: '01 / 本地 AI 研报知识库',
+      gridMeta: '01 / 本地 AI 研报知识库 · MIT 开源',
+      roleChips: ['独立设计与开发', 'MIT 开源', '2026.09–12'],
+      role: '独立设计与开发 · 2026.09–12',
       cardCue: '沙盒体验与开源详情 →',
-      desc: '原文件夹统一归档，按最小完整话题跨篇重组产业发展链条，Obsidian 白板点卡直回原文。',
-      mobileHook: '264 篇研报 / 100 活主题 · 白板点卡沿 #^eN 精准回链原文，16 只读 MCP。',
-      videoLead: '个人独立研发 · 打破单文档边界重组产业链，Obsidian 白板固定段号回链与护手写批注',
-      hookQuestion: '海量研报与政策文件常单篇横跨多条产业链，按文件归档难以看清跨月演进与正反分歧。AFR 5.0 打破单文档边界：Python 确定性代码负责归档解析、刻入固定段落锚点（#^eN）与白板布局；大模型专注拆分最小完整话题与交叉分歧；所有观点均以固定 ID 回填原文且重排检出手写批注立即停手保护。',
+      desc: '从研报提取观点、依据与适用条件，按时间线与分论点标出印证与分歧，点击卡片直达原文段落。',
+      mobileHook: '264 篇资料 / 100 个演化主题 · 白板点卡直达原文固定段落，16 个只读 MCP。',
+      videoLead: '独立设计与开发 · 本地 Obsidian 白板按时间线对照观点分歧、原文固定段落回链与批注保护',
+      hookQuestion: '海量研报与政策文件常单篇横跨多个议题，只按文件归档很难看清不同机构对同一问题的判断如何演变。我不另建独立网页看板，直接将桌面研报文件夹整理为本地 Obsidian 研究库：由确定性程序还原 PDF 双栏与表格并刻入固定段落锚点，经独立校读核对 AI 提取的引文，增量更新白板时自动保留人工手写批注。',
       cover: 'covers/afr-plate.jpg',
       mobileCover: 'covers/afr-plate-mobile.jpg',
       loop: 'media/afr-loop.mp4',
@@ -61,41 +61,41 @@ window.YUGUANG_DATA = (() => {
       duration: '52s · 60fps',
       repoUrl: 'https://github.com/dinggegu-dot/atom-flow-research-public',
       repoLabel: 'github.com/dinggegu-dot/atom-flow-research-public',
-      roleSummary: '个人独立完成原件归档、固定段号锚点、最小完整话题重组、Obsidian 白板布局引擎与 16 只读 MCP；原件留本机，语义提炼经 0600 授权清单放行。',
+      roleSummary: '独立完成原件归档、版面还原、引文校读、Obsidian 白板布局引擎与 16 个只读 MCP；原件留存本机，语义提炼经 0600 授权清单放行。',
       verifySummary: 'MIT 开源源码 + 52 秒脱敏实机录屏 + 上方 10 秒交互回链沙盒：',
       verifyActions: [
         { code: '00:19', label: '单篇白板多列展开', seekSec: 18.5, chapterIdx: 1 },
         { code: '00:35', label: '点卡回原文第 11 段', seekSec: 35.4, chapterIdx: 3 }
       ],
-      decisionHeading: '为什么要打破单文档边界，把精准回链与白板布局交回确定性代码',
+      decisionHeading: '为什么不另建独立网页看板，并把引文准确度与批注保护交回确定性代码',
       tradeoff: {
-        decision: '模型只做语义研判与最小完整话题拆分，跨篇整理时仅提交观点编号（viewpoint_id）；Python 确定性代码兜底原件去重、双栏与表格还原、刻入 #^eN 段号锚点、计算白板坐标并按 ID 原文回填引文——确保白板零篡改、后续无模型重排且手写批注绝不被覆盖。',
-        cost: '主动放弃云端多人实时协作，也不让模型替纯扫描图片硬编正文（直接标为 requires_ocr）；复杂跨页合并表格仍有抽取误差边界，已手写修改的白板重排时强制报 user_edit_conflict 停手保护；此外 AI 语义提炼需经授权外发文本，并非全链路断网。'
+        decision: '长期研究最怕被封闭平台锁死，也怕大模型改写引文或重排时覆盖自己写下的批注。因此把职责清晰切开：大模型只负责语义理解与拆分最小完整话题，跨篇整理时仅提交观点编号；Python 确定性代码负责还原双栏与表格、刻入固定段号（#^eN）、逐条校读引文并在增量更新白板时自动保留人工手写批注。',
+        cost: '放弃云端多人实时协作，也不让模型替纯扫描图片硬编正文（直接标为 requires_ocr）；复杂跨页合并表格仍有抽取边界，检出手写修改的白板在重排时会停手保护（user_edit_conflict）；语义提炼须经授权外发文本，并非全链路断网。'
       },
-      howHeading: '模型语义研判与确定性代码的清晰三层分工',
+      howHeading: '从桌面研报入库、引文校读到 16 个只读 MCP 跨篇检索',
       essence: [
         {
-          title: '统一归档 + 逐段刻入固定段号（^eN）',
-          detail: 'PDF / Word / Markdown 投入桌面原文件夹后按 SHA-256 去重，由 PyMuPDF / python-docx 还原双栏表格并逐段刻入 ^eN 锚点，拆入持续演进的 6 领域 22 分类产业链。'
+          title: '本地文件归档 + 跨篇时间线白板',
+          detail: 'PDF / Word / Markdown 放入桌面文件夹后自动去重归档，还原双栏表格并逐段刻入固定段号（^eN），按时间线与分论点排布进 6 领域 22 分类的 Obsidian 白板，标出印证、分歧与更正。'
         },
         {
-          title: 'Obsidian 白板对照 + 零篡改回链保护',
-          detail: '自动生成「单篇多列拆解」与「跨月主题时间线」白板；单篇经代码引文比对 + 第二轮独立校读落盘，点卡沿 #^eN 直回原段，重排前比对哈希遇手写即停手。'
+          title: '独立校读 + 手写批注保护',
+          detail: 'AI 提取的引文经代码比对与独立校读逐条核对，点击卡片即可跳回原文固定段落核对上下文；后续无模型增量更新白板前比对哈希，自动保留人工手写批注不被覆盖。'
         },
         {
-          title: '本地 SQLite FTS5 + 16 只读 MCP 查库',
-          detail: '自定义中文二元组分词与中英实体别名联动（如英伟达 / NVIDIA），向外开放 16 个只读 MCP 工具供下游研究系统安全查库（严禁写笔记），已稳定整理 264 篇资料与 100 个活主题。'
+          title: '16 个只读 MCP + 深度专题写作',
+          detail: '基于本地 SQLite FTS5 全文索引支持中英文别名定位同一公司，提供 16 个只读 MCP 工具供 AI 跨篇检索；本机归档 264 篇资料、覆盖 100 个持续演化主题，支撑完成《算力之后》与《物理 AI 的 2027》两篇年度专题。'
         }
       ],
       deepDive: [
-        '口径演进与日常实跑：本机 5.0 知识库当前已稳定归档 264 篇资料（125 篇 5.0 新签发材料 + 139 篇历史导入原文，均具固定原文锚点与 FTS5 全文索引），覆盖 6 大领域、22 细分分类与 100 个持续演进的活主题；本站《算力之后》与《物理 AI 的 2027》两篇年度专题即由该 16 只读 MCP 跨篇检索支撑。',
+        '口径演进与日常实跑：本机 5.0 知识库当前已稳定归档 264 篇资料（125 篇 5.0 新签发材料 + 139 篇历史导入原文，均具固定原文锚点与 FTS5 全文索引），覆盖 6 大领域、22 细分分类与 100 个持续演化主题；本站《算力之后》与《物理 AI 的 2027》两篇年度专题即由该 16 只读 MCP 跨篇检索支撑。',
         '文件稳定性、授权边界与重排机制：新文件投放等待 2 秒写入稳定后按 SHA-256 去重；本机授权清单采用 0600 权限，未授权文件仅本机收录与检索；refresh-views 重排白板不调模型，先比对文件哈希与人工编辑记录，发现手写改动立即报 user_edit_conflict 停手保护原文件。'
       ],
-      listProof: '个人独立 · 264 篇资料 / 100 活主题 · 16 只读 MCP · 238 单测',
+      listProof: '独立开发 · 264 篇资料 / 100 演化主题 · 16 只读 MCP · 238 单测',
       metrics: [
-        { k: '本机稳定整理规模', v: '264 篇 / 100 活主题', scope: '125 篇 5.0 签发 + 139 篇历史原文（均含固定段号与 FTS5 索引）· 6 领域 22 分类' },
-        { k: '只读 MCP 检索接口', v: '16 个只读工具', scope: '基于本地 SQLite FTS5 中文分词与实体别名表，供下游 AI 安全查库且禁写笔记' },
-        { k: '离线单元测试', v: '238 项通过', scope: '覆盖收录、锚点、白板坐标、手写保护与只读 MCP（不代表语义零误差）' }
+        { k: '本机归档与演化规模', v: '264 篇 / 100 主题', scope: '覆盖 6 领域 22 分类持续演化主题，支撑两篇年度专题跨篇检索写作' },
+        { k: '只读 MCP 检索接口', v: '16 个只读工具', scope: '基于本地 SQLite FTS5 中文分词与中英文别名表，供下游 AI 跨篇检索且禁写笔记' },
+        { k: '自动化单元测试', v: '238 项通过', scope: '覆盖资料收录、引文定位、批注保护与跨篇检索（不代表语义零误差）' }
       ],
       chapters: [
         { t: 9.0, code: '00:09', label: '桌面研报归档与三入口目录' },
@@ -113,22 +113,22 @@ window.YUGUANG_DATA = (() => {
       id: 1,
       kind: 'product',
       slug: 'chainpulse',
-      homeTag: 'MIT 开源产业认知 × 实时总线与全样本证伪',
-      lead: '先顺着产业链瓶颈看清真实增量，再用零落盘实时总线与含退市全样本回测淘汰纸面幻觉。',
+      homeTag: '产业链与市场动态观察 · 3 个开源 Skills',
+      lead: '静态产业链图谱容易过时，链脉将上下游拆解与二级市场结合，动态追踪产业与市场的同步演化。',
       title: 'ChainPulse · 链脉',
       shortTitle: 'ChainPulse',
       mobileTitle: 'ChainPulse · 链脉',
-      catLabel: '开源产业认知 × 市场观察与证伪架构',
+      catLabel: '产业链与市场动态观察系统',
       year: '2026',
-      kicker: '02 / 开源产业认知 × 实时观察与证伪架构',
-      gridMeta: '02 / MIT 开源 Skills × 本地 v7.2 实证',
-      roleChips: ['个人独立设计研发', 'MIT 开源架构 + 本地实证', '2026.10–12'],
-      role: '个人独立设计研发 · 2026.10–12',
-      cardCue: '开源展厅与证伪沙盒 →',
-      desc: 'MIT 开源三项产业链认知 Agent Skills 与双速实时观察架构；本机 v7.2 以含 153 只退市股的 5,191 只 A 股实证淘汰虚高策略。',
-      mobileHook: 'MIT 开源 3 项产业链 Skills + 在线展厅；本机 5,191 股含退市实证戳破 +18.54 pp 选池水分。',
-      videoLead: '开源产业认知 Skills + 本地 v7.2 实时总线与 5,191 股含退市证伪实录（零资金托管）',
-      hookQuestion: '在 AI 重构实体产业的周期里，先看懂产业链主要矛盾与上游瓶颈，才能识别真实增量；但落回市场验证时，只拿事后精选股回测极易虚高。ChainPulse 将两层彻底解耦：公开开源 3 项产业链认知 Agent Skills、JSON Schema 与双速市场观察架构，同时在本机 v7.2 中通过 SignalPlugin 物理隔离私有因子，并用含 153 只退市股的 5,191 股全样本对策略执行严苛证伪（纯本地研究工具，零资金托管、零自动交易，与任何同名投资平台无关）。',
+      kicker: '02 / 产业链与市场动态观察系统',
+      gridMeta: '02 / MIT 开源 3 Skills × 本地动态观察台',
+      roleChips: ['独立设计与开发', 'MIT 开源 Skills + 本地工作台', '2026.10–12'],
+      role: '独立设计与开发 · 2026.10–12',
+      cardCue: '开源展厅与工作台详情 →',
+      desc: '封装 3 个开源 Agent Skills 过滤水稿并演进产业链逻辑，配套两档内存行情与池外异动反向发现研究盲区。',
+      mobileHook: 'MIT 开源 3 项产业链 Skills + 在线展厅；本地双档内存行情与核心池×异动双轨观察。',
+      videoLead: '独立设计与开发 · 3 个开源产业链 Agent Skills + 本地实时观察与历史校验工作台实录',
+      hookQuestion: '静态产业链图谱容易过时，日常资讯又混杂大量概念噪音。我独立开发了「链脉」：将产业链拆解、四级信息过滤与观点跟踪封装为 3 个 MIT 开源 Agent Skills（附算力、具身智能、电力样例），新信息按「新增/强化/修正/分歧/证伪」演进逻辑而不覆盖旧判断；本地工作台结合两档内存行情与「核心池 × 池外异动」双轨机制，在市场异动时反向提示研究盲区（纯本地研究工具，零资金托管与自动交易）。',
       cover: 'covers/chainpulse-plate.jpg',
       mobileCover: 'covers/chainpulse-plate-mobile.jpg',
       loop: 'media/trading-loop.mp4',
@@ -140,49 +140,49 @@ window.YUGUANG_DATA = (() => {
       repoLabel: 'github.com/dinggegu-dot/chainpulse',
       liveUrl: 'https://dinggegu-dot.github.io/chainpulse/',
       liveLabel: 'dinggegu-dot.github.io/chainpulse',
-      disclaimer: '声明：ChainPulse（链脉）为个人开源的纯本地产业研究方法论、Agent Skills 与市场观察架构（MIT 协议），零资金托管、零自动交易，与任何同名海外投资平台无关；所有量化对照数字仅用于揭露选池与幸存者偏差，绝不构成投资建议。',
-      roleSummary: '个人独立完成开源仓 ChainPulse（3 项产业链 Skills + 3 份 JSON Schema + 交互展厅 + BYOS SignalPlugin 协议）及本机 v7.2 零落盘双速总线与 5,191 股证伪内核。',
-      verifySummary: '可直达 ChainPulse 在线交互展厅与 MIT 仓库，或在上方体验 130 股 vs 5,191 股偏差坍塌沙盒（下方 48s 录屏展示本地历史版实机全样本与期权归档）：',
+      disclaimer: '声明：ChainPulse（链脉）为个人开源的纯本地产业链观察方法论、Agent Skills 与实时观察架构（MIT 协议），零资金托管、零自动交易，与任何同名投资平台无关；历史校验数据仅用于说明研究口径，不构成投资建议。',
+      roleSummary: '独立完成开源仓 ChainPulse（3 个产业链 Agent Skills + 3 份 JSON Schema + 在线交互展厅）及本地双档内存行情与历史校验工作台，已接入日常 AI 工作流高频运行。',
+      verifySummary: '可直达 ChainPulse 在线交互展厅与 MIT 开源仓库；下方 48 秒脱敏录屏展示配套本地工作台（含行业轮动、研究清单与历史样本校验模块）：',
       verifyActions: [
-        { code: '00:06', label: '5,191 股淘汰对照表', seekSec: 5.5, chapterIdx: 0 },
-        { code: '00:30', label: '沪深 300 期权归档', seekSec: 29.6, chapterIdx: 3 }
+        { code: '00:15', label: '134 行业轮动看板', seekSec: 15.2, chapterIdx: 1 },
+        { code: '00:06', label: '历史样本校验台', seekSec: 5.5, chapterIdx: 0 }
       ],
-      decisionHeading: '为什么把“公开产业认知 Skills”与“本机私有信号内核”物理切开，并宁愿淘汰纸面高收益策略',
+      decisionHeading: '为什么要把产业链做成“活状态”，并用市场异动反向提示研究盲区',
       tradeoff: {
-        decision: '真正具备普惠价值的是结构化的产业链拆解框架与防踩坑的工程架构，因此 MIT 开源 3 项 Agent Skills（产业链上游穿刺、六原型活逻辑状态机、S/A/B/N 信源漏斗）与双速实时观察蓝图；而涉及个人择时阀门、私有公式与授权行情的部分通过 SignalPlugin 接口物理隔离于本机。同时用同策略 L2R|P3 对照 896 交易日：事后 130 股池 +21.33%（夏普 +0.42）放进含 153 只退市股的 5,191 只全市场仅剩 +2.79%（夏普 -0.10），直接揭露 +18.54 pp 选池与幸存者复合水分。',
-        cost: '坚持“宁缺毋滥”的六道反过拟合硬门（七项检验）后，9 套候选策略 0 套直接放行、2 套观察、7 套淘汰；公开仓库不包含私有选股公式与本机付费行情数据（需接入自有 SignalPlugin）；日频 T+1 矩阵撮合牺牲盘中分时撮合精度，且仍坦诚保留 3 项历史数据边界（如缺历史逐日 ST 戴帽/摘帽表，故严禁自称“完全无偏”）。'
+        decision: '只看研报容易漏掉市场开始定价的新环节，只盯行情又容易被概念噪音带偏。因此公开开源 3 个通用产业链 Skills（按四级标准过滤水稿、用五级证据区分研发与量产，新证据按五态演进而不覆盖旧判断），同时通过 SignalPlugin 物理隔离本机私有信号与行情源，以「核心池 × 池外异动」双轨机制用市场变化反向触发基本面核查。',
+        cost: '整套观察规则偏重深度自用，对外部陌生用户有一定门槛；目前输入仍以公开研报、公告与二级市场数据为主，不能替代一手供应链调研；公开仓库不含本机付费行情数据与私有观察清单，历史校验模块亦坦诚保留当前截面 ST 筛选等已知边界。'
       },
-      howHeading: '从产业认知 Skills、零落盘双速总线到六道硬门证伪的三层闭环',
+      howHeading: '从开源产业链 Skills、实时双轨观察到历史校验的三层结构',
       essence: [
         {
-          title: '产业认知层 · MIT 开源 3 项 Agent Skills 与样板拓扑',
-          detail: '包含 a-share-industrial-chain-selection（主要矛盾→性能瓶颈→上游两层穿刺 + L1–L5 实锤 + 乘法一票否决）、sector-chain-evolution（六大商业本质原型 × 活逻辑五态状态机，附具身智能 / AI 算力互联 / AIDC 电网脱敏样板）与 policy-news-grading（L1–L4 信源 × S/A/B/N 漏斗拦截 ~90% 噪音并锚定 P→F→B→O→E→C 兑现链）。'
+          title: '3 个 MIT 开源 Agent Skills：降噪与活逻辑演化',
+          detail: '封装产业链拆解（a-share-industrial-chain-selection）、活逻辑演化与双轨池（sector-chain-evolution，附算力、具身智能、电力样例）及四级新闻过滤（policy-news-grading）；用五级证据区分研发与量产，新信息按「新增/强化/修正/分歧/证伪」持续演进。'
         },
         {
-          title: '实时观察层 · v7.2 零落盘双速总线与 BYOS 物理隔离',
-          detail: '约 4MB 常驻内存总线支撑 2s 焦点 / 15s 全市场（5,581 股）实时脉冲、标签隐藏 60s 降频、休市 0 CPU，配官方因子 + 昨收双保险前复权与 1m–月K 九周期无缝拼接；上承宏观七大阵营资金份额、链内子环节传棒与买前红队排雷，私有指标经 SignalPlugin 协议物理隔离。'
+          title: '本地两档内存行情 + 「核心池 × 池外异动」双轨观察',
+          detail: '约 4MB 纯内存总线支持重点标的 2 秒、全市场 15 秒两档刷新且休市 0 CPU；核心池锁定基准，池外标的触发异常走势时反向提示研究盲区并触发基本面核查，私有信号经 SignalPlugin 物理隔离。'
         },
         {
-          title: '量化证伪层 · 5,191 股含退市全样本与六道反过拟合硬门',
-          detail: '本机库收录 5,191 只非 ST A 股（含 153 只退市股按末日收盘价八折清算）与 76,144 条公告日 PIT 财报（ann_date <= 交易日）；NumPy 预计算矩阵配逐日撮合（买 0.13% / 卖 0.18% 成本）卡过双基准、MaxDD ≤ 12%、3×3 邻域高原、15 组 Purged CPCV（PBO < 0.35）、DSR ≥ 0.95 及千次随机置换检验。'
+          title: '日常高频运行与全市场历史校验',
+          detail: '整套工作台与 Skills 已接入日常 AI 工作流高频使用，同时内置覆盖 5,191 只 A 股（含 153 只退市股）与 76,144 条公告日财报的历史校验模块（用于排查局部样本偏差），底层核心引擎通过 159+ 项自动化测试。'
         }
       ],
       deepDive: [
-        '开源安全审计与三层物理边界：ChainPulse 公开仓（dinggegu-dot/chainpulse）采用洁净室构建并通过 12 项红队审计与自动化防泄漏脚本核验，严格做到零私有公式、零个股持仓、零本机路径、零付费接口密钥；配套 3 份可校验 JSON Schema（board-schema / chain-state / catalyst）与在线交互展厅。',
-        '18.54 pp 偏差归因与保留的 3 项局限：L2R|P3 在 2023-04-07 至 2026-12-16（896 交易日，次日录屏为 897 日）测得的 +18.54 pp 差值混杂“人工事后选池”与“退市幸存者”复合因素，退市八折清算偏宽松；现存 3 项已知边界：(1) ST 标记取当前截面缺逐日戴帽/摘帽历史；(2) 未落盘逐日 PE/PB 历史；(3) 2025-05-07 前缺宽基 ETF 份额。',
-        '工程测试覆盖：本地回测内核与 v7.2 实时工作台通过 Python 3.12 216+ 项自动化单元测试（覆盖前视防泄漏、复权衔接、双速总线休市休眠、并发抢锁、午间 DNS 指数退避及严格 CSP 0 违例）。'
+        '开源安全审计与三层物理边界：ChainPulse 公开仓（dinggegu-dot/chainpulse）采用洁净室构建并通过 12 项防泄漏审计，做到零私有公式、零个股持仓、零本机路径、零付费接口密钥；配套 3 份 JSON Schema 与在线交互展厅。',
+        '历史样本校验口径与局限：工作台历史校验模块按财报真实公告日（ann_date <= 交易日）防前视，曾在同策略 896 交易日对照中发现精选 130 股池（+21.33%）与 5,191 只全市场样本（+2.79%）存在 18.54 个百分点复合选池偏差（纯数据口径检验，非投资收益），并设六道反过拟合硬门（0/9 直接放行）。现存 3 项已知边界：ST 标记取当前截面、未落盘逐日 PE/PB 历史、2025-05 前缺宽基 ETF 份额。',
+        '自动化测试覆盖：本地回测与实时观察工作台通过 Python 3.12 共 216+ 项单元测试（含 159 项核心内核单测与实时总线/并发抢锁/断网退避/CSP 校验）。'
       ],
-      listProof: 'MIT 开源 3 Skills · v7.2 双速实时总线 · 5,191 股揭露 +18.54 pp 水分',
+      listProof: 'MIT 开源 3 Skills · 核心池×异动双轨 · 2s/15s 内存刷新 · 159+ 核心单测',
       metrics: [
-        { k: 'MIT 开源产业认知资产', v: '3 Skills + 3 Schemas', scope: '产业链上游穿刺 / 活逻辑状态机 / S-A-B-N 噪音漏斗 + 3 条 AI 实体链样板 + 在线展厅' },
-        { k: '全样本复合选池偏差', v: '+18.54 pp（0/9 放行）', scope: 'L2R|P3 · 896 日：精选 130 股 +21.33% vs 含 153 退市 5,191 股 +2.79%（非投资收益）' },
-        { k: '实时总线与单测验证', v: '2s/15s · 216+ 单测', scope: '~4MB 零落盘内存总线（休市 0 CPU）· 76,144 条 PIT 财报 · Py3.12 全绿 & CSP 0 违例' }
+        { k: 'MIT 开源产业 Skills', v: '3 Skills + 3 Schemas', scope: '产业链拆解、四级降噪与活逻辑演化，附算力、具身智能、电力样例与在线展厅' },
+        { k: '本地动态观察机制', v: '2s / 15s 双档刷新', scope: '~4MB 纯内存总线（休市 0 CPU），以「核心池 × 池外异动」反向提示研究盲区' },
+        { k: '自动化测试与高频使用', v: '159+ 核心单测', scope: '工作台含实时总线与历史校验全套 216+ 单测通过，已接入日常 AI 工作流运行' }
       ],
       chapters: [
-        { t: 5.5, code: '00:06', label: '5,191 股回测与门禁淘汰表' },
-        { t: 15.2, code: '00:15', label: '134 行业轮动与因子实验板' },
-        { t: 24.3, code: '00:24', label: '24 册方法条目与证伪条件' },
-        { t: 29.6, code: '00:30', label: '510300 ETF 期权归档合约' }
+        { t: 5.5, code: '00:06', label: '全市场历史样本校验台' },
+        { t: 15.2, code: '00:15', label: '134 行业轮动与观察板' },
+        { t: 24.3, code: '00:24', label: '24 册方法与证伪清单' },
+        { t: 29.6, code: '00:30', label: '510300 ETF 期权归档' }
       ],
       links: [
         { label: 'ChainPulse 在线交互展厅 ↗', href: 'https://dinggegu-dot.github.io/chainpulse/', external: true, primary: true },
@@ -200,22 +200,22 @@ window.YUGUANG_DATA = (() => {
       id: 2,
       kind: 'product',
       slug: 'threadline',
-      homeTag: '四软件原生 MCP 协同 · 零套壳 / 零依赖',
-      lead: '不套第三方网页壳，让四款原生 AI 编程软件共享同一份上下文并原地多轮互审。',
+      homeTag: '多 AI 助手原生协同 · 隔离试改与一键撤回',
+      lead: '日常混用多款 AI 助手时，不打断原生创作流，在当前窗口直接调用对端长板。',
       title: 'Threadline',
       shortTitle: 'Threadline',
       mobileTitle: 'Threadline',
-      catLabel: '多软件原生 AI 协同总线',
+      catLabel: '多 AI 助手原生协同引擎',
       year: '2026',
-      kicker: '03 / 多软件原生 AI 协同总线',
-      gridMeta: '03 / 纯 Python 标准库 MCP 总线 · MIT 开源',
-      roleChips: ['个人独立设计研发', 'MIT 开源', '2026.11–12'],
-      role: '个人独立设计研发 · 2026.11–12',
+      kicker: '03 / 多 AI 助手原生协同引擎',
+      gridMeta: '03 / 本机 MCP 原生协同引擎 · MIT 开源',
+      roleChips: ['独立设计与开发', 'MIT 开源', '2026.11–12'],
+      role: '独立设计与开发 · 2026.11–12',
       cardCue: '沙盒、四图与开源详情 →',
-      desc: '摒弃第三方套壳 UI，以零依赖纯 Python 标准库 MCP 总线直连四款原生 AI 客户端，实现原地多轮复核与冻结快照盲审。',
-      mobileHook: '纯 Python 标准库 MCP 总线直连四软件，6 轮同会话实机闭环，18/18 macOS CI 绿灯。',
-      videoLead: '个人独立研发 · 60fps 原窗口跨端互审、6 轮同会话复核、冻结盲审与 18/18 CI 实录',
-      hookQuestion: '日常同时使用 Antigravity、Codex、Claude Code 与 DeepSeek Harness 时，各客户端上下文彼此孤立、手写交接词繁琐，改完后更难在对方原会话继续复核。复盘早期网页工单壳后，我彻底摒弃第三方套壳 UI，以零依赖纯 Python 标准库 MCP 总线打造 Threadline，提供 11 项原语实现原地结构化互审（Return Here）与跨端透明留痕（Persist There）。',
+      desc: '放弃打断手感的独立网页壳，以本机 MCP 原生嵌入四款 AI 软件，支持调用对端长板、隔离试改与一键撤回。',
+      mobileHook: '本机 MCP 原生嵌入四款 AI 软件 · 隔离试改与一键撤回 · 6 轮跨端复核 · 18/18 单测。',
+      videoLead: '独立设计与开发 · 原窗口跨端调用对端长板、6 轮同会话审查修复与隔离安全护栏实录',
+      hookQuestion: '日常混用 Antigravity、Codex、Claude Code 与 DeepSeek 时，切窗口交接上下文割裂且约束易丢失。为不打断原生创作流，我放弃了早期独立网页工作台，改以本机 MCP 原生嵌入各 AI 软件：在当前对话即可调用对端长板、以共享记忆板固定跨端约束，所有改动均在隔离副本执行，合入前校验冲突并支持一键撤回。',
       cover: 'covers/threadline-plate.jpg',
       mobileCover: 'covers/threadline-plate-mobile.jpg',
       poster: 'covers/threadline-poster-v2.jpg',
@@ -225,49 +225,49 @@ window.YUGUANG_DATA = (() => {
       videoKind: '动态交互演示',
       duration: '48s · 60fps',
       plates: [
-        { code: '01 · ARCH', title: 'N×N 四软件原生直连架构全景', src: 'covers/threadline-architecture.jpg', seekSec: 5.4, chapterIdx: 0 },
-        { code: '02 · FLOW', title: '6 轮原会话复核与冻结快照盲审', src: 'covers/threadline-multiturn-flow.jpg', seekSec: 15.2, chapterIdx: 1 },
-        { code: '03 · STATE', title: '共享共识板、异步信箱与隔离', src: 'covers/threadline-shared-state.jpg', seekSec: 20.6, chapterIdx: 2 },
-        { code: '04 · CODE', title: '模型智能与确定性代码职责边界', src: 'covers/threadline-ai-vs-code.jpg', seekSec: 30.5, chapterIdx: 3 }
+        { code: '01 · ARCH', title: '四软件原生直连架构全景', src: 'covers/threadline-architecture.jpg', seekSec: 5.4, chapterIdx: 0 },
+        { code: '02 · FLOW', title: '6 轮原会话复核与并发盲审', src: 'covers/threadline-multiturn-flow.jpg', seekSec: 15.2, chapterIdx: 1 },
+        { code: '03 · STATE', title: '共享记忆板、信箱与隔离边界', src: 'covers/threadline-shared-state.jpg', seekSec: 20.6, chapterIdx: 2 },
+        { code: '04 · CODE', title: '模型判断与确定性代码边界', src: 'covers/threadline-ai-vs-code.jpg', seekSec: 30.5, chapterIdx: 3 }
       ],
       repoUrl: 'https://github.com/dinggegu-dot/threadline',
       repoLabel: 'github.com/dinggegu-dot/threadline',
       relatedNoteId: 'craft-play',
-      roleSummary: '个人独立实现零依赖纯 Python 标准库 MCP 总线、四引擎驱动与 4 张产品架构图（MIT 开源）；早期网页壳实验归档于 archive/v1-workbench 分支。',
+      roleSummary: '独立实现零依赖 Python 标准库本机 MCP 协同引擎、四引擎适配与 4 张架构图（MIT 开源）；早期网页工作台实验归档于 archive/v1-workbench 分支。',
       verifySummary: 'MIT 开源（macOS-15 GitHub CI 18/18 全绿）+ 上方 6 轮复核互动沙盒 + 下方 4 张可联动跳转视频的架构图版：',
       verifyActions: [
         { code: '00:15', label: '6 轮同会话复核归零', seekSec: 15.2, chapterIdx: 1 },
         { code: '00:21', label: '冻结快照并发盲审', seekSec: 20.6, chapterIdx: 2 }
       ],
-      decisionHeading: '为什么要彻底舍弃网页工单壳，重构为零套壳多软件原生 MCP 总线',
+      decisionHeading: '为什么要放弃早期独立网页工作台，改以本机 MCP 原生嵌入',
       tradeoff: {
-        decision: '复杂研发需求总在“看结果→微调”中涌现，独立网页外壳不仅破坏原生桌面端手感，还会随基础模型升级迅速过时。Threadline 基于标准 MCP JSON-RPC 2.0 挂载进各软件原生入口，做到 Return Here（原地收结构化 P0/P1/P2 报告）+ Persist There（0600 私有账本全量留痕，随时切端接棒）。',
-        cost: '依赖本机 macOS 与已安装的原生 CLI 客户端（不提供云托管）；当前实测边界透明披露——Antigravity ↔ Codex 已完成双边多轮实机闭环，Claude Code 与 DeepSeek 已完成四端挂载与 18/18 离线协议/CI 验证，填入对应 API 凭证后即可并入并发盲审；此外严格守住只读互审与 Worktree 隔离边界，绝不静默覆写主工作区。'
+        decision: '复杂开发与写作是在“看结果 → 微调”中动态推进的，早期独立网页壳会把人拽离最顺手的原生桌面端手感。改用标准 MCP 原生嵌入后，在当前会话就能直接调用对端长板（如派 Codex 写码审查、唤 Antigravity 改界面或润色文稿），并通过共享记忆板和隔离副本让协作可控、可撤回。',
+        cost: '依赖本机 macOS 与已安装的原生 CLI 客户端（不提供云托管）；当前实测边界透明披露——Antigravity ↔ Codex 已完成双边多轮实机闭环，Claude Code 与 DeepSeek 已完成四端挂载与 18/18 离线协议/CI 验证，填入对应 API 凭证后即可并入并发盲审；所有写操作均需经冲突校验与人工确认合入，不在后台静默覆写主工作区。'
       },
-      howHeading: '从原会话续聊、冻结盲审到纯标准库安全护栏的三层设计',
+      howHeading: '从原窗口调用长板、共享记忆板到隔离副本一键撤回的三层设计',
       essence: [
         {
-          title: '四软件原生直连 + harnesses.json 零代码扩展',
-          detail: '内置 Antigravity、Codex、Claude Code 与 DeepSeek Harness，声明式 harnesses.json 支持零改代码扩展未来 CLI；11 项原语覆盖 peer_sync_context、peer_audit、peer_reply、peer_panel、peer_pin_memory 与隔离 Git Worktree 试改。'
+          title: '原窗口调用对端长板 + 共享记忆板',
+          detail: '原生嵌入 Antigravity、Codex、Claude Code 与 DeepSeek（支持通过配置文件扩展新 CLI），在当前会话即可派单写码审查、重塑界面或润色文稿并沿用原会话连续复核；共享记忆板固定跨端约束，防止长对话滑窗挤丢。'
         },
         {
-          title: '冻结快照并发盲审与单端故障隔离',
-          detail: 'peer_panel 派发前先冻结只读快照、剔除宿主自身，并按“每引擎每文件至多 1 票”聚合共识热点杜绝跟风；第三方中转偶发 503 单端隔离报错而不拖垮全局；上下文自动脱敏并包裹防注入围栏。'
+          title: '隔离副本试改 + 冲突校验 + 一键撤回',
+          detail: '所有改动均在隔离副本（Git Worktree 或非 Git 写时复制副本）执行并验证；合入主目录前先校验冲突并备份原件，支持一键无损撤回（undo），合入或丢弃后自动清理沙箱；并发盲审支持冻结快照与单端故障隔离。'
         },
         {
-          title: '零依赖纯 Python 标准库兜底直读与强沙箱',
-          detail: '不引入任何第三方 pip 包，纯标准库硬保障 SQLite WAL / JSONL / 多帧 Zstd 实时直读、Apple 开发者签名核验、macOS S2 Seatbelt 凭据与写权限互锁、规范化 Git 根严防嵌套独立子仓串读。'
+          title: '纯 Python 标准库兜底安全与日常高频使用',
+          detail: '零第三方 pip 依赖，纯标准库直读本地会话流并执行 Apple 签名核验、macOS Seatbelt 凭据沙箱与跨仓隔离；本机实测跑通跨引擎连续 6 轮代码审查修复与 2 轮只读复核，已接入日常开发与写作高频使用。'
         }
       ],
       deepDive: [
-        '双边实机闭环证据：本机实测完成 antigravity → codex 同一原会话连续 6 轮跨端审计闭环（ex-704c9b0633ba 至 ex-202ae4df1dc1，codex exec resume 逐轮核验磁盘源码直至 resolution_status="resolved" 且 remaining_items=[]），以及 2 轮反向 codex → antigravity S2 Seatbelt 只读复核实测。',
-        '四端就绪度与 CI 覆盖：scripts/install_local_mcp.py 已在本机一键挂载四端配置并自动备份；Antigravity ↔ Codex 为实机全闭环验证，Claude Code 与 DeepSeek 为协议与 CI 验证（待配外部 API 凭证即可并入盲审）。scripts/check.py 18 项回归在本地与 GitHub Actions macOS-15 Runner 全部绿灯。'
+        '双边实机闭环证据：本机实测完成 Antigravity → Codex 同一原会话连续 6 轮跨端审查修复闭环（直至已记录问题全部解决），以及 2 轮反向 Codex → Antigravity S2 Seatbelt 只读复核实测。',
+        '四端就绪度与 CI 覆盖：install_local_mcp.py 已在本机一键挂载四端配置并自动备份；Antigravity ↔ Codex 为实机全闭环验证，Claude Code 与 DeepSeek 为协议与 CI 验证（待配外部 API 凭证即可并入并发盲审）。scripts/check.py 18 项回归在本地与 GitHub Actions macOS-15 Runner 全部绿灯。'
       ],
-      listProof: '个人独立 · 零依赖 Python MCP · 6 轮同会话闭环 · 18/18 macOS CI',
+      listProof: '独立开发 · 本机 MCP 原生嵌入 · 6 轮跨端复核 · 18/18 macOS CI',
       metrics: [
-        { k: '多软件直连与实测边界', v: '2 端实机 + 2 端 CI', scope: 'Antigravity ↔ Codex 双边实机闭环；Claude Code & DeepSeek 协议/CI 绿灯待配凭证 + 零代码扩展' },
-        { k: '跨端同会话多轮复核', v: '6 轮实机归零', scope: '原会话连续 6 轮审计直至 remaining_items=[] + 2 轮反向 S2 Seatbelt 只读实测' },
-        { k: '离线回归与 GitHub CI', v: '18 / 18 全绿', scope: '纯 Python 标准库零依赖，macOS-15 Runner 验证跨仓隔离、强沙箱与多帧 Zstd 解码' }
+        { k: '多软件原生接入', v: '4 款 AI + 可扩展', scope: 'Antigravity ↔ Codex 实机闭环；Claude Code & DeepSeek 协议/CI 绿灯待配凭证' },
+        { k: '跨端同会话多轮复核', v: '6 轮审查 + 2 轮复核', scope: '原会话连续 6 轮修复闭环 + 2 轮反向只读复核，支持隔离副本与一键撤回' },
+        { k: '自动化测试与开源', v: '18 / 18 全绿 (MIT)', scope: '纯 Python 标准库零依赖，已接入日常开发与写作高频使用' }
       ],
       chapters: [
         { t: 5.4, code: '00:05', label: '原窗口直连四软件与同步' },
@@ -284,22 +284,22 @@ window.YUGUANG_DATA = (() => {
       id: 3,
       kind: 'product',
       slug: 'wearwise',
-      homeTag: '三层记忆隔离 AI 衣橱 · 免 Key 在线试玩',
-      lead: '今天只想换一件单品，不打乱整套，也不写脏长期审美。',
+      homeTag: 'AI 智能衣橱 · 三源记忆与免 Key 试玩',
+      lead: '从已有衣物里搭出适合今天行程的一整套，只换不满意的单品，不写脏长期偏好。',
       title: 'WearWise',
       shortTitle: 'WearWise',
       mobileTitle: 'WearWise',
-      catLabel: '多模态 AI 智能衣橱',
+      catLabel: 'AI 智能衣橱与穿搭推荐',
       year: '2026',
-      kicker: '04 / 多模态 AI 智能衣橱',
+      kicker: '04 / AI 智能衣橱与穿搭推荐',
       gridMeta: '04 / 7 人团队负责人 · 免 Key 在线试玩',
-      roleChips: ['7 人课程团队负责人 · 12 轮迭代', '2026.11–12'],
-      role: '7 人硕士课程团队负责人 · 12 轮迭代 · 2026.11–12',
+      roleChips: ['7 人团队负责人 · 12 轮迭代', '2026.11–12'],
+      role: '7 人团队负责人 · 12 轮迭代 · 2026.11–12',
       cardCue: '免 Key 试玩与记忆沙盒 →',
-      desc: '三层记忆隔离状态机配白底平铺依据，只换不满意的单品，免密钥在线试玩 12 件实拍衣橱。',
-      mobileHook: '7 人团队负责人 · 三层记忆隔离 + 12 件实拍白底免 Key 在线试玩。',
-      videoLead: '7 人课程团队负责人 · 12 件实拍白底胶囊衣橱与原照抠图实录 · 三层记忆隔离状态机',
-      hookQuestion: '日常穿衣中说一句“今天下雨不想穿白鞋”，普通 AI 极易把整套衣服重搭一遍，甚至写脏长期审美偏好。作为 7 人硕士课程团队负责人，我主导定义三层记忆隔离状态机，并亲手交付免登录免密钥的在线试玩版（预置 12 件实拍白底胶囊衣橱与 3 张生活原照抠图对照）——打开即可锁定其余单品、局部换装并核对每一条搭配依据。',
+      desc: '单件冻结替换与三源可管理记忆，拿不准的材质默认标为“不确定”，免 Key 在线试玩 12 件实拍衣橱。',
+      mobileHook: '7 人团队负责人 · 三源可管理记忆 + 12 件实拍单品免 Key 在线试玩。',
+      videoLead: '7 人团队负责人 · 12 件实拍白底衣橱与原照抠图实录 · 单件冻结替换与三源可管理记忆',
+      hookQuestion: '带领 7 人团队开发 AI 智能衣橱 WearWise，从用户已有衣物中结合天气、行程与风格生成整套搭配并说明理由；单品拍照入库生成白底图，拿不准的材质默认标为“不确定”；支持「单件冻结替换」并将反馈拆分为「仅本轮」与「永久」，上线内置 12 件实拍单品的免 Key 体验版。',
       cover: 'covers/wearwise-plate.jpg',
       mobileCover: 'covers/wearwise-plate-mobile.jpg',
       loop: 'media/wearwise-loop.mp4',
@@ -312,41 +312,41 @@ window.YUGUANG_DATA = (() => {
       liveUrl: 'https://dinggegu-dot.github.io/wearwise/',
       liveLabel: 'dinggegu-dot.github.io/wearwise',
       relatedNoteId: null,
-      roleSummary: '7 位港中深硕士同学协作完成 5 个页面（07 号专责独立 Chrome 验收）；我任负责人统筹 PRD、模块契约与 12 轮合入，亲手提交第 1 轮框架、第 11 轮跨模块修复与第 12 轮免密钥 GitHub Pages 在线版。',
+      roleSummary: '担任 7 人团队负责人统筹 12 轮迭代，负责产品需求、交互与记忆规则及跨模块联调，亲手提交第 1 轮框架、第 11 轮跨模块修复与第 12 轮免 Key 在线体验版。',
       verifySummary: '点上方「免 Key 在线试玩 ↗」直达 12 件实拍衣橱，或在上方 10 秒体验三层记忆隔离沙盒：',
       verifyActions: [
         { code: '00:05', label: '实拍白底平铺与换鞋', seekSec: 5.5, chapterIdx: 0 },
         { code: '00:32', label: '三源长期审美记忆闭环', seekSec: 31.9, chapterIdx: 3 }
       ],
-      decisionHeading: '为什么要把“今天不想穿”与“长期喜好”拆成三层状态机，并用白底卡片交代依据',
+      decisionHeading: '为什么要把“仅本轮”与“永久偏好”拆开，并对拿不准的属性留白',
       tradeoff: {
-        decision: '把状态与记忆严格隔成三层：L1 未提交筛选草稿（未应用不动当前搭配）、L2 单件冻结替换与次轮自动清空的临时约束、L3 可追溯删除的三源长期偏好（手填、灵感图归纳、带搭配快照的永久反馈）；配合白底平铺与气温/条件依据卡片，让每次换装透明可控。',
-        cost: '需双轨维护本地规则引擎与云端模型接口；浏览器端 ONNX 抠图首次加载权重较吃算力与内存（本机完整 Next.js 版可改走服务端抠图）；数据纯存浏览器 IndexedDB 免登录免运维但不跨设备同步；自传新衣识别或云端 AI 推荐需自填 OpenRouter 密钥，且只搭自有衣橱不做电商导购。'
+        decision: '“今天下雨不想穿白鞋”不代表“以后都不喜欢白鞋”。因此把筛选草稿、单件冻结替换与本轮临时约束、以及可查改删的三源长期偏好严格隔离；单品入库保存前可对照原图修改，拿不准的材质默认标为“不确定”，每条长期记忆都带出处或搭配快照。',
+        cost: '需双轨维护本地试搭引擎与云端模型接口；浏览器端 ONNX 抠图首次加载权重较吃算力与内存（本机完整版可走服务端抠图）；数据纯存浏览器 IndexedDB 免登录但不跨设备同步；自传新衣识别或云端推荐需自填 OpenRouter 密钥，且只搭自有衣橱不做电商导购。'
       },
-      howHeading: '三层记忆隔离、透明白底呈现与模型/前端职责边界',
+      howHeading: '实拍入库留白、穿搭灵感拆解与三源可管理记忆',
       essence: [
         {
-          title: 'L1 / L2 / L3 三层记忆隔离状态机',
-          detail: '未提交草稿、单件冻结替换及次轮清空的本轮约束、与三源长期偏好各自落入独立状态表并经严格类型校验；单换鞋履或上衣时其余单品纹丝不动，接口异常保留现有搭配不清空。'
+          title: '实拍白底入库 + 拿不准标“不确定”',
+          detail: '单品拍照入库自动生成白底图与款式、颜色、厚薄等属性标签，保存前可对照原图修改，拿不准的材质默认标为“不确定”；支持分类管理与送洗暂停推荐。'
         },
         {
-          title: '白底平铺 + 搭配依据卡片：不确定项如实暴露',
-          detail: '衣物上传后原图与白底图并排核对，识别不确定的属性如实标为“不确定”供手改；每套推荐附具体气温与场景理由，所有长期记忆标明来源并支持随时编辑删除。'
+          title: '穿搭灵感 + 单件冻结替换 + 三源可管理记忆',
+          detail: '「穿搭灵感」拆解参考图的配色与叠穿，经用户筛选保留后仍从本人衣橱选衣；支持「单件冻结替换」保留满意单品；反馈拆分为「仅本轮」与「永久」，与明确偏好、灵感归纳构成带快照的三源记忆，均可查改删。'
         },
         {
-          title: '多模态研判 + Next.js 16 / TS / ONNX 确定性兜底',
-          detail: '多模态模型专注视觉识别与灵感拆解；Next.js 16 / TypeScript 确定性执行 Dexie 存储、状态机流转、气温规则试搭与浏览器端 BiRefNet Lite FP16 抠图，12 轮规范交付上线免密钥在线版。'
+          title: '12 轮团队交付 + 免 Key 实拍体验版',
+          detail: '多模态模型负责属性识别与灵感拆解，Next.js 16 / TypeScript 与浏览器端 ONNX（BiRefNet）确定性执行存储、状态流转与本地抠图；上线内置 12 件实拍单品与 3 张原照试玩的免 Key 体验版，通过 255 项单测与 65 项浏览器端到端测试。'
         }
       ],
       deepDive: [
-        '7 位同学真实协作分工（仓库以 01–07 编号记录交接）：2 个月按模块完成 12 轮分支合入——02–06 分责数据层与偏好、我的衣橱、云端 AI 与灵感、穿搭推荐与反馈、首页，07 专责第 10/12 轮独立 Chrome 验收；本人（01）主导规范合入并亲手提交第 1 轮框架、第 11 轮跨模块修复（adf4d05）与第 12 轮静态试搭版（b0e9757）。',
-        '浏览器端抠图与测试口径：基于 onnxruntime-web 运行 BiRefNet Lite FP16（512×512），优先 WebGPU 受限回落单线程 WASM；可选 OpenRouter 密钥仅存 sessionStorage。全库 34 个测试文件共 255+ 项 Vitest 单测 + 65 项 Playwright Chrome 端到端通过（云端 AI 与天气测例使用模拟返回）。GitHub 公开仓库暂未指定开源许可证。'
+        '7 人协作分工（硕士阶段 12 轮分支合入）：仓库以 01–07 编号记录交接，02–06 分责数据层与偏好、我的衣橱、云端 AI 与灵感、穿搭推荐与反馈、首页，07 专责第 10/12 轮独立 Chrome 验收；本人（01）主导需求、规范合入并亲手提交第 1 轮框架、第 11 轮跨模块修复（adf4d05）与第 12 轮静态试搭版（b0e9757）。',
+        '浏览器端抠图与测试口径：基于 onnxruntime-web 运行 BiRefNet Lite FP16（512×512），优先 WebGPU 受限回落单线程 WASM；可选 OpenRouter 密钥仅存 sessionStorage。全库 34 个测试文件共 255 项 Vitest 单测 + 65 项 Playwright Chrome 端到端通过（云端 AI 与天气测例使用模拟返回）。GitHub 公开仓库暂未指定开源许可证。'
       ],
-      listProof: '7 人团队负责人 · 12 轮迭代 · 免 Key 在线试玩 · 255+ 单测 / 65 E2E',
+      listProof: '7 人团队负责人 · 12 轮迭代 · 免 Key 体验版 · 255 单测 / 65 E2E',
       metrics: [
-        { k: '团队协作与个人提交', v: '7 位同学 · 12 轮', scope: '本人任负责人统筹 PRD 与合入，并亲手提交第 1 / 11 / 12 轮核心代码' },
-        { k: '免密钥在线体验', v: '12 件实拍白底衣橱', scope: '预置 12 件实拍单品与 3 张生活原照抠图对照；自传新衣云端识别需自填密钥' },
-        { k: '自动化回归检查', v: '255+ 单测 + 65 E2E', scope: '34 个 Vitest 文件与 Chrome E2E 通过（云端 AI 与天气测例使用模拟返回）' }
+        { k: '团队统筹与个人提交', v: '7 人 · 12 轮交付', scope: '负责人统筹需求、交互与记忆规则，亲手提交第 1 / 11 / 12 轮核心代码' },
+        { k: '免 Key 在线体验', v: '12 件实拍白底衣橱', scope: '内置 12 件实拍单品与 3 张原照抠图试玩；自传新衣云端识别需自填密钥' },
+        { k: '自动化回归验收', v: '255 单测 + 65 E2E', scope: '覆盖入库、推荐与记忆闭环全流程（云端 AI 与天气测例使用模拟返回）' }
       ],
       chapters: [
         { t: 5.5, code: '00:05', label: '实拍白底平铺与单件换鞋' },
@@ -419,18 +419,18 @@ window.YUGUANG_DATA = (() => {
       '技术最终要走进真实世界，接受商业与时间的检验。工程之外，我长期做宏观与产业研究，关注资本流向与产业链演进，看一项新技术如何成长为真正成立的商业模式。我也把这些思考写成了对 2027 年 AI 应用与具身智能的观察。',
       '闲暇时，我热爱摄影。光线与构图是我看世界的方式，也是我做 UI 设计时最在意的东西。好的产品需要扎实的工程，也需要属于自己的审美。'
     ],
-    availability: '正在寻找 AI 产品 / AI Native Builder / Agent 工程与商业分析方向的实习机会（深圳现居，可全国线下到岗）。欢迎随时邮件交流 AI 产品、宏观产业或摄影；完整联系方式与四项目实测口径见单页简历 PDF。',
+    availability: '正在寻找 AI 产品经理实习机会（重点关注 AI 应用与具身智能软件/交互方向，深圳现居、可全国线下到岗）。欢迎随时邮件交流 AI 产品、物理 AI 观察或摄影；完整项目细节与联系方式见单页简历 PDF。',
     chronology: [
       { year: '2026.09–至今', text: '香港中文大学（深圳）· 深圳高等金融研究院 · 信息管理与商业分析理学硕士（全英文）' },
-      { year: '2026.12', text: '开源产业认知与市场观察架构 ChainPulse · 链脉（MIT 3 Skills + 在线展厅 + 本地 v7.2 总线与 5,191 股证伪）；发布《算力之后》与《物理 AI 的 2027》两篇年度专题' },
-      { year: '2026.11–12', text: '独立研发四软件原生 MCP 协同总线 Threadline（MIT）；作为负责人带领 7 人团队交付智能衣橱 WearWise 并上线免密钥在线版' },
-      { year: '2026.09–12', text: '独立研发本地优先 AI 研报知识库 Atom Flow Research 5.0（MIT，本机稳定归档 264 篇 / 100 活主题 / 16 只读 MCP）' },
+      { year: '2026.12', text: '开源产业链与市场动态观察系统 ChainPulse · 链脉（MIT 3 个 Agent Skills + 在线展厅 + 本地动态观察台）；发布《算力之后》与《物理 AI 的 2027》两篇年度专题' },
+      { year: '2026.11–12', text: '独立开发多 AI 助手原生协同引擎 Threadline（MIT）；作为负责人带领 7 人团队交付智能衣橱 WearWise 并上线免 Key 体验版' },
+      { year: '2026.09–12', text: '独立开发本地 AI 研报知识库 Atom Flow Research 5.0（MIT，本机归档 264 篇资料 / 100 个演化主题 / 16 只读 MCP）' },
       { year: '2022.09–2026.07', text: '西南财经大学 · 管理科学学士（GPA 3.67 / 5.0 · TOEFL 95）' }
     ],
     resumes: [
       {
-        title: '顾丁阁 · AI Native 单页简历（PDF）',
-        sub: '四项 AI 开源与团队交付成果、自动化评测口径、教育背景与完整联系方式',
+        title: '顾丁阁 · AI 产品经理单页简历（PDF）',
+        sub: '四项 AI 产品与开源交付、自动化回归验收、教育背景与完整联系方式',
         pdf: 'resume/顾丁阁_简历.pdf',
         preview: 'resume/顾丁阁_简历.pdf'
       }
