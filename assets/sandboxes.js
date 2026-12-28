@@ -1,493 +1,956 @@
-/* 四大 AI 产品 10 秒可交互微沙盒（零后端、原地增量 DOM 更新，保留键盘焦点、CSS 过渡、MotionKit 触感与无障碍播报） */
+/* 四大 AI 产品可交互演示（零后端、原地增量 DOM 更新、保留键盘焦点与 MotionKit 0.75× 手感） */
 window.PortfolioSandboxes = (() => {
   const isEn = () => window.PortfolioI18n?.isEn?.() === true;
 
-  // 底板复用站内的手势接管。数字与裁决保持真值，即使动画被打断也不会出现插值结论。
   function switcher(host, selector, kit, drag = true) {
     const items = [...host.querySelectorAll(selector)];
     if (!kit || !items.length) return () => {};
     const group = items[0].parentElement;
-    const selected = () => Math.max(0, items.findIndex(b=>b.getAttribute('aria-pressed')==='true'));
-    const rail = kit.rail(group, items, selected(), { drag, ink:drag, frequency:34, radius:4 });
+    const selected = () => Math.max(0, items.findIndex(b => b.getAttribute('aria-pressed') === 'true'));
+    const rail = kit.rail(group, items, selected(), { drag, ink: drag, frequency: 34, radius: 4 });
     return () => rail.set(selected());
   }
+
   const actions = new WeakMap();
-  function accent(kit, element, frames, duration=260, delay=0) {
+  function accent(kit, element, frames, duration = 260, delay = 0) {
+    if (!element) return;
     actions.get(element)?.cancel();
     const run = kit?.play(element, frames, duration, delay, 'cubic-bezier(.19,.86,.26,1)');
-    if (run) actions.set(element,run);
+    if (run) actions.set(element, run);
   }
 
+  /* =====================================================================
+     1. Atom Flow Research 5.0 · 同一议题的跨篇观点对照与手写批注保护
+     ===================================================================== */
   function mountAFR(host, kit, saved) {
     const en = isEn();
-    const cards = en ? [
-      { id: 'e11', month: '2026-11 · SUPPORT', title: 'Inference CapEx extends hardware cycle', note: 'NA data-center vacancy <1%; 24/7 Agent traffic shifts demand to inference.', src: 'Hyperscaler internal inference tightening has forced pause of external GPU rentals; 7×24 Agent workloads are extending CapEx duration beyond training waves.' },
-      { id: 'e24', month: '2026-12 · DIVERGENCE', title: 'GPU rental softness & off-balance-sheet stress', note: 'Bears flag secondary cloud price cuts and credit-backed SPV leverage.', src: 'Closed-door institutional note warns that secondary GPU rental prices softened 18% QoQ while off-balance-sheet SPV financing chains face refinancing tests.' },
-      { id: 'e39', month: '2026-12 · REVISION', title: 'Physical AI hinges on dexterous hand yield', note: 'Upstream core parts hold 40%–70% GM vs 10%–20% assembly.', src: 'Cross-report tracking revises humanoid ramp expectations: reaching 10k-unit scale depends on zero-drift mass yield in dexterous hands, roller screws & 6-axis force sensors.' }
-    ] : [
-      { id: 'e11', month: '2026-11 · 支持信号', title: '7×24 Agent 推理将硬件景气拉长', note: '北美机房空置率 <1%，大厂自用推理吃紧停售对外算力。', src: '多场策略会纪要指出，北美智算机房空置率低于 1%，大厂自用推理算力吃紧，7×24 运行的 Agent 正把硬件周期从训练接棒至更长推理景气。' },
-      { id: 'e24', month: '2026-12 · 反面分歧', title: '局部 GPU 租价松动与表外担保链条承压', note: '看空方警示 C 端爆款缺位与中小算力主体表外融资风险。', src: '闭门产业纪要警示，部分二线算力池 GPU 租价环比松动，叠加中小算力主体表外融资担保链条承压，硬件全面革命仍待全行业 ARR 跨过万亿美元门槛。' },
-      { id: 'e39', month: '2026-12 · 认知修正', title: '具身智能放量卡在灵巧手与传感器良率', note: '核心零部件毛利率 40%–70% 远高于整机 10%–20%。', src: '跨篇产业链对照修正了量产节奏预期：2027 年能否从试点跨向万台交付，决胜于灵巧手、行星滚柱丝杠与六维力传感器的万只级零漂移一致性良率。' }
-    ];
+    const topics = en ? {
+      compute: {
+        tab: '2027 Compute Cycle',
+        title: 'Topic: 2027 AI Inference & Hardware Cycle',
+        cards: [
+          { id: 'e11', badge: '2026-10 · INITIAL', doc: '2027 Macro Strategy Note', title: 'Inference begins extending hardware CapEx', note: 'North American DC vacancy <1%; cloud vendors reserve internal clusters.', src: 'Multiple strategy briefings note that North American data-center vacancy has fallen below 1%, pushing hardware demand from training spikes toward continuous inference.' },
+          { id: 'e24', badge: '2026-11 · SUPPORT', doc: 'Hyperscaler Cloud Briefing', title: '7×24 Agent traffic tightens external GPU supply', note: 'Major domestic cloud vendors pause external GPU rental to prioritize internal agents.', src: 'Confirmed by independent cloud briefings: 24/7 coding and research agents are lifting inference utilization enough that top vendors suspended external GPU leases.' },
+          { id: 'e39', badge: '2026-12 · DIVERGENCE', doc: 'Closed-Door Industry Call', title: 'Secondary GPU rental softness & financing risk', note: 'Cautious voices flag softer secondary pricing and off-balance-sheet SPV pressure.', src: 'A closed-door briefing raises a sharp counter-view: secondary GPU cluster rental prices eased QoQ, and off-balance-sheet compute SPVs face refinancing scrutiny until application ARR scales.' }
+        ],
+        incoming: { id: 'e52', badge: '2026-12 · NEW REPORT', doc: 'Optical Interconnect Update', title: '1.6T optical module orders confirm cluster upgrade', note: 'New filing integrated into the timeline without altering prior paragraphs.', src: 'Late-December supply-chain tracking confirms 1.6T optical interconnect certifications entering volume delivery, supporting inference cluster upgrades.' },
+        handNote: 'My follow-up note: watch Q1 hyperscaler CapEx guidance vs secondary rental pricing.'
+      },
+      physical: {
+        tab: 'Physical AI Ramp',
+        title: 'Topic: Physical AI & Humanoid Mass Production',
+        cards: [
+          { id: 'e14', badge: '2026-10 · INITIAL', doc: 'Embodied Foundation Model Review', title: 'Foundation models push robotics toward pilot stage', note: 'Major model labs enter embodied AI; factory pilots expand in structured tasks.', src: '2026 marks broad entry of foundation-model teams into robotics, moving humanoid demos from exhibition halls into structured factory pilot lines.' },
+          { id: 'e28', badge: '2026-11 · SUPPORT', doc: 'Buy-Side Supply Chain Track', title: 'Core parts hold 40%–70% margin vs assembly', note: 'Upstream hands, force sensors, and roller screws capture the main value pool.', src: 'Cross-supply-chain filings consistently confirm higher technical barriers upstream: core components carry 40%–70% gross margins compared with 10%–20% for full-body assembly.' },
+          { id: 'e41', badge: '2026-12 · DIVERGENCE', doc: 'Manufacturing Yield Audit', title: '10k-unit scale gated by hand yield & battery heat', note: 'Cautious view: zero-drift consistency and 3-year durability remain unproven at scale.', src: 'Manufacturing audits temper near-term volume forecasts: crossing from pilots to 10k-unit volume requires solving zero-drift yield in dexterous hands, force sensors, and compact thermal budgets.' }
+        ],
+        incoming: { id: 'e55', badge: '2026-12 · NEW REPORT', doc: 'Solid-State Cell Delivery Note', title: '300Wh/kg semi-solid packs start small-batch trials', note: 'New evidence appended with fixed anchor #^e55.', src: 'Small-batch deliveries of 300Wh/kg semi-solid battery cells have begun for pilot humanoids, easing endurance limits while thermal packaging remains under test.' },
+        handNote: 'My follow-up note: compare dexterous-hand durability quotes across two OEMs.'
+      }
+    } : {
+      compute: {
+        tab: '2027 算力周期',
+        title: '议题：2027 算力需求与推理硬件周期',
+        cards: [
+          { id: 'e11', badge: '2026-10 · 初始判断', doc: '《2027 宏观年度策略会纪要》', title: '推理需求接棒训练，拉长硬件景气周期', note: '北美机房空置率低于 1%，算力投资正从训练走向持续推理。', src: '多场年度策略会纪要指出，北美智算机房空置率已低于 1%，AI 硬件投资正由早期一次性训练冲高转向长期推理承载。' },
+          { id: 'e24', badge: '2026-11 · 交叉印证', doc: '《头部云厂算力跟踪纪要》', title: '7×24 Agent 吞吐吃紧，大厂暂停对外租卡', note: '独立信源印证编码与研究 Agent 推高自用推理负载。', src: '独立云厂调研交叉印证：7×24 运行的编码与研究智能体显著拉高推理利用率，部分头部云厂因自用算力吃紧已暂停对外出租。' },
+          { id: 'e39', badge: '2026-12 · 反面分歧', doc: '《他山之石产业闭门会》', title: '二线 GPU 租价松动与表外担保链条承压', note: '谨慎观点提示 C 端爆款尚未放量，中小算力融资面临检验。', src: '闭门产业纪要提出明显分歧：部分二线算力池 GPU 租价环比松动，叠加中小算力主体表外担保链条承压，硬件全面周期仍待应用收入跨过更高门槛。' }
+        ],
+        incoming: { id: 'e52', badge: '2026-12 · 新入库补充', doc: '《光互联产业链跟踪》', title: '1.6T 高速光模块交付印证推理集群升级', note: '新研报已按时间线排入白板，既有原文锚点保持不变。', src: '12 月下旬光通信供应链跟踪确认，1.6T 高速光模块认证逐步切入批量交付，从上游印证推理集群互联升级仍在推进。' },
+        handNote: '我的手写批注：下季度重点核对大厂推理资本开支与二线租价的剪刀差。'
+      },
+      physical: {
+        tab: '物理 AI 放量节奏',
+        title: '议题：物理 AI 与具身智能量产节奏',
+        cards: [
+          { id: 'e14', badge: '2026-10 · 初始判断', doc: '《具身基础模型年度梳理》', title: '大模型厂商集体下场，机器人进入场景试点', note: '多款具身基础模型发布，产线与公共场景开始小规模试用。', src: '2026 年成为大模型厂商集体布局具身智能的元年，人形机器人正从展厅演示逐步走向结构化工厂产线与公共商业试点。' },
+          { id: 'e28', badge: '2026-11 · 交叉印证', doc: '《买方供应链跟踪纪要》', title: '上游核心部件毛利显著高于整机集成', note: '灵巧手、六维力传感器与行星滚柱丝杠占据核心壁垒。', src: '多份买方供应链纪要一致印证：上游核心零部件毛利率约 40%–70%，显著高于整机集成（约 10%–20%），壁垒集中在精密传动与感知部件。' },
+          { id: 'e41', badge: '2026-12 · 反面分歧', doc: '《制造良率与商业化复盘》', title: '万台级放量卡在灵巧手良率与散热寿命', note: '谨慎观点指出零漂移一致性与 3 年质保大考尚未走完。', src: '制造端复盘对短期放量节奏提出冷静修正：从试点迈向万台稳定交付，必须先跨过灵巧手与传感器万只级零漂移良率、高密电池散热及成本寿命硬关。' }
+        ],
+        incoming: { id: 'e55', badge: '2026-12 · 新入库补充', doc: '《机器人高密电池跟踪》', title: '300Wh/kg 半固态电芯进入小批量试装', note: '新研报已按时间线排入白板，对应固定段号 #^e55。', src: '最新供应链信息显示，300Wh/kg 级半固态电芯已开始面向试点人形机型小批量交付，但轻量化与机身电机热管理仍待整机验证。' },
+        handNote: '我的手写批注：重点对比两家头部灵巧手厂商的耐久测试反馈。'
+      }
+    };
 
-    let activeId = cards.some(card => card.id === saved.activeId) ? saved.activeId : 'e11';
-    let hasHandEdit = !!saved.hasHandEdit, lastAction = saved.lastAction;
+    let topicKey = topics[saved.topicKey] ? saved.topicKey : 'compute';
+    let activeId = saved.activeId || topics[topicKey].cards[0].id;
+    let hasHandNote = !!saved.hasHandNote;
+    let updatedBoard = !!saved.updatedBoard;
+    let blockedUpdate = !!saved.blockedUpdate;
 
     host.innerHTML = `
-      <section class="sandbox-wrap" aria-label="${en ? 'AFR 5.0 Interactive Sandbox' : 'AFR 5.0 交互微沙盒'}">
+      <section class="sandbox-wrap" aria-label="${en ? 'AFR 5.0 Interactive Demo' : 'AFR 5.0 交互演示'}">
         <div class="sb-head">
           <div>
             <span class="sb-eyebrow">AFR 5.0　/　${en ? 'INTERACTIVE DEMO' : '交互演示'}</span>
-            <h2>${en ? 'From a claim to its source' : '从一条观点回到原文'}</h2>
-            <p class="sb-sub">${en ? 'Choose a card to find its source paragraph. Add a note and try refreshing the layout.' : '点选观点卡，核对对应段落。再加一条手写批注，看看重新排版时会发生什么。'}</p>
+            <h2>${en ? 'Compare multiple reports on one topic, with hand notes protected' : '同一议题的跨篇观点对照与批注保护'}</h2>
+            <p class="sb-sub">${en ? 'Click any card on the timeline to jump back to its exact report paragraph. Try adding your own note before updating the canvas.' : '点选同一议题下不同时间的观点卡，核对出处研报的原文段落；再试着贴一条手写笔记后更新白板。'}</p>
+          </div>
+          <div class="sb-tabs" role="group" aria-label="${en ? 'Select topic' : '切换研究议题'}">
+            <button type="button" class="sb-tab" data-afr-topic="compute" aria-pressed="${topicKey === 'compute'}">${topics.compute.tab}</button>
+            <button type="button" class="sb-tab" data-afr-topic="physical" aria-pressed="${topicKey === 'physical'}">${topics.physical.tab}</button>
           </div>
         </div>
+
         <div class="sb-grid-2">
           <div class="sb-panel">
-            <div class="sb-panel-title"><span>OBSIDIAN CANVAS · ${en ? 'ATOMIC TOPICS' : '最小完整话题卡'}</span><span>3 VIEWPOINTS</span></div>
-            <div class="sb-card-list">
-              ${cards.map(c => `
-                <button type="button" class="sb-arg-card" data-sb-arg="${c.id}" aria-pressed="${c.id === activeId}">
-                  <div class="sb-arg-top"><span>${c.month}</span><span>#^${c.id} →</span></div>
-                  <strong>${c.title}</strong>
-                  <small>${c.note}</small>
-                </button>
-              `).join('')}
+            <div class="sb-panel-title"><span id="sb-afr-board-title"></span><span id="sb-afr-count"></span></div>
+            <div class="sb-card-list" id="sb-afr-cards"></div>
+            <div class="sb-hand-note" id="sb-afr-hand-box" hidden>
+              <div class="sb-hand-note-head"><span>${en ? 'YOUR HANDWRITTEN NOTE' : '你的手写批注'}</span><span>${en ? 'PROTECTED' : '受保护'}</span></div>
+              <div id="sb-afr-hand-text"></div>
             </div>
           </div>
+
           <div class="sb-panel">
-            <div class="sb-panel-title"><span>${en ? 'FIXED SOURCE.MD · VERBATIM ANCHORS' : '固定原文.md · 确定性锚点'}</span><span id="sb-afr-hit">#^${activeId}</span></div>
-            ${cards.map(c => `
-              <div class="sb-source-para ${c.id === activeId ? 'is-hit' : ''}" data-sb-src="${c.id}">
-                <span class="sb-anchor-tag">^${c.id}</span>${c.src}
-              </div>
-            `).join('')}
+            <div class="sb-panel-title"><span>${en ? 'SOURCE EXCERPTS · VERBATIM ANCHORS' : '出处研报原文 · 固定段落核对'}</span><span id="sb-afr-hit"></span></div>
+            <div id="sb-afr-sources"></div>
           </div>
         </div>
+
         <div class="sb-toolbar">
           <div class="sb-btn-group">
-            <button type="button" class="sb-btn" id="sb-afr-hand" aria-pressed="false">${en ? 'Simulate Manual Note: OFF' : '模拟手写批注：关'}</button>
-            <button type="button" class="sb-btn primary" id="sb-afr-relayout">${en ? 'Run refresh-views (0 LLM calls)' : '运行无模型重排 refresh-views'}</button>
+            <button type="button" class="sb-btn" id="sb-afr-note-btn" aria-pressed="false"></button>
+            <button type="button" class="sb-btn primary" id="sb-afr-update-btn"></button>
           </div>
-          <div class="sb-status is-ok" id="sb-afr-status" role="status">${en ? 'Anchor #^e11 locked · SHA-256 verified' : '已定位原文 #^e11 · 原文哈希一致'}</div>
+          <div class="sb-status is-ok" id="sb-afr-status" role="status"></div>
         </div>
       </section>
     `;
 
+    const boardTitleEl = host.querySelector('#sb-afr-board-title');
+    const countEl = host.querySelector('#sb-afr-count');
+    const cardsEl = host.querySelector('#sb-afr-cards');
+    const sourcesEl = host.querySelector('#sb-afr-sources');
+    const handBox = host.querySelector('#sb-afr-hand-box');
+    const handText = host.querySelector('#sb-afr-hand-text');
+    const hitEl = host.querySelector('#sb-afr-hit');
+    const noteBtn = host.querySelector('#sb-afr-note-btn');
+    const updateBtn = host.querySelector('#sb-afr-update-btn');
     const statusEl = host.querySelector('#sb-afr-status');
-    const hitBadge = host.querySelector('#sb-afr-hit');
-    const handBtn = host.querySelector('#sb-afr-hand');
-    const relayoutBtn = host.querySelector('#sb-afr-relayout');
 
-    const note = document.createElement('span');
-    note.className='sb-hand-mark';
-    note.textContent=en?'Manual note':'手写批注';
-    note.hidden=!hasHandEdit;
-    const tally = host.querySelector('.sb-panel-title span:last-child');
-    tally.after(note);
+    const syncTabs = switcher(host, '[data-afr-topic]', kit);
 
-    host.querySelectorAll('[data-sb-arg]').forEach(btn => {
+    function currentItems() {
+      const t = topics[topicKey];
+      return updatedBoard ? [...t.cards, t.incoming] : t.cards;
+    }
+
+    function render(eventType) {
+      const t = topics[topicKey];
+      const list = currentItems();
+      if (!list.some(c => c.id === activeId)) activeId = list[0].id;
+
+      host.querySelectorAll('[data-afr-topic]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.afrTopic === topicKey)));
+      syncTabs();
+
+      boardTitleEl.textContent = t.title;
+      countEl.textContent = en ? `${list.length} REPORTS` : `${list.length} 份研报对照`;
+      hitEl.textContent = `#^${activeId}`;
+
+      cardsEl.innerHTML = list.map((c, idx) => `
+        <button type="button" class="sb-arg-card ${updatedBoard && idx === list.length - 1 ? 'is-incoming' : ''}" data-sb-arg="${c.id}" aria-pressed="${c.id === activeId}">
+          <div class="sb-arg-top"><span>${c.badge}</span><span>#^${c.id} →</span></div>
+          <strong>${c.title}</strong>
+          <small>${c.note}</small>
+        </button>
+      `).join('');
+
+      sourcesEl.innerHTML = list.map(c => `
+        <div class="sb-source-para ${c.id === activeId ? 'is-hit' : ''}" data-sb-src="${c.id}">
+          <div class="sb-source-meta"><span class="sb-anchor-tag">^${c.id}</span><span>${c.doc}</span></div>
+          <div>${c.src}</div>
+        </div>
+      `).join('');
+
+      handBox.hidden = !hasHandNote;
+      handText.textContent = t.handNote;
+
+      noteBtn.setAttribute('aria-pressed', String(hasHandNote));
+      noteBtn.textContent = hasHandNote
+        ? (en ? 'Remove my hand note' : '撕下我的手写笔记')
+        : (en ? 'Pin a handwritten note' : '在白板贴一条手写笔记');
+
+      updateBtn.textContent = updatedBoard
+        ? (en ? 'Reset to 3 reports ↻' : '恢复 3 份研报初始态 ↻')
+        : (en ? 'Ingest new report & update canvas' : '入库新研报并更新白板');
+
+      if (eventType === 'blocked') {
+        statusEl.className = 'sb-status is-warn';
+        statusEl.textContent = en
+          ? 'Protected your hand note: manual edits detected on canvas, so auto-relayout paused without overwriting anything.'
+          : '已保护你的手写笔记：检测到白板含人工批注，暂停自动重排，原有笔记保持不动。';
+      } else if (eventType === 'updated') {
+        statusEl.className = 'sb-status is-ok';
+        statusEl.textContent = en
+          ? `New report filed into timeline (#^${t.incoming.id}) with zero changes to prior anchors.`
+          : `新研报已排入时间线（#^${t.incoming.id}），既有观点与原文锚点保持不变。`;
+      } else if (eventType === 'note') {
+        statusEl.className = hasHandNote ? 'sb-status is-warn' : 'sb-status is-ok';
+        statusEl.textContent = hasHandNote
+          ? (en ? 'Handwritten note pinned. Try updating the canvas now to see how AFR protects it.' : '已贴上手写笔记。现在点“入库新研报并更新白板”，看看系统如何保护它。')
+          : (en ? 'Handwritten note removed. Canvas is clean for automatic layout updates.' : '已移除手写笔记，白板可自动排入新研报。');
+      } else {
+        const hitCard = list.find(c => c.id === activeId) || list[0];
+        statusEl.className = hasHandNote ? 'sb-status is-warn' : 'sb-status is-ok';
+        statusEl.textContent = en
+          ? `Matched ${hitCard.doc} · paragraph #^${hitCard.id}${hasHandNote ? ' · hand note protected' : ''}`
+          : `已定位至 ${hitCard.doc} 原文 #^${hitCard.id}${hasHandNote ? ' · 手写笔记保护中' : ''}`;
+      }
+
+      cardsEl.querySelectorAll('[data-sb-arg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeId = btn.dataset.sbArg;
+          blockedUpdate = false;
+          render('jump');
+          const dest = host.querySelector('.is-hit .sb-anchor-tag');
+          const from = cardsEl.querySelector(`[data-sb-arg="${activeId}"] .sb-arg-top span:last-child`);
+          if (dest && from) {
+            const a = from.getBoundingClientRect(), b = dest.getBoundingClientRect();
+            if (kit?.speed() && b.top > 0 && b.bottom < innerHeight && a.bottom > 0 && b.left > a.right) {
+              const dx = a.left - b.left, dy = a.top - b.top;
+              accent(kit, dest, [
+                { transform: `translate(${dx}px,${dy}px) scale(.82)`, opacity: .1 },
+                { transform: `translate(${dx * .42}px,${dy * .55 - 5}px)`, opacity: 1, offset: .38 },
+                { transform: 'none', opacity: 1 }
+              ], 340);
+            } else {
+              accent(kit, dest, [{ opacity: .45 }, { opacity: 1 }], 170);
+            }
+          }
+        });
+      });
+    }
+
+    host.querySelectorAll('[data-afr-topic]').forEach(btn => {
       btn.addEventListener('click', () => {
-        activeId = btn.dataset.sbArg;
-        host.querySelectorAll('[data-sb-arg]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sbArg === activeId)));
-        host.querySelectorAll('[data-sb-src]').forEach(p => p.classList.toggle('is-hit', p.dataset.sbSrc === activeId));
-        hitBadge.textContent = `#^${activeId}`;
-        const dest = host.querySelector('.is-hit .sb-anchor-tag'), from = btn.querySelector('.sb-arg-top span:last-child');
-        const a = from.getBoundingClientRect(), b = dest.getBoundingClientRect();
-        if (kit?.speed() && b.top>0 && b.bottom<innerHeight && a.bottom>0 && b.left>a.right) {
-          const dx = a.left-b.left, dy=a.top-b.top;
-          accent(kit,dest,[{ transform:`translate(${dx}px,${dy}px) scale(.82)`,opacity:.08 },
-            { transform:`translate(${dx*.43}px,${dy*.55-6}px)`, opacity:1, offset:.36 },
-            { transform:'none',opacity:1 }],330);
-        } else accent(kit,dest,[{opacity:.4},{opacity:1}],150);
-        updateStatus('jump');
+        topicKey = btn.dataset.afrTopic;
+        activeId = topics[topicKey].cards[0].id;
+        updatedBoard = false;
+        blockedUpdate = false;
+        render('topic');
       });
     });
 
-    // 只恢复选择和显示结果。切换语言不重放手写、重排或高亮动作。
-    function reflectHand() {
-      note.hidden = !hasHandEdit;
-      tally.hidden = hasHandEdit;
-      handBtn.setAttribute('aria-pressed', String(hasHandEdit));
-      handBtn.textContent = en
-        ? `Simulate Manual Note: ${hasHandEdit ? 'ON' : 'OFF'}`
-        : `模拟手写批注：${hasHandEdit ? '已添加' : '关'}`;
-    }
-    function updateStatus(action) {
-      lastAction = action;
-      statusEl.className = hasHandEdit ? 'sb-status is-warn' : 'sb-status is-ok';
-      if (action === 'jump') {
-        statusEl.textContent = hasHandEdit
-          ? (en ? `Source #^${activeId} · Manual note protected` : `原文 #^${activeId} · 手写批注仍受保护`)
-          : en
-          ? `Jumped to verbatim anchor #^${activeId} (backfilled by viewpoint_id)`
-          : `已沿 #^${activeId} 精确定位固定原文（按 viewpoint_id 零篡改回填）`;
-      } else if (action === 'hand') {
-        statusEl.textContent = hasHandEdit
-          ? (en ? 'Canvas hash mutated by user edit — protected.' : '检测到白板文件新增手写批注（文件哈希已变化）')
-          : (en ? 'Clean canvas hash — ready for deterministic layout.' : '白板哈希干净，可安全执行无模型重排');
-      } else if (action === 'layout') {
-        statusEl.textContent = hasHandEdit
-          ? (en ? 'HALTED: user_edit_conflict · Zero overwrite on manual canvas notes!' : '已停止重排，手写批注保留。错误码 user_edit_conflict')
-          : (en ? 'Layout refreshed. No model calls in this example.' : '模拟重排完成，原文保持不变。');
+    noteBtn.addEventListener('click', () => {
+      hasHandNote = !hasHandNote;
+      blockedUpdate = false;
+      render('note');
+      if (hasHandNote) accent(kit, handBox, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], 240);
+    });
+
+    updateBtn.addEventListener('click', () => {
+      if (updatedBoard) {
+        updatedBoard = false;
+        blockedUpdate = false;
+        activeId = topics[topicKey].cards[0].id;
+        render('reset');
+        return;
       }
-    }
-    handBtn.addEventListener('click', () => {
-      hasHandEdit = !hasHandEdit;
-      reflectHand();
-      if (hasHandEdit) accent(kit,note,[{opacity:0,transform:'translateY(-8px) rotate(-4deg)'},{opacity:1,transform:'rotate(-1deg)'}]);
-      updateStatus('hand');
+      if (hasHandNote) {
+        blockedUpdate = true;
+        render('blocked');
+        accent(kit, handBox, [{ transform: 'scale(1)' }, { transform: 'scale(1.025)' }, { transform: 'scale(1)' }], 240);
+      } else {
+        updatedBoard = true;
+        blockedUpdate = false;
+        activeId = topics[topicKey].incoming.id;
+        render('updated');
+        const newCard = cardsEl.querySelector('.is-incoming');
+        accent(kit, newCard, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], 280);
+      }
     });
-    relayoutBtn.addEventListener('click', () => {
-      if (hasHandEdit) accent(kit,note,[{transform:'rotate(-1deg)'},{transform:'rotate(2deg) scale(1.045)'},{transform:'rotate(-1deg)'}]);
-      updateStatus('layout');
-    });
-    reflectHand();
-    updateStatus(lastAction);
-    return () => ({activeId, hasHandEdit, lastAction});
+
+    render(blockedUpdate ? 'blocked' : (updatedBoard ? 'updated' : 'init'));
+    return () => ({ topicKey, activeId, hasHandNote, updatedBoard, blockedUpdate });
   }
 
+  /* =====================================================================
+     2. ChainPulse · 链脉 · 三条真实产业链的动态演化图谱与异动反查
+     ===================================================================== */
   function mountChainPulse(host, kit, saved) {
     const en = isEn();
-    let tab = saved.tab || 'bias';
-    let universe = saved.universe || 'full';
-
-    const gates = {
-      curated: [
-        { code: 'P1 PIT/Delist', pass: false, label: en ? 'Missing 153 delisted' : '缺失 153 只退市股' },
-        { code: 'P2 Dual-Bmk', pass: true, label: en ? 'Beats CSI300 (illusion)' : '跑赢双基准（选池幻觉）' },
-        { code: 'P3 MaxDD≤12%', pass: true, label: en ? 'Curated DD 9.8%' : '精选池回撤 9.8%' },
-        { code: 'P4 3×3 Plateau', pass: true, label: en ? '78% cells positive' : '邻域 78% 格点为正' },
-        { code: 'P5 Purged CPCV', pass: false, label: en ? 'Ex-post pool leaked' : '样本池事前泄露' },
-        { code: 'P6 DSR & Perm', pass: false, label: en ? 'Fails true universe' : '放回全市场失效' }
-      ],
-      full: [
-        { code: 'P1 PIT/Delist', pass: true, label: en ? '5,191 + 76,144 PIT' : '含 153 退市八折 + PIT' },
-        { code: 'P2 Dual-Bmk', pass: false, label: en ? 'Net +2.79% lags' : '净收益 +2.79% 未跑赢' },
-        { code: 'P3 MaxDD≤12%', pass: false, label: en ? 'Real DD > 12% cap' : '全样本回撤击穿 12%' },
-        { code: 'P4 3×3 Plateau', pass: false, label: en ? 'Sharpe flips -0.10' : '夏普翻负至 -0.10' },
-        { code: 'P5 Purged CPCV', pass: false, label: en ? 'PBO exceeds 0.35' : '15 组切分过拟合淘汰' },
-        { code: 'P6 DSR & Perm', pass: false, label: en ? '0 / 9 direct pass' : '9 套候选 0 套直放行' }
-      ]
+    const chains = en ? {
+      embodied: {
+        tab: 'Embodied AI',
+        nodes: [
+          {
+            id: 'hand', tier: 'UPSTREAM BOTTLENECK', name: 'Dexterous Hands & Force Sensors',
+            stage: 'L2–L3 Sampling/Cert', state: 'Strengthened', stateTone: 'pass',
+            contradiction: 'Zero-drift mass yield across roller screws & 6-axis force sensors',
+            thesis: 'Core upstream parts hold 40%–70% gross margins vs 10%–20% assembly; domestic breakthroughs in micro-screws and tactile sensors set the pace of volume ramp.',
+            evidence: 'Tracked across 18 filings & supply-chain notes: sampling underway at top OEMs, batch consistency still the key watchpoint.',
+            history: [{ tag: 'Baseline · 2026-11', text: 'Core bottleneck anchored on dexterous hand durability and 6-axis force sensor yield.' }],
+            update: {
+              state: 'Revised / Contested', stateTone: 'warn',
+              entryTag: 'New Evidence · Revised',
+              entryText: 'OEM endurance tests flagged yield slippage in small-batch dexterous hand trials; mass-volume timeline pushed back one quarter while prior long-term thesis remains archived below.',
+              thesis: 'Long-term value pool stays upstream, but near-term qualification timeline is revised outward until zero-drift yield stabilizes.'
+            }
+          },
+          {
+            id: 'power', tier: 'MIDSTREAM CORE', name: 'High-Density Cells & Actuators',
+            stage: 'L3–L4 Cert/Small Batch', state: 'Advancing', stateTone: 'pass',
+            contradiction: 'Balancing 300Wh/kg energy density with compact motor thermal budgets',
+            thesis: 'Semi-solid high-density packs and integrated joint actuators are moving from lab prototypes into small-batch pilot deliveries.',
+            evidence: '300Wh/kg pilot cells confirmed in small-batch tests; heat dissipation inside compact limbs remains under active iteration.',
+            history: [{ tag: 'Baseline · 2026-11', text: 'Endurance and thermal management tracked as secondary physical constraint.' }]
+          },
+          {
+            id: 'deploy', tier: 'DOWNSTREAM SCENES', name: 'Factory Pilots & Public Venues',
+            stage: 'L2–L3 Pilot Validation', state: 'Watching', stateTone: 'muted',
+            contradiction: 'Real-world data flywheel and 3-year maintenance ROI',
+            thesis: 'Commercial rollout follows structured industrial stations → public commercial venues → home companionship; leasing + insurance models lower early trial friction.',
+            evidence: 'Pilot deployments expanding across automotive logistics and commercial halls; full unit economics still being validated.',
+            history: [{ tag: 'Baseline · 2026-11', text: 'Track real deployment hours rather than exhibition demos.' }]
+          }
+        ],
+        updateTarget: 'hand',
+        anomalyTarget: 'power',
+        anomalyTitle: 'Off-Core Market Anomaly Radar · Triggered',
+        anomalyText: 'An off-core micro-motor thermal housing supplier broke out of its 60-day range on heavy volume while the core pool stayed flat — linked to Midstream Actuators for fundamental & L3 evidence verification (Core Pool stays locked until manual confirmation).'
+      },
+      compute: {
+        tab: 'AI Compute',
+        nodes: [
+          {
+            id: 'optic', tier: 'UPSTREAM BOTTLENECK', name: '1.6T Optical Chips & Substrates',
+            stage: 'L3–L4 Cert/Small Batch', state: 'Strengthened', stateTone: 'pass',
+            contradiction: 'InP laser chip & silicon-photonics wafer yield at 1.6T speed',
+            thesis: 'As cluster sizes scale for inference, optical interconnect bandwidth and upstream laser-chip supply become tighter bottlenecks than commodity assembly.',
+            evidence: 'Confirmed by cluster upgrade schedules and optical transceiver qualification milestones.',
+            history: [{ tag: 'Baseline · 2026-11', text: 'Tracked 1.6T optical chip supply as primary upstream interconnect bottleneck.' }]
+          },
+          {
+            id: 'cooling', tier: 'MIDSTREAM INFRA', name: 'Liquid Cooling & High-Speed PCBs',
+            stage: 'L4–L5 Volume Delivery', state: 'Strengthened', stateTone: 'pass',
+            contradiction: 'Rack thermal density crossing air-cooling limits in inference clusters',
+            thesis: 'High-density racks are shifting liquid cooling and high-layer backplanes from optional upgrades into baseline infrastructure.',
+            evidence: 'Batch procurement orders confirmed across major hyperscaler cluster expansions.',
+            history: [{ tag: 'Baseline · 2026-10', text: 'Liquid cooling penetration moved from L3 certification into L5 volume delivery.' }]
+          },
+          {
+            id: 'inference', tier: 'DOWNSTREAM DEMAND', name: 'Inference Compute & Agent ARR',
+            stage: 'L3–L4 Scaling', state: 'Contested', stateTone: 'warn',
+            contradiction: 'Whether 24/7 Agent billing offsets training CapEx normalization',
+            thesis: 'Coding, research, and workflow agents are shifting compute billing toward continuous inference, though secondary rental pricing requires close tracking.',
+            evidence: 'Top clouds prioritize internal inference while secondary cluster pricing shows regional softness.',
+            history: [{ tag: 'Baseline · 2026-11', text: 'Tracked real paid Agent renewal rates as the ultimate demand anchor.' }],
+            update: {
+              state: 'Contested · Deepened', stateTone: 'warn',
+              entryTag: 'New Evidence · Contested',
+              entryText: 'Secondary GPU cluster pricing softened while internal hyperscaler inference stayed tight — both bull and bear evidence recorded side-by-side without overwriting baseline.',
+              thesis: 'Market diverges between hyperscaler internal inference strength and secondary rental pressure; verify via Q1 utilization and ARR renewals.'
+            }
+          }
+        ],
+        updateTarget: 'inference',
+        anomalyTarget: 'optic',
+        anomalyTitle: 'Off-Core Market Anomaly Radar · Triggered',
+        anomalyText: 'An off-core specialty quartz-fabric / high-speed resin supplier outperformed the core compute pool for 5 sessions — linked to Upstream Substrates for L3 qualification check (Core Pool stays locked).'
+      },
+      power: {
+        tab: 'AIDC Power',
+        nodes: [
+          {
+            id: 'sst', tier: 'UPSTREAM BOTTLENECK', name: 'Solid-State Transformers & SiC',
+            stage: 'L2–L3 Sampling/Cert', state: 'Proposed', stateTone: 'muted',
+            contradiction: 'High-power SiC device cost and delivery lead times for HVDC racks',
+            thesis: 'Next-generation AI data centers push power conversion toward high-voltage DC and solid-state transformers to cut conversion losses.',
+            evidence: 'Early architecture pilots underway; monitoring formal tender adoption.',
+            history: [{ tag: 'Baseline · 2026-11', text: 'Proposed thesis: SST & HVDC transition driven by AI rack density.' }],
+            update: {
+              state: 'Strengthened', stateTone: 'pass',
+              entryTag: 'New Evidence · Strengthened',
+              entryText: 'New regional AIDC tenders explicitly specify HVDC & grid-forming storage integration — thesis upgraded from Proposed to Strengthened with bidding evidence.',
+              thesis: 'Formal AIDC tender specs validate the HVDC/SST shift, moving upstream power electronics closer to L3–L4 realization.'
+            }
+          },
+          {
+            id: 'grid', tier: 'MIDSTREAM EQUIPMENT', name: 'Grid-Forming Storage & Switchgear',
+            stage: 'L4–L5 Volume Delivery', state: 'Strengthened', stateTone: 'pass',
+            contradiction: 'Absorbing millisecond AI cluster load swings on regional grids',
+            thesis: 'Grid-forming storage and high-voltage switchgear benefit directly from AI cluster load stability requirements and grid upgrades.',
+            evidence: 'Multi-region grid tenders and backlog deliveries confirm L5 batch realization.',
+            history: [{ tag: 'Baseline · 2026-10', text: 'Grid stability upgrades confirmed via utility CapEx plans.' }]
+          },
+          {
+            id: 'green', tier: 'DOWNSTREAM DELIVERY', name: 'Compute-Power Co-Location',
+            stage: 'L3–L4 Contracting', state: 'Advancing', stateTone: 'pass',
+            contradiction: 'Regional electricity pricing and long-term green PPA cash realization',
+            thesis: 'Abundant, stable electricity is emerging as the durable physical moat behind token economics.',
+            evidence: 'Tracking western hub green-power contracts and actual utilization cash flows.',
+            history: [{ tag: 'Baseline · 2026-11', text: 'Monitoring PPA execution and compute-hub power dispatch.' }]
+          }
+        ],
+        updateTarget: 'sst',
+        anomalyTarget: 'grid',
+        anomalyTitle: 'Off-Core Market Anomaly Radar · Triggered',
+        anomalyText: 'An off-core export transformer insulation supplier surged on volume against a flat sector — linked to Midstream Grid Equipment for order & capacity verification (Core Pool stays locked).'
+      }
+    } : {
+      embodied: {
+        tab: '具身智能',
+        nodes: [
+          {
+            id: 'hand', tier: '上游瓶颈', name: '灵巧手与精密传动感知',
+            stage: 'L2–L3 送样认证', state: '强化', stateTone: 'pass',
+            contradiction: '行星滚柱丝杠与六维力传感器的万只级零漂移良率',
+            thesis: '上游核心部件毛利率显著高于整机集成；灵巧手自由度、力传感精度与丝杠国产良率直接决定量产节奏。',
+            evidence: '综合多份供应链跟踪：头部整机厂已进入多轮送样，批量一致性良率仍是核心观察点。',
+            history: [{ tag: '基准判断 · 2026-11', text: '将主要矛盾锚定在灵巧手耐久与六维力传感器一致性良率。' }],
+            update: {
+              state: '修正 / 分歧', stateTone: 'warn',
+              entryTag: '新证据演化 · 条件修正',
+              entryText: '头部整机厂小批耐久测试反馈灵巧手良率不及预期，定点节奏延后一季；原有长期壁垒判断保留在下方，不作覆盖。',
+              thesis: '上游高壁垒方向不变，但量产兑现时间表向后修正，需等待下一轮零漂移耐久验证结果。'
+            }
+          },
+          {
+            id: 'power', tier: '中游核心件', name: '高密电芯与关节模组',
+            stage: 'L3–L4 认证小批', state: '推进', stateTone: 'pass',
+            contradiction: '300Wh/kg 能量密度与机身电机紧凑散热的平衡',
+            thesis: '半固态高密电池与一体化关节模组正从实验室样机走向小批量试点交付，是续航与安全的关键底座。',
+            evidence: '300Wh/kg 级电芯已现小批量试装记录，机身紧凑热管理方案仍在持续迭代。',
+            history: [{ tag: '基准判断 · 2026-11', text: '将续航与热管理列为次级物理卡口持续跟踪。' }]
+          },
+          {
+            id: 'deploy', tier: '下游场景', name: '工业试点与公共商业场景',
+            stage: 'L2–L3 试点验证', state: '观察', stateTone: 'muted',
+            contradiction: '真机数据回流闭环与 3 年质保投入产出比',
+            thesis: '商业化大概率沿“结构化产线 → 公共服务场景 → 家庭陪伴”逐级推进，“租赁 + 保险”正在降低早期试用门槛。',
+            evidence: '重点追踪真实场景连续运行小时数与复购，而非展厅单次演示。',
+            history: [{ tag: '基准判断 · 2026-11', text: '以真实部署工时和故障接管率作为商业化验证口径。' }]
+          }
+        ],
+        updateTarget: 'hand',
+        anomalyTarget: 'power',
+        anomalyTitle: '池外市场异动雷达 · 已触发',
+        anomalyText: '核心池横盘期间，某池外微特电机散热结构件标的逆势放量突破 60 日平台——已自动关联至「中游核心件」并提示反查基本面与 L3 送样证据（A 轨核心池未经人工确认保持冻结）。'
+      },
+      compute: {
+        tab: 'AI 算力互联',
+        nodes: [
+          {
+            id: 'optic', tier: '上游瓶颈', name: '1.6T 光芯片与高速材料',
+            stage: 'L3–L4 认证小批', state: '强化', stateTone: 'pass',
+            contradiction: '高速光模块核心磷化铟/硅光芯片产能与良率',
+            thesis: '随着推理集群规模扩张，高速互联带宽与上游光芯片/特种树脂供给成为比常规组装更紧的瓶颈。',
+            evidence: '高速互联升级节奏与光模块头部认证进度相互印证，持续跟踪上游扩产兑现。',
+            history: [{ tag: '基准判断 · 2026-11', text: '沿高速互联瓶颈向上游追两层，锁定光芯片与特种材料。' }]
+          },
+          {
+            id: 'cooling', tier: '中游设备', name: '液冷散热与高速背板',
+            stage: 'L4–L5 批量交付', state: '强化', stateTone: 'pass',
+            contradiction: '单柜功耗突破风冷上限后的整链能效与可靠性',
+            thesis: '高密智算机柜推动液冷与高多层背板从可选方案变为标配，行业已进入招采与批量交付阶段。',
+            evidence: '多地智算中心招标与头部客户交付数据确认进入 L5 量产放量期。',
+            history: [{ tag: '基准判断 · 2026-10', text: '液冷渗透由认证期跨入批量交付期。' }]
+          },
+          {
+            id: 'inference', tier: '下游兑现', name: '推理算力与 Agent 付费',
+            stage: 'L3–L4 放量检验', state: '分歧', stateTone: 'warn',
+            contradiction: '7×24 Agent 真实续费能否接棒训练资本开支',
+            thesis: '编码与研究类 Agent 正在把软件付费推向按任务与 Token 计费，但二线租价与硬件周期节奏仍存在多空分歧。',
+            evidence: '大厂自用推理吃紧与部分二线池租价松动并存，需按季度核验真实 ARR。',
+            history: [{ tag: '基准判断 · 2026-11', text: '将 Agent 真实续费作为算力周期持续性的终极锚点。' }],
+            update: {
+              state: '分歧加深', stateTone: 'warn',
+              entryTag: '新证据演化 · 多空分歧',
+              entryText: '新闭门纪要提示二线 GPU 租价环比走弱，而头部云厂自用推理仍偏紧；系统并列记录正反依据，保留原基准不覆盖。',
+              thesis: '下游需求呈现“头部自用紧、二线租价松”的结构分化，重点跟踪下季度头部资本开支指引与 Agent 付费增速。'
+            }
+          }
+        ],
+        updateTarget: 'inference',
+        anomalyTarget: 'optic',
+        anomalyTitle: '池外市场异动雷达 · 已触发',
+        anomalyText: '某池外高频石英电子布/特种树脂二线标的连续 5 日跑赢核心池并放量——已关联至「上游瓶颈」触发基本面与客户认证反查（A 轨核心池保持冻结）。'
+      },
+      power: {
+        tab: 'AIDC 电力',
+        nodes: [
+          {
+            id: 'sst', tier: '上游瓶颈', name: '固态变压器与功率器件',
+            stage: 'L2–L3 送样认证', state: '新增', stateTone: 'muted',
+            contradiction: '高压直流供电架构下的碳化硅器件成本与交付周期',
+            thesis: 'AI 机柜功耗攀升推动供电链路向高压直流与固态变压器演进，以压缩多级转换损耗。',
+            evidence: '早期试点方案已启动验证，重点等待首批规模招采落地信号。',
+            history: [{ tag: '基准判断 · 2026-11', text: '新提出因果链：高密智算机柜倒逼供电架构升级。' }],
+            update: {
+              state: '强化确认', stateTone: 'pass',
+              entryTag: '新证据演化 · 强化确认',
+              entryText: '多地新批次智算中心招标明确提出高压直流与构网型储能配套要求，逻辑由「新增」跃迁为「强化确认」，兑现锚点前推至 B 招采。',
+              thesis: '招采细则落地印证供电架构升级进入实质推进期，上游功率器件与变压器迎来验证加速。'
+            }
+          },
+          {
+            id: 'grid', tier: '中游装备', name: '构网型储能与配电装备',
+            stage: 'L4–L5 批量交付', state: '强化', stateTone: 'pass',
+            contradiction: '应对 AI 集群毫秒级负荷波动的电网并网稳定性',
+            thesis: '构网型储能、高压开关与电网主设备直接承接智算并网刚需，已具备明确订单与产能兑现。',
+            evidence: '多省电网投资规划与中标公告持续印证中游装备批量交付。',
+            history: [{ tag: '基准判断 · 2026-10', text: '将电网稳定性配套确认为确定性较高的中游环节。' }]
+          },
+          {
+            id: 'green', tier: '下游兑现', name: '算电协同与绿电长协',
+            stage: 'L3–L4 签约落地', state: '推进', stateTone: 'pass',
+            contradiction: '区域电价机制与长期绿电协议的实际回款兑现',
+            thesis: '稳定充沛的电力体系是 Token 经济学的长期物理护城河，重点观察算电协同枢纽的实际消纳率。',
+            evidence: '持续跟踪重点算力枢纽的绿电长协落地与负荷利用率。',
+            history: [{ tag: '基准判断 · 2026-11', text: '跟踪算力枢纽真实消纳与电价成本变化。' }]
+          }
+        ],
+        updateTarget: 'sst',
+        anomalyTarget: 'grid',
+        anomalyTitle: '池外市场异动雷达 · 已触发',
+        anomalyText: '板块平稳期某池外出口变压器配套绝缘材料标的放量走强——已关联至「中游装备」并触发订单与产能利用率反查（A 轨核心池保持冻结）。'
+      }
     };
 
-    const skills = en ? [
-      { code: 'a-share-industrial-chain-selection', title: 'Upstream Bottleneck Tracing', desc: 'Major contradiction → physical bottleneck → 2-layer upstream piercing + L1–L5 evidence + multiplicative veto.' },
-      { code: 'sector-chain-evolution', title: '6-Archetype Living Logic State Machine', desc: 'Tracks Add / Reinforce / Revise / Diverge / Falsify transitions across Embodied AI, Compute Interconnect & AIDC Grid.' },
-      { code: 'policy-news-grading', title: 'L1–L4 × S/A/B/N Noise Funnel', desc: 'Filters ~90% headline noise and binds verified events onto the P→F→B→O→E→C industrial realization chain.' }
-    ] : [
-      { code: 'a-share-industrial-chain-selection', title: '主要矛盾 → 性能瓶颈 → 上游两层穿刺', desc: 'L1–L5 五级产业化实锤、100 分 8 维加权 + 乘法一票否决，反概念题材炒作。' },
-      { code: 'sector-chain-evolution', title: '六大商业原型 × 活逻辑五态状态机', desc: '每日新证据驱动 新增/强化/修正/分歧/证伪 跃迁，含具身智能 / 算力互联 / AIDC 电网样板。' },
-      { code: 'policy-news-grading', title: 'L1–L4 信源 × S/A/B/N 漏斗拦截 90% 噪音', desc: '强制去重核验并将催化锚定到 P→F→B→O→E→C 产业兑现链条，杜绝标题党误导。' }
-    ];
+    let chainKey = chains[saved.chainKey] ? saved.chainKey : 'embodied';
+    let nodeId = saved.nodeId || chains[chainKey].nodes[0].id;
+    let appliedUpdate = !!saved.appliedUpdate;
+    let anomalyOn = !!saved.anomalyOn;
 
     host.innerHTML = `
-      <section class="sandbox-wrap" aria-label="${en ? 'ChainPulse Interactive Sandbox' : 'ChainPulse 交互微沙盒'}">
+      <section class="sandbox-wrap" aria-label="${en ? 'ChainPulse Dynamic Industrial Chain Demo' : 'ChainPulse 产业链动态演化演示'}">
         <div class="sb-head">
           <div>
             <span class="sb-eyebrow">ChainPulse　/　${en ? 'INTERACTIVE DEMO' : '交互演示'}</span>
-            <h2>${en ? 'How much does the sample change the result?' : '换一个股票池，回测结果差多少？'}</h2>
-            <p class="sb-sub">${en ? 'Compare the same L2R|P3 strategy over 896 trading days, net of costs, with and without the full universe of 5,191 stocks.' : '对照 130 股精选池与含退市股的 5,191 股全样本。两组使用同一策略 L2R|P3，覆盖 896 个交易日，均已扣除双边交易成本。'}</p>
+            <h2>${en ? 'Switch industrial chains and watch theses evolve with market signals' : '切换三条产业链，看逻辑演进与市场异动反查'}</h2>
+            <p class="sb-sub">${en ? 'Click any upstream, midstream, or downstream bottleneck. Feed new evidence to evolve logic without overwriting history, or trigger an off-core market anomaly.' : '点选上中下游环节查看主要矛盾与产业化阶段；投递一条新证据观察活逻辑如何演化，或触发池外市场异动反向提示研究盲区。'}</p>
           </div>
-          <div class="sb-tabs" role="group" aria-label="Sandbox view">
-            <button type="button" class="sb-tab" data-cp-tab="bias" aria-pressed="${tab === 'bias'}">${en ? '5,191 Bias Proof' : '5,191 股证伪对照'}</button>
-            <button type="button" class="sb-tab" data-cp-tab="skills" aria-pressed="${tab === 'skills'}">${en ? 'MIT 3 Skills' : 'MIT 开源 3 Skills'}</button>
-          </div>
-        </div>
-
-        <div id="sb-cp-bias-pane">
-          <div class="sb-switch-bar">
-            <button type="button" class="sb-universe-btn" data-cp-uni="curated" aria-pressed="${universe === 'curated'}">
-              <small>EX-POST CURATED POOL · ${en ? 'ILLUSION' : '事后人工精选池'}</small>
-              <strong>${en ? '130 Surviving Stocks (+21.33%)' : '事后精选 130 股（+21.33%）'}</strong>
-            </button>
-            <button type="button" class="sb-universe-btn" data-cp-uni="full" aria-pressed="${universe === 'full'}">
-              <small>FULL UNIVERSE + 153 DELISTED · ${en ? 'REALITY' : '含退市全样本实证'}</small>
-              <strong>${en ? '5,191 Non-ST A-Shares (+2.79%)' : '5,191 全市场含 153 退市股（+2.79%）'}</strong>
-            </button>
-          </div>
-
-          <div class="sb-kpi-row">
-            <div class="sb-kpi">
-              <span>${en ? '896d Net Return (Not Inv. Advice)' : '896 日扣费净值变化（非投资收益）'}</span>
-              <strong id="sb-cp-ret"></strong>
-              <div class="sb-bar-track"><div class="sb-bar-fill" id="sb-cp-ret-bar"></div></div>
-            </div>
-            <div class="sb-kpi">
-              <span>${en ? 'Sharpe Ratio' : '风险收益比（Sharpe）'}</span>
-              <strong id="sb-cp-sharpe"></strong>
-              <div class="sb-bar-track"><div class="sb-bar-fill" id="sb-cp-sharpe-bar"></div></div>
-            </div>
-            <div class="sb-kpi">
-              <span>${en ? 'Exposed Selection Inflation' : '戳破复合选池水分'}</span>
-              <strong class="is-danger" id="sb-cp-bias"></strong>
-              <div class="sb-bar-track"><div class="sb-bar-fill" style="width:92%;background:#b4832c"></div></div>
-            </div>
-          </div>
-
-          <div class="sb-gates">
-            ${gates.full.map((g, idx) => `
-              <div class="sb-gate" data-cp-gate="${idx}">
-                <div class="sb-gate-top">
-                  <span class="sb-gate-code">${g.code}</span>
-                  <span class="sb-badge"></span>
-                </div>
-                <small class="sb-gate-lbl"></small>
-              </div>
-            `).join('')}
-          </div>
-          <div class="sb-toolbar">
-            <div class="sb-status" id="sb-cp-status" role="status"></div>
-            <a class="sb-btn primary" href="https://dinggegu-dot.github.io/chainpulse/" target="_blank" rel="noopener noreferrer">${en ? 'Open Full ChainPulse Showcase ↗' : '前往 ChainPulse 在线交互展厅 ↗'}</a>
+          <div class="sb-tabs" role="group" aria-label="${en ? 'Select industrial chain' : '切换产业链'}">
+            <button type="button" class="sb-tab" data-cp-chain="embodied" aria-pressed="${chainKey === 'embodied'}">${chains.embodied.tab}</button>
+            <button type="button" class="sb-tab" data-cp-chain="compute" aria-pressed="${chainKey === 'compute'}">${chains.compute.tab}</button>
+            <button type="button" class="sb-tab" data-cp-chain="power" aria-pressed="${chainKey === 'power'}">${chains.power.tab}</button>
           </div>
         </div>
 
-        <div id="sb-cp-skills-pane" hidden>
-          <div class="sb-skill-cards">
-            ${skills.map(s => `
-              <div class="sb-skill-card">
-                <code>${s.code}</code>
-                <strong>${s.title}</strong>
-                <p>${s.desc}</p>
-              </div>
-            `).join('')}
+        <div class="cp-flow" id="sb-cp-flow"></div>
+
+        <div class="cp-detail-grid">
+          <div class="sb-panel">
+            <div class="sb-panel-title"><span id="sb-cp-node-title"></span><span id="sb-cp-node-stage"></span></div>
+            <div class="cp-thesis-box">
+              <p class="cp-thesis-main" id="sb-cp-thesis"></p>
+              <div class="cp-evidence" id="sb-cp-evidence"></div>
+            </div>
+            <div class="cp-radar-box" id="sb-cp-radar">
+              <div class="cp-radar-head"><span id="sb-cp-radar-title"></span><span class="sb-badge muted" id="sb-cp-radar-badge"></span></div>
+              <div id="sb-cp-radar-body"></div>
+            </div>
           </div>
-          <div class="sb-toolbar">
-            <div class="sb-status is-ok" role="status">${en ? 'MIT Open Source · Private formulas isolated locally via BYOS SignalPlugin' : 'MIT 开源产业认知层 · 私有量化公式经 BYOS SignalPlugin 物理隔离于本机'}</div>
-            <a class="sb-btn primary" href="https://github.com/dinggegu-dot/chainpulse" target="_blank" rel="noopener noreferrer">${en ? 'Inspect GitHub Repo (MIT) ↗' : '查看 GitHub 开源仓 (MIT) ↗'}</a>
+
+          <div class="sb-panel">
+            <div class="sb-panel-title"><span>${en ? 'LIVING LOGIC HISTORY · NEVER OVERWRITTEN' : '活逻辑演化记录（不覆盖旧判断）'}</span><span id="sb-cp-hist-count"></span></div>
+            <ul class="cp-history-list" id="sb-cp-history"></ul>
           </div>
+        </div>
+
+        <div class="sb-toolbar">
+          <div class="sb-btn-group">
+            <button type="button" class="sb-btn primary" id="sb-cp-feed"></button>
+            <button type="button" class="sb-btn" id="sb-cp-anomaly" aria-pressed="false"></button>
+            <button type="button" class="sb-btn" id="sb-cp-reset">${en ? 'Reset ↻' : '重置状态 ↻'}</button>
+          </div>
+          <div class="sb-status is-ok" id="sb-cp-status" role="status"></div>
         </div>
       </section>
     `;
 
-    const biasPane = host.querySelector('#sb-cp-bias-pane');
-    const skillsPane = host.querySelector('#sb-cp-skills-pane');
-    const retEl = host.querySelector('#sb-cp-ret');
-    const retBar = host.querySelector('#sb-cp-ret-bar');
-    const sharpeEl = host.querySelector('#sb-cp-sharpe');
-    const sharpeBar = host.querySelector('#sb-cp-sharpe-bar');
-    const biasEl = host.querySelector('#sb-cp-bias');
+    const flowEl = host.querySelector('#sb-cp-flow');
+    const titleEl = host.querySelector('#sb-cp-node-title');
+    const stageEl = host.querySelector('#sb-cp-node-stage');
+    const thesisEl = host.querySelector('#sb-cp-thesis');
+    const evidenceEl = host.querySelector('#sb-cp-evidence');
+    const radarEl = host.querySelector('#sb-cp-radar');
+    const radarTitleEl = host.querySelector('#sb-cp-radar-title');
+    const radarBadgeEl = host.querySelector('#sb-cp-radar-badge');
+    const radarBodyEl = host.querySelector('#sb-cp-radar-body');
+    const histCountEl = host.querySelector('#sb-cp-hist-count');
+    const histEl = host.querySelector('#sb-cp-history');
+    const feedBtn = host.querySelector('#sb-cp-feed');
+    const anomalyBtn = host.querySelector('#sb-cp-anomaly');
+    const resetBtn = host.querySelector('#sb-cp-reset');
     const statusEl = host.querySelector('#sb-cp-status');
-    const gateEls = [...host.querySelectorAll('[data-cp-gate]')];
 
-    const syncTabs = switcher(host, '[data-cp-tab]', kit);
-    const syncPool = switcher(host, '[data-cp-uni]', kit, false);
-    let lastPool;
-    function sync() {
-      const isCurated = universe === 'curated';
-      biasPane.hidden = tab !== 'bias';
-      skillsPane.hidden = tab !== 'skills';
-      host.querySelectorAll('[data-cp-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cpTab === tab)));
-      host.querySelectorAll('[data-cp-uni]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cpUni === universe)));
+    const syncTabs = switcher(host, '[data-cp-chain]', kit);
 
+    function render(eventType) {
+      const chain = chains[chainKey];
+      if (!chain.nodes.some(n => n.id === nodeId)) nodeId = chain.nodes[0].id;
+
+      host.querySelectorAll('[data-cp-chain]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cpChain === chainKey)));
       syncTabs();
-      syncPool();
-      retEl.textContent = isCurated ? '+21.33%' : '+2.79%';
-      retEl.className = isCurated ? 'is-good' : 'is-danger';
-      retBar.style.transform = isCurated ? 'scaleX(.88)' : 'scaleX(.14)';
-      retBar.style.background = isCurated ? '#0e7490' : '#9a3412';
 
-      sharpeEl.textContent = isCurated ? '+0.42' : '-0.10';
-      sharpeEl.className = isCurated ? 'is-good' : 'is-danger';
-      sharpeBar.style.transform = isCurated ? 'scaleX(.68)' : 'scaleX(.10)';
-      sharpeBar.style.background = isCurated ? '#0e7490' : '#9a3412';
+      flowEl.innerHTML = chain.nodes.map(n => {
+        const evolved = appliedUpdate && n.id === chain.updateTarget && n.update;
+        const alerted = anomalyOn && n.id === chain.anomalyTarget;
+        const stText = evolved ? n.update.state : n.state;
+        const stTone = evolved ? n.update.stateTone : n.stateTone;
+        return `
+          <button type="button" class="cp-node ${alerted ? 'is-alert' : ''}" data-cp-node="${n.id}" aria-pressed="${n.id === nodeId}">
+            <div class="cp-node-top">
+              <span class="cp-tier">${n.tier}</span>
+              <span class="sb-badge ${stTone}">${stText}</span>
+            </div>
+            <strong>${n.name}</strong>
+            <p>${n.contradiction}</p>
+            <div class="cp-node-foot">
+              <span>${n.stage}</span>
+              <span>${alerted ? (en ? '● Anomaly' : '● 池外异动') : (en ? 'Inspect →' : '查看逻辑 →')}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
 
-      biasEl.textContent = isCurated ? (en ? 'Hidden +18.54 pp' : '暗藏 +18.54 pp') : '-18.54 pp';
+      const active = chain.nodes.find(n => n.id === nodeId) || chain.nodes[0];
+      const activeEvolved = appliedUpdate && active.id === chain.updateTarget && active.update;
 
-      gates[universe].forEach((g, idx) => {
-        const card = gateEls[idx];
-        const badge = card.querySelector('.sb-badge');
-        const text = g.pass ? 'PASS' : 'REJECT';
-        if (lastPool && badge.textContent !== text) {
-          accent(kit,badge,[{transform:'scale(.85)',opacity:.65},{transform:'scale(1.04)',offset:.55},{transform:'none',opacity:1}],190,idx*18);
-        }
-        badge.textContent = text;
-        badge.className = `sb-badge ${g.pass ? 'pass' : 'fail'}`;
-        card.querySelector('.sb-gate-lbl').textContent = g.label;
+      titleEl.textContent = `${active.tier} · ${active.name}`;
+      stageEl.textContent = active.stage;
+      thesisEl.textContent = activeEvolved ? active.update.thesis : active.thesis;
+      evidenceEl.textContent = active.evidence;
+
+      const historyItems = activeEvolved
+        ? [{ tag: active.update.entryTag, text: active.update.entryText, isNew: true }, ...active.history.map(h => ({ ...h, isArchived: true }))]
+        : active.history.map(h => ({ ...h, isNew: false }));
+
+      histCountEl.textContent = en ? `${historyItems.length} VERSION${historyItems.length > 1 ? 'S' : ''}` : `${historyItems.length} 条版本记录`;
+      histEl.innerHTML = historyItems.map(h => `
+        <li class="cp-history-item ${h.isNew ? 'is-new' : ''} ${h.isArchived ? 'is-archived' : ''}">
+          <div class="cp-history-head"><span>${h.tag}</span><span>${h.isArchived ? (en ? 'Retained' : '旧判断保留') : (en ? 'Current' : '当前有效')}</span></div>
+          <div>${h.text}</div>
+        </li>
+      `).join('');
+
+      radarEl.classList.toggle('is-triggered', anomalyOn);
+      radarTitleEl.textContent = anomalyOn
+        ? chain.anomalyTitle
+        : (en ? 'Off-Core Market Anomaly Radar · Standby' : '「核心池 × 池外异动」双轨观察 · 待命');
+      radarBadgeEl.textContent = anomalyOn ? (en ? 'CHECK BLIND SPOT' : '触发反查') : (en ? '2s / 15s LIVE' : '2s / 15s 刷新');
+      radarBadgeEl.className = `sb-badge ${anomalyOn ? 'fail' : 'muted'}`;
+      radarBodyEl.textContent = anomalyOn
+        ? chain.anomalyText
+        : (en ? 'Core Pool stays human-locked. When an off-core stock breaks out abnormally, ChainPulse links it back to the relevant chain node for verification.' : 'A 轨核心池由人工锁定；当池外标的走出反常异动时，系统反向指向对应产业链环节并提示核查基本面。');
+
+      feedBtn.textContent = appliedUpdate
+        ? (en ? 'New evidence applied ✓' : '新证据已演化 ✓')
+        : (en ? 'Feed new industry evidence' : '投递一条新产业证据');
+      feedBtn.disabled = appliedUpdate;
+
+      anomalyBtn.setAttribute('aria-pressed', String(anomalyOn));
+      anomalyBtn.textContent = anomalyOn
+        ? (en ? 'Clear market anomaly' : '清除池外异动信号')
+        : (en ? 'Trigger off-core anomaly' : '触发池外市场异动');
+
+      resetBtn.disabled = !appliedUpdate && !anomalyOn;
+
+      if (eventType === 'feed') {
+        statusEl.className = 'sb-status is-warn';
+        statusEl.textContent = en
+          ? `Logic evolved on "${active.name}" — previous thesis archived in history without overwriting.`
+          : `新证据已触发「${active.name}」逻辑演进，原有判断保留在演化历史轨中未被覆盖。`;
+      } else if (eventType === 'anomaly') {
+        statusEl.className = anomalyOn ? 'sb-status is-warn' : 'sb-status is-ok';
+        statusEl.textContent = anomalyOn
+          ? (en ? 'Market anomaly linked to chain node — prompts fundamental blind-spot review while Core Pool stays locked.' : '池外异动已关联对应环节并提示反查盲区，A 轨核心池未经确认保持冻结。')
+          : (en ? 'Market anomaly cleared; dual-speed watch back to normal.' : '已清除池外异动信号，恢复常规双档观察。');
+      } else {
+        statusEl.className = 'sb-status is-ok';
+        statusEl.textContent = en
+          ? `Inspecting ${chain.tab} · ${active.name} (${active.stage})`
+          : `当前观察：${chain.tab} · ${active.name}（${active.stage}）`;
+      }
+
+      flowEl.querySelectorAll('[data-cp-node]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          nodeId = btn.dataset.cpNode;
+          render('node');
+          accent(kit, thesisEl, [{ opacity: .5, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], 210);
+        });
       });
-
-      lastPool = universe;
-      statusEl.className = `sb-status ${isCurated ? 'is-warn' : 'is-ok'}`;
-      statusEl.textContent = isCurated
-        ? (en ? 'Warning: Curated 130-stock pool hides +18.54 pp selection & survivorship inflation.' : '精选池的结果高出 18.54 个百分点。切到 5,191 股全样本核对差异。')
-        : (en ? 'Verdict: 0 / 9 candidates pass directly — rejected before touching real capital.' : '全样本检验结果为 2 套观察、7 套淘汰，9 套候选均未直接通过。');
     }
 
-    host.querySelectorAll('[data-cp-tab]').forEach(btn => btn.addEventListener('click', () => { tab = btn.dataset.cpTab; sync(); }));
-    host.querySelectorAll('[data-cp-uni]').forEach(btn => btn.addEventListener('click', () => { universe = btn.dataset.cpUni; sync(); }));
-    sync();
-    return () => ({tab, universe});
+    host.querySelectorAll('[data-cp-chain]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        chainKey = btn.dataset.cpChain;
+        nodeId = chains[chainKey].nodes[0].id;
+        appliedUpdate = false;
+        anomalyOn = false;
+        render('chain');
+      });
+    });
+
+    feedBtn.addEventListener('click', () => {
+      appliedUpdate = true;
+      nodeId = chains[chainKey].updateTarget;
+      render('feed');
+      const newHist = histEl.querySelector('.is-new');
+      accent(kit, newHist, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], 260);
+    });
+
+    anomalyBtn.addEventListener('click', () => {
+      anomalyOn = !anomalyOn;
+      if (anomalyOn) nodeId = chains[chainKey].anomalyTarget;
+      render('anomaly');
+      if (anomalyOn) accent(kit, radarEl, [{ transform: 'scale(.985)', opacity: .75 }, { transform: 'none', opacity: 1 }], 240);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      appliedUpdate = false;
+      anomalyOn = false;
+      render('reset');
+    });
+
+    render('init');
+    return () => ({ chainKey, nodeId, appliedUpdate, anomalyOn });
   }
 
+  /* =====================================================================
+     3. Threadline · 原窗口调用对端长板 × 隔离副本与一键撤回
+     ===================================================================== */
   function mountThreadline(host, kit, saved) {
     const en = isEn();
-    let mode = saved.mode || 'mcp';
-    let round = saved.round || 1;
-    let frozen = !!saved.frozen;
+    const scenarios = en ? {
+      backend: {
+        tab: 'AGY → Codex (Code & Audit)',
+        hostApp: 'Antigravity (Current Window)',
+        peerApp: 'Codex (Called via Local MCP)',
+        prompt: '“We finalized the three-layer memory rules. Have Codex implement the state transitions and run regression tests in an isolated copy.”',
+        pin: 'Shared Memory Pin · Never touch uncommitted drafts in main workspace; keep existing UI copy intact.',
+        sandboxFiles: ['src/memory/stateMachine.ts', 'tests/memory.spec.ts'],
+        sandboxResult: 'Codex finished edits inside isolated Git worktree and passed 18/18 unit tests. Ready for conflict check.',
+        mainMerged: 'Pre-merge conflict check passed and original files backed up. Edits applied cleanly to main workspace; sandbox cleaned up.'
+      },
+      ui: {
+        tab: 'Codex → AGY (UI & Copy Polish)',
+        hostApp: 'Codex (Current Window)',
+        peerApp: 'Antigravity (Called via Local MCP)',
+        prompt: '“The backend is green, but the page still feels too engineering-heavy. Call Antigravity in-place to refine visual pacing and copy.”',
+        pin: 'Shared Memory Pin · Preserve all API field names and test hooks; keep zero horizontal overflow at 390px.',
+        sandboxFiles: ['assets/sandboxes.css', 'assets/sandboxes.js'],
+        sandboxResult: 'Antigravity refined layout spacing & copy in an isolated copy and verified 0 console errors on desktop & mobile.',
+        mainMerged: 'Pre-merge conflict check passed and original files backed up. UI polish merged into main workspace; temp sandbox removed.'
+      }
+    } : {
+      backend: {
+        tab: 'AGY → 派 Codex 写码审查',
+        hostApp: 'Antigravity（当前窗口）',
+        peerApp: 'Codex（本机 MCP 原地调用）',
+        prompt: '“三层记忆规则已经聊透了，直接派 Codex 在隔离副本里实现状态流转并跑通自动化测试，不要动我主目录的未提交草稿。”',
+        pin: '共享记忆板约束 · 主目录零越界写入；锁定已确认的接口字段与对外文案不被改写。',
+        sandboxFiles: ['src/memory/stateMachine.ts', 'tests/memory.spec.ts'],
+        sandboxResult: 'Codex 已在隔离副本完成实现并连续复核通过全部自动化测试，等待冲突检查后合入。',
+        mainMerged: '合入前冲突校验通过，已自动备份原件并原子落盘至主工作区；隔离沙箱已自动清理零残留。'
+      },
+      ui: {
+        tab: 'Codex → 唤 AGY 重塑界面',
+        hostApp: 'Codex（当前窗口）',
+        peerApp: 'Antigravity（本机 MCP 原地调用）',
+        prompt: '“后端接口和单测都绿了，但页面看着太工程师化。留在当前窗口唤 Antigravity 在隔离副本里打磨排版、动效与文案。”',
+        pin: '共享记忆板约束 · 保留全部接口字段与回归测试钩子；桌面与 390px 窄屏均零横向溢出。',
+        sandboxFiles: ['assets/sandboxes.css', 'assets/sandboxes.js'],
+        sandboxResult: 'Antigravity 已在隔离副本完成界面与文案重塑，并在无头 Chrome 双视口复验零报错。',
+        mainMerged: '合入前冲突校验通过，已自动备份原件并落盘至主工作区；临时截图与隔离沙箱已自动清理。'
+      }
+    };
 
-    const rounds = en ? [
-      { r: 1, rem: 4, status: 'needs_fix', summary: 'peer_audit opened session ex-704c9b · found 4 P0/P1 findings (nested sub-repo leak, Zstd multi-frame, sandbox flag, doc drift).' },
-      { r: 2, rem: 3, status: 'needs_fix', summary: 'peer_reply resumed ex-704c9b on disk · verified sub-repo Git root isolation fixed; 3 items remaining.' },
-      { r: 3, rem: 2, status: 'needs_fix', summary: 'peer_reply verified multi-frame Zstd stream decoder against live fixture; 2 items remaining.' },
-      { r: 4, rem: 1, status: 'needs_fix', summary: 'peer_reply confirmed macOS S2 Seatbelt write/credential interlock; 1 doc consistency item left.' },
-      { r: 5, rem: 1, status: 'verifying', summary: 'peer_reply cross-checked README permissions table vs MCP schema via scripts/check.py (18/18 green).' },
-      { r: 6, rem: 0, status: 'resolved', summary: 'resolution_status="resolved" · remaining_items=[] · Zero copy-paste handoffs across all 6 rounds!' }
-    ] : [
-      { r: 1, rem: 4, status: 'needs_fix', summary: 'peer_audit 开启会话 ex-704c9b：实读磁盘源码，发现 4 项 P0/P1 隐患（嵌套子仓越界、多帧 Zstd、沙箱互锁、文档漂移）。' },
-      { r: 2, rem: 3, status: 'needs_fix', summary: 'peer_reply 原会话续聊复核磁盘改动：确认规范化 Git 根严格隔离已修复，剩余 3 项。' },
-      { r: 3, rem: 2, status: 'needs_fix', summary: 'peer_reply 验证多帧 Zstd 实时解码通过，零第三方依赖，剩余 2 项。' },
-      { r: 4, rem: 1, status: 'needs_fix', summary: 'peer_reply 核验 macOS S2 Seatbelt 凭据与只读互锁通过，仅余 1 项权限表对齐。' },
-      { r: 5, rem: 1, status: 'verifying', summary: 'peer_reply 复查 11 项原语 README 与 MCP Schema 一致性，scripts/check.py 18/18 全绿。' },
-      { r: 6, rem: 0, status: 'resolved', summary: 'resolution_status="resolved" · remaining_items=[] · 全程原窗口 6 轮归零，0 次手动复制交接！' }
-    ];
+    let scKey = scenarios[saved.scKey] ? saved.scKey : 'backend';
+    // phase: 'idle' | 'sandbox' | 'merged' | 'undone'
+    let phase = ['idle', 'sandbox', 'merged', 'undone'].includes(saved.phase) ? saved.phase : 'idle';
 
     host.innerHTML = `
-      <section class="sandbox-wrap" aria-label="${en ? 'Threadline Interactive Sandbox' : 'Threadline 交互微沙盒'}">
+      <section class="sandbox-wrap" aria-label="${en ? 'Threadline Native Collaboration Demo' : 'Threadline 原窗口协作演示'}">
         <div class="sb-head">
           <div>
             <span class="sb-eyebrow">Threadline　/　${en ? 'INTERACTIVE DEMO' : '交互演示'}</span>
-            <h2>${en ? 'Four findings, six rounds of review' : '四个问题，六轮复核'}</h2>
-            <p class="sb-sub">${en ? 'Drag across rounds to follow the same Antigravity and Codex session. Switch to Blind Panel to try a frozen snapshot.' : '沿轮次拖动，查看 Antigravity 和 Codex 在同一会话里逐项复核的过程。切到盲审，可以体验冻结快照。'}</p>
+            <h2>${en ? 'Call another AI’s strengths without leaving your window' : '留在当前窗口调用对端长板，改完可一键撤回'}</h2>
+            <p class="sb-sub">${en ? 'Switch between two real workflows. Run edits inside an isolated copy first, verify zero writes on main workspace, then merge or undo.' : '切换两种日常协作场景：先在隔离副本执行并观察主工作区保持零写入，再体验冲突校验合入与一键撤回。'}</p>
           </div>
-          <div class="sb-tabs" role="group" aria-label="Threadline demo mode">
-            <button type="button" class="sb-tab" data-tl-mode="mcp" aria-pressed="${mode === 'mcp'}">${en ? '6-Round Session' : '6 轮原会话复核'}</button>
-            <button type="button" class="sb-tab" data-tl-mode="panel" aria-pressed="${mode === 'panel'}">${en ? 'Blind Panel' : '冻结快照盲审'}</button>
-          </div>
-        </div>
-
-        <div id="sb-tl-mcp-pane">
-          <div class="sb-round-track" role="group" aria-label="${en?'Review round and remaining issues':'复核轮次与剩余项数'}">
-            ${rounds.map(item => `
-              <button type="button" class="sb-round-node" data-tl-round="${item.r}" aria-pressed="${item.r === round}">
-                <span>R${item.r}</span><span class="sb-tally" aria-hidden="true">${[0,1,2,3].map(i=>`<i class="${i<item.rem?'open':''}"></i>`).join('')}</span><span class="round-rem">${item.rem === 0 ? '✓ 0' : item.rem + (en ? ' left' : ' 项')}</span>
-              </button>
-            `).join('')}
-          </div>
-          <div class="sb-log-box">
-            <div><b>session_id:</b> ex-704c9b0633ba (<em>codex exec resume · same thread</em>)</div>
-            <div id="sb-tl-meta"></div>
-            <div id="sb-tl-summary" style="margin-top:6px;color:#cbd5e1"></div>
-          </div>
-          <div class="sb-toolbar">
-            <div class="sb-btn-group">
-              <button type="button" class="sb-btn primary" id="sb-tl-next"></button>
-            </div>
-            <div class="sb-status" id="sb-tl-status" role="status"></div>
+          <div class="sb-tabs" role="group" aria-label="${en ? 'Select workflow scenario' : '切换协作场景'}">
+            <button type="button" class="sb-tab" data-tl-sc="backend" aria-pressed="${scKey === 'backend'}">${scenarios.backend.tab}</button>
+            <button type="button" class="sb-tab" data-tl-sc="ui" aria-pressed="${scKey === 'ui'}">${scenarios.ui.tab}</button>
           </div>
         </div>
 
-        <div id="sb-tl-panel-pane" hidden>
-          <div class="sb-engines">
-            <div class="sb-engine">
-              <div class="sb-engine-head"><span>Antigravity (Host)</span><span class="sb-badge warn">${en ? 'EXCLUDED' : '宿主自剔除'}</span></div>
-              <small>${en ? 'Host orchestrates dispatch and never votes on its own draft.' : '发起方不参与自审投票，防止自我回音室。'}</small>
+        <div class="sb-grid-2">
+          <div class="sb-panel">
+            <div class="sb-panel-title"><span id="sb-tl-host"></span><span id="sb-tl-peer"></span></div>
+            <div class="tl-pin">
+              <strong>${en ? 'PINNED CROSS-APP MEMORY' : '跨端共享记忆板（已固定约束）'}</strong>
+              <span id="sb-tl-pin"></span>
             </div>
-            <div class="sb-engine">
-              <div class="sb-engine-head"><span>Codex (Live Verified)</span><span class="sb-badge pass" id="sb-tl-b1"></span></div>
-              <small id="sb-tl-d1"></small>
-            </div>
-            <div class="sb-engine">
-              <div class="sb-engine-head"><span>Claude Code (CI-Ready)</span><span class="sb-badge pass" id="sb-tl-b2"></span></div>
-              <small id="sb-tl-d2"></small>
-            </div>
-            <div class="sb-engine">
-              <div class="sb-engine-head"><span>DeepSeek Harness (Fault Test)</span><span class="sb-badge" id="sb-tl-b3"></span></div>
-              <small id="sb-tl-d3"></small>
+            <div class="tl-bubble">
+              <div class="tl-bubble-role"><span>${en ? 'IN-WINDOW DISPATCH · NO COPY-PASTE' : '当前会话直接派单 · 无需切窗口'}</span><span>MCP</span></div>
+              <div id="sb-tl-prompt"></div>
             </div>
           </div>
-          <div class="sb-toolbar">
-            <button type="button" class="sb-btn primary" id="sb-tl-freeze"></button>
-            <div class="sb-status is-ok" id="sb-tl-pstatus" role="status"></div>
+
+          <div class="sb-panel">
+            <div class="sb-panel-title"><span>${en ? 'ISOLATION & ROLLBACK GUARD' : '隔离副本与主工作区状态'}</span><span id="sb-tl-stage-badge"></span></div>
+            <div class="tl-zone" id="sb-tl-sandbox">
+              <div class="tl-zone-head"><span>${en ? 'Isolated Copy (Sandbox)' : '隔离副本（独立沙箱）'}</span><span class="sb-badge" id="sb-tl-sb-badge"></span></div>
+              <p id="sb-tl-sb-text"></p>
+              <div class="tl-files" id="sb-tl-files" hidden></div>
+            </div>
+            <div class="tl-zone" id="sb-tl-main">
+              <div class="tl-zone-head"><span>${en ? 'Main Workspace (Your Files)' : '主工作区（你的未提交工作）'}</span><span class="sb-badge" id="sb-tl-main-badge"></span></div>
+              <p id="sb-tl-main-text"></p>
+            </div>
           </div>
+        </div>
+
+        <div class="sb-toolbar">
+          <div class="sb-btn-group">
+            <button type="button" class="sb-btn" id="sb-tl-run">${en ? '1. Run in isolated copy' : '1. 在隔离副本执行'}</button>
+            <button type="button" class="sb-btn" id="sb-tl-apply">${en ? '2. Check conflicts & merge' : '2. 校验冲突并合入'}</button>
+            <button type="button" class="sb-btn" id="sb-tl-undo">${en ? '3. One-click undo' : '3. 一键撤回（undo）'}</button>
+          </div>
+          <div class="sb-status" id="sb-tl-status" role="status"></div>
         </div>
       </section>
     `;
 
-    const mcpPane = host.querySelector('#sb-tl-mcp-pane');
-    const panelPane = host.querySelector('#sb-tl-panel-pane');
-    const metaEl = host.querySelector('#sb-tl-meta');
-    const summaryEl = host.querySelector('#sb-tl-summary');
-    const nextBtn = host.querySelector('#sb-tl-next');
+    const hostEl = host.querySelector('#sb-tl-host');
+    const peerEl = host.querySelector('#sb-tl-peer');
+    const pinEl = host.querySelector('#sb-tl-pin');
+    const promptEl = host.querySelector('#sb-tl-prompt');
+    const stageBadge = host.querySelector('#sb-tl-stage-badge');
+    const sbZone = host.querySelector('#sb-tl-sandbox');
+    const sbBadge = host.querySelector('#sb-tl-sb-badge');
+    const sbText = host.querySelector('#sb-tl-sb-text');
+    const filesEl = host.querySelector('#sb-tl-files');
+    const mainZone = host.querySelector('#sb-tl-main');
+    const mainBadge = host.querySelector('#sb-tl-main-badge');
+    const mainText = host.querySelector('#sb-tl-main-text');
+    const runBtn = host.querySelector('#sb-tl-run');
+    const applyBtn = host.querySelector('#sb-tl-apply');
+    const undoBtn = host.querySelector('#sb-tl-undo');
     const statusEl = host.querySelector('#sb-tl-status');
-    const freezeBtn = host.querySelector('#sb-tl-freeze');
-    const pStatusEl = host.querySelector('#sb-tl-pstatus');
 
-    const syncMode = switcher(host, '[data-tl-mode]', kit);
-    const syncRound = switcher(host, '[data-tl-round]', kit);
-    let lastRound=round;
-    function sync() {
-      const cur = rounds[round - 1];
-      mcpPane.hidden = mode !== 'mcp';
-      panelPane.hidden = mode !== 'panel';
-      host.querySelectorAll('[data-tl-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tlMode === mode)));
-      host.querySelectorAll('[data-tl-round]').forEach(b => {
-        const rNum = Number(b.dataset.tlRound);
-        b.setAttribute('aria-pressed', String(rNum === round));
-        b.classList.toggle('done', rNum < round);
-      });
+    const syncTabs = switcher(host, '[data-tl-sc]', kit);
 
-      syncMode();
-      syncRound();
-      if (lastRound !== round) {
-        const dx=round>lastRound?7:-7;
-        accent(kit,summaryEl,[{transform:`translateX(${dx}px)`,opacity:.5},{transform:'none',opacity:1}],185);
-        lastRound=round;
+    function render(triggered) {
+      const sc = scenarios[scKey];
+      host.querySelectorAll('[data-tl-sc]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tlSc === scKey)));
+      syncTabs();
+
+      hostEl.textContent = sc.hostApp;
+      peerEl.textContent = sc.peerApp;
+      pinEl.textContent = sc.pin;
+      promptEl.textContent = sc.prompt;
+
+      filesEl.innerHTML = sc.sandboxFiles.map(f => `<span class="tl-file-pill">${f}</span>`).join('');
+
+      sbZone.classList.remove('is-active', 'is-safe');
+      mainZone.classList.remove('is-active', 'is-safe');
+
+      if (phase === 'idle' || phase === 'undone') {
+        stageBadge.textContent = phase === 'undone' ? (en ? 'RESTORED' : '已无损复原') : (en ? 'STANDBY' : '待派单');
+        sbBadge.className = 'sb-badge muted';
+        sbBadge.textContent = en ? 'CLEAN' : '待创建';
+        sbText.textContent = en
+          ? 'No sandbox active yet. Click Step 1 to run peer edits in an isolated copy.'
+          : '尚未创建隔离副本。点下方第 1 步，让对端 AI 在独立沙箱中完成修改与测试。';
+        filesEl.hidden = true;
+
+        mainZone.classList.add('is-safe');
+        mainBadge.className = 'sb-badge pass';
+        mainBadge.textContent = phase === 'undone' ? (en ? 'UNDONE · EXACT' : '已按原件复原') : (en ? 'ZERO WRITES' : '零写入保护中');
+        mainText.textContent = phase === 'undone'
+          ? (en ? 'Main workspace restored byte-for-byte from backup; temporary backup consumed.' : '已按合入前的原件备份逐字节复原，未提交草稿完好无损。')
+          : (en ? 'Your uncommitted work stays completely untouched while peer engines operate.' : '你的主目录文件与未提交草稿保持原样，不承担任何越界改写风险。');
+      } else if (phase === 'sandbox') {
+        stageBadge.textContent = en ? 'IN SANDBOX' : '隔离验证完成';
+        sbZone.classList.add('is-active');
+        sbBadge.className = 'sb-badge warn';
+        sbBadge.textContent = en ? 'TESTS PASS' : '改动已验绿';
+        sbText.textContent = sc.sandboxResult;
+        filesEl.hidden = false;
+
+        mainZone.classList.add('is-safe');
+        mainBadge.className = 'sb-badge pass';
+        mainBadge.textContent = en ? 'STILL UNTOUCHED' : '主目录零写入';
+        mainText.textContent = en
+          ? 'Main workspace still has 0 writes. Inspect diff & test receipt before deciding to merge.'
+          : '虽然对端已完成修改并跑通测试，但主工作区仍保持零写入；确认满意后再执行第 2 步合入。';
+      } else if (phase === 'merged') {
+        stageBadge.textContent = en ? 'MERGED' : '已安全合入';
+        sbBadge.className = 'sb-badge muted';
+        sbBadge.textContent = en ? 'CLEANED UP' : '已清理零残留';
+        sbText.textContent = en
+          ? 'Isolated sandbox and temporary artifacts automatically removed after merge.'
+          : '合入完成后自动销毁隔离副本与临时产物，不留工程垃圾。';
+        filesEl.hidden = true;
+
+        mainZone.classList.add('is-active');
+        mainBadge.className = 'sb-badge pass';
+        mainBadge.textContent = en ? 'APPLIED + BACKUP' : '已合入 · 可撤回';
+        mainText.textContent = sc.mainMerged;
       }
-      metaEl.innerHTML = `<b>round:</b> ${cur.r} / 6 &nbsp;|&nbsp; <b>resolution_status:</b> <em>"${cur.status}"</em> &nbsp;|&nbsp; <b>remaining_items:</b> ${cur.rem === 0 ? '<em>[]</em>' : `[${cur.rem} open]`}`;
-      summaryEl.textContent = cur.summary;
-      nextBtn.textContent = round < 6
-        ? (en ? `Run peer_reply (Round ${round + 1}) →` : `推进下一轮 peer_reply (R${round + 1}) →`)
-        : (en ? 'Restart from Round 1 ↻' : '从第 1 轮重放 ↻');
-      statusEl.className = cur.rem === 0 ? 'sb-status is-ok' : 'sb-status';
-      statusEl.textContent = cur.rem === 0
-        ? (en ? 'Six reviews complete. No issues remain.' : '六轮复核完成，所有问题均已解决。')
-        : (en ? `Round ${round} of 6 · ${cur.rem} remaining` : `第 ${round} 轮 / 共 6 轮　·　剩余 ${cur.rem} 项`);
-      host.querySelector('#sb-tl-b1').textContent = frozen ? '1 VOTE · P1' : (en ? 'READY' : '待冻结');
-      host.querySelector('#sb-tl-d1').textContent = frozen
-        ? (en ? 'Flagged edge case in server.py (capped at 1 vote/file).' : '独立检出 server.py 边界缺陷（每引擎每文件至多 1 票）。')
-        : (en ? 'Click Freeze Snapshot below to run blind quorum.' : '点击下方冻结只读快照后并发独立盲审。');
-      host.querySelector('#sb-tl-b2').textContent = frozen ? '1 VOTE · P1' : (en ? 'READY' : '待冻结');
-      host.querySelector('#sb-tl-d2').textContent = frozen
-        ? (en ? 'Independently converged on same hotspot without seeing Codex output.' : '完全不见 Codex 结论，独立命中同一高风险文件热点。')
-        : (en ? 'Protocol + 18/18 CI green; joins quorum with API key.' : '协议与 18/18 CI 全绿，配凭证即并入并发盲审。');
-      const b3 = host.querySelector('#sb-tl-b3');
-      b3.textContent = frozen ? '503 ISOLATED' : (en ? 'CI-READY' : '协议就绪');
-      b3.className = `sb-badge ${frozen ? 'fail' : 'warn'}`;
-      host.querySelector('#sb-tl-d3').textContent = frozen
-        ? (en ? 'Simulated upstream 503 isolated cleanly; remaining engines return quorum.' : '模拟第三方中转偶发 503 单端隔离报错，绝不拖垮整场盲审。')
-        : (en ? 'Tests single-engine fault isolation under peer_panel.' : '测试 peer_panel 下的单端异常容错隔离。');
-      freezeBtn.setAttribute('aria-pressed', String(frozen));
-      freezeBtn.textContent = frozen
-        ? (en ? 'Reset Snapshot ↻' : '重置快照 ↻')
-        : (en ? 'Freeze Read-Only Snapshot & Dispatch peer_panel' : '冻结只读快照并发起 peer_panel 盲审');
-      pStatusEl.textContent = frozen
-        ? (en ? 'Consensus hotspot: server.py (2/2 live votes) · 0 herding · 503 isolated' : '盲审共识热点：server.py（2 独立票）· 零跟风 · 单端 503 已隔离')
-        : (en ? 'Click to freeze a single read-only diff snapshot.' : '点击冻结同一份只读上下文快照，避免后发模型抄先发结论');
+
+      runBtn.disabled = phase === 'sandbox' || phase === 'merged';
+      applyBtn.disabled = phase !== 'sandbox';
+      undoBtn.disabled = phase !== 'merged';
+
+      runBtn.classList.toggle('primary', phase === 'idle' || phase === 'undone');
+      applyBtn.classList.toggle('primary', phase === 'sandbox');
+      undoBtn.classList.toggle('primary', phase === 'merged');
+
+      if (phase === 'sandbox') {
+        statusEl.className = 'sb-status is-warn';
+        statusEl.textContent = en
+          ? 'Isolated copy passed checks while main workspace stayed untouched. Ready to merge.'
+          : '对端已在隔离副本改完并验绿，主工作区仍零写入；下一步可校验冲突并合入。';
+      } else if (phase === 'merged') {
+        statusEl.className = 'sb-status is-ok';
+        statusEl.textContent = en
+          ? 'Merged with conflict check & backup. Click Step 3 anytime to roll back cleanly.'
+          : '已校验冲突并安全合入，原件已备份；不满意随时点第 3 步一键撤回。';
+      } else if (phase === 'undone') {
+        statusEl.className = 'sb-status is-ok';
+        statusEl.textContent = en
+          ? 'One-click undo succeeded — main workspace restored cleanly.'
+          : '一键撤回完成，主工作区已恢复至合入前的原样。';
+      } else {
+        statusEl.className = 'sb-status';
+        statusEl.textContent = en
+          ? 'Step 1 runs edits in isolation so your main workspace never risks accidental overwrites.'
+          : '按顺序点 1 → 2 → 3，体验从隔离试改、冲突合入到一键撤回的完整安全闭环。';
+      }
+
+      if (triggered === 'run') accent(kit, sbZone, [{ opacity: .65, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], 260);
+      if (triggered === 'apply') accent(kit, mainZone, [{ opacity: .65, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], 260);
+      if (triggered === 'undo') accent(kit, mainZone, [{ transform: 'scale(.985)' }, { transform: 'none' }], 240);
     }
 
-    host.querySelectorAll('[data-tl-mode]').forEach(btn => btn.addEventListener('click', () => { mode = btn.dataset.tlMode; sync(); }));
-    host.querySelectorAll('[data-tl-round]').forEach(btn => btn.addEventListener('click', () => { round = Number(btn.dataset.tlRound); sync(); }));
-    nextBtn.addEventListener('click', () => { round = round < 6 ? round + 1 : 1; sync(); });
-    freezeBtn.addEventListener('click', () => {
-      frozen = !frozen;
-      sync();
-      host.querySelectorAll('.sb-engine .sb-badge').forEach((badge,i) => {
-        if (i) accent(kit,badge,[{opacity:.5,transform:'translateY(-3px)'},{opacity:1,transform:'none'}],215,18*i);
+    host.querySelectorAll('[data-tl-sc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        scKey = btn.dataset.tlSc;
+        phase = 'idle';
+        render('switch');
       });
     });
-    sync();
-    return () => ({mode, round, frozen});
+    runBtn.addEventListener('click', () => { phase = 'sandbox'; render('run'); });
+    applyBtn.addEventListener('click', () => { phase = 'merged'; render('apply'); });
+    undoBtn.addEventListener('click', () => { phase = 'undone'; render('undo'); });
+
+    render('init');
+    return () => ({ scKey, phase });
   }
 
+  /* =====================================================================
+     4. WearWise · 雨天只换一双鞋 × 搭配理由与本次/永久记忆分流
+     ===================================================================== */
   function mountWearWise(host, kit, saved) {
     const en = isEn();
     let swapped = !!saved.swapped;
-    let draftTouched = !!saved.draftTouched;
-    let l3Version = saved.l3Version || 0;
-    let changedLayer = saved.changedLayer || 0;
-    let savedBoots = !!saved.savedBoots;
+    let draftFormal = !!saved.draftFormal;
+    let permanentSaved = !!saved.permanentSaved;
 
-    // 两双鞋放在同一层内切换。固定开衫和裤子的构图、占位和点击范围。
     const illustration = (name, drawing) => `<svg class="sb-sketch ${name}" aria-hidden="true" viewBox="0 0 100 86" fill="none" stroke="#514b40" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">${drawing}</svg>`;
     const knit = illustration('knit', `
       <path d="M39 9 25 15Q20 17 18 25L9 61l11 4 10-28-2 38q21 4 44 0l-2-38 10 28 11-4-9-36q-2-8-7-10L61 9Z" fill="#d9c8ae"/>
@@ -511,18 +974,21 @@ window.PortfolioSandboxes = (() => {
       <path d="m16 61 19-1q25 7 53 2v7H55l-20-5v6H16Z" fill="#252524" stroke="#20201d"/>`);
 
     host.innerHTML = `
-      <section class="sandbox-wrap" aria-label="${en ? 'WearWise Interactive Sandbox' : 'WearWise 交互微沙盒'}">
+      <section class="sandbox-wrap" aria-label="${en ? 'WearWise Interactive Demo' : 'WearWise 交互演示'}">
         <div class="sb-head">
           <div>
             <span class="sb-eyebrow">WearWise　/　${en ? 'INTERACTIVE DEMO' : '交互演示'}</span>
-            <h2>${en ? 'Rain today. Change just the shoes.' : '今天下雨，只换一双鞋'}</h2>
-            <p class="sb-sub">${en ? 'Watch the outfit and three memory layers as you swap shoes, edit a draft or confirm a preference.' : '换掉白鞋，看看哪些单品保持原样。再试试修改草稿和确认偏好，观察三层记忆各自记录了什么。'}</p>
+            <h2>${en ? 'Rain today — swap just the shoes, and decide what AI should remember' : '今天下雨只换一双鞋，自己决定只管今天还是永久记住'}</h2>
+            <p class="sb-sub">${en ? 'Lock top and bottom, watch the outfit rationale update, and test keeping a change temporary versus saving it to your editable long-term taste ledger.' : '保留满意的上装与下装只换鞋，看搭配理由同步更新；再试试“仅今天生效”与“保存为长期偏好（可随时删除）”的区别。'}</p>
           </div>
         </div>
 
         <div class="sb-grid-2">
           <div class="sb-panel">
-            <div class="sb-panel-title"><span>${en ? 'TODAY’S OUTFIT SLOTS' : '今日搭配槽位（单件冻结）'}</span><span>18°C · ${en ? 'RAIN' : '小雨'}</span></div>
+            <div class="sb-panel-title">
+              <span>${en ? 'TODAY’S OUTFIT · SINGLE-ITEM LOCK' : '今日搭配 · 单件冻结替换'}</span>
+              <span id="sb-ww-weather"></span>
+            </div>
             <div class="sb-outfit-slots">
               <div class="sb-slot is-locked">
                 <div class="sb-plate">${knit}</div>
@@ -540,114 +1006,185 @@ window.PortfolioSandboxes = (() => {
                 <strong id="sb-ww-shoe-name"></strong>
               </div>
             </div>
-            <div class="sb-btn-group sb-outfit-actions">
+
+            <div class="ww-reason" id="sb-ww-reason-box">
+              <small>${en ? 'OUTFIT RATIONALE' : '搭配理由'}</small>
+              <div id="sb-ww-reason"></div>
+            </div>
+
+            <div class="sb-btn-group">
               <button type="button" class="sb-btn primary" id="sb-ww-swap"></button>
-              <button type="button" class="sb-btn" id="sb-ww-draft" aria-pressed="false">${en ? 'L1 draft · Formal' : 'L1 草稿 · 偏正式'}</button>
-              <button type="button" class="sb-btn" id="sb-ww-save">${en ? 'Simulate saving to L3' : '模拟确认写入 L3 长期偏好'}</button>
+              <button type="button" class="sb-btn" id="sb-ww-draft" aria-pressed="false"></button>
             </div>
           </div>
 
           <div class="sb-panel">
-            <div class="sb-panel-title"><span>${en ? '3-LAYER MEMORY INSPECTOR' : '三层记忆状态监视器'}</span><span>${en ? 'Local demo' : '本页模拟'}</span></div>
-            <div class="sb-mem-layers">
-              <div class="sb-mem-row" id="sb-ww-l1">
-                <div class="sb-mem-head"><span>L1 · ${en ? 'Uncommitted Draft' : '未提交筛选草稿'}</span><span class="sb-badge" id="sb-ww-l1-b"></span></div>
-                <p id="sb-ww-l1-p"></p>
+            <div class="sb-panel-title">
+              <span>${en ? 'MEMORY LEDGER · TEMPORARY VS PERMANENT' : '反馈与三源记忆账本（可查改删）'}</span>
+              <span id="sb-ww-draft-tag"></span>
+            </div>
+
+            <div class="ww-mem-block" id="sb-ww-temp">
+              <div class="ww-mem-head">
+                <span>${en ? 'This round only (auto-clears tomorrow)' : '仅本轮生效（明天晴天自动清空）'}</span>
+                <span class="sb-badge" id="sb-ww-temp-badge"></span>
               </div>
-              <div class="sb-mem-row" id="sb-ww-l2">
-                <div class="sb-mem-head"><span>L2 · ${en ? 'Session Ephemeral Rule' : '本轮临时约束（次轮清空）'}</span><span class="sb-badge" id="sb-ww-l2-b"></span></div>
-                <p id="sb-ww-l2-p"></p>
+              <p id="sb-ww-temp-text"></p>
+            </div>
+
+            <div class="ww-mem-block" id="sb-ww-perm-box">
+              <div class="ww-mem-head">
+                <span>${en ? 'Long-term taste ledger (3 sources)' : '我的长期偏好账本（带出处与快照）'}</span>
+                <span class="sb-badge pass" id="sb-ww-perm-count"></span>
               </div>
-              <div class="sb-mem-row is-sealed" id="sb-ww-l3">
-                <div class="sb-mem-head"><span>L3 · ${en ? 'Long-Term Taste Ledger' : '长期审美账本（可追溯删除）'}</span><span class="sb-badge pass" id="sb-ww-l3-b"></span></div>
-                <p id="sb-ww-l3-p"></p>
-              </div>
+              <ul class="ww-ledger-list" id="sb-ww-ledger"></ul>
+            </div>
+
+            <div class="sb-btn-group">
+              <button type="button" class="sb-btn" id="sb-ww-save"></button>
             </div>
           </div>
         </div>
 
         <div class="sb-toolbar">
           <div class="sb-status is-ok" id="sb-ww-status" role="status"></div>
-          <a class="sb-btn primary" href="https://dinggegu-dot.github.io/wearwise/" target="_blank" rel="noopener noreferrer">${en ? 'Launch Full Keyless WearWise ↗' : '打开 12 件实拍衣橱免 Key 试玩 ↗'}</a>
+          <a class="sb-btn primary" href="https://dinggegu-dot.github.io/wearwise/" target="_blank" rel="noopener noreferrer">${en ? 'Launch 12-Item Keyless WearWise ↗' : '打开 12 件实拍衣橱免 Key 试玩 ↗'}</a>
         </div>
       </section>
     `;
 
+    const slotEl = host.querySelector('#sb-ww-shoe-slot');
+    const weatherEl = host.querySelector('#sb-ww-weather');
+    const shoeTag = host.querySelector('#sb-ww-shoe-tag');
+    const shoeName = host.querySelector('#sb-ww-shoe-name');
+    const reasonBox = host.querySelector('#sb-ww-reason-box');
+    const reasonEl = host.querySelector('#sb-ww-reason');
     const swapBtn = host.querySelector('#sb-ww-swap');
     const draftBtn = host.querySelector('#sb-ww-draft');
+    const draftTag = host.querySelector('#sb-ww-draft-tag');
+    const tempBox = host.querySelector('#sb-ww-temp');
+    const tempBadge = host.querySelector('#sb-ww-temp-badge');
+    const tempText = host.querySelector('#sb-ww-temp-text');
+    const permCount = host.querySelector('#sb-ww-perm-count');
+    const ledgerEl = host.querySelector('#sb-ww-ledger');
     const saveBtn = host.querySelector('#sb-ww-save');
+    const statusEl = host.querySelector('#sb-ww-status');
 
-    function sync(changed) {
-      const slot = host.querySelector('#sb-ww-shoe-slot');
-      slot.classList.toggle('is-swapped', swapped);
-      host.querySelector('#sb-ww-shoe-tag').textContent = swapped
-        ? (en ? 'SHOES · SWAPPED' : '鞋履 · 已替换')
-        : (en ? 'SHOES · TARGET' : '鞋履 · 可替换');
-      host.querySelector('#sb-ww-shoe-name').textContent = swapped
-        ? (en ? 'Waterproof Chelsea Boots' : '黑色防水切尔西靴')
-        : (en ? 'White Canvas Sneakers' : '白色帆布小白鞋');
+    function render(action) {
+      slotEl.classList.toggle('is-swapped', swapped);
+      weatherEl.textContent = swapped ? (en ? '18°C · LIGHT RAIN' : '18°C · 小雨') : (en ? '18°C · CLOUDY' : '18°C · 多云');
+      shoeTag.textContent = swapped ? (en ? 'SHOES · SWAPPED' : '鞋履 · 已替换') : (en ? 'SHOES · TARGET' : '鞋履 · 可单换');
+      shoeName.textContent = swapped ? (en ? 'Waterproof Chelsea Boots' : '黑色防水切尔西靴') : (en ? 'White Canvas Sneakers' : '白色帆布小白鞋');
+
+      reasonEl.textContent = swapped
+        ? (en ? 'Wet pavement today: kept your wool cardigan and tailored trousers locked, swapping only to waterproof Chelsea boots in matching dark neutrals.' : '小雨路面湿滑，保持你满意的开衫与西裤不动，仅把鞋履换为黑色防水切尔西靴，防滑且与深灰西裤色调呼应。')
+        : (en ? '18°C presentation + café walk: oatmeal wool cardigan over charcoal trousers stays crisp, paired with light white sneakers for easy walking.' : '18°C 适合汇报与步行通勤：燕麦色开衫配深灰直筒裤利落柔和，搭小白鞋轻便透气。');
+
       swapBtn.textContent = swapped
-        ? (en ? 'Restore white sneakers' : '恢复白色帆布鞋')
-        : (en ? 'Rain today · Swap shoes' : '今天下雨，只换鞋');
-      draftBtn.setAttribute('aria-pressed', String(draftTouched));
+        ? (en ? 'Restore white sneakers' : '换回白色小白鞋')
+        : (en ? 'Rain today · Swap just the shoes' : '今天下雨，只换这双鞋');
 
-      host.querySelector('#sb-ww-l1').classList.toggle('is-active', draftTouched);
-      const l1b = host.querySelector('#sb-ww-l1-b');
-      l1b.textContent = draftTouched ? 'DIRTY' : 'CLEAN';
-      l1b.className = `sb-badge ${draftTouched ? 'warn' : 'pass'}`;
-      host.querySelector('#sb-ww-l1-p').textContent = draftTouched
-        ? (en ? 'Draft="Formal" staged — current outfit untouched until Apply is clicked.' : '已勾选草稿“偏正式”——未点击应用前绝不打乱当前搭配。')
-        : (en ? 'No pending draft edits.' : '无待提交草稿改动。');
+      draftBtn.setAttribute('aria-pressed', String(draftFormal));
+      draftBtn.textContent = draftFormal
+        ? (en ? 'Draft filter: Formal (unapplied)' : '筛选草稿：偏正式（未应用）')
+        : (en ? 'Stage draft filter · Formal' : '勾选筛选草稿：偏正式');
+      draftTag.innerHTML = draftFormal
+        ? `<span class="ww-draft-pill">${en ? 'Draft unapplied · outfit intact' : '草稿未应用 · 当前搭配不动'}</span>`
+        : (en ? 'No pending draft' : '无未应用草稿');
 
-      host.querySelector('#sb-ww-l2').classList.toggle('is-active', swapped);
-      const l2b = host.querySelector('#sb-ww-l2-b');
-      l2b.textContent = swapped ? 'ACTIVE' : 'EMPTY';
-      l2b.className = `sb-badge ${swapped ? 'warn' : 'pass'}`;
-      host.querySelector('#sb-ww-l2-p').textContent = swapped
-        ? (en ? 'exclude_today=["white_sneakers"], locked=["top","bottom"] · Auto-clears tomorrow.' : '仅本轮生效：避开白鞋、锁定上装与下装；次轮自动清空，明天晴天照常推荐。')
-        : (en ? 'No temporary overrides active.' : '暂无本轮临时约束。');
+      tempBox.classList.toggle('is-active', swapped);
+      tempBadge.className = `sb-badge ${swapped ? 'warn' : 'muted'}`;
+      tempBadge.textContent = swapped ? (en ? 'TODAY ONLY' : '仅今日生效') : (en ? 'EMPTY' : '无临时要求');
+      tempText.textContent = swapped
+        ? (en ? 'Avoid white sneakers for today’s rain (top & bottom locked). Automatically clears next round so sunny days still recommend them.' : '今天避开白鞋（锁定上衣与下装），不影响长期偏好，明天晴天照常推荐小白鞋。')
+        : (en ? 'No temporary adjustment active. Try swapping shoes on the left.' : '暂无临时调整。点左侧“今天下雨，只换这双鞋”查看变化。');
 
-      host.querySelector('#sb-ww-l3-b').textContent = !l3Version
-        ? (en ? 'Unchanged' : '未改动')
-        : (en ? `Save ${l3Version}` : `已确认 ${l3Version} 次`);
-      host.querySelector('#sb-ww-l3-p').textContent = !l3Version
-        ? (en ? 'A one-day change leaves your preference for white sneakers intact.' : '临时换鞋不改变长期偏好，晴天仍会推荐白色帆布鞋。')
-        : en
-          ? `Last confirmed outfit includes ${savedBoots ? 'Chelsea boots' : 'white sneakers'}. This example resets when closed.`
-          : `上次确认的搭配含${savedBoots ? '黑色切尔西靴' : '白色帆布鞋'}。关闭演示后重置。`;
-      const messages = en ? [
-        'Swap shoes to see which layer changes.',
-        draftTouched ? 'L1 draft only. Your outfit stays in place.' : 'L1 draft cleared.',
-        swapped ? 'L2 only. Shoes swapped for rain.' : 'L2 cleared. White sneakers restored.',
-        'L3 updated in this demo only.'
+      const baseItems = en ? [
+        { src: 'EXPLICIT PREF', text: 'Prefer clean straight-leg trousers for daily commute.' },
+        { src: 'INSPIRATION', text: 'Neutral oatmeal & charcoal layering palette.' }
       ] : [
-        '试着只换一双鞋，看看哪一层会变化。',
-        draftTouched ? '偏正式只进入 L1 草稿，当前搭配保持不变。' : '已撤回 L1 草稿。',
-        swapped ? '只换了鞋，避开白鞋的要求仅在 L2 生效。' : '已恢复白鞋，L2 临时要求已清空。',
-        '已模拟更新 L3，关闭演示后重置。'
+        { src: '明确偏好', text: '日常通勤偏好利落直筒西裤。' },
+        { src: '灵感归纳', text: '喜欢燕麦色与深灰的低饱和中性叠穿。' }
       ];
-      if (changed) changedLayer = changed;
-      host.querySelector('#sb-ww-status').textContent = messages[changedLayer];
-      if (changed) accent(kit,host.querySelector(`#sb-ww-l${changed}-b`),
-        [{transform:'scale(.94)',opacity:.55},{transform:'scale(1.055)',offset:.45},{transform:'none',opacity:1}],235,changed===2?65:0);
+
+      const items = permanentSaved
+        ? [...baseItems, {
+            src: en ? 'PERMANENT FEEDBACK · WITH SNAPSHOT' : '永久反馈 · 附今日搭配快照',
+            text: en ? 'Prefer waterproof Chelsea boots on rainy days.' : '雨天优先推荐防水切尔西靴。',
+            added: true
+          }]
+        : baseItems;
+
+      permCount.textContent = en ? `${items.length} SAVED` : `${items.length} 条记录`;
+      ledgerEl.innerHTML = items.map(item => `
+        <li class="ww-ledger-item ${item.added ? 'is-added' : ''}">
+          <div><span class="ww-ledger-src">${item.src}</span>${item.text}</div>
+          ${item.added ? `<button type="button" class="ww-del-btn" id="sb-ww-del">${en ? 'Delete' : '删除'}</button>` : ''}
+        </li>
+      `).join('');
+
+      const delBtn = ledgerEl.querySelector('#sb-ww-del');
+      if (delBtn) {
+        delBtn.addEventListener('click', () => {
+          permanentSaved = false;
+          render('deleted');
+          saveBtn.focus({ preventScroll: true });
+        });
+      }
+
+      saveBtn.disabled = !swapped || permanentSaved;
+      saveBtn.textContent = permanentSaved
+        ? (en ? 'Saved to long-term ledger ✓' : '已写入长期偏好账本 ✓')
+        : (en ? 'Save rainy-day preference permanently' : '将“雨天优先防水靴”保存为长期偏好');
+
+      if (action === 'swap') {
+        statusEl.className = 'sb-status is-ok';
+        statusEl.textContent = swapped
+          ? (en ? 'Swapped shoes only — cardigan & trousers stayed locked, long-term preferences untouched.' : '只换了鞋，上装与下装保持原样，长期偏好账本未被改写。')
+          : (en ? 'Restored white sneakers and cleared today’s temporary constraint.' : '已换回小白鞋，并清空本轮临时要求。');
+        accent(kit, reasonBox, [{ opacity: .55, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], 220);
+      } else if (action === 'draft') {
+        statusEl.className = draftFormal ? 'sb-status is-warn' : 'sb-status is-ok';
+        statusEl.textContent = draftFormal
+          ? (en ? 'Filter staged as draft only — clicking nothing else keeps today’s outfit untouched.' : '“偏正式”仅停留在未应用草稿中，不会突然打乱眼前这套搭配。')
+          : (en ? 'Cleared unapplied filter draft.' : '已取消未应用筛选草稿。');
+      } else if (action === 'saved') {
+        statusEl.className = 'sb-status is-ok';
+        statusEl.textContent = en
+          ? 'Added to long-term ledger with outfit snapshot — click Delete on the card anytime to remove it.'
+          : '已带今日搭配快照写入长期偏好账本，可随时点卡片右侧“删除”撤销。';
+        const addedEl = ledgerEl.querySelector('.is-added');
+        accent(kit, addedEl, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], 260);
+      } else if (action === 'deleted') {
+        statusEl.className = 'sb-status is-ok';
+        statusEl.textContent = en
+          ? 'Deleted from long-term taste ledger — every memory stays auditable and removable.'
+          : '已从长期偏好账本中删除该记录，每条记忆都可查、可改、可删。';
+      } else {
+        statusEl.className = 'sb-status is-ok';
+        statusEl.textContent = en
+          ? 'Swap the shoes on the left to see outfit rationale and temporary vs permanent memory.'
+          : '先点左侧“今天下雨，只换这双鞋”，再对比“仅今日生效”与“保存为长期偏好”。';
+      }
     }
 
-    swapBtn.addEventListener('click', () => { swapped = !swapped; sync(2); });
-    draftBtn.addEventListener('click', () => { draftTouched = !draftTouched; sync(1); });
-    saveBtn.addEventListener('click', () => { l3Version++; savedBoots=swapped; sync(3); });
-    sync();
-    return () => ({swapped, draftTouched, l3Version, savedBoots, changedLayer});
+    swapBtn.addEventListener('click', () => { swapped = !swapped; render('swap'); });
+    draftBtn.addEventListener('click', () => { draftFormal = !draftFormal; render('draft'); });
+    saveBtn.addEventListener('click', () => { permanentSaved = true; render('saved'); });
+
+    render('init');
+    return () => ({ swapped, draftFormal, permanentSaved });
   }
 
-  // 仅在同一作品重绘语言时传递界面状态。关掉作品即释放，不写入存储。
+  // 仅在同一作品切换语言时传递界面状态，关闭即释放。
   const readers = new WeakMap();
   function mount(slug, host, kit, state) {
     if (!host) return;
     host.classList.add('motion-ui');
-    const mounts = {afr:mountAFR, chainpulse:mountChainPulse, threadline:mountThreadline, wearwise:mountWearWise};
-    if (!Object.hasOwn(mounts,slug)) return;
+    const mounts = { afr: mountAFR, chainpulse: mountChainPulse, threadline: mountThreadline, wearwise: mountWearWise };
+    if (!Object.hasOwn(mounts, slug)) return;
     const read = mounts[slug](host, kit, state?.slug === slug ? state : {});
-    readers.set(host, () => ({slug, ...read()}));
+    readers.set(host, () => ({ slug, ...read() }));
   }
 
   return { mount, snapshot: host => readers.get(host)?.() };

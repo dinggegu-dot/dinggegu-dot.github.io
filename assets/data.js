@@ -62,7 +62,7 @@ window.YUGUANG_DATA = (() => {
       repoUrl: 'https://github.com/dinggegu-dot/atom-flow-research-public',
       repoLabel: 'github.com/dinggegu-dot/atom-flow-research-public',
       roleSummary: '独立完成原件归档、版面还原、引文校读、Obsidian 白板布局引擎与 16 个只读 MCP；原件留存本机，语义提炼经 0600 授权清单放行。',
-      verifySummary: 'MIT 开源源码 + 52 秒脱敏实机录屏 + 上方 10 秒交互回链沙盒：',
+      verifySummary: 'MIT 开源源码 + 52 秒脱敏实机录屏 + 上方跨篇白板交互演示：',
       verifyActions: [
         { code: '00:19', label: '单篇白板多列展开', seekSec: 18.5, chapterIdx: 1 },
         { code: '00:35', label: '点卡回原文第 11 段', seekSec: 35.4, chapterIdx: 3 }
@@ -142,7 +142,7 @@ window.YUGUANG_DATA = (() => {
       liveLabel: 'dinggegu-dot.github.io/chainpulse',
       disclaimer: '声明：ChainPulse（链脉）为个人开源的纯本地产业链观察方法论、Agent Skills 与实时观察架构（MIT 协议），零资金托管、零自动交易，与任何同名投资平台无关；历史校验数据仅用于说明研究口径，不构成投资建议。',
       roleSummary: '独立完成开源仓 ChainPulse（3 个产业链 Agent Skills + 3 份 JSON Schema + 在线交互展厅）及本地双档内存行情与历史校验工作台，已接入日常 AI 工作流高频运行。',
-      verifySummary: '可直达 ChainPulse 在线交互展厅与 MIT 开源仓库；下方 48 秒脱敏录屏展示配套本地工作台（含行业轮动、研究清单与历史样本校验模块）：',
+      verifySummary: '上方可切换三条真实产业链体验逻辑演进与池外异动反查，也可直达在线展厅与 MIT 开源仓；下方 48 秒录屏展示本地工作台：',
       verifyActions: [
         { code: '00:15', label: '134 行业轮动看板', seekSec: 15.2, chapterIdx: 1 },
         { code: '00:06', label: '历史样本校验台', seekSec: 5.5, chapterIdx: 0 }
@@ -234,7 +234,7 @@ window.YUGUANG_DATA = (() => {
       repoLabel: 'github.com/dinggegu-dot/threadline',
       relatedNoteId: 'craft-play',
       roleSummary: '独立实现零依赖 Python 标准库本机 MCP 协同引擎、四引擎适配与 4 张架构图（MIT 开源）；早期网页工作台实验归档于 archive/v1-workbench 分支。',
-      verifySummary: 'MIT 开源（macOS-15 GitHub CI 18/18 全绿）+ 上方 6 轮复核互动沙盒 + 下方 4 张可联动跳转视频的架构图版：',
+      verifySummary: 'MIT 开源（macOS-15 GitHub CI 全绿）+ 上方原窗口隔离协作与一键撤回演示 + 下方 4 张可联动跳转视频的架构图版：',
       verifyActions: [
         { code: '00:15', label: '6 轮同会话复核归零', seekSec: 15.2, chapterIdx: 1 },
         { code: '00:21', label: '冻结快照并发盲审', seekSec: 20.6, chapterIdx: 2 }
@@ -313,7 +313,7 @@ window.YUGUANG_DATA = (() => {
       liveLabel: 'dinggegu-dot.github.io/wearwise',
       relatedNoteId: null,
       roleSummary: '担任 7 人团队负责人统筹 12 轮迭代，负责产品需求、交互与记忆规则及跨模块联调，亲手提交第 1 轮框架、第 11 轮跨模块修复与第 12 轮免 Key 在线体验版。',
-      verifySummary: '点上方「免 Key 在线试玩 ↗」直达 12 件实拍衣橱，或在上方 10 秒体验三层记忆隔离沙盒：',
+      verifySummary: '点上方「免 Key 在线试玩 ↗」直达 12 件实拍衣橱，或在上方体验雨天局部换鞋与本次/永久记忆分流：',
       verifyActions: [
         { code: '00:05', label: '实拍白底平铺与换鞋', seekSec: 5.5, chapterIdx: 0 },
         { code: '00:32', label: '三源长期审美记忆闭环', seekSec: 31.9, chapterIdx: 3 }

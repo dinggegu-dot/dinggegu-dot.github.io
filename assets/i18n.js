@@ -296,7 +296,7 @@ window.PortfolioI18n = (() => {
       disclaimer: 'Notice: ChainPulse is an open-source, local-first industry research methodology, Agent Skills suite, and observation architecture (MIT). Non-custodial, zero auto-trading, unrelated to any identically named investment platform; historical verification metrics are purely methodological and not investment advice.',
       hookQuestion: 'Static industrial-chain maps quickly go stale while daily news is flooded with conceptual noise. I built ChainPulse to package chain decomposition, four-tier noise filtering, and living-logic tracking into 3 MIT Agent Skills (with Compute, Embodied AI, and Power examples) that evolve theses across five states without overwriting prior judgments, paired with a local dual-speed market workbench that flags blind spots when off-core tickers move abnormally.',
       roleSummary: 'Solo design and build of public ChainPulse (3 MIT Skills, 3 JSON Schemas, interactive showcase) + local dual-speed in-memory market observation & historical verification workbench.',
-      verifySummary: 'Open the live ChainPulse showcase & MIT repo; the 48s recording below demonstrates the companion local workbench (sector rotation, research logs & historical verification):',
+      verifySummary: 'Explore 3 industrial chains, living-logic updates & anomaly checks above, or open the live ChainPulse showcase & MIT repo:',
       decisionHeading: 'Why treat industrial chains as living state and use market anomalies to catch research blind spots',
       tradeoff: {
         decision: 'Reading only reports misses emerging supply-chain branches the market starts pricing early, while watching only prices invites hype. ChainPulse open-sources 3 reusable Skills (4-tier noise filter, L1–L5 commercialization evidence, 5-state thesis evolution without overwriting history) while keeping private signals isolated locally behind SignalPlugin and using a Core Pool × Off-Core Anomaly radar to trigger fresh fundamental checks.',
@@ -350,7 +350,7 @@ window.PortfolioI18n = (() => {
       videoKind: 'Interactive Demo',
       hookQuestion: 'Working across Antigravity, Codex, Claude Code, and DeepSeek Harness fragments context and forces manual copy-paste handoffs. After retiring an early web wrapper, I rebuilt Threadline as a zero-dependency Python stdlib MCP bus with 11 primitives — delivering Return Here structured P0/P1/P2 reviews inside your native client plus Persist There 0600 private ledgers.',
       roleSummary: 'Solo build of the pure Python stdlib MCP bus, 4-engine drivers, and 4 architecture plates (MIT); early web wrapper preserved on archive/v1-workbench.',
-      verifySummary: 'MIT open source (18/18 macOS-15 CI green) + interactive 6-round audit sandbox above + 4 clickable architecture plates below:',
+      verifySummary: 'MIT open source (18/18 macOS-15 CI green) + interactive in-window isolation & undo demo above + 4 clickable architecture plates below:',
       decisionHeading: 'Why abandon a custom web wrapper for a native zero-dependency MCP bus',
       tradeoff: {
         decision: 'Complex engineering emerges through iterative feedback inside your preferred native client; external web shells break ergonomics and decay as models improve. Threadline plugs straight into native MCP JSON-RPC 2.0 slots, pairing Return Here reviews with Persist There continuity.',
@@ -402,7 +402,7 @@ window.PortfolioI18n = (() => {
       videoKind: 'Live Demo',
       hookQuestion: 'Telling a typical AI “no white sneakers today, it’s raining” often scrambles the entire outfit or corrupts long-term style memory. Leading a 7-person MSc team, I specified a three-layer memory isolation state machine and shipped a keyless GitHub Pages live edition with 12 real-shot wardrobe items — letting you lock the rest of an outfit, swap one piece, and inspect every reason.',
       roleSummary: 'Led 7 CUHK-Shenzhen MSc peers across 5 views & 12 merge rounds (member 07 dedicated to independent Chrome QA); authored Round 1 scaffolding, Round 11 cross-module fixes, and Round 12 keyless static demo.',
-      verifySummary: 'Launch the keyless 12-item live demo above, or test the 3-layer memory isolation sandbox right on this page:',
+      verifySummary: 'Launch the keyless 12-item live demo above, or try the single-item swap & temporary vs permanent memory ledger right on this page:',
       decisionHeading: 'Why separate “not today” from “long-term taste” into 3 isolated state layers',
       tradeoff: {
         decision: 'Split memory into L1 Uncommitted Filter Draft, L2 Per-Round Ephemeral Constraint & Single-Item Lock (auto-clears next round), and L3 Auditable Long-Term Taste Ledger (manual, inspiration-derived, or confirmed snapshot feedback). White-background flat-lays paired with weather rationale cards keep every decision inspectable.',
