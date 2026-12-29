@@ -572,7 +572,7 @@
       const layer = layers[i];
       const vid = q('.motion-preview-video', layer);
       const w = works[i];
-      if (!vid) return;
+      if (!vid || !vid.dataset.loop) return;
       const ctl = (motionAbort = new AbortController());
       const { signal } = ctl;
 
@@ -1887,6 +1887,7 @@
       else if (l.href?.endsWith('.pdf')) label = en ? 'CV ↗' : '简历 ↗';
       else if (l.href?.startsWith('https://github.com/')) label = en ? 'Code ↗' : '源码 ↗';
       else if (l.href?.endsWith('/chainpulse/')) label = en ? 'Demo ↗' : '展厅 ↗';
+      else if (l.href?.endsWith('/wearwise/journal/')) label = en ? 'Journal ↗' : '衣志 ↗';
       else if (l.href?.endsWith('/wearwise/')) label = en ? 'Try it ↗' : '试玩 ↗';
     }
     if (l.internalPage) {

@@ -943,13 +943,93 @@ window.PortfolioSandboxes = (() => {
   }
 
   /* =====================================================================
-     4. WearWise · 雨天只换一双鞋 × 搭配理由与本次/永久记忆分流
+     4. WearWise · 双模式演示：唤醒闲置与实穿记录 × 雨天只换鞋与记忆分流
      ===================================================================== */
   function mountWearWise(host, kit, saved) {
     const en = isEn();
+    let tab = saved.tab === 'swap' ? 'swap' : 'rotation';
+    let mode = ['balanced', 'frequent', 'idle', 'ignore'].includes(saved.mode) ? saved.mode : 'idle';
+    let wearStatus = ['none', 'planned', 'worn'].includes(saved.wearStatus) ? saved.wearStatus : 'none';
+    let wornMode = saved.wornMode || null;
     let swapped = !!saved.swapped;
     let draftFormal = !!saved.draftFormal;
     let permanentSaved = !!saved.permanentSaved;
+
+    const rotationPresets = en ? {
+      balanced: {
+        label: 'Balanced',
+        items: [
+          { slot: 'TOP', name: 'White Oxford Shirt', meta: '5× in 30d', key: 'shirt' },
+          { slot: 'BOTTOM', name: 'Light-Grey Trousers', meta: '3× in 30d', key: 'pants' },
+          { slot: 'SHOES', name: 'White Sneakers', meta: '5× in 30d', key: 'sneaker' }
+        ],
+        reason: 'Balances favorite pieces while avoiding yesterday’s brown derby shoes so recent wears do not repeat back-to-back.'
+      },
+      frequent: {
+        label: 'Favorites',
+        items: [
+          { slot: 'TOP', name: 'White Oxford Shirt', meta: '5× in 30d', key: 'shirt' },
+          { slot: 'BOTTOM', name: 'Charcoal Trousers', meta: '4× in 30d', key: 'charcoal' },
+          { slot: 'SHOES', name: 'Black Loafers', meta: '4× in 30d', key: 'loafer' }
+        ],
+        reason: 'Busy morning: prioritizes your most-worn, highest-confidence commute combination from the past 30 days.'
+      },
+      idle: {
+        label: 'Wake Idle',
+        items: [
+          { slot: 'OUTER · IDLE', name: 'Washed Denim Jacket', meta: 'Unworn 52d', key: 'denim', idle: true },
+          { slot: 'INNER', name: 'Oatmeal Knit Sweater', meta: '2× in 30d', key: 'knit' },
+          { slot: 'SHOES', name: 'White Sneakers', meta: '5× in 30d', key: 'sneaker' }
+        ],
+        reason: 'Surfaces your washed denim jacket (unworn for 52 days) and anchors it with familiar white sneakers so it feels effortless to put back into rotation.'
+      },
+      ignore: {
+        label: 'Ignore Log',
+        items: [
+          { slot: 'TOP', name: 'Oatmeal Wool Cardigan', meta: 'Log ignored', key: 'knit' },
+          { slot: 'BOTTOM', name: 'Light-Grey Trousers', meta: 'Log ignored', key: 'pants' },
+          { slot: 'SHOES', name: 'White Sneakers', meta: 'Log ignored', key: 'sneaker' }
+        ],
+        reason: 'Keeps your wear diary intact while scoring today’s outfit strictly on weather and style without reading wear counts.'
+      }
+    } : {
+      balanced: {
+        label: '均衡轮换',
+        items: [
+          { slot: '上装', name: '白色牛津衬衫', meta: '近 30 天 5 次', key: 'shirt' },
+          { slot: '下装', name: '浅灰休闲长裤', meta: '近 30 天 3 次', key: 'pants' },
+          { slot: '鞋履', name: '低帮小白鞋', meta: '近 30 天 5 次', key: 'sneaker' }
+        ],
+        reason: '保留日常常穿倾向，同时避开昨天刚穿过的棕色德比鞋，减少近期连续重复。'
+      },
+      frequent: {
+        label: '常穿优先',
+        items: [
+          { slot: '上装', name: '白色牛津衬衫', meta: '近 30 天 5 次', key: 'shirt' },
+          { slot: '下装', name: '深灰直筒西裤', meta: '近 30 天 4 次', key: 'charcoal' },
+          { slot: '鞋履', name: '黑色乐福鞋', meta: '近 30 天 4 次', key: 'loafer' }
+        ],
+        reason: '今天赶时间：优先调用近 30 天穿着频次最高、已多次验证顺手的通勤组合。'
+      },
+      idle: {
+        label: '唤醒闲置',
+        items: [
+          { slot: '外套 · 闲置', name: '水洗牛仔夹克', meta: '52 天未穿', key: 'denim', idle: true },
+          { slot: '内搭', name: '燕麦色针织衫', meta: '近 30 天 2 次', key: 'knit' },
+          { slot: '鞋履', name: '低帮小白鞋', meta: '近 30 天 5 次', key: 'sneaker' }
+        ],
+        reason: '水洗牛仔夹克已 52 天未穿；用你熟悉的小白鞋与浅色针织衫把它自然搭回日常轮换。'
+      },
+      ignore: {
+        label: '不参考记录',
+        items: [
+          { slot: '上装', name: '燕麦色羊毛开衫', meta: '未读实穿', key: 'knit' },
+          { slot: '下装', name: '浅灰休闲长裤', meta: '未读实穿', key: 'pants' },
+          { slot: '鞋履', name: '低帮小白鞋', meta: '未读实穿', key: 'sneaker' }
+        ],
+        reason: '保留穿着日记原样不动，本轮仅按天气与风格排序，不读取实穿频次或闲置记录。'
+      }
+    };
 
     const illustration = (name, drawing) => `<svg class="sb-sketch ${name}" aria-hidden="true" viewBox="0 0 100 86" fill="none" stroke="#514b40" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">${drawing}</svg>`;
     const knit = illustration('knit', `
@@ -978,12 +1058,68 @@ window.PortfolioSandboxes = (() => {
         <div class="sb-head">
           <div>
             <span class="sb-eyebrow">WearWise　/　${en ? 'INTERACTIVE DEMO' : '交互演示'}</span>
-            <h2>${en ? 'Rain today — swap just the shoes, and decide what AI should remember' : '今天下雨只换一双鞋，自己决定只管今天还是永久记住'}</h2>
-            <p class="sb-sub">${en ? 'Lock top and bottom, watch the outfit rationale update, and test keeping a change temporary versus saving it to your editable long-term taste ledger.' : '保留满意的上装与下装只换鞋，看搭配理由同步更新；再试试“仅今天生效”与“保存为长期偏好（可随时删除）”的区别。'}</p>
+            <h2>${en ? 'Wake unworn clothes with wear logs, or swap one piece without polluting memory' : '试一次唤醒闲置与实穿记账，再体验雨天只换鞋与记忆分流'}</h2>
+            <p class="sb-sub">${en ? 'Switch modes on the right: test how “Plan only” differs from “Confirm worn”, or freeze top/bottom to swap only shoes.' : '点右侧切换两个核心场景：对比“就穿这套（仅计划）”与“按这套穿了（计入实穿）”，或只换一双鞋并决定记忆去留。'}</p>
+          </div>
+          <div class="sb-tabs" role="group" aria-label="${en ? 'Switch WearWise demo mode' : '切换 WearWise 演示场景'}">
+            <button type="button" class="sb-tab" data-ww-tab="rotation" aria-pressed="${tab === 'rotation'}">${en ? 'Idle Rotation & Wear Log' : '唤醒闲置与实穿记录'}</button>
+            <button type="button" class="sb-tab" data-ww-tab="swap" aria-pressed="${tab === 'swap'}">${en ? 'Swap & Memory Split' : '局部换装与记忆分流'}</button>
           </div>
         </div>
 
-        <div class="sb-grid-2">
+        <div id="sb-ww-pane-rotation" class="sb-grid-2" ${tab === 'rotation' ? '' : 'hidden'}>
+          <div class="sb-panel">
+            <div class="sb-panel-title">
+              <span>${en ? 'TODAY’S ROTATION · 4 STRATEGIES' : '今日推荐 · 四种轮换策略'}</span>
+              <span id="sb-ww-rot-tag"></span>
+            </div>
+
+            <div class="ww-mode-row" role="group" aria-label="${en ? 'Rotation strategy' : '选择轮换方式'}">
+              ${['idle', 'balanced', 'frequent', 'ignore'].map(k => `
+                <button type="button" class="ww-mode-pill" data-ww-mode="${k}" aria-pressed="${mode === k}">${rotationPresets[k].label}</button>
+              `).join('')}
+            </div>
+
+            <div class="ww-rot-grid" id="sb-ww-rot-cards"></div>
+
+            <div class="ww-reason" id="sb-ww-rot-reason-box">
+              <small>${en ? 'WHY THIS OUTFIT RANKS FIRST' : '排序依据'}</small>
+              <div id="sb-ww-rot-reason"></div>
+            </div>
+
+            <div class="sb-btn-group">
+              <button type="button" class="sb-btn" id="sb-ww-plan"></button>
+              <button type="button" class="sb-btn primary" id="sb-ww-confirm"></button>
+              <button type="button" class="sb-btn" id="sb-ww-undo-wear"></button>
+            </div>
+          </div>
+
+          <div class="sb-panel">
+            <div class="sb-panel-title">
+              <span>${en ? '30-DAY WEAR LEDGER · PLAN VS CONFIRMED' : '近 30 天实穿统计 · 计划不计次'}</span>
+              <span id="sb-ww-today-badge" class="sb-badge muted"></span>
+            </div>
+
+            <div class="ww-kpi-strip">
+              <div class="ww-kpi">
+                <small>${en ? '30D WORN DAYS' : '近 30 天实穿'}</small>
+                <strong id="sb-ww-kpi-days"></strong>
+              </div>
+              <div class="ww-kpi">
+                <small>${en ? 'IDLE (≥30D)' : '闲置衣物'}</small>
+                <strong id="sb-ww-kpi-idle"></strong>
+              </div>
+              <div class="ww-kpi">
+                <small>${en ? 'TODAY’S STATUS' : '今日状态'}</small>
+                <strong id="sb-ww-kpi-today"></strong>
+              </div>
+            </div>
+
+            <ul class="ww-wardrobe-list" id="sb-ww-wardrobe-list"></ul>
+          </div>
+        </div>
+
+        <div id="sb-ww-pane-swap" class="sb-grid-2" ${tab === 'swap' ? '' : 'hidden'}>
           <div class="sb-panel">
             <div class="sb-panel-title">
               <span>${en ? 'TODAY’S OUTFIT · SINGLE-ITEM LOCK' : '今日搭配 · 单件冻结替换'}</span>
@@ -1048,10 +1184,28 @@ window.PortfolioSandboxes = (() => {
 
         <div class="sb-toolbar">
           <div class="sb-status is-ok" id="sb-ww-status" role="status"></div>
-          <a class="sb-btn primary" href="https://dinggegu-dot.github.io/wearwise/" target="_blank" rel="noopener noreferrer">${en ? 'Launch 12-Item Keyless WearWise ↗' : '打开 12 件实拍衣橱免 Key 试玩 ↗'}</a>
+          <div class="sb-btn-group">
+            <a class="sb-btn" href="https://dinggegu-dot.github.io/wearwise/journal/" target="_blank" rel="noopener noreferrer">${en ? 'Four Seasons Journal ↗' : '四季衣志 ↗'}</a>
+            <a class="sb-btn primary" href="https://dinggegu-dot.github.io/wearwise/" target="_blank" rel="noopener noreferrer">${en ? 'Launch WearWise Demo ↗' : '打开 WearWise 试玩 ↗'}</a>
+          </div>
         </div>
       </section>
     `;
+
+    const rotPane = host.querySelector('#sb-ww-pane-rotation');
+    const swapPane = host.querySelector('#sb-ww-pane-swap');
+    const rotTag = host.querySelector('#sb-ww-rot-tag');
+    const rotCards = host.querySelector('#sb-ww-rot-cards');
+    const rotReasonBox = host.querySelector('#sb-ww-rot-reason-box');
+    const rotReason = host.querySelector('#sb-ww-rot-reason');
+    const planBtn = host.querySelector('#sb-ww-plan');
+    const confirmBtn = host.querySelector('#sb-ww-confirm');
+    const undoWearBtn = host.querySelector('#sb-ww-undo-wear');
+    const todayBadge = host.querySelector('#sb-ww-today-badge');
+    const kpiDays = host.querySelector('#sb-ww-kpi-days');
+    const kpiIdle = host.querySelector('#sb-ww-kpi-idle');
+    const kpiToday = host.querySelector('#sb-ww-kpi-today');
+    const wardrobeList = host.querySelector('#sb-ww-wardrobe-list');
 
     const slotEl = host.querySelector('#sb-ww-shoe-slot');
     const weatherEl = host.querySelector('#sb-ww-weather');
@@ -1070,7 +1224,147 @@ window.PortfolioSandboxes = (() => {
     const saveBtn = host.querySelector('#sb-ww-save');
     const statusEl = host.querySelector('#sb-ww-status');
 
-    function render(action) {
+    const syncTabs = switcher(host, '[data-ww-tab]', kit);
+
+    function renderRotation(action) {
+      const preset = rotationPresets[mode];
+      const wornDenim = wearStatus === 'worn' && wornMode === 'idle';
+      const wornShirt = wearStatus === 'worn' && (wornMode === 'balanced' || wornMode === 'frequent');
+      const wornSneaker = wearStatus === 'worn' && (wornMode === 'idle' || wornMode === 'balanced' || wornMode === 'ignore');
+
+      host.querySelectorAll('[data-ww-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.wwMode === mode)));
+      rotTag.textContent = mode === 'ignore'
+        ? (en ? 'LOG DISABLED' : '不读穿着记录')
+        : (en ? 'BEIJING TIME · MAX 1/DAY' : '北京时间 · 每日最多 1 套');
+
+      rotCards.innerHTML = preset.items.map(it => {
+        const wokeNow = it.idle && wornDenim;
+        const badgeText = wokeNow ? (en ? 'Worn today ✓' : '今日已唤醒 ✓') : it.meta;
+        const tone = wokeNow ? 'pass' : (it.idle ? 'warn' : 'muted');
+        return `
+          <div class="ww-rot-card ${it.idle && !wokeNow ? 'is-idle' : ''} ${wokeNow ? 'is-woken' : ''}">
+            <small>${it.slot}</small>
+            <strong>${it.name}</strong>
+            <span class="sb-badge ${tone}">${badgeText}</span>
+          </div>
+        `;
+      }).join('');
+
+      rotReason.textContent = preset.reason;
+
+      const days = wearStatus === 'worn' ? 10 : 9;
+      const idleCount = wornDenim ? 1 : 2;
+      kpiDays.textContent = en ? `${days} days` : `${days} 天`;
+      kpiIdle.textContent = en ? `${idleCount} items` : `${idleCount} 件`;
+      kpiToday.textContent = wearStatus === 'worn'
+        ? (en ? 'Confirmed' : '已计实穿')
+        : (wearStatus === 'planned' ? (en ? 'Plan only' : '仅留计划') : (en ? 'Unlogged' : '尚未记录'));
+
+      todayBadge.className = `sb-badge ${wearStatus === 'worn' ? 'pass' : (wearStatus === 'planned' ? 'warn' : 'muted')}`;
+      todayBadge.textContent = wearStatus === 'worn'
+        ? (en ? 'COUNTED +1' : '已计入实穿')
+        : (wearStatus === 'planned' ? (en ? 'PLAN · +0' : '计划 · 不计次') : (en ? 'READY' : '待确认'));
+
+      const tracked = en ? [
+        {
+          name: 'Washed Denim Jacket',
+          sub: wornDenim ? 'Worn today · removed from idle list' : 'Last worn 52 days ago · Idle candidate',
+          badge: wornDenim ? 'ACTIVE' : '52D IDLE',
+          tone: wornDenim ? 'pass' : 'warn',
+          changed: wornDenim
+        },
+        {
+          name: 'White Oxford Shirt / White Sneakers',
+          sub: wornShirt
+            ? 'Shirt 5 → 6 wears in 30d'
+            : (wornSneaker ? 'Sneakers 5 → 6 wears in 30d' : 'Shirt 5× · Sneakers 5× in past 30d'),
+          badge: (wornShirt || wornSneaker) ? '+1 TODAY' : '5× / 30D',
+          tone: (wornShirt || wornSneaker) ? 'pass' : 'muted',
+          changed: wornShirt || wornSneaker
+        },
+        {
+          name: 'Khaki Trench Coat',
+          sub: 'Last worn 38 days ago · untouched by today’s choice',
+          badge: '38D IDLE',
+          tone: 'muted',
+          changed: false
+        }
+      ] : [
+        {
+          name: '水洗牛仔夹克',
+          sub: wornDenim ? '今日已确认实穿，已移出闲置列表' : '上次实穿 52 天前 · 可唤醒闲置单品',
+          badge: wornDenim ? '已唤醒' : '52 天未穿',
+          tone: wornDenim ? 'pass' : 'warn',
+          changed: wornDenim
+        },
+        {
+          name: '白色牛津衬衫 / 低帮小白鞋',
+          sub: wornShirt
+            ? '白衬衫近 30 天实穿 5 次 → 6 次'
+            : (wornSneaker ? '小白鞋近 30 天实穿 5 次 → 6 次' : '近 30 天各实穿 5 次（计划与浏览均不计次）'),
+          badge: (wornShirt || wornSneaker) ? '实穿 +1' : '30 天 5 次',
+          tone: (wornShirt || wornSneaker) ? 'pass' : 'muted',
+          changed: wornShirt || wornSneaker
+        },
+        {
+          name: '卡其长风衣',
+          sub: '上次实穿 38 天前 · 未被今日穿搭选中，状态保持不变',
+          badge: '仍闲置',
+          tone: 'muted',
+          changed: false
+        }
+      ];
+
+      wardrobeList.innerHTML = tracked.map(item => `
+        <li class="ww-wardrobe-row ${item.changed ? 'is-changed' : ''}">
+          <div><strong>${item.name}</strong><small>${item.sub}</small></div>
+          <span class="sb-badge ${item.tone}">${item.badge}</span>
+        </li>
+      `).join('');
+
+      planBtn.disabled = wearStatus === 'worn';
+      planBtn.setAttribute('aria-pressed', String(wearStatus === 'planned'));
+      planBtn.textContent = wearStatus === 'planned'
+        ? (en ? 'Planned (not counted) ✓' : '已留计划（不计次）✓')
+        : (en ? 'Plan this outfit (+0)' : '就穿这套（仅留计划）');
+      confirmBtn.disabled = wearStatus === 'worn';
+      confirmBtn.textContent = wearStatus === 'worn'
+        ? (en ? 'Confirmed worn today ✓' : '已按这套穿了 ✓')
+        : (en ? 'Confirm worn today (+1)' : '按这套穿了（计入实穿）');
+      undoWearBtn.disabled = wearStatus === 'none';
+      undoWearBtn.textContent = en ? 'Undo today ↻' : '撤销今日记录 ↻';
+
+      if (action === 'mode') {
+        statusEl.className = 'sb-status is-ok';
+        statusEl.textContent = mode === 'ignore'
+          ? (en ? 'Switched to Ignore Log — your wear diary stays saved, but ranking ignores wear counts.' : '已切至「不参考记录」：实穿日记原样保留，本轮排序不再读取穿着次数。')
+          : (en ? `Switched to "${preset.label}" — outfit and rationale recalculated from 30-day wear logs.` : `已切换为「${preset.label}」，搭配与排序理由已按近 30 天实穿记录重算。`);
+        accent(kit, rotReasonBox, [{ opacity: .55, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], 220);
+      } else if (action === 'plan') {
+        statusEl.className = 'sb-status is-warn';
+        statusEl.textContent = en
+          ? 'Saved as today’s plan only — 30-day wear days stay at 9 and idle list stays unchanged until confirmed.'
+          : '已记录为“就穿这套”计划：近 30 天实穿天数仍保持 9 天，闲置列表不变，只有真正穿过才计数。';
+      } else if (action === 'confirm') {
+        statusEl.className = 'sb-status is-ok';
+        statusEl.textContent = wornDenim
+          ? (en ? 'Confirmed worn: 30-day count 9 → 10 days, washed denim jacket cleared from idle list (2 → 1).' : '已确认“按这套穿了”：近 30 天实穿 9 天 → 10 天，水洗牛仔夹克移出闲置列表（剩余 1 件风衣）。')
+          : (en ? 'Confirmed worn: 30-day count 9 → 10 days; unworn idle garments stay untouched.' : '已确认“按这套穿了”：近 30 天实穿 9 天 → 10 天，未穿到的闲置衣物保持原样。');
+        accent(kit, wardrobeList, [{ opacity: .7, transform: 'translateY(-3px)' }, { opacity: 1, transform: 'none' }], 240);
+      } else if (action === 'undo') {
+        statusEl.className = 'sb-status is-ok';
+        statusEl.textContent = en
+          ? 'Undid today’s entry — 30-day stats and idle list restored cleanly.'
+          : '已撤销今日记录，近 30 天实穿天数与闲置清单已恢复原状。';
+      } else if (tab === 'rotation') {
+        statusEl.className = 'sb-status is-ok';
+        statusEl.textContent = en
+          ? 'Try clicking “Plan this outfit” first (0 change), then “Confirm worn today” to watch the 52-day idle jacket wake up.'
+          : '先点「就穿这套」看实穿天数保持 9 天不变，再点「按这套穿了」看 52 天未穿的牛仔夹克被唤醒并移出闲置。';
+      }
+    }
+
+    function renderSwap(action) {
       slotEl.classList.toggle('is-swapped', swapped);
       weatherEl.textContent = swapped ? (en ? '18°C · LIGHT RAIN' : '18°C · 小雨') : (en ? '18°C · CLOUDY' : '18°C · 多云');
       shoeTag.textContent = swapped ? (en ? 'SHOES · SWAPPED' : '鞋履 · 已替换') : (en ? 'SHOES · TARGET' : '鞋履 · 可单换');
@@ -1127,7 +1421,7 @@ window.PortfolioSandboxes = (() => {
       if (delBtn) {
         delBtn.addEventListener('click', () => {
           permanentSaved = false;
-          render('deleted');
+          renderSwap('deleted');
           saveBtn.focus({ preventScroll: true });
         });
       }
@@ -1137,6 +1431,7 @@ window.PortfolioSandboxes = (() => {
         ? (en ? 'Saved to long-term ledger ✓' : '已写入长期偏好账本 ✓')
         : (en ? 'Save rainy-day preference permanently' : '将“雨天优先防水靴”保存为长期偏好');
 
+      if (tab !== 'swap') return;
       if (action === 'swap') {
         statusEl.className = 'sb-status is-ok';
         statusEl.textContent = swapped
@@ -1168,12 +1463,56 @@ window.PortfolioSandboxes = (() => {
       }
     }
 
-    swapBtn.addEventListener('click', () => { swapped = !swapped; render('swap'); });
-    draftBtn.addEventListener('click', () => { draftFormal = !draftFormal; render('draft'); });
-    saveBtn.addEventListener('click', () => { permanentSaved = true; render('saved'); });
+    function renderAll(action) {
+      host.querySelectorAll('[data-ww-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.wwTab === tab)));
+      syncTabs();
+      rotPane.hidden = tab !== 'rotation';
+      swapPane.hidden = tab !== 'swap';
+      renderRotation(tab === 'rotation' ? action : 'silent');
+      renderSwap(tab === 'swap' ? action : 'silent');
+    }
 
-    render('init');
-    return () => ({ swapped, draftFormal, permanentSaved });
+    host.querySelectorAll('[data-ww-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tab = btn.dataset.wwTab;
+        renderAll('tab');
+        accent(kit, tab === 'rotation' ? rotPane : swapPane, [{ opacity: .65, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], 220);
+      });
+    });
+
+    host.querySelectorAll('[data-ww-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        mode = btn.dataset.wwMode;
+        if (wearStatus === 'planned') wearStatus = 'none';
+        renderRotation('mode');
+      });
+    });
+
+    planBtn.addEventListener('click', () => {
+      if (wearStatus === 'worn') return;
+      wearStatus = wearStatus === 'planned' ? 'none' : 'planned';
+      renderRotation(wearStatus === 'planned' ? 'plan' : 'undo');
+    });
+
+    confirmBtn.addEventListener('click', () => {
+      wearStatus = 'worn';
+      wornMode = mode;
+      renderRotation('confirm');
+    });
+
+    undoWearBtn.addEventListener('click', () => {
+      wearStatus = 'none';
+      wornMode = null;
+      renderRotation('undo');
+      confirmBtn.focus({ preventScroll: true });
+    });
+
+    swapBtn.addEventListener('click', () => { swapped = !swapped; renderSwap('swap'); });
+    draftBtn.addEventListener('click', () => { draftFormal = !draftFormal; renderSwap('draft'); });
+    saveBtn.addEventListener('click', () => { permanentSaved = true; renderSwap('saved'); });
+
+    renderAll('init');
+    return () => ({ tab, mode, wearStatus, wornMode, swapped, draftFormal, permanentSaved });
   }
 
   // 仅在同一作品切换语言时传递界面状态，关闭即释放。

@@ -97,8 +97,8 @@ window.PortfolioI18n = (() => {
       'about.githubSub': 'MIT 开源项目与个人主页',
       'about.chainpulseTitle': 'ChainPulse · 链脉在线展厅',
       'about.chainpulseSub': 'MIT 开源产业认知 Skills × 实时总线架构展厅',
-      'about.wearwiseTitle': 'WearWise 免 Key 在线试玩',
-      'about.wearwiseSub': '12 件实拍白底衣橱免密钥在线体验',
+      'about.wearwiseTitle': 'WearWise 实穿衣橱与四季衣志',
+      'about.wearwiseSub': '实穿驱动轮换、端侧免密钥识别与 0.38 秒首屏在线体验',
       'about.openDemo': '打开在线展厅 ↗',
       'about.openPlay': '打开在线试玩 ↗',
       'about.craftTitle': 'UI/UX · 交互设计与 MotionKit',
@@ -208,8 +208,8 @@ window.PortfolioI18n = (() => {
       'about.githubSub': 'Open-source repositories & profile',
       'about.chainpulseTitle': 'ChainPulse Live Showcase',
       'about.chainpulseSub': 'MIT industrial-chain skills & dual-speed observation blueprint',
-      'about.wearwiseTitle': 'WearWise Keyless Live Demo',
-      'about.wearwiseSub': '12 real-shot wardrobe items playable without API keys',
+      'about.wearwiseTitle': 'WearWise Live Wardrobe & Journal',
+      'about.wearwiseSub': 'Wear-log rotation, keyless in-browser vision & 0.38s instant first look',
       'about.openDemo': 'Open Showcase ↗',
       'about.openPlay': 'Launch Demo ↗',
       'about.craftTitle': 'UI/UX · MotionKit & Motion Skill',
@@ -390,54 +390,57 @@ window.PortfolioI18n = (() => {
       ]
     },
     wearwise: {
-      homeTag: '3-Layer Memory AI Wardrobe · Keyless Live Demo',
-      lead: 'Swap just one item for today’s weather without scrambling the whole outfit or polluting long-term taste.',
+      homeTag: 'Wear-Log AI Wardrobe · Four Seasons Journal',
+      lead: 'Builds daily outfits from your real wardrobe and 30-day wear logs, separating planned from actually worn with keyless on-device vision.',
       catLabel: 'Multimodal AI Smart Wardrobe',
       kicker: '04 / MULTIMODAL AI SMART WARDROBE',
-      gridMeta: '04 / Led 7-Person Team · Keyless Live Demo',
-      roleChips: ['Led 7-Person MSc Team · 12 Rounds', '2026.11–12'],
-      cardCue: 'Keyless Demo & Memory Sandbox →',
-      desc: 'Three-layer memory isolation state machine with white-background flat-lay rationale cards; 12 real-shot items playable online with zero API keys.',
-      mobileHook: 'Led 7-person team · 3-layer memory isolation + 12 real-shot items keyless live demo.',
-      videoKind: 'Live Demo',
-      hookQuestion: 'Telling a typical AI “no white sneakers today, it’s raining” often scrambles the entire outfit or corrupts long-term style memory. Leading a 7-person MSc team, I specified a three-layer memory isolation state machine and shipped a keyless GitHub Pages live edition with 12 real-shot wardrobe items — letting you lock the rest of an outfit, swap one piece, and inspect every reason.',
-      roleSummary: 'Led 7 CUHK-Shenzhen MSc peers across 5 views & 12 merge rounds (member 07 dedicated to independent Chrome QA); authored Round 1 scaffolding, Round 11 cross-module fixes, and Round 12 keyless static demo.',
-      verifySummary: 'Launch the keyless 12-item live demo above, or try the single-item swap & temporary vs permanent memory ledger right on this page:',
-      decisionHeading: 'Why separate “not today” from “long-term taste” into 3 isolated state layers',
+      gridMeta: '04 / Led 7-Person Team + Solo Evolution · Live Demo',
+      roleChips: ['Led 7-Person Team · Solo Evolution', '2026.11–12'],
+      cardCue: 'Wear-Log Sandbox, Journal & Demo →',
+      desc: 'Wear-log rotation wakes unworn pieces, keyless in-browser vision cuts & tags garments with resumable downloads, and throttled first look renders in 0.38s (CLS 0).',
+      mobileHook: 'Wear-log rotation + keyless local vision + Four Seasons Journal · 0.38s first look · 367 unit / 87 E2E.',
+      videoKind: '60s Live Demo',
+      hookQuestion: 'Leading a 7-person team and continuing solo iteration, I built WearWise around your real wardrobe and 30-day wear logs instead of one-off prompts: separating “planned” from “actually worn” to drive balanced rotation or wake unworn pieces, running keyless white-BG cutout & garment recognition right in the browser with resumable slow-network fallback, and shipping the Four Seasons Journal plus a 0.38s instant-open public edition.',
+      roleSummary: 'Led 7 CUHK-Shenzhen MSc peers through 12 cross-module rounds, then solo-shipped wear-log rotation, Four Seasons Journal & outfit reuse, resumable local vision models, and 0.38s instant-home loading.',
+      verifySummary: 'Switch between “Idle Rotation & Wear Log” and “Swap & Memory Split” above, or open the live site, Four Seasons Journal & 60s demo:',
+      decisionHeading: 'Why separate “planned” from “actually worn”, and strip friction from intake & first load',
       tradeoff: {
-        decision: 'Split memory into L1 Uncommitted Filter Draft, L2 Per-Round Ephemeral Constraint & Single-Item Lock (auto-clears next round), and L3 Auditable Long-Term Taste Ledger (manual, inspiration-derived, or confirmed snapshot feedback). White-background flat-lays paired with weather rationale cards keep every decision inspectable.',
-        cost: 'Requires dual maintenance of local rules and cloud AI adapters; in-browser ONNX cutout downloads weights on first run and uses local memory; browser IndexedDB storage avoids login overhead but has no cross-device sync; uploading custom garments for cloud vision requires your own OpenRouter key.'
+        decision: 'Viewing or planning an outfit is not wearing it, and avoiding white sneakers in today’s rain does not change long-term taste. WearWise isolates Plan vs Confirmed Wear and This-Round vs Auditable Long-Term Memory; photo intake runs keyless BiRefNet cutout + CLIP matching in-browser with byte-range resume, stop-to-manual fallback, and Uncertain tags; static HTML renders the first menswear look immediately.',
+        cost: 'Full local vision weights (~188 MB) download on first real-wardrobe intake and rely on resumable transfer + manual fallback on slow networks; browser IndexedDB keeps data local without login (exportable up to 256 MB `.wearwise` backup) without cross-device sync; optional cloud OpenRouter calls require your own key and receive only ranking hints, never wear calendars; public repo has no explicit license yet.'
       },
-      howHeading: 'Three-layer memory isolation, transparent cards, and multimodal/frontend boundaries',
+      howHeading: 'Wear-log rotation, keyless local intake, Four Seasons Journal & 0.38s instant open',
       essence: [
-        { title: 'L1 / L2 / L3 Three-Layer Memory State Machine', detail: 'Draft filters, ephemeral item swaps, and long-term preferences live in strictly typed separate stores; swapping shoes locks top/bottom, and network failures never wipe the current outfit.' },
-        { title: 'White-BG Flat-Lay + Honest Uncertainty Surfacing', detail: 'Original photo and cutout render side-by-side; low-confidence vision attributes explicitly display as Uncertain for manual correction; every preference traces back to its source and can be deleted.' },
-        { title: 'Multimodal Vision + Next.js 16 / TS / ONNX Determinism', detail: 'Vision models classify garments and inspiration; Next.js 16 / TypeScript deterministically runs Dexie storage, state transitions, weather rules, and BiRefNet Lite FP16 cutouts across 12 structured team merges.' }
+        { title: 'Wear-Log Rotation & Plan vs Confirmed Wear', detail: 'Max one confirmed wear per day (Beijing time), counting the final worn version after swaps while plans and generations never inflate stats; 4 rotation modes (Balanced, Favorites, Wake Idle ≥30d, Ignore History) explain every rank.' },
+        { title: 'Keyless In-Browser Vision + Graceful Fallback & Auditable Memory', detail: 'Photos cut to white-BG and match style locally in-browser with zero API keys, supporting byte-range resume, stop-after-cutout manual fill, and Uncertain labels; single-item freeze swap pairs with temporary vs deletable long-term memory.' },
+        { title: 'Four Seasons Journal + 0.38s Instant First Look', detail: '8 menswear editorial looks across 12 items with source comparisons and one-click reuse from recent 30 wear logs (with undo); throttled empty-cache first look dropped from 10s to 0.38s (LCP 0.36s, CLS 0) with 367 unit + 87 Chrome E2E + 24 static E2E tests.' }
       ],
       deepDive: [
-        '7-Person Collaboration Record (Members 01–07): 12 branch rounds over 2 months covering data/preferences, wardrobe, cloud AI/inspiration, outfit recommendations, home, and independent Chrome QA (07). I owned PRD/contracts and directly committed Round 1, Round 11 integration fixes (adf4d05), and Round 12 keyless GitHub Pages release (b0e9757).',
-        'Cutout & Test Suite: Runs BiRefNet Lite FP16 (512×512) via onnxruntime-web (WebGPU with WASM fallback); optional OpenRouter key stays in sessionStorage only. 255+ Vitest unit tests across 34 files + 65 Playwright Chrome E2E checks pass (with mocked cloud AI/weather responses). Public repo currently has no explicit license file.'
+        'Team Delivery + Solo Evolution: Led 7 members (01–07) across 12 branch rounds, directly authoring Rounds 1, 11 & 12; followed with solo PRs #48, #50, #52 & #54 covering wear-log rotation, Four Seasons menswear journal & history reuse, resumable 188 MB local vision weights, and instant-open first screen.',
+        'Throttled Empty-Cache Benchmark (Chrome 159 · 390×844 · 1.6 Mbps / 150ms RTT, median of 3 runs): First 3 real garment photos 9.998s (with wireframes) → 0.378s; LCP 12.200s → 0.364s; CLS 0.203 → 0; Swap interactive 9.985s → 3.386s; initial transfer 581 KB.',
+        'Local Models & Verification Suite: Browser runs BiRefNet + CLIP via ONNX Runtime Web (~188 MB verified weights); 367 Vitest unit tests (2 env-skipped) + 87 prod & 87 dev Chrome E2E + 24 static Pages E2E + 10 progress tests pass (simulated camera & fault injection, no paid cloud calls).'
       ],
-      listProof: 'Led 7-Person Team · 12 Rounds · Keyless Live Demo · 255+ Unit / 65 E2E',
+      listProof: '7-Member Lead + Solo Evolution · Wear-Log / Journal · 0.38s First Look · 367 Unit / 87 E2E',
       metrics: [
-        { k: 'Team Lead & Direct Code', v: '7 Members · 12 Rounds', scope: 'Owned PRD, contracts & merges; personally shipped Rounds 1, 11 & 12' },
-        { k: 'Keyless Live Edition', v: '12 Real-Shot Items', scope: 'Preloaded 12 real-shot pieces & 3 cutout pairs; custom cloud vision uses BYOK' },
-        { k: 'Automated Regression', v: '255+ Unit + 65 E2E', scope: '34 Vitest suites + Chrome E2E passing (cloud AI & weather mocked)' }
+        { k: 'Throttled First Look', v: '10s → 0.38s · CLS 0', scope: '1.6 Mbps / 390×844 empty-cache median: LCP 12.2s → 0.36s, 581 KB initial transfer' },
+        { k: 'Wear-Log & Local Vision', v: '4 Modes · Keyless', scope: 'Plan vs Confirmed Wear + Wake Idle; in-browser cutout & recognition with resume/manual fallback' },
+        { k: 'Automated Regression', v: '367 Unit + 87 E2E', scope: '367 Vitest + 87 prod/dev Chrome E2E + 24 static Pages E2E (simulated camera & faults)' }
       ],
       chapters: [
-        { t: 5.5, code: '00:05', label: 'White-BG flat-lay & single-shoe swap' },
-        { t: 15.4, code: '00:15', label: '12-item wardrobe & cutout verification' },
-        { t: 25.4, code: '00:25', label: 'Layering & inspiration decomposition' },
-        { t: 31.9, code: '00:32', label: '3-source long-term taste ledger' }
+        { t: 6.8, code: '00:07', label: 'Photo intake & local white-BG recognition' },
+        { t: 16.0, code: '00:16', label: 'Idle filter & backfill yesterday’s wear' },
+        { t: 26.5, code: '00:27', label: 'Wake 52-day idle jacket & confirm wear' },
+        { t: 38.2, code: '00:38', label: 'Four Seasons Journal · 8 menswear looks' }
       ],
       links: [
-        { label: 'Launch Keyless Live Demo ↗', href: 'https://dinggegu-dot.github.io/wearwise/', external: true, primary: true },
+        { label: 'Launch WearWise Demo ↗', href: 'https://dinggegu-dot.github.io/wearwise/', external: true, primary: true },
+        { label: 'Four Seasons Journal ↗', href: 'https://dinggegu-dot.github.io/wearwise/journal/', external: true },
         { label: 'Source Code (GitHub) ↗', href: 'https://github.com/dinggegu-dot/wearwise', external: true },
         { label: 'Resume (PDF) ↗', href: 'resume/顾丁阁_简历.pdf', external: true }
       ],
       sideLinks: [
-        { label: 'Launch Keyless Live Demo ↗', href: 'https://dinggegu-dot.github.io/wearwise/', external: true, primary: true },
-        { label: '4-Min Full Cloud AI Demo ↗', href: 'https://dinggegu-dot.github.io/wearwise/demo/wearwise.mp4', external: true },
+        { label: 'Launch WearWise Demo ↗', href: 'https://dinggegu-dot.github.io/wearwise/', external: true, primary: true },
+        { label: 'Four Seasons Journal ↗', href: 'https://dinggegu-dot.github.io/wearwise/journal/', external: true },
+        { label: '60s Live Demo Film ↗', href: 'https://dinggegu-dot.github.io/wearwise/demo/wearwise-60s.mp4', external: true },
         { label: 'Source Code (GitHub) ↗', href: 'https://github.com/dinggegu-dot/wearwise', external: true },
         { label: 'Resume (PDF) ↗', href: 'resume/顾丁阁_简历.pdf', external: true }
       ]
@@ -459,14 +462,14 @@ window.PortfolioI18n = (() => {
     chronology: [
       { year: '2026.09–Now', text: 'CUHK-Shenzhen · Shenzhen Finance Institute · MSc in Information Management & Business Analytics (English-taught)' },
       { year: '2026.12', text: 'Open-sourced ChainPulse · 链脉 dynamic industry & market observation system (3 MIT Skills + Live Showcase + local workbench); published 2027 monographs After Compute & Physical AI in 2027' },
-      { year: '2026.11–12', text: 'Solo-built native multi-AI collaboration engine Threadline (MIT); led 7-person team to ship WearWise keyless live edition' },
+      { year: '2026.11–12', text: 'Solo-built native multi-AI collaboration engine Threadline (MIT); led 7-person team through 12 WearWise rounds and solo-evolved wear-log rotation, Four Seasons Journal & 0.38s instant-open edition' },
       { year: '2026.09–12', text: 'Solo-built local AI research knowledge base Atom Flow Research 5.0 (MIT · 264 docs / 100 topics / 16 read-only MCP tools)' },
       { year: '2022.09–2026.07', text: 'SWUFE · BSc in Management Science (GPA 3.67 / 5.0 · TOEFL 95)' }
     ],
     resumes: [
       {
         title: 'Dingge Gu · AI Product Manager Resume (PDF)',
-        sub: '4 shipped AI products, 725+ automated tests, education & full contact details',
+        sub: '4 shipped AI products, 860+ automated tests, education & full contact details',
         pdf: 'resume/顾丁阁_简历.pdf',
         preview: 'resume/顾丁阁_简历.pdf'
       }

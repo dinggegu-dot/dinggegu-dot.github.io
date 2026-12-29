@@ -284,84 +284,88 @@ window.YUGUANG_DATA = (() => {
       id: 3,
       kind: 'product',
       slug: 'wearwise',
-      homeTag: 'AI 智能衣橱 · 三源记忆与免 Key 试玩',
-      lead: '从已有衣物里搭出适合今天行程的一整套，只换不满意的单品，不写脏长期偏好。',
+      homeTag: 'AI 智能衣橱 · 实穿轮换与四季衣志',
+      lead: '围绕本人真实衣橱与近 30 天实穿记录生成搭配，区分“计划”与“实际穿过”，支持唤醒闲置与免密钥本机识别。',
       title: 'WearWise',
       shortTitle: 'WearWise',
       mobileTitle: 'WearWise',
       catLabel: 'AI 智能衣橱与穿搭推荐',
       year: '2026',
       kicker: '04 / AI 智能衣橱与穿搭推荐',
-      gridMeta: '04 / 7 人团队负责人 · 免 Key 在线试玩',
-      roleChips: ['7 人团队负责人 · 12 轮迭代', '2026.11–12'],
-      role: '7 人团队负责人 · 12 轮迭代 · 2026.11–12',
-      cardCue: '免 Key 试玩与记忆沙盒 →',
-      desc: '单件冻结替换与三源可管理记忆，拿不准的材质默认标为“不确定”，免 Key 在线试玩 12 件实拍衣橱。',
-      mobileHook: '7 人团队负责人 · 三源可管理记忆 + 12 件实拍单品免 Key 在线试玩。',
-      videoLead: '7 人团队负责人 · 12 件实拍白底衣橱与原照抠图实录 · 单件冻结替换与三源可管理记忆',
-      hookQuestion: '带领 7 人团队开发 AI 智能衣橱 WearWise，从用户已有衣物中结合天气、行程与风格生成整套搭配并说明理由；单品拍照入库生成白底图，拿不准的材质默认标为“不确定”；支持「单件冻结替换」并将反馈拆分为「仅本轮」与「永久」，上线内置 12 件实拍单品的免 Key 体验版。',
-      cover: 'covers/wearwise-plate.jpg',
-      mobileCover: 'covers/wearwise-plate-mobile.jpg',
-      loop: 'media/wearwise-loop.mp4',
-      loopSegments: [[0, 5.5], [2.0, 15.4], [4.0, 25.4], [6.0, 31.9]],
-      film: 'media/wearwise-showcase.mp4',
-      videoKind: '实机录屏',
-      duration: '48s · 60fps',
+      gridMeta: '04 / 7 人团队负责人 · 实穿轮换与免 Key 体验版',
+      roleChips: ['7 人团队负责人 · 持续独立演进', '2026.11–12'],
+      role: '7 人团队负责人 · 12 轮团队交付 + 持续独立演进 · 2026.11–12',
+      cardCue: '实穿沙盒、四季衣志与试玩 →',
+      desc: '用实穿记录驱动均衡轮换与唤醒闲置，浏览器本机免密钥抠白底与识别款式，慢网首屏成图 0.38 秒且零抖动。',
+      mobileHook: '实穿驱动轮换 + 端侧免密钥识别 + 四季衣志 8 套男装 · 慢网首屏 0.38s · 367 单测 / 87 E2E。',
+      videoLead: '7 人团队负责人 + 持续独立演进 · 60 秒实机演示：本机免密钥入库、补记实穿、唤醒闲置与四季衣志试搭',
+      hookQuestion: '带领 7 人团队打造基于本人真实衣橱的 AI 穿搭应用，用近 30 天实穿记录替代一次性看图推荐：严格区分“计划”与“实际穿过”，结合天气驱动均衡轮换、常穿优先与唤醒闲置并说明依据；衣物拍照直接在浏览器本机免密钥抠出白底图并识别款式，上线公开体验版、「四季衣志」与 60 秒实机演示。',
+      cover: 'covers/wearwise-four-seasons.jpg',
+      mobileCover: 'covers/wearwise-four-seasons.jpg',
+      loop: '',
+      loopSegments: [[0, 6.8], [2.0, 16.0], [4.0, 26.5], [6.0, 38.2]],
+      film: 'media/wearwise-60s.mp4',
+      videoKind: '60 秒实机演示',
+      duration: '60s · 1080p',
       repoUrl: 'https://github.com/dinggegu-dot/wearwise',
       repoLabel: 'github.com/dinggegu-dot/wearwise',
       liveUrl: 'https://dinggegu-dot.github.io/wearwise/',
       liveLabel: 'dinggegu-dot.github.io/wearwise',
       relatedNoteId: null,
-      roleSummary: '担任 7 人团队负责人统筹 12 轮迭代，负责产品需求、交互与记忆规则及跨模块联调，亲手提交第 1 轮框架、第 11 轮跨模块修复与第 12 轮免 Key 在线体验版。',
-      verifySummary: '点上方「免 Key 在线试玩 ↗」直达 12 件实拍衣橱，或在上方体验雨天局部换鞋与本次/永久记忆分流：',
+      roleSummary: '前期作为 7 人团队负责人统筹 12 轮跨模块交付，后期独立持续演进实穿轮换、四季衣志、浏览器端侧断线续传识别与 0.38 秒首屏直出优化。',
+      verifySummary: '上方可切换体验「唤醒闲置与实穿记录」和「局部换装与记忆分流」，也可直达公开站、四季衣志与 60 秒实机演示：',
       verifyActions: [
-        { code: '00:05', label: '实拍白底平铺与换鞋', seekSec: 5.5, chapterIdx: 0 },
-        { code: '00:32', label: '三源长期审美记忆闭环', seekSec: 31.9, chapterIdx: 3 }
+        { code: '00:07', label: '拍照入库与本机识别', seekSec: 6.8, chapterIdx: 0 },
+        { code: '00:27', label: '唤醒 52 天闲置与确认实穿', seekSec: 26.5, chapterIdx: 2 },
+        { code: '00:38', label: '四季衣志 8 套男装试搭', seekSec: 38.2, chapterIdx: 3 }
       ],
-      decisionHeading: '为什么要把“仅本轮”与“永久偏好”拆开，并对拿不准的属性留白',
+      decisionHeading: '为什么要区分“计划”与“实际穿过”，并把拍照识别与首屏打开压到最低摩擦',
       tradeoff: {
-        decision: '“今天下雨不想穿白鞋”不代表“以后都不喜欢白鞋”。因此把筛选草稿、单件冻结替换与本轮临时约束、以及可查改删的三源长期偏好严格隔离；单品入库保存前可对照原图修改，拿不准的材质默认标为“不确定”，每条长期记忆都带出处或搭配快照。',
-        cost: '需双轨维护本地试搭引擎与云端模型接口；浏览器端 ONNX 抠图首次加载权重较吃算力与内存（本机完整版可走服务端抠图）；数据纯存浏览器 IndexedDB 免登录但不跨设备同步；自传新衣识别或云端推荐需自填 OpenRouter 密钥，且只搭自有衣橱不做电商导购。'
+        decision: '看一眼推荐不等于真的穿出门，“今天下雨不想穿白鞋”也不代表以后都不喜欢。因此把「就穿这套（计划）」与「按这套穿了（计入实穿）」、以及「仅本轮」与「永久可查改删记忆」严格分开；拍照入库改为浏览器本机免密钥完成白底抠图与款式识别，慢网支持断线续传或抠图后先转手填，存疑属性默认标“不确定”；首屏静态直出首套男装，打开即看无需等待。',
+        cost: '端侧白底与图文识别模型首次完整下载约 188 MB，弱网依赖断点续传与手填降级；数据存于当前浏览器 IndexedDB（支持 256 MB 内 `.wearwise` 导出与空库恢复），无登录但不跨设备同步；可选云端 OpenRouter 推荐/识别需自填密钥，且实穿仅传排序提示不外发穿着日历；公开仓库暂未指定开源许可证。'
       },
-      howHeading: '实拍入库留白、穿搭灵感拆解与三源可管理记忆',
+      howHeading: '实穿轮换、本机免密钥入库、四季衣志与首屏直出的四步闭环',
       essence: [
         {
-          title: '实拍白底入库 + 拿不准标“不确定”',
-          detail: '单品拍照入库自动生成白底图与款式、颜色、厚薄等属性标签，保存前可对照原图修改，拿不准的材质默认标为“不确定”；支持分类管理与送洗暂停推荐。'
+          title: '实穿记录驱动轮换 + 「计划」与「实穿」分离',
+          detail: '按北京时间一天最多一套，只统计确认穿过的实际版本（含出门前换鞋后的结果），浏览、生成与计划均不计数；结合近 7/30 天频次与上次穿着时间提供均衡轮换、常穿优先、唤醒闲置（≥30 天未穿）与不参考记录四种策略。'
         },
         {
-          title: '穿搭灵感 + 单件冻结替换 + 三源可管理记忆',
-          detail: '「穿搭灵感」拆解参考图的配色与叠穿，经用户筛选保留后仍从本人衣橱选衣；支持「单件冻结替换」保留满意单品；反馈拆分为「仅本轮」与「永久」，与明确偏好、灵感归纳构成带快照的三源记忆，均可查改删。'
+          title: '浏览器本机免密钥入库 + 慢网容错与可控记忆',
+          detail: '无需云端密钥即可在浏览器本机完成白底抠图与款式识别，端侧模型支持断线续传、中途停识别转手填，拿不准的属性标“不确定”；支持单件冻结替换与「仅本轮/永久」可查改删记忆。'
         },
         {
-          title: '12 轮团队交付 + 免 Key 实拍体验版',
-          detail: '多模态模型负责属性识别与灵感拆解，Next.js 16 / TypeScript 与浏览器端 ONNX（BiRefNet）确定性执行存储、状态流转与本地抠图；上线内置 12 件实拍单品与 3 张原照试玩的免 Key 体验版，通过 255 项单测与 65 项浏览器端到端测试。'
+          title: '四季衣志 8 套男装 + 0.38 秒首屏与全套回归',
+          detail: '「四季衣志」用 12 件男装呈现 8 套季节造型并附原刊来源对照，支持逐件换回本人衣橱或从近 30 条实穿记录一键带入整套微调；慢网空缓存实测首屏成图由 10 秒压至 0.38 秒且零布局抖动，通过 367 项单测、87 项 Chrome 端到端与 24 项静态站测试。'
         }
       ],
       deepDive: [
-        '7 人协作分工（硕士阶段 12 轮分支合入）：仓库以 01–07 编号记录交接，02–06 分责数据层与偏好、我的衣橱、云端 AI 与灵感、穿搭推荐与反馈、首页，07 专责第 10/12 轮独立 Chrome 验收；本人（01）主导需求、规范合入并亲手提交第 1 轮框架、第 11 轮跨模块修复（adf4d05）与第 12 轮静态试搭版（b0e9757）。',
-        '浏览器端抠图与测试口径：基于 onnxruntime-web 运行 BiRefNet Lite FP16（512×512），优先 WebGPU 受限回落单线程 WASM；可选 OpenRouter 密钥仅存 sessionStorage。全库 34 个测试文件共 255 项 Vitest 单测 + 65 项 Playwright Chrome 端到端通过（云端 AI 与天气测例使用模拟返回）。GitHub 公开仓库暂未指定开源许可证。'
+        '团队交付与持续独立演进：前期以 7 人团队负责人统筹 12 轮跨模块交付（01–07 编号交接，亲手提交第 1 轮框架、第 11 轮跨模块修复与第 12 轮免 Key 静态版）；随后围绕真实试穿与首次访客体验独立推进 PR #48 / #50 / #52 / #54，补齐实穿轮换、四季衣志与实穿复用、188 MB 端侧模型断点续传及首页打开即见穿搭。',
+        '慢网空缓存首屏实测（Chrome 159 · 390×844 · 下行 1.6 Mbps / 150ms RTT，三轮独立空缓存中位数）：首屏三件实拍成图 9.998s（含线稿）→ 0.378s（全实拍）；LCP 12.200s → 0.364s；CLS 0.203 → 0；「换一套」可点击 9.985s → 3.386s；首轮传输 581 KB。',
+        '端侧模型与测试口径：浏览器端经 ONNX Runtime Web 运行 BiRefNet 白底与 CLIP 款式匹配（共约 188 MB 公开权重，可按字节续传与校验）；全库通过 367 项 Vitest 单测（2 项按环境跳过）、正式 Chrome 生产/开发各 87 项 E2E、静态站 24 项 E2E 及 10 项进度测试（自动化使用模拟相机与故障注入，未调付费云端）。'
       ],
-      listProof: '7 人团队负责人 · 12 轮迭代 · 免 Key 体验版 · 255 单测 / 65 E2E',
+      listProof: '7 人负责人 + 独立演进 · 实穿轮换 / 四季衣志 · 慢网首屏 0.38s · 367 单测 / 87 E2E',
       metrics: [
-        { k: '团队统筹与个人提交', v: '7 人 · 12 轮交付', scope: '负责人统筹需求、交互与记忆规则，亲手提交第 1 / 11 / 12 轮核心代码' },
-        { k: '免 Key 在线体验', v: '12 件实拍白底衣橱', scope: '内置 12 件实拍单品与 3 张原照抠图试玩；自传新衣云端识别需自填密钥' },
-        { k: '自动化回归验收', v: '255 单测 + 65 E2E', scope: '覆盖入库、推荐与记忆闭环全流程（云端 AI 与天气测例使用模拟返回）' }
+        { k: '慢网空缓存首屏成图', v: '10s → 0.38s · CLS 0', scope: '1.6 Mbps / 390×844 实测中位数：LCP 12.2s → 0.36s，首轮传输 581 KB' },
+        { k: '实穿轮换与端侧入库', v: '4 种轮换 · 本机免 Key', scope: '区分计划/实穿与唤醒闲置，浏览器端侧白底/识别支持断点续传与转手填' },
+        { k: '自动化回归验收', v: '367 单测 + 87 E2E', scope: '含生产/开发各 87 项 Chrome E2E 与 24 项静态站测试（模拟相机与故障注入）' }
       ],
       chapters: [
-        { t: 5.5, code: '00:05', label: '实拍白底平铺与单件换鞋' },
-        { t: 15.4, code: '00:15', label: '12 件衣橱与原照白底识别' },
-        { t: 25.4, code: '00:25', label: '场景叠穿与穿搭灵感拆解' },
-        { t: 31.9, code: '00:32', label: '三源长期审美记忆闭环' }
+        { t: 6.8, code: '00:07', label: '拍照入库与本机白底识别' },
+        { t: 16.0, code: '00:16', label: '筛闲置与补记昨天实穿' },
+        { t: 26.5, code: '00:27', label: '唤醒 52 天闲置与确认实穿' },
+        { t: 38.2, code: '00:38', label: '四季衣志 8 套男装试搭' }
       ],
       links: [
-        { label: '免 Key 在线试玩 ↗', href: 'https://dinggegu-dot.github.io/wearwise/', external: true, primary: true },
+        { label: '打开 WearWise 试玩 ↗', href: 'https://dinggegu-dot.github.io/wearwise/', external: true, primary: true },
+        { label: '四季衣志 ↗', href: 'https://dinggegu-dot.github.io/wearwise/journal/', external: true },
         { label: '查看源码 (GitHub) ↗', href: 'https://github.com/dinggegu-dot/wearwise', external: true },
         { label: '个人简历 (PDF) ↗', href: 'resume/顾丁阁_简历.pdf', external: true }
       ],
       sideLinks: [
-        { label: '免 Key 在线试玩 ↗', href: 'https://dinggegu-dot.github.io/wearwise/', external: true, primary: true },
-        { label: '4 分钟完整云端 AI 演示 ↗', href: 'https://dinggegu-dot.github.io/wearwise/demo/wearwise.mp4', external: true },
+        { label: '打开 WearWise 试玩 ↗', href: 'https://dinggegu-dot.github.io/wearwise/', external: true, primary: true },
+        { label: '四季衣志 · 8 套男装 ↗', href: 'https://dinggegu-dot.github.io/wearwise/journal/', external: true },
+        { label: '60 秒实机演示片 ↗', href: 'https://dinggegu-dot.github.io/wearwise/demo/wearwise-60s.mp4', external: true },
         { label: '查看源码 (GitHub) ↗', href: 'https://github.com/dinggegu-dot/wearwise', external: true },
         { label: '个人简历 (PDF) ↗', href: 'resume/顾丁阁_简历.pdf', external: true }
       ]
@@ -423,14 +427,14 @@ window.YUGUANG_DATA = (() => {
     chronology: [
       { year: '2026.09–至今', text: '香港中文大学（深圳）· 深圳高等金融研究院 · 信息管理与商业分析理学硕士（全英文）' },
       { year: '2026.12', text: '开源产业链与市场动态观察系统 ChainPulse · 链脉（MIT 3 个 Agent Skills + 在线展厅 + 本地动态观察台）；发布《算力之后》与《物理 AI 的 2027》两篇年度专题' },
-      { year: '2026.11–12', text: '独立开发多 AI 助手原生协同引擎 Threadline（MIT）；作为负责人带领 7 人团队交付智能衣橱 WearWise 并上线免 Key 体验版' },
+      { year: '2026.11–12', text: '独立开发多 AI 助手原生协同引擎 Threadline（MIT）；统筹 7 人团队完成智能衣橱 WearWise 12 轮交付并持续独立演进实穿轮换、四季衣志与 0.38 秒首屏公开版' },
       { year: '2026.09–12', text: '独立开发本地 AI 研报知识库 Atom Flow Research 5.0（MIT，本机归档 264 篇资料 / 100 个演化主题 / 16 只读 MCP）' },
       { year: '2022.09–2026.07', text: '西南财经大学 · 管理科学学士（GPA 3.67 / 5.0 · TOEFL 95）' }
     ],
     resumes: [
       {
         title: '顾丁阁 · AI 产品经理单页简历（PDF）',
-        sub: '四项 AI 产品与开源交付、自动化回归验收、教育背景与完整联系方式',
+        sub: '四项 AI 产品与开源交付、860+ 项自动化回归验收、教育背景与完整联系方式',
         pdf: 'resume/顾丁阁_简历.pdf',
         preview: 'resume/顾丁阁_简历.pdf'
       }

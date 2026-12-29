@@ -282,8 +282,65 @@
 }
 
 /* =========================
-   4. WearWise 局部换装与本次/永久记忆分流
+   4. WearWise 双模式：唤醒闲置实穿记录 × 局部换装记忆分流
    ========================= */
+.ww-mode-row{
+  display:flex;flex-wrap:wrap;gap:6px;
+}
+.ww-mode-pill{
+  min-height:32px;padding:0 11px;border-radius:3px;
+  border:1px solid var(--scene-rule-strong);background:#fff;
+  font:500 .78rem/1 var(--sans);color:var(--scene-muted);cursor:pointer;
+  transition:border-color 180ms var(--ease),color 180ms var(--ease),background-color 180ms var(--ease);
+}
+.ww-mode-pill:hover{border-color:var(--scene-accent);color:var(--scene-accent)}
+.ww-mode-pill[aria-pressed=true]{
+  background:var(--scene-ink,#1c2f38);border-color:var(--scene-ink,#1c2f38);color:#faf8f2;
+}
+.ww-rot-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
+}
+.ww-rot-card{
+  padding:10px 11px;border-radius:3px;border:1.5px solid var(--scene-rule);background:#fff;
+  display:flex;flex-direction:column;gap:5px;min-width:0;
+  transition:border-color 220ms var(--ease),background-color 220ms var(--ease);
+}
+.ww-rot-card.is-idle{
+  border-color:color-mix(in srgb,var(--scene-accent) 62%,transparent);
+  background:color-mix(in srgb,var(--scene-accent) 7%,#fff);
+}
+.ww-rot-card.is-woken{
+  border-color:rgba(14,116,144,.52);
+  background:rgba(14,116,144,.06);
+}
+.ww-rot-card small{font:600 .7rem/1.2 var(--mono);color:var(--scene-muted)}
+.ww-rot-card strong{font:600 .88rem/1.35 var(--sans);color:var(--scene-ink)}
+.ww-rot-card .sb-badge{align-self:flex-start;margin-top:auto}
+
+.ww-kpi-strip{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+}
+.ww-kpi{
+  padding:9px 10px;border-radius:3px;background:rgba(28,47,56,.04);
+  border:1px solid var(--scene-rule);display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+.ww-kpi small{font:600 .69rem/1.2 var(--mono);color:var(--scene-muted);letter-spacing:.03em}
+.ww-kpi strong{font:600 .94rem/1.25 var(--sans);font-variant-numeric:tabular-nums;color:var(--scene-ink)}
+
+.ww-wardrobe-list{
+  list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;
+}
+.ww-wardrobe-row{
+  padding:9px 11px;border-radius:3px;border:1px solid var(--scene-rule);background:#fff;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  transition:border-color 220ms var(--ease),background-color 220ms var(--ease);
+}
+.ww-wardrobe-row.is-changed{
+  border-color:rgba(14,116,144,.48);background:rgba(14,116,144,.06);
+}
+.ww-wardrobe-row strong{display:block;font:600 .84rem/1.35 var(--sans);color:var(--scene-ink)}
+.ww-wardrobe-row small{display:block;font-size:.76rem;line-height:1.45;color:var(--scene-muted);margin-top:2px}
+
 .sb-outfit-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .sb-slot{
   padding:10px 11px;border-radius:3px;background:#fff;border:1.5px solid var(--scene-rule);
@@ -372,7 +429,7 @@
 }
 
 @media(max-width:860px){
-  .sb-grid-2,.cp-flow,.cp-detail-grid,.sb-outfit-slots{grid-template-columns:1fr}
+  .sb-grid-2,.cp-flow,.cp-detail-grid,.sb-outfit-slots,.ww-rot-grid{grid-template-columns:1fr}
   .sb-panel{padding:12px}
   .sb-slot{display:grid;grid-template-columns:72px 1fr;align-items:center;column-gap:12px;row-gap:1px;padding:8px 10px}
   .sb-slot small{align-self:end}
