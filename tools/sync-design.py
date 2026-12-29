@@ -14,6 +14,51 @@ def once(s, old, new):
     return s.replace(old, new)
 
 
+def online_library(html, data, pics):
+    # 在线使用与印相室共用的 JPEG，离线副本和样张在导出时封入需要的原图。
+    for photo, path in zip(data["photos"], pics):
+        html = once(html, photo, "../" + path)
+    tools = Path(__file__).resolve().parent
+    packing = (tools / "plate-export.js").read_text(encoding="utf-8")
+    first = (tools / "library-entry.html").read_text(encoding="utf-8")
+    html = once(html, '<script id="desk">', '<script id="desk">\n' + packing)
+    html = once(html, '\n<main id="content" tabindex="-1"></main>',
+                '\n<main id="content" tabindex="-1">' + first + '</main>')
+    html = once(html, "case 'download':downloadExample(used,local.opts);break",
+                """case 'download':{
+   const x=deep(used),opts=deep(local.opts)
+   preparePlates(b,()=>downloadExample(x,opts),examplePlates(x))
+   break
+  }""")
+    # 用相同的图版索引构建在线样张与离线 HTML，避免另维护组件映射。
+    start = html.index(" const pagePhotos=")
+    end = html.index(" const images=framed?'window.frameElement.plates'", start)
+    selection = html[start:end]
+    html = once(html, selection, " const include=examplePlates(item)\n")
+    html = once(html, "function stageSrc(item,values,framed=false){",
+                "function examplePlates(item){\n const key=item.base||item.id,isCase=asset.order.includes(key)\n"
+                + selection + " return include\n}\nfunction stageSrc(item,values,framed=false){")
+    html = once(html, "active=i;pre.textContent=pieces[i][3]();",
+                """active=i
+  fillSource(pre,[$('[data-do=copyPart]'),$('[data-do=downloadPart]')],pieces[i][3],i===2?examplePlates(x):[])
+  """)
+    html = once(html, "$('[data-do=saveProject]').onclick=()=>saveAsFile(projectArchive(cfg(),mode),"
+                "'Dinge-UI-'+(side?'B':'A')+'.zip','application/zip')",
+                """$('[data-do=saveProject]').onclick=e=>{
+   const snapshot=deep(cfg()),index=mode,name='Dinge-UI-'+(side?'B':'A')+'.zip'
+   preparePlates(e.currentTarget,()=>saveAsFile(projectArchive(snapshot,index),name,'application/zip'))
+ }""")
+    html = once(html, "full?saveAsFile(kitPage(o,getKit(o)),'蓝湾印制试算.html','text/html')",
+                "full?preparePlates($('[data-do=saveStudy]'),()=>saveAsFile(kitPage(o,getKit(o)),"
+                "'蓝湾印制试算.html','text/html'),[0])")
+    for action in ("albumDownload", "confirmPack"):
+        start = "$('[data-do=" + action + "]').onclick=()=>"
+        old = start + html.split(start)[1].splitlines()[0]
+        body = "preparePlates(e.currentTarget,()=>" + old[len(start):] + ")"
+        html = once(html, old, start.replace("=()=>", "=e=>") + body)
+    return html
+
+
 def public_files(src):
     html = (src / "index.html").read_text(encoding="utf-8")
     if re.findall(r'^<script [^>]*id="personal"[^>]*>(.*?)</script>', html, re.M | re.S) != ["null"]:
@@ -29,7 +74,8 @@ def public_files(src):
             raise ValueError("图版不匹配 " + path)
         out[path] = raw
 
-    # 手册保持自包含，离线副本保留自己的首页。公开页的左上角返回作品。
+    html = online_library(html, data, pics)
+    # 离线副本保留自己的首页。公开页的左上角返回作品。
     html = once(html, "dingegu.interface-notes/3", "dingge.interface-notes/web-1")
     html = once(html, "const brand=()=>go('home',mark()+'<span>Dinge Gu</span>',",
                 """const studyRef=new URLSearchParams(location.search).get('from')
@@ -43,11 +89,33 @@ const brand=()=>location.protocol==='file:' ? go('home',mark()+'<span>Dingge Gu<
         page = data[name + "HTML"]
         if name == "album":
             page = once(page, "__ALBUM_STOCK__", json.dumps(pics))
+            page = once(page, "img.alt=titles[i];img.src=url;", """const ink=['blue','green','red','yellow'][i]
+   item.style.setProperty('--proof-ink','var(--dg-'+ink+')')
+   item.dataset.proofLabel=folio(i+1)+'  /  04'
+   item.dataset.waiting=''
+   img.onload=()=>item.removeAttribute('data-waiting')
+   img.onerror=()=>{item.dataset.proofLabel='图版暂时无法加载'}
+   img.fetchPriority=i===state.index?'high':'auto'
+   img.alt=titles[i];img.src=url;""")
+            page = once(page, "sample.ariaHidden='true'", """sample.ariaHidden='true'
+   sample.style.backgroundColor='var(--dg-'+ink+')'""")
+            page = once(page, "</style>", """#plates>div[data-proof-label]::before{
+  content:attr(data-proof-label);content:attr(data-proof-label) / "";
+  position:absolute;inset:0;display:grid;place-items:center;z-index:1;opacity:0;pointer-events:none;
+  color:#343f3e;font:italic 18px var(--dg-folio);letter-spacing:.09em;background:var(--dg-board);
+  background:var(--dg-tooth),linear-gradient(140deg,#f1ece1,color-mix(in srgb,var(--proof-ink) 54%,white))
+}
+@media(prefers-reduced-motion:no-preference){
+  #plates>div[data-proof-label]::before{transition:opacity .32s cubic-bezier(.18,.66,.26,1)}
+}
+#plates>div[data-waiting]::before{opacity:1;transition:none}
+</style>""")
         embedded = """<html lang="zh-CN" class="embedded">"""
         page = once(page, '<html lang="zh-CN">', embedded)
         page = once(page, "<head>", '<head>\n<meta name="robots" content="noindex">')
         # 页面内联于作品的版心，不另留四周边距。直接访问时仍能运行。
         page = once(page, "</style>", "\nhtml.embedded body>main{width:100%;max-width:1080px}\n</style>")
+        page = once(page, "</body>", "<script>window.frameElement?.studyReady?.()</script>\n</body>")
         out[name + ".html"] = page.encode()
     # 封面沿用车票里的同一段沿海铁路，仅取风景部分。
     svg = data["coastHTML"].split('<svg id="ticket"')[1].split('<path d="M24 468H756"')[0]

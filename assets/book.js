@@ -1,5 +1,5 @@
 /* 一张照片始终只对应一个可操作的节点。照片换位、版式、镜头都在桌面坐标内求解。 */
-window.PrintDesk=({desk,dialog,kit,control,on,svg,arrow,signal,initial})=>{
+window.PrintDesk=({desk,dialog,kit,control,on,svg,arrow,signal,initial,previewFirst=false})=>{
   const {photos,photoSrc,thumbSrc}=YUGUANG_DATA;
   const en=window.PortfolioI18n?.isEn?.()===true;
   const L=(zh,english)=>en?english:zh;
@@ -26,7 +26,7 @@ window.PrintDesk=({desk,dialog,kit,control,on,svg,arrow,signal,initial})=>{
       <div class="at-seal">顾</div>
     </div>
     <div class="at-dark"></div>
-    ${images.map(p=>`<button class="at-print" draggable="false"><img alt="" src="${photoSrc(p.id)}" draggable="false" decoding="async"></button>`).join('')}
+    ${images.map(p=>`<button class="at-print" draggable="false"><img alt="" src="${previewFirst?thumbSrc(p.id):photoSrc(p.id)}" draggable="false" decoding="async"></button>`).join('')}
     <div class="at-controls"><div><b></b><small></small></div><button class="at-close">${arrow} ${L('收回相片','Back to cover')}</button></div>
     <span class="sr at-status" role="status"></span>`;
   const $=s=>desk.querySelector(s),all=s=>[...desk.querySelectorAll(s)];
@@ -179,6 +179,19 @@ window.PrintDesk=({desk,dialog,kit,control,on,svg,arrow,signal,initial})=>{
     retarget(old,s);retarget(p,0);
     receive.to(0);update();flush();
   }
+  // 内嵌制册直接接用展墙缩略图。只有主动放大才加载该幅原片。
+  function requestOriginal(i,id){
+    const p=prints[i],src=photoSrc(id);
+    if(p.img.getAttribute('src')===src||p.pending===id)return;
+    const high=new Image();
+    p.pending=id;
+    high.onload=()=>{
+      if(!signal.aborted&&images[i].id===id)p.img.src=src;
+      if(p.pending===id)p.pending=null;
+    };
+    high.onerror=()=>{if(p.pending===id)p.pending=null};
+    high.src=src;
+  }
   // 只接受访客明确带来的首幅。普通切页不改封面，换下的那一幅仍能撤回。
   function usePrint({id,rect:source}){
     const shot=photos.find(p=>p.id===id);
@@ -204,9 +217,7 @@ window.PrintDesk=({desk,dialog,kit,control,on,svg,arrow,signal,initial})=>{
     const fullSrc=photoSrc(id);
     if(p.img.getAttribute('src')!==fullSrc||!p.img.naturalWidth){
       p.img.src=thumbSrc(id);
-      const high=new Image();
-      high.onload=()=>{if(!signal.aborted&&images[i].id===id)p.img.src=fullSrc};
-      high.src=fullSrc;
+      if(!previewFirst)requestOriginal(i,id);
     }
     p.el.style.zIndex=++z;
     update();
@@ -222,6 +233,7 @@ window.PrintDesk=({desk,dialog,kit,control,on,svg,arrow,signal,initial})=>{
   function viewPhoto(flag,instant=false){
     if(drag||!shown)return;
     if(flag&&!opening){
+      if(previewFirst)requestOriginal(order[0],images[order[0]].id);
       previousFocus=document.activeElement;
       opening=true;desk.dataset.view='';lock(true);measure();controls.inert=false;tools.inert=true;
       prints.forEach(p=>p.el.inert=!!p.slot);
