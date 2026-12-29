@@ -20,7 +20,9 @@ function proofs(root){
   const ids=[3192,3108,2867,3458,3780,3567];
   const key='dingge.motion.prints',names=ids.map(n=>photos.find(x=>x.id===n).title);
   let saved=[],draft=state.draft||[],history=state.history||[],viewing=!!state.viewing;
-  try{const loaded=JSON.parse(sessionStorage.getItem(key)||'[]');saved=ids.filter(n=>loaded.includes(n))}catch{}
+  // 切换导览语言会重建场景。优先读当前选集，浏览器禁用存储也能继续操作。
+  if(Array.isArray(state.saved))saved=state.saved.filter(n=>ids.includes(n));
+  else try{const loaded=JSON.parse(sessionStorage.getItem(key)||'[]');saved=ids.filter(n=>loaded.includes(n))}catch{}
   root.innerHTML=`<div class="proofs">
     <div class="proof-table">
       <div class="proof-sheet">
@@ -121,7 +123,7 @@ function proofs(root){
   on(take,'click',()=>{if(viewing||!draft.length)browse();else apply([...saved,...draft])});
   on(undo,'click',()=>{if(history.length){({saved,draft}=history.pop());update();if(undo.disabled)take.focus({preventScroll:true})}});
   bind();resize($('.proof-table'),measure);update();
-  return {show:measure,esc(){if(viewing){browse();return true}},snapshot:()=>({draft,history,viewing})};
+  return {show:measure,esc(){if(viewing){browse();return true}},snapshot:()=>({saved:saved.slice(),draft,history,viewing})};
 }
 function sunrise(root){
   const modes=['步行','骑行','驾车'],cost=[48,19,12],low=15*60,high=21*60;

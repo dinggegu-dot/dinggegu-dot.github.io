@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-CN" class="embedded">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沿海印相室 · 界面手记</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f2ea}
+body{margin:0;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:5vw 4vw}
+.embedded,.embedded body{background:transparent;padding:0;min-height:0}
+#lab{display:grid;grid-template-columns:54fr 46fr;isolation:isolate;width:min(100%,1136px);color:var(--dg-ink);background:var(--dg-card);box-shadow:0 0 0 1px #3934281f,0 2px 5px #3a382813,0 20px 40px -27px #1e282438;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;border-radius:var(--dg-key-radius)}
+.embedded #lab{width:100%;box-shadow:none}
+.desk{position:relative;display:grid;grid-template-rows:auto 1fr auto;isolation:isolate;overflow:clip;min-width:0;gap:22px;padding:clamp(22px,3.6vw,46px);background:var(--dg-tooth),linear-gradient(150deg,#fff7df80,#e6decc00 62%,#50452910),color-mix(in srgb,var(--dg-accent) 29%,#e6e6d8)}
+.desk:before{position:absolute;content:'';inset:0;background:var(--dg-noise) center/218px;opacity:var(--dg-grain);z-index:-1}
+h1,figure,p{margin:0}
+.line,.ev,.pay,.commands,.baseline,.index,.imprint,.ruler,figcaption,.pay>div:last-child,.stepper,.inks{display:flex;align-items:center;justify-content:space-between}
+.imprint{gap:11px;font:700 20px/1.3 var(--dg-display);letter-spacing:.14em;color:#2b342e}
+.imprint i{width:26px;height:26px;background:linear-gradient(transparent 49%,#fffce9 49% 56%,transparent 56%),linear-gradient(180deg,#a0533a 51%,#334f54 51%);border-radius:50%;position:relative;overflow:clip}
+.imprint i:after{content:'';position:absolute;inset:65% 0 0;background:repeating-linear-gradient(transparent 0 2px,#f9f3de 2px 3px)}
+#frameNo{font:italic 16px var(--dg-folio);letter-spacing:.06em}
+.surface{display:grid;place-items:center;padding:clamp(20px,4.8vw,49px) 2.5%}
+#print{width:100%;max-width:478px;background:#fffdf6 var(--dg-tooth);padding:clamp(10px,1.3vw,17px) clamp(10px,1.3vw,17px) 0;position:relative;isolation:isolate;transform:rotate(-2.7deg);box-shadow:0 1px 3px #24211e4d,0 10px 20px -9px #3629164a}
+#backs,#backs i,#print:before{position:absolute;pointer-events:none;inset:0;z-index:-1}
+#backs i{background:#fffdf6;box-shadow:0 1px 2px #31211830,0 5px 12px #35261717}
+#print:before{content:'';background:#fffdf6 var(--dg-tooth);box-shadow:0 0 0 1px #33240d15,1px 4px 8px #433a2a19}
+#backs{z-index:-2}
+#plates{width:100%;aspect-ratio:1.54;box-shadow:0 0 0 .5px #382f2126;background:var(--dg-board)}
+#plates>div,#plates img{height:100%;width:100%;display:block}
+#plates img{object-fit:cover;object-position:50% 52%;user-select:none;-webkit-user-drag:none}
+#plates>div:after{content:'';position:absolute;inset:0;pointer-events:none;background:var(--dg-noise) center/233px;opacity:var(--texture,var(--dg-grain));transition:opacity var(--m-shift)}
+figcaption{padding:0 5px;height:clamp(48px,6vw,70px)}
+#plateName{font:700 clamp(20px,2.1vw,26px) var(--dg-display);letter-spacing:.17em}
+#size{font:italic 15px var(--dg-folio);color:var(--dg-folio-ink)}
+#seal{position:absolute;right:7%;bottom:18%;display:grid;place-content:center;text-align:center;border:1.5px solid;border-radius:50%;box-shadow:inset 0 0 0 3px #fcf5e7,inset 0 0 0 4px currentColor;background:#fff8ecf2 var(--dg-tooth);color:#a44632;width:64px;height:64px;font:600 12px var(--dg-display);opacity:0;pointer-events:none}
+#seal i{font:800 21px/1.18 var(--dg-display)}
+.baseline{font-size:13px;letter-spacing:.04em}
+.inks{gap:4px}
+.inks i{width:14px;height:11px;background:var(--dg-blue)}
+.inks i:nth-child(2){background:var(--dg-green)}.inks i:nth-child(3){background:var(--dg-red)}.inks i:nth-child(4){background:var(--dg-yellow)}
+#work{min-width:0;align-self:center;padding:clamp(25px,3.8vw,48px)}
+#work button{font-size:15px;cursor:pointer;font-weight:540}
+#work button[aria-disabled=true]{cursor:default}
+#work button>span{min-width:0}
+#work .flow-rail{--flow-soft:var(--dg-board);--flow-radius:min(7px,var(--dg-key-radius))}
+#work .flow-rail :is(button,.m-face){padding-inline:7px;font:550 15px/1.5 -apple-system,"PingFang SC",sans-serif}
+#pages{margin-top:24px}
+.page{padding-bottom:5px;min-height:207px}
+.page h1{font:700 clamp(23px,2.4vw,29px)/1.4 var(--dg-display);letter-spacing:.07em;margin-bottom:19px}
+#frames{width:100%;background:var(--dg-board)}
+#frames :is(button,.m-face){min-width:0;min-height:120px;white-space:nowrap;padding:6px;justify-content:center}
+#frames [data-press-face]{flex-direction:column;justify-content:center;gap:6px;width:100%;text-align:center;letter-spacing:.04em;font-size:14px}
+#frames i{display:block;width:100%;height:clamp(55px,6.7vw,88px);background-position:center;background-size:cover;border-radius:2px;box-shadow:0 1px 1px #15171731}
+.line{min-height:51px;gap:12px;font-size:15px}
+.ev{font-size:15px}
+#ev{font:500 20px/1.1 var(--dg-folio);color:var(--dg-action)}
+#work input[type=range]{width:100%;margin:1px 0;display:block;min-height:35px;touch-action:pan-y}
+.ruler{font:13px/1.5 var(--dg-folio);color:var(--dg-folio-ink);margin-inline:6px;padding-top:6px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 5%) 0 0/100% 3px no-repeat}
+.line.grain{margin-top:5px}
+.line.order{margin-top:15px;padding-top:14px;border-top:1px solid var(--dg-rule)}
+#paper{min-width:52%}
+.stepper{gap:12px}#work .stepper button{min-width:45px;font:500 23px var(--dg-folio);padding:0}
+#qty{font:500 25px var(--dg-folio)}
+#work #jump{font-size:14px;padding-inline:0}
+.receipt .line{min-height:43px;border-bottom:1px dashed var(--dg-rule);font-size:14px}
+.receipt .line:last-child{border-bottom:0}
+.receipt .line>:first-child,.pay small{color:var(--dg-folio-ink)}
+.pay{border-top:1px solid var(--dg-rule);gap:10px;padding:20px 0 24px}
+.pay b{font-weight:560}
+.pay small{display:block;margin-top:5px;white-space:nowrap;font-size:13px}
+.pay>div:last-child{gap:6px;color:var(--dg-action)}
+#work #amount{font:500 clamp(40px,5.1vw,62px)/1 var(--dg-folio)}
+.pay>div:last-child>span{font:600 17px var(--dg-display);margin-top:.65em}
+.commands{gap:10px}
+#work .commands button{min-height:48px}
+#work #next{min-width:52%}
+#work .commands svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.foot{text-align:center;color:var(--dg-folio-ink);font-size:12px;margin-top:20px;letter-spacing:.04em}
+.announce{position:absolute;pointer-events:none;clip-path:inset(50%);white-space:nowrap;overflow:hidden;width:1px;height:1px}
+@media(max-width:880px){#lab{grid-template-columns:1fr 1fr}#work{padding:21px}.desk{padding:22px}#work #amount{font-size:41px}.stepper{gap:7px}#work .stepper button{min-width:41px}}
+@media(max-width:720px){
+ body{padding:0}
+ #lab{grid-template-columns:1fr;width:min(100%,535px);border-radius:0}
+ .embedded #lab{width:min(100%,535px)}
+ .desk{padding:14px 19px 11px;gap:3px}
+ .imprint{font-size:16px;gap:7px}.imprint i{width:21px;height:21px}
+ #frameNo{font-size:14px}.baseline{font-size:12px}
+ .surface{padding:12px 0 10px}
+ #print{width:min(69%,257px);padding:8px 8px 0}figcaption{height:31px}
+ #plateName{font-size:16px}#size{font-size:13px}
+ #seal{width:48px;height:48px;font-size:10px;bottom:20%}#seal i{font-size:17px}
+ #work{padding:15px 20px 14px}
+ #pages{margin-top:16px}.page{min-height:154px;padding-bottom:9px}
+ .page h1{font-size:21px;margin-bottom:10px}
+ #work .flow-rail :is(button,.m-face){min-height:35px;padding-inline:4px;font-size:14px}
+ #work #frames :is(button,.m-face){padding:5px 4px;min-height:82px}
+ #frames i{height:clamp(46px,15vw,78px)}
+ .pay{padding:9px 0 12px}#work #amount{font-size:40px}
+ .line{min-height:43px}.line.order{margin-top:7px;padding-top:8px}
+ #work .commands button{min-height:44px}
+ .foot{margin-top:12px}.receipt .line{min-height:34px}
+}
+@media(max-width:345px){
+ #work{padding:11px 13px}.desk{padding:12px 13px 8px}
+ #work #frames [data-press-face]{font-size:13px}
+ #work #amount{font-size:34px}.pay>div:last-child>span{font-size:14px}.pay small{font-size:12px}
+ #work button{font-size:14px}#work #jump{font-size:13px}#work .commands button{padding-inline:10px}
+ .stepper{gap:5px}#work .stepper button{min-width:38px}
+}
+@media(prefers-reduced-motion:reduce){#lab *{transition:none!important}}
+
+
+/* 起始、调节、确认三步的动作行在同一条基线上。 */
+#lab .page{min-height:221px}
+@media(max-width:720px){#lab .page{min-height:185px}.embedded #lab{width:100%}}
+#work .page h1:focus-visible{outline:2px solid var(--dg-action);outline-offset:3px}
+#work #nextText,#work #prevText{text-align:center}
+
+.processHeader{display:flex;gap:12px;align-items:center}
+#work #steps{min-width:0;flex:1}
+#work #restart{font-size:14px;min-width:46px;padding-inline:8px}
+#work #next[aria-disabled=true]{opacity:1;--f-fill:var(--dg-board);--f-edge:var(--dg-line-ink);color:var(--dg-green-ink)}
+#work #prev[aria-disabled=true]{opacity:.6}
+@media(max-width:450px){.processHeader{gap:6px}#work #restart{padding-inline:5px}}
+#work #calc.empty{color:var(--dg-red-ink);font-weight:600}
+#work .pay:has(#calc.empty)+.commands #next[aria-disabled=true]{color:var(--dg-folio-ink)}
+
+html.embedded body>main{width:100%;max-width:1080px}
+</style>
+</head>
+<body>
+<main id="lab">
+  <section class="desk" aria-label="相纸预览">
+    <div class="index"><span class="imprint"><i aria-hidden="true"></i>沿海印相室</span><span id="frameNo"></span></div>
+    <div class="surface">
+      <figure id="print">
+        <div id="backs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="plates"></div>
+        <figcaption><b id="plateName"></b><span id="size"></span></figcaption>
+        <div id="seal" aria-hidden="true"><i>校</i><span>试印</span></div>
+      </figure>
+    </div>
+    <div class="baseline"><span id="process"></span><span class="inks" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  </section>
+  <section id="work" aria-label="试印设置">
+    <div class="processHeader"><div id="steps"><button type="button">选片</button><button type="button">显影</button><button type="button">冲印</button></div><button type="button" id="restart" data-intent="reset">还原</button></div>
+    <div id="pages">
+      <div class="page">
+        <h1>挑一张底片</h1>
+        <div id="frames"></div>
+      </div>
+      <div class="page" hidden>
+        <h1>调整明暗与颗粒</h1>
+        <label class="ev" for="exposure">曝光 <output id="ev" for="exposure"></output></label>
+        <input type="range" min="-2" max="2" step=".1" value="0" id="exposure">
+        <div class="ruler" aria-hidden="true"><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span></div>
+        <div class="line grain"><span>底片颗粒</span><button type="button" id="grain" aria-label="底片颗粒"></button></div>
+      </div>
+      <div class="page" hidden>
+        <h1>选择印量</h1>
+        <div class="line"><span>相纸</span><div id="paper"><button type="button">A4</button><button type="button">A3</button></div></div>
+        <div class="line order"><button type="button" id="jump" data-intent="next">试印 12 张</button>
+          <div class="stepper">
+            <button type="button" id="less" data-intent="remove" aria-label="减少一张"><span data-cue>−</span></button>
+            <b id="qty"></b>
+            <button type="button" id="more" data-intent="add" aria-label="增加一张"><span data-cue>＋</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="page receipt" hidden>
+        <h1 tabindex="-1" id="receiptTitle">印样已生成</h1>
+        <div class="line"><span>底片</span><b id="summary"></b></div>
+        <div class="line"><span>显影</span><span id="explain"></span></div>
+        <div class="line"><span>印制</span><span id="copies"></span></div>
+      </div>
+    </div>
+    <div class="pay"><div><b>合计</b><small id="calc"></small></div><div><b id="amount"></b><span>元</span></div></div>
+    <div class="commands">
+      <button type="button" id="prev" data-intent="back">
+        <svg data-cue role="presentation" viewBox="0 0 20 20"><path id="prevIcon" d="M3 11a7 7 0 1 0 2-6L2 8m0-5v5h5"/></svg>
+        <span id="prevText">上一步</span>
+      </button>
+      <button type="button" id="next" data-intent="next">
+        <span id="nextText">去显影</span>
+        <svg data-cue role="presentation" viewBox="0 0 20 20"><path id="nextIcon" d="M3 10h14m-6-6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <p id="message" class="announce" role="status" aria-atomic="true"></p>
+    <p class="foot">本地试印 · 不会下单或扣款</p>
+  </section>
+</main>
+<script src="./dinge-ui.js"></script>
+<script>/* 沿海印相室。选择、每张底片的显影参数与整张订单的设置分开保存。 */
+;(()=>{
+ 'use strict'
+ const $=id=>document.getElementById(id),root=$('lab'),ui=DingeUI.mount(root)
+ ui.film('.imprint i')
+ const host=document.documentElement.classList.contains('embedded')?window.frameElement:null
+ const photos=["plates/bay.jpg", "plates/leaf.jpg", "plates/fish.jpg", "plates/field.jpg"]
+ const titles=['蓝湾','风铃','金鱼','稻田'],sizes=['A4','A3'],prices=[80,120]
+ const blank=()=>({index:0,page:0,count:1,paper:0,prints:titles.map(()=>({grain:true,ev:0}))})
+ const state=blank(),start=host?.albumSeed
+ if(start){
+   state.index=start.index??0;state.page=start.page??0
+   state.paper=start.paper??0;state.count=start.count??1
+   state.prints.forEach((p,i)=>Object.assign(p,start.prints?.[i]||{}))
+ }
+ const current=()=>state.prints[state.index]
+ let undo=null
+ const resetButton=ui.button('#restart','text','reset'),resetLabel=ui.label(resetButton)
+ const save=()=>{
+   // 还原的入口始终远离上一步和生成。新编辑前可把整份印样一次取回。
+   const changed=state.index!==0||state.page!==0||state.count!==1||state.paper!==0||state.prints.some(p=>p.ev!==0||!p.grain)
+   if(changed)undo=null
+   resetButton.ariaDisabled=String(!undo&&!changed)
+   resetButton.dataset.intent=undo?'undo':'reset'
+   resetButton.ariaLabel=undo?'撤销还原':'还原全部试印设置'
+   resetLabel.set(undo?'撤销':'还原',undo?-1:1)
+   if(host)host.albumSnapshot=JSON.parse(JSON.stringify(state))
+ }
+ const money=v=>v.toLocaleString('en-US')
+ const folio=n=>String(n).padStart(2,'0')
+ const ev=v=>(v>0?'+':'')+v.toFixed(1)
+ const total=()=>state.count*prices[state.paper]
+ const say=s=>{$('message').textContent=s}
+ const entries=photos.map((url,i)=>{
+   const item=document.createElement('div'),img=new Image()
+   img.alt=titles[i];img.src=url;img.draggable=false;item.append(img);$('plates').append(item)
+   const button=document.createElement('button'),sample=document.createElement('i')
+   button.type='button';sample.ariaHidden='true'
+   sample.style.backgroundImage='url("'+url+'")'
+   button.append(sample,document.createTextNode(titles[i]));$('frames').append(button)
+   return {item,img}
+ })
+ const screen=ui.deck('#plates',state.index,{height:false,travel:.58})
+ const pages=ui.deck('#pages',state.page,{travel:.43})
+ const n=ui.counter('#qty',state.count,{places:2,lead:0})
+ const amount=ui.counter('#amount',total(),{places:5,format:money,lead:18})
+ const serial=ui.readout('#frameNo',[state.index+1,' / 04'],{format:folio})
+ const meter=ui.readout('#ev',[current().ev,' EV'],{format:ev})
+ const formula=ui.readout('#calc',[prices[state.paper],' 元 × ',state.count,' 张'])
+ const effect=ui.readout('#process',[],{format:ev})
+ const plate=ui.rail('#frames',state.index,(i,old)=>{
+   state.index=i;renderPhoto(false,i-old);say('已选'+titles[i]+'，'+$('process').textContent)
+ },{label:'底片'})
+ const light=ui.range('#exposure')
+ const grain=ui.switcher('#grain',current().grain,on=>{current().grain=on;renderLight();say(on?'已开启底片颗粒':'已关闭底片颗粒')})
+ const format=ui.rail('#paper',state.paper,i=>{state.paper=i;renderOrder();report()},{label:'相纸尺寸'})
+ const steps=ui.rail('#steps',Math.min(2,state.page),i=>go(i),{label:'试印步骤'})
+ const more=ui.button('#more','solid'),less=ui.button('#less','icon'),jump=ui.button('#jump','text')
+ const next=ui.button('#next','solid'),prev=ui.button('#prev','text')
+ const letters=(el,value,dir=1,snap=false)=>ui.label(el).set(value,dir,snap)
+ const receiptCount=ui.readout('#copies',[]),receiptEV=ui.readout('#explain',[],{format:ev})
+ // 纸叠和印章只响应各自的动作。切换分组、调整明暗不会重播它们。
+ const cards=[...$('backs').children]
+ const stack=ui.slide(1,v=>cards.forEach((card,i)=>{
+   const t=Math.min(1,Math.max(0,(v-1-i*2)*.78))
+   card.style.opacity=String(Math.min(1,t*2))
+   card.style.transform='translate3d('+t*(i+1)*1.5+'px,'+t*(i+1)*.82+'px,0) rotate('+t*(i+1)*1.89+'deg)'
+ }),17,.835)
+ const paper=ui.slide(0,v=>$('print').style.transform='rotate('+(-2.7+v*1.75)+'deg) scale('+(1+.046*v)+')',17.5,.92)
+ const seal=ui.slide(0,v=>{
+   $('seal').style.transform='rotate('+(-19+v*7)+'deg) scale('+(1.36-v*.36)+')'
+   $('seal').style.opacity=Math.min(1,Math.max(0,v*1.3))
+ },21,.71)
+ function setImage(i){
+   const {grain,ev}=state.prints[i]
+   entries[i].item.style.setProperty('--texture',grain?'var(--dg-grain)':'0')
+   entries[i].img.style.filter='brightness('+2**(ev*.7)+')'
+ }
+ function renderLight(snap=false){
+   const p=current()
+   setImage(state.index)
+   meter.set([p.ev,' EV'],snap)
+   effect.set(['曝光 ',p.ev,' EV　·　',p.grain?'有颗粒':'无颗粒'],snap)
+   $('exposure').setAttribute('aria-valuetext',meter.text)
+   save()
+ }
+ function renderPhoto(snap=false,dir=1){
+   const i=state.index
+   plate.select(i,snap);screen.select(i,dir,snap)
+   serial.set([i+1,' / 04'],snap)
+   letters($('plateName'),titles[i],dir,snap)
+   light.set(current().ev);grain.set(current().grain,snap)
+   renderLight(snap)
+ }
+ function renderOrder(snap=false){
+   const {count,paper:code}=state
+   format.select(code,snap)
+   n.set(count,snap);amount.set(total(),snap)
+   formula.set(count?[prices[code],' 元 × ',count,' 张']:['至少选 1 张'],snap)
+   letters($('size'),sizes[code]+'　/　Fine Art',code?1:-1,snap)
+   less.ariaDisabled=String(count<=0);more.ariaDisabled=String(count>=99)
+   next.ariaDisabled=String(state.page===3||state.page===2&&!count)
+   $('calc').classList.toggle('empty',!count)
+   if(count)next.removeAttribute('aria-describedby')
+   else next.setAttribute('aria-describedby','calc')
+   const txt=count===12?'再加一张':count===13?'回到一张':'试印 12 张'
+   jump.ariaLabel=txt;jump.dataset.intent=count===13?'back':count===12?'add':'next'
+   letters(jump.firstElementChild,txt,count===13?-1:1,snap)
+   stack.to(Math.min(11,count),snap);paper.to(code,snap);save()
+ }
+ function report(){say(sizes[state.paper]+'，'+state.count+' 张，合计 '+money(total())+' 元'+(state.count===99?'，已到上限':!state.count?'，至少选一张才能生成印样':''))}
+ function quantity(newCount){
+   if(state.page===3||newCount<0||newCount>99||state.count===newCount)return
+   state.count=newCount;renderOrder();report()
+ }
+ function go(page,snap=false){
+   const dir=page-state.page||1
+   const source=state.page
+   state.page=page
+   const proof=page===3
+   if(proof){
+     $('summary').textContent=titles[state.index]
+     receiptEV.set([current().ev,' EV · '+(current().grain?'有颗粒':'无颗粒')],snap)
+     receiptCount.set([sizes[state.paper]+'　',state.count,' 张'],snap)
+   }
+   steps.select(Math.min(2,page),snap);pages.select(page,dir,snap)
+   seal.to(+proof,snap)
+   const main=['去显影','去冲印','生成印样','已生成'][page]
+   const back=['上一步','回选片','调显影','修改印量'][page]
+   next.ariaDisabled=String(proof||page===2&&!state.count);prev.ariaDisabled=String(!page)
+   next.ariaLabel=main;prev.ariaLabel=back
+   letters($('nextText'),main,dir,snap);letters($('prevText'),back,dir,snap)
+   next.dataset.intent=page>=2?'select':'next'
+   $('nextIcon').setAttribute('d',page>=2?'m3 11 4 4 10-10':'M3 10h14m-6-6 6 6-6 6')
+   $('prevIcon').setAttribute('d','M17 10H3m6-6-6 6 6 6')
+   for(const b of $('steps').querySelectorAll('button'))b.disabled=proof
+   if(!snap){
+     if(proof){$('receiptTitle').focus({preventScroll:true});report()}
+     else if(source===3)next.focus({preventScroll:true})
+   }
+   save()
+ }
+ resetButton.onclick=()=>{
+   if(resetButton.ariaDisabled==='true')return
+   const old=state.index,recover=undo
+   undo=recover?null:JSON.parse(JSON.stringify(state))
+   const draft=recover||blank(),page=draft.page,previous=state.page
+   Object.assign(state,draft)
+   entries.forEach((_,i)=>setImage(i));renderPhoto(false,state.index-old||1);renderOrder()
+   state.page=previous;go(page)
+   if(!recover)resetButton.focus({preventScroll:true})
+   say(recover?'已撤销还原，'+titles[state.index]+'，'+sizes[state.paper]+'，'+state.count+' 张':'已还原到蓝湾，A4 一张。可以撤销。')
+ }
+ more.onclick=()=>quantity(state.count+1)
+ less.onclick=()=>quantity(state.count-1)
+ jump.onclick=()=>quantity(state.count===12?13:state.count===13?1:12)
+ next.onclick=()=>{if(state.page===2&&!state.count){report();more.focus({preventScroll:true});return}if(state.page<3)go(state.page+1)}
+ prev.onclick=()=>{if(state.page>0)go(state.page-1)}
+ $('exposure').oninput=()=>{current().ev=light.value;renderLight(light.direct)}
+ entries.forEach((_,i)=>setImage(i));renderPhoto(true);renderOrder(true);go(state.page,true)
+})()
+</script>
+</body>
+</html>

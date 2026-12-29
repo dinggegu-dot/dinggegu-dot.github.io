@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>界面手记 · 顾丁阁的 UI 设计与交互作品</title>
+  <meta name="description" content="顾丁阁的 UI 设计与前端实现。给海岸电车出一张票，给摄影集挑一幅封面，在线体验八件交互作品与 24 项设计手记。">
+  <link rel="canonical" href="https://dinggegu-dot.github.io/design/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="界面手记 · 顾丁阁的八件交互作品">
+  <meta property="og:description" content="从一张海岸电车票开始，体验交互原型，看看每个动作背后的设计选择。">
+  <meta property="og:url" content="https://dinggegu-dot.github.io/design/">
+  <meta property="og:image" content="https://dinggegu-dot.github.io/design/plates/bay.jpg">
+  <meta property="og:image:alt" content="蓝湾 · 沿海印相室的 AI 图版">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="showcase.css">
+  <script defer src="../assets/i18n.js?v=notes-1"></script>
+  <script defer src="dinge-ui.js"></script>
+  <script defer src="showcase.js"></script>
+</head>
+<body>
+  <div id="notes">
+    <header class="mast">
+      <a href="../" class="home action" data-feel="line" data-intent="back">
+        <span data-press-face><svg viewBox="0 0 24 24" class="arrow reverse" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>
+        <strong>Dingge Gu</strong><span class="home-label" data-t="home">个人主页</span></span>
+      </a>
+      <nav>
+        <a class="system action" data-feel="line" data-intent="open" href="library/">
+          <span data-press-face><i class="ink" aria-hidden="true"></i><span data-t="system">设计系统</span><span class="extra" data-t="count">24 项</span>
+          <svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M5 19 19 5H6m13 0v13"/></svg></span>
+        </a>
+        <button id="language" class="action" data-feel="quiet" type="button"><span data-press-face>EN</span></button>
+      </nav>
+    </header>
+    <main>
+      <div class="opening">
+        <h1 data-t="title">界面手记</h1>
+        <div class="byline">
+          <p data-t="work">顾丁阁 · UI 设计与前端实现</p>
+          <span data-t="edition">八件交互作品</span>
+        </div>
+      </div>
+      <div id="switcher" aria-label="交互作品">
+        <button type="button">海岸电车</button><button type="button">印相室</button>
+        <button type="button">布展</button><button type="button">制册</button>
+        <button type="button">收藏</button><button type="button">日照</button>
+        <button type="button">档案</button><button type="button">回放</button>
+      </div>
+      <noscript>请开启 JavaScript 体验原型。也可直接打开 <a href="coast.html">海岸电车</a> 或 <a href="library/">设计系统</a>。</noscript>
+      <section class="exhibition" aria-labelledby="caption">
+        <div id="guide">
+          <span class="issue" aria-hidden="true"><b id="serial">01</b><i>/</i>08</span>
+          <h2 id="caption" aria-live="polite" aria-atomic="true">选一站，换个班次，看看票面上的海。</h2>
+          <button type="button" id="next" class="action" data-feel="line" data-intent="next">
+            <span data-press-face><span data-t="next">下一件</span><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></span>
+          </button>
+        </div>
+        <div id="stage">
+          <section class="study" data-file="coast.html"></section>
+          <section class="study" data-file="album.html" hidden></section>
+          <section class="study" data-file="legacy.html" hidden></section>
+        </div>
+      </section>
+      <section class="story">
+        <div>
+          <p class="label" data-t="choice">设计取舍</p>
+          <h2 id="point"></h2>
+        </div>
+        <div>
+          <p id="reason"></p>
+          <a class="action" href="library/#item/digits" id="detail-link" data-feel="line" data-intent="next">
+            <span data-press-face><span id="study-link"></span><svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></span>
+          </a>
+        </div>
+      </section>
+      <section class="library">
+        <div>
+          <p class="label">DESIGN SYSTEM</p>
+          <h2><a href="library/" class="action" data-feel="line" data-intent="open"><span data-press-face><span data-t="library">设计系统</span>
+            <svg viewBox="0 0 24 24" class="arrow" aria-hidden="true"><path d="M5 19 19 5H6m13 0v13"/></svg></span></a></h2>
+          <p class="text" data-t="more">24 项设计手记，可调参数、看代码。</p>
+        </div>
+        <nav class="chapters" aria-label="Design system">
+          <a href="library/#foundations" data-feel="line"><span data-press-face><i></i><span data-t="basics">设计基础</span><small>06</small></span></a>
+          <a href="library/#components" data-feel="line"><span data-press-face><i></i><span data-t="components">组件</span><small>06</small></span></a>
+          <a href="library/#motion" data-feel="line"><span data-press-face><i></i><span data-t="motion">动效</span><small>04</small></span></a>
+          <a href="library/#patterns" data-feel="line"><span data-press-face><i></i><span data-t="patterns">交互案例</span><small>08</small></span></a>
+        </nav>
+      </section>
+    </main>
+    <footer>
+      <a href="../" class="action" data-feel="line" data-intent="back"><span data-press-face>← <span data-t="home">个人主页</span></span></a>
+      <span>© Dingge Gu</span>
+      <a href="../#craft" class="action" data-feel="line" data-intent="open"><span data-press-face><span data-t="original">原版摄影交互</span> ↗</span></a>
+    </footer>
+  </div>
+</body>
+</html>
