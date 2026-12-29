@@ -556,6 +556,62 @@ h1[tabindex="-1"]:focus{outline:none}
 .deep-dive{
   margin-top:18px;padding-top:14px;border-top:1px dashed var(--scene-rule-strong);
 }
+.brief-deep-wrap{margin-top:18px;padding-top:0;border-top:0}
+.brief-deep-wrap .deep-dive{margin-top:0}
+
+/* 防 RAG 失效设计：通俗解读 + 给 HR 与技术面试官的技术实现专栏 */
+.rag-eyebrow{
+  font:500 .76rem/1.5 var(--mono);letter-spacing:.1em;
+  color:var(--scene-accent,var(--yg-accent));margin-bottom:8px;
+}
+.rag-intro{
+  margin-bottom:16px;color:var(--scene-ink,var(--yg-ink));
+}
+.rag-plain-list{
+  margin-top:6px;padding-top:14px;border-top:1px solid var(--scene-rule,var(--yg-rule));
+}
+.rag-plain-list li{
+  grid-template-columns:6.2rem minmax(0,1fr);
+}
+.rag-plain-list .qa-tag{
+  color:var(--scene-accent,var(--yg-accent));
+  white-space:normal;line-height:1.45;
+}
+.hr-tech-box{
+  margin-top:24px;
+  padding:clamp(18px,2.4vw,26px) clamp(18px,2.6vw,28px);
+  border-left:3px solid var(--scene-accent,var(--yg-accent));
+  background:color-mix(in srgb,var(--scene-card,#fffaf1) 76%,transparent);
+  border-radius:0 4px 4px 0;
+  box-shadow:0 2px 16px rgba(38,54,59,.04);
+}
+.hr-tech-eyebrow{
+  font:500 .74rem/1.45 var(--mono);letter-spacing:.11em;text-transform:uppercase;
+  color:var(--scene-accent,var(--yg-accent));margin-bottom:6px;
+}
+.hr-tech-title{
+  font:550 clamp(1.06rem,.98rem + .28vw,1.22rem)/1.42 var(--serif);
+  color:var(--scene-ink,var(--yg-ink));margin:0 0 8px;
+}
+.hr-tech-intro{
+  font-size:.93rem;line-height:1.75;color:var(--scene-muted,var(--yg-muted));
+  margin:0 0 16px;
+}
+.hr-tech-list{
+  display:flex;flex-direction:column;gap:0;margin:0;
+}
+.hr-tech-row{
+  display:grid;grid-template-columns:6.6rem minmax(0,1fr);gap:14px;align-items:baseline;
+  padding:11px 0;border-top:1px solid var(--scene-rule,var(--yg-rule));
+}
+.hr-tech-row dt{
+  font:600 .8rem/1.6 var(--mono);color:var(--scene-ink,var(--yg-ink));
+  letter-spacing:.03em;
+}
+.hr-tech-row dd{
+  margin:0;font-size:.92rem;line-height:1.76;color:var(--scene-muted,var(--yg-muted));
+  overflow-wrap:anywhere;
+}
 .deep-dive summary{
   min-height:42px;font-size:.9rem;color:var(--scene-accent,var(--yg-accent));--baseline:6px;
 }
@@ -806,6 +862,9 @@ body.in-flight #print{display:none}
   .spread-head h1{font-size:clamp(1.54rem,5.8vw,2rem)}
   .catalog-grid{grid-template-columns:1fr}
   .qa-list li{grid-template-columns:1fr;gap:4px}
+  .rag-plain-list li{grid-template-columns:1fr;gap:4px}
+  .hr-tech-box{padding:16px 15px}
+  .hr-tech-row{grid-template-columns:1fr;gap:4px;padding:10px 0}
   .spread-foot{
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     gap:6px 12px;align-items:center;

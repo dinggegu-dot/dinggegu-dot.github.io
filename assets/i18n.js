@@ -234,17 +234,17 @@ window.PortfolioI18n = (() => {
 
   const WORK_EN = {
     afr: {
-      homeTag: 'Local Research Canvas · 264 Reports / 16 MCP',
-      lead: 'Breaks hundreds of cross-topic reports into atomic arguments you can trace back to exact source paragraphs on a local canvas.',
+      homeTag: 'Reports → Traceable Library · Exact Backlinks',
+      lead: 'Turns hundreds of desktop PDFs into a living local research library — see how institutional views evolve and clash over time, with one-click jumps to exact source paragraphs.',
       catLabel: 'Local-First AI Research Knowledge Base',
       kicker: '01 / LOCAL-FIRST AI RESEARCH KB',
       gridMeta: '01 / Local-First AI Research KB · MIT',
       roleChips: ['Solo Architect & Builder', 'MIT Open Source', '2026.09–12'],
-      cardCue: 'Interactive Sandbox & Source →',
-      desc: 'Deterministic Python archives reports, stamps fixed #^eN paragraph anchors, and renders Obsidian canvases while LLMs focus solely on semantic synthesis.',
-      mobileHook: '264 archived reports / 100 active topics · Fixed #^eN source backlinks & 16 read-only MCP tools.',
+      cardCue: 'Try Full Workbench & Source →',
+      desc: 'Turns a desktop report folder into a living Obsidian library: surfaces cross-month agreements and disagreements, jumps back to exact source paragraphs, and protects hand notes.',
+      mobileHook: 'Desktop PDFs → Timeline Canvas · Exact Paragraph Backlinks · Alias Search · Hand-Note Guard.',
       videoKind: 'Live Demo',
-      hookQuestion: 'Long financial and policy reports span multiple industries, making folder-by-file filing blind to cross-month evolution. AFR 5.0 breaks the single-document boundary: deterministic Python handles archiving, fixed paragraph anchors (#^eN), and canvas geometry, while LLMs decompose minimal complete topics and track divergence — stopping immediately if manual notes are detected on re-layout.',
+      hookQuestion: 'Serious research quickly piles up hundreds of dense PDF reports and call transcripts: filing by folder hides how different analysts changed their minds over six months, while dumping files into a generic AI search box leads to cherry-picked snippets and hallucinated citations. AFR turns your local desktop folder directly into a living Obsidian research library — organizing progress, corroboration, and counter-views on a timeline, linking every claim back to exact source paragraphs, and automatically stopping before touching your handwritten notes.',
       roleSummary: 'Solo end-to-end build: ingestion, fixed paragraph anchors, cross-report synthesis, deterministic Obsidian canvas engine, and 16 read-only MCP tools.',
       verifySummary: 'MIT source code + 52s redacted recording + 10-second interactive #^eN anchor sandbox above:',
       decisionHeading: 'Why split reports into atomic topics and return accuracy & layout to deterministic code',
@@ -262,6 +262,46 @@ window.PortfolioI18n = (() => {
         'Production Corpus: 264 archived materials (125 v5.0 newly curated + 139 historical verbatim files, all indexed in local SQLite FTS5) across 6 domains, 22 categories, and 100 evolving topics. Both 2027 monographs on this site (After Compute & Physical AI in 2027) were researched directly via these 16 read-only MCP tools.',
         'Safety & Model-Free Re-layout: Files settle 2s before SHA-256 dedup; local authorization uses chmod 0600; refresh-views recalculates coordinates with zero LLM calls and halts with user_edit_conflict if manual canvas edits are detected.'
       ],
+      antiRag: {
+        eyebrow: 'BEYOND BASIC RAG · ANTI-FAILURE DESIGN',
+        heading: 'Why not just wrap PDFs in a standard AI search box',
+        plainIntro: 'A typical RAG setup chops long PDFs into chunks and hopes similarity search stitches the right answer at query time. That breaks down fast in serious multi-month research: the same company under an English ticker gets missed, tables lose context, and you cannot see how institutional views shifted or clashed over time. AFR moves the heavy lifting up front when files arrive instead of gambling at search time.',
+        compare: [
+          {
+            label: 'Standard AI Search',
+            text: 'Splits reports into flat chunks and retrieves isolated snippets by similarity — easily losing context, missing aliases, and hiding which view is newer or contested.'
+          },
+          {
+            label: 'AFR Approach',
+            text: 'Compiles incoming reports into anchored, living records organized by research subject and timeline, explicitly marking progress, corroboration, disagreement, and corrections.'
+          },
+          {
+            label: 'What You Get',
+            text: 'Searching “NVIDIA” automatically captures “英伟达 / NVDA”; every query returns a structured timeline with pros, cons, and one-click jumps back to exact source paragraphs.'
+          }
+        ],
+        hrEyebrow: 'FOR RECRUITERS & TECHNICAL INTERVIEWERS',
+        hrHeading: 'How It Works Under the Hood (Technical Breakdown)',
+        hrIntro: 'Built around “ingest-time compilation + deterministic precision recall + composite research packs” so code guards facts while LLMs focus purely on synthesis:',
+        hrPoints: [
+          {
+            tag: 'Ingest Compilation',
+            detail: 'PyMuPDF / python-docx reconstructs multi-column layouts and vector tables while stamping permanent #^eN anchors; the Curator Agent tracks timelines by subject × dimension and submits only viewpoint_id references so Python deterministically backfills exact quotes with zero drift.'
+          },
+          {
+            tag: 'Hybrid Precision Recall',
+            detail: 'Replaces noisy pure-vector retrieval with local SQLite FTS5 (ASCII + Chinese bigram tokenization) plus a shared bilingual alias graph (shared-taxonomy.json), followed by term-group coverage and contiguous-phrase verification to filter scattered false hits.'
+          },
+          {
+            tag: 'One-Shot Research Pack',
+            detail: 'MCP tool build_research_pack assembles timeline evolution, contested points, L1–L5 evidence stages, source accuracy/falsification feedback, and #^eN excerpts in milliseconds; read_article fetches surrounding paragraphs on demand.'
+          },
+          {
+            tag: 'Proactive Delta Push',
+            detail: 'A local 5-column reading workbench deterministically surfaces “changes since last read,” putting numeric revisions and disagreements up front to eliminate passive blind spots.'
+          }
+        ]
+      },
       listProof: 'Solo · 264 Reports / 100 Active Topics · 16 Read-Only MCP · 238 Tests',
       metrics: [
         { k: 'Local Active Corpus', v: '264 Docs / 100 Topics', scope: '125 v5.0 curated + 139 historical verbatim docs with fixed anchors & FTS5 index' },
@@ -283,18 +323,18 @@ window.PortfolioI18n = (() => {
     chainpulse: {
       title: 'ChainPulse · 链脉',
       shortTitle: 'ChainPulse',
-      homeTag: 'Dynamic Industry & Market Observation · 3 MIT Skills',
-      lead: 'Static industry maps age quickly — ChainPulse pairs upstream chain breakdowns with live market signals to track how both evolve together.',
+      homeTag: 'Living Supply-Chain Maps · Anomaly Radar',
+      lead: 'Turns noisy news and stale static maps into a living 4-tier supply-chain system — tracing bottlenecks upstream to hidden raw materials while flagging blind spots via market anomalies.',
       catLabel: 'Dynamic Industry & Market Observation System',
       kicker: '02 / DYNAMIC INDUSTRY & MARKET OBSERVATION',
-      gridMeta: '02 / 3 MIT Skills × Local Live Observation Workbench',
+      gridMeta: '02 / Complete Chain Methodology (MIT) × Local Workbench',
       roleChips: ['Solo Design & Build', 'MIT Open Skills + Local Workbench', '2026.10–12'],
-      cardCue: 'Live Showcase & Workbench Details →',
-      desc: 'Packages 3 open-source Agent Skills for noise filtering and living-logic evolution, paired with dual-speed in-memory market ticks and anomaly-triggered blind-spot checks.',
-      mobileHook: 'MIT 3 Industry Skills + Live Showcase; dual-speed in-memory market watch & anomaly blind-spot checks.',
+      cardCue: 'Explore Complete Chains & Showcase →',
+      desc: 'Filters out 90% rumor noise, traces industries 3–4 tiers upstream to hidden bottlenecks, evolves theses across 5 tracked states, and flags blind spots when off-core tickers move.',
+      mobileHook: 'Complete 4-Tier Upstream Chains (11/7/7 Nodes) · 4-Tier Noise Filter · Living Logic · Anomaly Radar.',
       videoKind: 'Local Workbench Demo',
       disclaimer: 'Notice: ChainPulse is an open-source, local-first industry research methodology, Agent Skills suite, and observation architecture (MIT). Non-custodial, zero auto-trading, unrelated to any identically named investment platform; historical verification metrics are purely methodological and not investment advice.',
-      hookQuestion: 'Static industrial-chain maps quickly go stale while daily news is flooded with conceptual noise. I built ChainPulse to package chain decomposition, four-tier noise filtering, and living-logic tracking into 3 MIT Agent Skills (with Compute, Embodied AI, and Power examples) that evolve theses across five states without overwriting prior judgments, paired with a local dual-speed market workbench that flags blind spots when off-core tickers move abnormally.',
+      hookQuestion: 'Tracking fast-moving industries breaks in two ways: static supply-chain maps go stale in months and stop at headline assemblers instead of hidden upstream bottlenecks, while daily news is 90% hype and rumors. I built ChainPulse to package 4-tier upstream chain tracing, strict rumor filtering, and 5-state living thesis tracking into open-source AI Skills — paired with a local real-time workbench that alerts you to check upstream blind spots whenever off-core stocks move abnormally (pure local research tool, zero custody or auto-trading).',
       roleSummary: 'Solo design and build of public ChainPulse (3 MIT Skills, 3 JSON Schemas, interactive showcase) + local dual-speed in-memory market observation & historical verification workbench.',
       verifySummary: 'Explore 3 industrial chains, living-logic updates & anomaly checks above, or open the live ChainPulse showcase & MIT repo:',
       decisionHeading: 'Why treat industrial chains as living state and use market anomalies to catch research blind spots',
@@ -313,6 +353,46 @@ window.PortfolioI18n = (() => {
         'Historical Verification & Disclosed Limits: On identical strategy L2R|P3 over 896 trading days, the local historical check exposed +18.54 pp selection/survivorship bias between curated 130 stocks (+21.33%) and 5,191 full-market stocks (+2.79%, not investment returns), with 6 anti-overfitting hard gates (0/9 pass). Three disclosed limits remain: current-snapshot ST filter, missing daily PE/PB archive, and pre-2025-05 ETF share proxy.',
         'Verification Suite: Local backtest kernel and v7.2 observation workbench pass 216+ Python 3.12 unit tests (159 core kernel tests plus live bus, lock-contention, DNS retry backoff & CSP checks).'
       ],
+      antiRag: {
+        eyebrow: 'BEYOND BASIC RAG · ANTI-FAILURE DESIGN',
+        heading: 'Why not use standard RAG to search trading & research rules',
+        plainIntro: 'Dumping dozens of books and notes into a naive AI search box backfires in market research: identical phrasing means opposite things in different regimes (a low-volume pullback can be healthy consolidation in an uptrend or dead demand after a breakdown), and many textbook rules fail full-market historical checks. Feeding more raw text via similarity search only helps the model rationalize biases.',
+        compare: [
+          {
+            label: 'Standard AI Search',
+            text: 'Retrieves conflicting heuristics by wording similarity, ignores current market regime, and happily cites historically falsified patterns as bullish evidence.'
+          },
+          {
+            label: 'ChainPulse Approach',
+            text: 'Compiles books and notes offline into conflict-free rules and If-Then decision trees stamped with full-market historical verification; routes only the regime-valid rules at runtime and forces two-sided hypotheses with 1–3 day falsification lines.'
+          },
+          {
+            label: 'What You Get',
+            text: 'Historically falsified rules are hard-blocked from bullish rationales; every industrial thesis evolves across five tracked states while off-core market anomalies actively flag blind spots.'
+          }
+        ],
+        hrEyebrow: 'FOR RECRUITERS & TECHNICAL INTERVIEWERS',
+        hrHeading: 'How It Works Under the Hood (Technical Breakdown)',
+        hrIntro: 'Replaces blind text RAG in the local research workbench with a zero-dependency deterministic “Knowledge-to-Kernel (K2K)” compiler:',
+        hrPoints: [
+          {
+            tag: 'Knowledge Compilation',
+            detail: 'Compiles 24 methodology volumes (3,184 atomic records) and incremental notes into 167 structured rules and If-Then conflict forks offline; SQLite FTS5 bigram search serves strictly as audit lookup rather than rule selection.'
+          },
+          {
+            tag: 'State-Predicate Routing',
+            detail: 'Indexes all rules by structured state predicates (market regime × cycle track × price percentile × behavioral sensor flags), lifting addressable coverage to 100% with 0-Token, ~0.4ms deterministic lookup — eliminating context-blind synonym collisions.'
+          },
+          {
+            tag: 'Empirical Hard Guard',
+            detail: 'Stamps every rule with a 4-tier empirical badge from survivorship-free, point-in-time full-market checks; rules marked EMPIRICAL_FALSIFIED are hard-blocked in code from bullish evidence and surfaced solely as risk warnings.'
+          },
+          {
+            tag: 'Two-Sided & Reverse Radar',
+            detail: '0-Token behavioral sequence sensors compress objective diagnostics before invoking any LLM, enforcing a JSON Schema with Hypothesis A vs. B and 1–3 day numeric falsification triggers (with local hard vetoes overriding LLM output); paired with 5-state living logic and an off-core anomaly radar.'
+          }
+        ]
+      },
       listProof: 'MIT 3 Skills · Core × Anomaly Dual-Track · 2s/15s In-Memory · 159+ Core Tests',
       metrics: [
         { k: 'MIT Open-Source Skills', v: '3 Skills + 3 Schemas', scope: 'Chain decomposition, 4-tier noise filter & living-logic evolution with Compute / Embodied AI / Power examples' },
@@ -338,17 +418,17 @@ window.PortfolioI18n = (() => {
       ]
     },
     threadline: {
-      homeTag: 'Native 4-Client MCP Bus · Zero Wrapper / Zero Deps',
-      lead: 'No third-party web wrappers — connect four native AI coding clients over one shared context for in-place multi-round reviews.',
+      homeTag: 'In-Window Multi-AI Team · Isolated & Undoable',
+      lead: 'Use Codex for backend rigor, Antigravity for UI craft, and Claude for reviews inside one window — zero copy-paste, isolated trial edits, and one-click rollback.',
       catLabel: 'Multi-Client Native AI Collaboration Bus',
       kicker: '03 / NATIVE MULTI-CLIENT MCP BUS',
-      gridMeta: '03 / Zero-Dep Python Stdlib MCP Bus · MIT',
+      gridMeta: '03 / Native Multi-AI Collaboration & Sandbox Engine · MIT',
       roleChips: ['Solo Architect & Builder', 'MIT Open Source', '2026.11–12'],
-      cardCue: 'Audit Sandbox, 4 Plates & Source →',
-      desc: 'Zero third-party web wrappers. Pure Python stdlib MCP bus connecting Antigravity, Codex, Claude Code & DeepSeek for multi-round reviews and frozen blind panels.',
-      mobileHook: 'Zero-dep Python stdlib MCP bus · 6-round live same-session audit loop · 18/18 macOS CI green.',
+      cardCue: 'Try Collaboration Desk, 4 Plates & Source →',
+      desc: 'Connects your native AI apps into one safe workspace: delegate to each model’s strengths without switching windows, verify edits in an isolated copy, and undo byte-for-byte.',
+      mobileHook: 'Zero copy-paste across AI apps · Shared memory pins · Isolated sandbox · One-click undo.',
       videoKind: 'Interactive Demo',
-      hookQuestion: 'Working across Antigravity, Codex, Claude Code, and DeepSeek Harness fragments context and forces manual copy-paste handoffs. After retiring an early web wrapper, I rebuilt Threadline as a zero-dependency Python stdlib MCP bus with 11 primitives — delivering Return Here structured P0/P1/P2 reviews inside your native client plus Persist There 0600 private ledgers.',
+      hookQuestion: 'Real engineering and writing rarely rely on one AI alone — one excels at strict code & tests, another at UI polish & prose, and a third at independent critique. Copy-pasting between windows breaks flow, drops shared constraints, and risks corrupting uncommitted drafts. Threadline connects your native AI apps into one safe studio: delegate tasks straight from your current window, pin hard rules on a shared board, test every edit inside an isolated copy before merging, and roll back cleanly in one click.',
       roleSummary: 'Solo build of the pure Python stdlib MCP bus, 4-engine drivers, and 4 architecture plates (MIT); early web wrapper preserved on archive/v1-workbench.',
       verifySummary: 'MIT open source (18/18 macOS-15 CI green) + interactive in-window isolation & undo demo above + 4 clickable architecture plates below:',
       decisionHeading: 'Why abandon a custom web wrapper for a native zero-dependency MCP bus',
@@ -366,6 +446,46 @@ window.PortfolioI18n = (() => {
         'Live Multi-Round Evidence: Verified 6 consecutive antigravity → codex audit rounds in the same session (ex-704c9b0633ba to ex-202ae4df1dc1 via codex exec resume until resolution_status="resolved" & remaining_items=[]), plus 2 reverse codex → antigravity S2 Seatbelt read-only checks.',
         '4-Client Status & CI: install_local_mcp.py mounts all 4 clients locally with automatic backups; Antigravity ↔ Codex is live-verified end-to-end, while Claude Code & DeepSeek are protocol + CI verified pending API credentials. scripts/check.py passes 18/18 checks on macOS-15 GitHub Actions.'
       ],
+      antiRag: {
+        eyebrow: 'WHY NATIVE BUS · SAFE MULTI-AI DESIGN',
+        heading: 'Why abandon a custom multi-AI web wrapper for native embedding & isolated copies',
+        plainIntro: 'Many multi-agent tools build a flashy web shell that pulls you out of the native apps you already love — losing shortcuts, file trees, and ergonomics, while risking messy concurrent writes to the same workspace. Threadline stays invisible inside your native clients and acts strictly as a safe dispatch bus and isolated trial bench.',
+        compare: [
+          {
+            label: 'Typical Web Wrapper',
+            text: 'Pulls you out of native workflows, drops constraints across long chats, and lets multiple models overwrite the same workspace unpredictably.'
+          },
+          {
+            label: 'Threadline Approach',
+            text: 'Plugs natively into four AI clients via local MCP, pins shared rules, runs every edit inside an isolated copy, and merges only after conflict checks.'
+          },
+          {
+            label: 'What You Get',
+            text: 'A coordinated specialist team inside one window: multi-round reviews converge to zero open defects, and every merge stays one-click undoable.'
+          }
+        ],
+        hrEyebrow: 'FOR RECRUITERS & TECHNICAL INTERVIEWERS',
+        hrHeading: 'How It Works Under the Hood (Technical Breakdown)',
+        hrIntro: 'Engineered with zero third-party Python dependencies plus OS-level isolation for reliability and auditability:',
+        hrPoints: [
+          {
+            tag: 'Native MCP Primitives',
+            detail: 'Exposes 11 local JSON-RPC 2.0 MCP primitives (sync, delegate, multi-round iterate, frozen blind panel, shared memory pins, apply/undo) natively across Antigravity, Codex, Claude Code & DeepSeek, plus declarative harnesses.json extensibility.'
+          },
+          {
+            tag: 'Isolated Copy & Undo',
+            detail: 'Spawns isolated Git Worktrees (or CoW copies for non-Git folders); peer_apply runs pre-merge hash conflict checks, backs up original files automatically, supports byte-exact undo, and cleans up temp sandboxes.'
+          },
+          {
+            tag: 'OS Sandbox & Panels',
+            detail: 'Enforces macOS S2 Seatbelt read-only locks and Apple code-sign verification; peer_panel freezes one identical snapshot across peers, caps at 1 vote per engine per file, and isolates single-engine outages.'
+          },
+          {
+            tag: 'Zero-Dep & Verified',
+            detail: 'Zero pip dependencies — pure Python stdlib reads SQLite WAL, JSONL & multi-frame Zstd sessions directly; passes 18/18 tests on macOS-15 GitHub Actions plus 6 consecutive live cross-engine review rounds.'
+          }
+        ]
+      },
       listProof: 'Solo · Zero-Dep Python MCP · 6-Round Live Loop · 18/18 macOS CI',
       metrics: [
         { k: 'Multi-Client Scope', v: '2 Live + 2 CI-Ready', scope: 'Antigravity ↔ Codex live bilateral loop; Claude Code & DeepSeek protocol/CI verified + zero-code extension' },
@@ -390,17 +510,17 @@ window.PortfolioI18n = (() => {
       ]
     },
     wearwise: {
-      homeTag: 'Wear-Log AI Wardrobe · Four Seasons Journal',
-      lead: 'Builds daily outfits from your real wardrobe and 30-day wear logs, separating planned from actually worn with keyless on-device vision.',
+      homeTag: 'Real Wardrobe AI · Wake Idle & Keyless Vision',
+      lead: 'Plans daily outfits from your real closet and 30-day wear diary — wakes forgotten pieces, cuts garment photos locally with zero API keys, and keeps temporary swaps out of long-term taste.',
       catLabel: 'Multimodal AI Smart Wardrobe',
       kicker: '04 / MULTIMODAL AI SMART WARDROBE',
       gridMeta: '04 / Led 7-Person Team + Solo Evolution · Live Demo',
       roleChips: ['Led 7-Person Team · Solo Evolution', '2026.11–12'],
-      cardCue: 'Wear-Log Sandbox, Journal & Demo →',
-      desc: 'Wear-log rotation wakes unworn pieces, keyless in-browser vision cuts & tags garments with resumable downloads, and throttled first look renders in 0.38s (CLS 0).',
-      mobileHook: 'Wear-log rotation + keyless local vision + Four Seasons Journal · 0.38s first look · 367 unit / 87 E2E.',
+      cardCue: 'Try 3-Step Wardrobe Flow & Live Demo →',
+      desc: 'Uses real 30-day wear logs instead of one-off prompts: wakes unworn pieces, cuts & tags photos in-browser with zero API keys, and keeps rainy-day swaps out of permanent taste.',
+      mobileHook: 'Keyless local cutout · 30-day wear log wakes idle clothes · Frozen shoe swap · 0.38s first look.',
       videoKind: '60s Live Demo',
-      hookQuestion: 'Leading a 7-person team and continuing solo iteration, I built WearWise around your real wardrobe and 30-day wear logs instead of one-off prompts: separating “planned” from “actually worn” to drive balanced rotation or wake unworn pieces, running keyless white-BG cutout & garment recognition right in the browser with resumable slow-network fallback, and shipping the Four Seasons Journal plus a 0.38s instant-open public edition.',
+      hookQuestion: 'Most AI outfit apps feel like one-off toys: they ask for cloud API keys before you even start, ignore what you actually wore all month, and let one rainy-day compromise pollute your long-term preferences. Leading a 7-person team and continuing solo iteration, I built WearWise to work directly in your browser with zero keys — cutting clean white backgrounds locally while honestly marking unsure fabrics “Uncertain”, separating “planned” from “actually worn” to wake unworn pieces, and isolating single-piece rainy-day swaps from your auditable taste ledger.',
       roleSummary: 'Led 7 CUHK-Shenzhen MSc peers through 12 cross-module rounds, then solo-shipped wear-log rotation, Four Seasons Journal & outfit reuse, resumable local vision models, and 0.38s instant-home loading.',
       verifySummary: 'Switch between “Idle Rotation & Wear Log” and “Swap & Memory Split” above, or open the live site, Four Seasons Journal & 60s demo:',
       decisionHeading: 'Why separate “planned” from “actually worn”, and strip friction from intake & first load',
@@ -419,6 +539,46 @@ window.PortfolioI18n = (() => {
         'Throttled Empty-Cache Benchmark (Chrome 159 · 390×844 · 1.6 Mbps / 150ms RTT, median of 3 runs): First 3 real garment photos 9.998s (with wireframes) → 0.378s; LCP 12.200s → 0.364s; CLS 0.203 → 0; Swap interactive 9.985s → 3.386s; initial transfer 581 KB.',
         'Local Models & Verification Suite: Browser runs BiRefNet + CLIP via ONNX Runtime Web (~188 MB verified weights); 367 Vitest unit tests (2 env-skipped) + 87 prod & 87 dev Chrome E2E + 24 static Pages E2E + 10 progress tests pass (simulated camera & fault injection, no paid cloud calls).'
       ],
+      antiRag: {
+        eyebrow: 'PRODUCT CRAFT · HONEST VISION & MEMORY ISOLATION',
+        heading: 'Why most AI wardrobe apps get abandoned in 3 days — and how WearWise fixes it',
+        plainIntro: 'Outfit apps fail in daily life for three mundane reasons: onboarding asks for API keys or slow uploads, browsing or rainy-day tweaks accidentally corrupt long-term taste, and slow mobile loading kills the morning habit. WearWise removes all three points of friction.',
+        compare: [
+          {
+            label: 'Typical Outfit Apps',
+            text: 'Require keys or cloud uploads, repeat the same items regardless of wear history, and mix temporary weather tweaks into permanent taste.'
+          },
+          {
+            label: 'WearWise Approach',
+            text: 'Runs white-BG cutout & recognition locally with zero keys, separates Plan vs Worn and Temporary vs Permanent memory, and opens in 0.38s.'
+          },
+          {
+            label: 'What You Get',
+            text: 'Zero-setup live demo, a 52-day unworn jacket naturally rotated back in, and auditable memory entries you can delete anytime.'
+          }
+        ],
+        hrEyebrow: 'FOR RECRUITERS & TECHNICAL INTERVIEWERS',
+        hrHeading: 'How It Works Under the Hood (Technical Breakdown)',
+        hrIntro: 'Next.js 16 + TypeScript stack combining on-device inference, strict state isolation, and full automated testing:',
+        hrPoints: [
+          {
+            tag: 'On-Device Vision',
+            detail: 'Runs BiRefNet cutout and CLIP style matching locally via ONNX Runtime Web with byte-range resumable downloads and SHA-256 checks; low-confidence fabric attributes default to “Uncertain” with instant stop-to-manual fallback.'
+          },
+          {
+            tag: '3-State Memory Guard',
+            detail: 'Explicit state machine isolates unapplied filter drafts, single-round constraints, and snapshot-backed permanent preferences; separates planned vs confirmed wears (max 1/day) inside local IndexedDB with .wearwise export.'
+          },
+          {
+            tag: '0.38s Instant Load',
+            detail: 'Static pre-rendering of the first real-photo look, deferred model loading, and reserved geometry cut throttled (1.6 Mbps) empty-cache first-look time from 10s to 0.38s with CLS 0 (581 KB initial transfer).'
+          },
+          {
+            tag: 'Team Lead & CI Rigor',
+            detail: 'Led a 7-person team across 12 structured GitHub iterations plus 4 solo follow-up releases; covered by 367 Vitest unit tests, 87 Chrome E2E tests, and 24 static-site E2E checks (including fault injection).'
+          }
+        ]
+      },
       listProof: '7-Member Lead + Solo Evolution · Wear-Log / Journal · 0.38s First Look · 367 Unit / 87 E2E',
       metrics: [
         { k: 'Throttled First Look', v: '10s → 0.38s · CLS 0', scope: '1.6 Mbps / 390×844 empty-cache median: LCP 12.2s → 0.36s, 581 KB initial transfer' },

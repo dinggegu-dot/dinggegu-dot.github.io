@@ -63,10 +63,17 @@ async function main() {
         }
         if (hash === '#work/chainpulse') {
           await page.locator('#sandbox-mount .sandbox-wrap').waitFor();
-          await page.locator('[data-cp-uni="curated"]').click();
-          assert.match(await page.locator('#sandbox-mount').textContent(), /\+21\.33%/);
-          await page.locator('[data-cp-uni="full"]').click();
-          assert.match(await page.locator('#sandbox-mount').textContent(), /\+2\.79%/);
+          assert.equal(await page.locator('.cp-tree-node').count(), 11, 'embodied chain must show all 11 upstream nodes');
+          await page.locator('#sb-cp-noise-btn').click();
+          assert.match(await page.locator('#sb-cp-noise').textContent(), /N 级/);
+          await page.locator('#sb-cp-feed').click();
+          assert.match(await page.locator('#sb-cp-history').textContent(), /条件修正/);
+          await page.locator('#sb-cp-anomaly').click();
+          assert.match(await page.locator('#sb-cp-radar').textContent(), /氟酮/);
+          await page.locator('[data-cp-chain="compute"]').click();
+          assert.equal(await page.locator('.cp-tree-node').count(), 7, 'compute chain must show all 7 nodes');
+          await page.locator('[data-cp-chain="power"]').click();
+          assert.equal(await page.locator('.cp-tree-node').count(), 7, 'power chain must show all 7 nodes');
         }
         if (hash === '#outlook') {
           assert.equal(canonical, '#outlook');

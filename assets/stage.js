@@ -684,7 +684,7 @@
 
   // 语言改变会重新排版，优先恢复同一段或同一交互区的位置。
   function readingAnchor(page) {
-    const selector = isProduct(page) ? '.sandbox-wrap, .brief-section h2, .brief-section p, .deep-dive summary, .deep-dive-list li'
+    const selector = isProduct(page) ? '.sandbox-wrap, .brief-section h2, .brief-section p, .hr-tech-box h3, .hr-tech-list li, .deep-dive summary, .deep-dive-list li'
       : page === 'outlook' ? '.outlook-method, .outlook-thesis, .outlook-chapter p, .outlook-chapter h2' : '';
     if (!selector || dialog.scrollTop < 8) return;
     const line = (q('.bar', dialog)?.getBoundingClientRect().bottom || 60) + 12;
@@ -1980,6 +1980,36 @@
       </section>
     ` : '';
 
+    const antiRagHTML = w.antiRag ? `
+            <div class="brief-section rag-section" id="anti-rag-design">
+              <div class="rag-eyebrow">${w.antiRag.eyebrow}</div>
+              <h2 class="brief-h2">${w.antiRag.heading}</h2>
+              <p class="ut-prose rag-intro">${w.antiRag.plainIntro}</p>
+              <ul class="qa-list rag-plain-list">
+                ${w.antiRag.compare.map(row => `
+                  <li>
+                    <span class="qa-tag">${row.label}</span>
+                    <p class="ut-prose">${row.text}</p>
+                  </li>
+                `).join('')}
+              </ul>
+
+              <section class="hr-tech-box" aria-label="${w.antiRag.hrHeading}">
+                <div class="hr-tech-eyebrow">${w.antiRag.hrEyebrow}</div>
+                <h3 class="hr-tech-title">${w.antiRag.hrHeading}</h3>
+                <p class="ut-prose hr-tech-intro">${w.antiRag.hrIntro}</p>
+                <dl class="hr-tech-list">
+                  ${w.antiRag.hrPoints.map(pt => `
+                    <div class="hr-tech-row">
+                      <dt>${pt.tag}</dt>
+                      <dd class="ut-prose">${pt.detail}</dd>
+                    </div>
+                  `).join('')}
+                </dl>
+              </section>
+            </div>
+    ` : '';
+
     contentEl.innerHTML = `
       <article data-slug="${w.slug}" class="product-spread ${videoFirst ? 'intent-video' : 'intent-summary'}" data-entry-intent="${videoFirst ? 'video' : 'summary'}">
         <div class="opening">
@@ -2032,7 +2062,11 @@
                   </li>
                 `).join('')}
               </ol>
+            </div>
 
+            ${antiRagHTML}
+
+            <div class="brief-section brief-deep-wrap">
               <details class="deep-dive"${opts.expanded ? ' open' : ''}>
                 <summary class="u-line"><span class="summary-closed">${I18n.t('detail.deepOpen')}</span><span class="summary-open">${I18n.t('detail.deepClose')}</span></summary>
                 <ul class="deep-dive-list">
