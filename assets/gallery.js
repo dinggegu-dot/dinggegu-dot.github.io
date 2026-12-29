@@ -41,7 +41,7 @@ window.YuguangGallery=(root,{kit,contact,on,signal,dialog,svg,initial,en,onLead}
           <span class="gl-empty" hidden>${L('选一张底片，挂在这里','Choose a print to start')}</span>
           ${selected.map(d=>`<button type="button" data-frame="${d.id}" class="gl-frame" data-feel="item" aria-describedby="gl-instructions" hidden>
             <span class="gl-board" data-press-face><span class="gl-bevel"></span>
-              <img src="${d.image}" alt="" draggable="false">
+              <img src="${d.image}" fetchpriority="${catalog.state.list.includes(d.id)?'high':'auto'}" alt="" draggable="false">
               <span class="gl-glass"></span><i class="gl-tag" aria-hidden="true"></i><span class="gl-minus" aria-hidden="true">${remove}</span>
             </span></button>`).join('')}
         </div>

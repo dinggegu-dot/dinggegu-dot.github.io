@@ -134,7 +134,11 @@
     scene.classList.add('pending');
     scene.dataset.message = text(['正在打开','Opening']) + ' · ' + frame.title;
     scene.setAttribute('aria-busy','true');
-    frame.addEventListener('load', () => {
+    // 图片可能比脚本晚到。控件可用后立即测量，避免等所有原片下载完才显示底栏。
+    let connected = false;
+    frame.studyReady = () => {
+      if (connected) return;
+      connected = true;
       const doc = frame.contentDocument;
       scene.classList.remove('pending');
       scene.removeAttribute('aria-busy');
@@ -159,7 +163,8 @@
       };
       new ResizeObserver(frame.measure).observe(content);
       frame.measure();
-    });
+    };
+    frame.addEventListener('load', frame.studyReady, {once:true});
     frame.src = scene.dataset.file;
     scene.classList.remove('failed');
     scene.replaceChildren(frame);

@@ -1,5 +1,4 @@
 """离线检查公开作品、手册、站内链接和 JavaScript 语法。需要 Python 3 和 Node。"""
-import base64
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -82,9 +81,12 @@ def check_public():
     library = pages["library/index.html"].scripts
     assert json.loads(library["personal"][1]) is None
     data = json.loads(library["resources"][1])
-    assert len(data["photos"]) == 4
-    for name, img in zip(NAMES, data["photos"]):
-        assert base64.b64decode(img.split(",")[1], validate=True) == (DESIGN / "plates" / (name + ".jpg")).read_bytes()
+    assert data["photos"] == ["../plates/" + n + ".jpg" for n in NAMES]
+    for src in data["photos"]:
+        plate = (DESIGN / "library" / src).resolve()
+        assert plate.parent == DESIGN / "plates" and plate.read_bytes().startswith(b"\xff\xd8\xff")
+    assert "first-edition" in pages["library/index.html"].ids
+    assert "preparePlates" in library["desk"][1]
     records = re.findall(r"^ \['([a-z-]+)',[0-3],", library["data"][1], re.M)
     assert len(set(records)) == len(records) == 24, records
     app = (DESIGN / "showcase.js").read_text()
@@ -96,7 +98,7 @@ def check_public():
     assert keys == ["craft","craft-folio","craft-button","craft-drag","craft-space","craft-play"]
     original = (ROOT / "assets/craft.js").read_text()
     assert all("id:'" + k + "'" in original for k in keys)
-    for script in ["assets/scenes.js", "assets/craft.js", "design/dinge-ui.js", "design/showcase.js"]:
+    for script in ["assets/scenes.js", "assets/craft.js", "assets/book.js", "assets/gallery.js", "design/dinge-ui.js", "design/showcase.js"]:
         run(["node", "--check", str(ROOT / script)], check=True)
     print("通过 · 公开文件清单、空白手册、四幅图版、八条路线、24 项手记、脚本语法与站内资源。")
 

@@ -21,13 +21,13 @@
   <script defer src="assets/continuity.js?v=roll-1"></script>
   <script defer src="assets/data.js?v=full-20261229"></script>
   <script defer src="assets/i18n.js?v=notes-1"></script>
-  <script defer src="assets/book.js?v=wall-1"></script>
+  <script defer src="assets/book.js?v=notes-2"></script>
   <script defer src="assets/scenes.js?v=notes-1"></script>
   <script defer src="assets/contact.js?v=wall-1"></script>
   <script defer src="assets/outcome.js?v=wall-1"></script>
   <script defer src="assets/wall.js?v=wall-1"></script>
-  <script defer src="assets/gallery.js?v=wall-1"></script>
-  <script defer src="assets/craft.js?v=notes-1"></script>
+  <script defer src="assets/gallery.js?v=notes-2"></script>
+  <script defer src="assets/craft.js?v=notes-2"></script>
   <script defer src="assets/daylight.js?v=snow-22g-4"></script>
   <style>
     html,body{height:auto;min-height:0;background:transparent;overflow:clip}
@@ -44,6 +44,23 @@
     }
     #detail .proof-title{gap:8px;flex-wrap:wrap}
     #detail .proof-title b{white-space:nowrap}
+    #detail [data-proof-label]::after{
+      content:attr(data-proof-label);content:attr(data-proof-label) / "";
+      position:absolute;inset:7% 5%;display:grid;place-items:center;opacity:0;
+      background:var(--yg-grain),linear-gradient(150deg,#eee9de,var(--proof-tone,#d3dcd9));color:#444b49;
+      font:12px/1.3 var(--serif);
+      pointer-events:none;white-space:normal;overflow:hidden;text-align:center
+    }
+    @media(prefers-reduced-motion:no-preference){
+      #detail [data-proof-label]::after{transition:opacity .32s cubic-bezier(.18,.66,.26,1)}
+    }
+    #detail [data-waiting]::after{opacity:1;transition:none}
+    #detail .gl-board[data-proof-label]::after{inset:11%}
+    #detail .at-hit[data-proof-label]::after{inset:0 0 7%;font-size:21px;letter-spacing:.08em}
+    #detail .proof-print[data-proof-label]::after{inset:0}
+    #detail .proof-print svg,#detail .gl-badge{z-index:1}
+    #detail .lake{background:linear-gradient(#7294ac,#b2c5d1 53%,#6f837c 58%,#598497 60%,#355667)}
+    #detail .lake img{color:transparent}
     #detail .at-desk{min-height:clamp(310px,45vw,510px)}
     @media(max-width:700px){
       #detail .gl-room{height:clamp(148px,44vw,243px)}
@@ -63,6 +80,23 @@
       const frame = window.frameElement;
       const detail = document.getElementById('detail');
       const kit = MotionKit.mount(detail);
+      // 等照片时显示可辨认的底片编号，保留原触区。图片就绪后由照片本身覆盖。
+      function namePrints() {
+        for (const img of detail.querySelectorAll('.gl-board img,.gl-proof img,.at-print img,.proof-print img')) {
+          const mount = img.parentElement.querySelector('.at-hit') || img.parentElement;
+          if (img.naturalWidth) {
+            mount.removeAttribute('data-waiting');
+            continue;
+          }
+          const id = img.src.match(/DSCF(\d+)/i)?.[1];
+          if (!id || mount.dataset.waiting === 'DSCF ' + id) continue;
+          mount.dataset.waiting = 'DSCF ' + id;
+          mount.dataset.proofLabel = mount.classList.contains('at-hit') ? id : mount.dataset.waiting;
+          const colors = ['#c6d6e0','#c6d3c1','#ddc6bb','#e2d3ad'];
+          mount.style.setProperty('--proof-tone', colors[Number(id) % colors.length]);
+          img.addEventListener('load', () => mount.removeAttribute('data-waiting'), {once:true});
+        }
+      }
       let show;
       function openProduct(index) {
         const work = YUGUANG_DATA.works[index];
@@ -76,10 +110,14 @@
           embedded: true, anchor: frame?.caseKey || 'craft', state,
           change(key) { frame?.chooseCase?.(key); }
         });
+        namePrints();
       }
       mount();
       if (frame) {
-        frame.present = key => show.select(key);
+        frame.present = key => {
+          show.select(key);
+          namePrints();
+        };
         frame.pauseStudy = () => show.pause();
         frame.translateStudy = lang => {
           const state = show.snapshot();
@@ -87,6 +125,7 @@
           PortfolioI18n.setLang(lang);
           mount(state);
         };
+        frame.studyReady?.();
       }
     });
   </script>

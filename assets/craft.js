@@ -100,7 +100,7 @@ window.YuguangCraft = (() => {
 
     // 浏览布展时不提前请求制册的五张全幅照片。
     function folio(){
-      const desk=PrintDesk({desk:$('.at-desk'),dialog,kit,control,on,svg,arrow,signal,initial:state.desk});
+      const desk=PrintDesk({desk:$('.at-desk'),dialog,kit,control,on,svg,arrow,signal,initial:state.desk,previewFirst:options.embedded});
       // 原片退场的最后几帧仍在收束。这时桌面按钮已清晰，交还真实命中区，
       // 保持制册原始轨迹，不模拟点击、不缓存用户输入。
       const surface=$('.at-desk'),shade=$('.at-dark'),tools=$('.at-tools');
