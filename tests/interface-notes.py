@@ -101,5 +101,23 @@ def check_public():
     print("通过 · 公开文件清单、空白手册、四幅图版、八条路线、24 项手记、脚本语法与站内资源。")
 
 
+def check_home():
+    home = Page("index.html")
+    home.check()
+    source = (ROOT / "index.html").read_text()
+    for anchor in ("entry-less", "entry-more", "entry-report", "ticket-entry", "entry-total"):
+        assert anchor in home.ids
+    assert len(re.findall(r'<a [^>]*href="design/"[^>]*data-notes', source)) == 4
+    assert 'data-page="craft"' not in source
+    assert not re.search(r'<(?:script|iframe|img) [^>]*src="design/(?:library|plates|coast\.html|album\.html)', source)
+    sitemap = ET.parse(ROOT / "sitemap.xml")
+    urls = {node.text for node in sitemap.findall(".//{*}loc")}
+    assert {ORIGIN, ORIGIN + "design/", ORIGIN + "design/library/"} <= urls
+    for name in ("stage", "i18n", "ticket"):
+        run(["node", "--check", str(ROOT / ("assets/" + name + ".js"))], check=True)
+    print("通过 · 首屏入口、按需加载、结构化数据和站点地图。")
+
+
 if __name__ == "__main__":
     check_public()
+    check_home()
