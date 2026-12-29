@@ -1,6 +1,7 @@
-/* 四大 AI 产品完整工作流交互演示（零后端、竹尾棉纸视觉语言、MotionKit 0.75× 手感、中英双语） */
+/* 四大 AI 产品完整工作流交互演示（竹尾棉纸视觉 × contact.js 闭式弹簧 × outcome.js 物理联动 × typography.css 排版角色） */
 window.PortfolioSandboxes = (() => {
   const isEn = () => window.PortfolioI18n?.isEn?.() === true;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
 
   function switcher(host, selector, kit, drag = true) {
     const items = [...host.querySelectorAll(selector)];
@@ -11,27 +12,51 @@ window.PortfolioSandboxes = (() => {
     return () => rail.set(selected());
   }
 
-  const actions = new WeakMap();
-  function accent(kit, element, frames, duration = 260, delay = 0) {
-    if (!element) return;
-    actions.get(element)?.cancel();
-    const run = kit?.play(element, frames, duration, delay, 'cubic-bezier(.19,.86,.26,1)');
-    if (run) actions.set(element, run);
+  function setFace(btn, text) {
+    if (!btn) return;
+    const face = btn.querySelector('[data-face-label]') || btn.querySelector(':scope > [data-press-face]') || btn;
+    if (face.textContent !== text) face.textContent = text;
+  }
+
+  function setFeelRole(btn, isPrimary) {
+    if (!btn) return;
+    btn.classList.toggle('primary', !!isPrimary);
+    btn.setAttribute('data-feel', isPrimary ? 'solid' : 'quiet');
+  }
+
+  // 创建纯展示、脱离文档且无 ID 的轻量 SVG 副本供 MotionKit.outcome.flight 使用
+  function makeFlightSvg(kind, accent = '#985032') {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 64 44');
+    svg.setAttribute('fill', 'none');
+    if (kind === 'anchor') {
+      svg.innerHTML = `<rect x="2" y="2" width="60" height="40" rx="5" fill="#fffaf1" stroke="${accent}" stroke-width="2.2"/><rect x="9" y="10" width="24" height="8" rx="2" fill="${accent}"/><path d="M9 26h44M9 33h32" stroke="#4a5e67" stroke-width="2.4" stroke-linecap="round"/>`;
+    } else if (kind === 'radar') {
+      svg.innerHTML = `<rect x="2" y="2" width="60" height="40" rx="5" fill="#fff5f2" stroke="#9a3412" stroke-width="2.2"/><circle cx="32" cy="22" r="12" stroke="#9a3412" stroke-width="2" stroke-dasharray="4 3"/><circle cx="32" cy="22" r="4.5" fill="#9a3412"/>`;
+    } else if (kind === 'patch') {
+      svg.innerHTML = `<rect x="2" y="2" width="60" height="40" rx="5" fill="#18242b" stroke="#0e7490" stroke-width="2.2"/><path d="M12 14h22M12 22h36M12 30h28" stroke="#8fd3e8" stroke-width="2.4" stroke-linecap="round"/>`;
+    } else if (kind === 'jacket') {
+      svg.setAttribute('viewBox', '0 0 100 86');
+      svg.innerHTML = `<rect x="2" y="2" width="96" height="82" rx="6" fill="#fff" stroke="#0e7490" stroke-width="2"/><path d="M36 12 21 19 11 60l12 4 7-25-2 37h44l-2-37 7 25 12-4-10-41-15-7-14 9Z" fill="#5b738c" stroke="#2b3a4a" stroke-width="1.6"/>`;
+    } else {
+      svg.innerHTML = `<rect x="2" y="2" width="60" height="40" rx="5" fill="#fffaf1" stroke="${accent}" stroke-width="2"/><path d="M12 14h40M12 23h34M12 32h24" stroke="${accent}" stroke-width="2.2" stroke-linecap="round"/>`;
+    }
+    return svg;
   }
 
   /* =====================================================================
-     1. Atom Flow Research 5.0 · 完整研究工作台：别名防漏搜 + 跨月多空时间线 + 带上下文固定原文 + 批注保护
+     1. Atom Flow Research 5.0 · 别名过滤 (fx.filter) + 跨月白板 + 锚点飞入原文 (fx.flight) + 批注保护
      ===================================================================== */
-  function mountAFR(host, kit, saved) {
+  function mountAFR(host, kit, fx, saved) {
     const en = isEn();
     const topics = en ? {
       compute: {
         tab: '2027 AI Compute Cycle',
         title: 'Topic Board: 2027 AI Inference & Hardware Cycle',
         aliases: [
-          { q: 'NVIDIA / 英伟达 / NVDA', matched: ['e11', 'e24', 'e39'], note: 'Bilingual alias expansion matched 3 cross-month views (no missed English ticker)' },
+          { q: 'NVIDIA / 英伟达 / NVDA', matched: ['e11', 'e24', 'e39', 'e47'], note: 'Bilingual alias expansion matched 4 cross-month views (no missed English ticker)' },
           { q: '1.6T Optical / 光互联', matched: ['e24', 'e52'], note: 'Phrase verification hit optical cluster upgrade evidence directly' },
-          { q: 'Divergence / 分歧', matched: ['e39'], note: 'Surfaces contested bear arguments side-by-side instead of hiding them' }
+          { q: 'Divergence / 分歧', matched: ['e39', 'e47'], note: 'Surfaces contested bear arguments & revisions side-by-side' }
         ],
         cards: [
           {
@@ -81,7 +106,7 @@ window.PortfolioSandboxes = (() => {
         tab: 'Physical AI & Robotics',
         title: 'Topic Board: Embodied AI & Humanoid Mass Production',
         aliases: [
-          { q: 'Physical AI / 具身智能 / Humanoid', matched: ['e14', 'e28', 'e41'], note: 'Bilingual alias expansion links “Embodied AI”, “Physical AI” & “Humanoid” into one pack' },
+          { q: 'Physical AI / 具身智能 / Humanoid', matched: ['e14', 'e28', 'e41', 'e49'], note: 'Bilingual alias expansion links “Embodied AI”, “Physical AI” & “Humanoid” into one pack' },
           { q: 'Dexterous Hand / 灵巧手', matched: ['e28', 'e41'], note: 'Exact phrase check surfaces both margin pool & yield risk together' },
           { q: 'Solid-State Battery / 半固态电芯', matched: ['e55'], note: 'Newly ingested report becomes searchable immediately after filing' }
         ],
@@ -239,34 +264,47 @@ window.PortfolioSandboxes = (() => {
     let topicKey = topics[saved.topicKey] ? saved.topicKey : 'compute';
     let activeId = saved.activeId || topics[topicKey].cards[0].id;
     let aliasIdx = typeof saved.aliasIdx === 'number' ? saved.aliasIdx : -1;
+    let prevAliasIdx = aliasIdx;
     let hasHandNote = !!saved.hasHandNote;
     let updatedBoard = !!saved.updatedBoard;
     let blockedUpdate = !!saved.blockedUpdate;
+
+    const longestStatus = en
+      ? 'Protected your hand note: manual edit hash mismatch detected, so auto-relayout paused without overwriting anything.'
+      : '已保护你的手写笔记：检测到白板含人工批注（user_edit_conflict），暂停自动重排，原有笔记完好保留。';
 
     host.innerHTML = `
       <section class="sandbox-wrap" aria-label="${en ? 'AFR 5.0 Full Research Workbench Demo' : 'AFR 5.0 完整研究工作台演示'}">
         <div class="sb-head">
           <div>
-            <span class="sb-eyebrow">AFR 5.0　/　${en ? 'FULL WORKFLOW DEMO' : '完整工作流体验'}</span>
-            <h2>${en ? 'Search aliases without misses, trace cross-month debates, verify source context & protect hand notes' : '试搜中英文别名不漏检，在白板对照跨月分歧，点卡回看带上下文的原文'}</h2>
-            <p class="sb-sub">${en ? 'Try the alias search chips first, click any timeline card to inspect its exact paragraph + surrounding context, then pin a hand note before ingesting a new report.' : '先点一下检索词体验“别名防漏搜”，再点选时间线任意卡片核对原文前后段与还原表格；最后贴一条手写笔记再入库新研报，看系统如何保护你的笔记。'}</p>
+            <span class="sb-eyebrow ut-caption">AFR 5.0　/　${en ? 'FULL WORKFLOW DEMO' : '完整工作流体验'}</span>
+            <h2 class="ut-section">${en ? 'Search aliases without misses, trace cross-month debates, verify source context & protect hand notes' : '试搜中英文别名不漏检，在白板对照跨月分歧，点卡回看带上下文的原文'}</h2>
+            <p class="sb-sub ut-summary">${en ? 'Try the alias search chips first, click any timeline card to inspect its exact paragraph + surrounding context, then pin a hand note before ingesting a new report.' : '先点一下检索词体验“别名防漏搜”，再点选时间线任意卡片核对原文前后段与还原表格；最后贴一条手写笔记再入库新研报，看系统如何保护你的笔记。'}</p>
           </div>
           <div class="sb-tabs" role="group" aria-label="${en ? 'Select topic' : '切换研究议题'}">
-            <button type="button" class="sb-tab" data-afr-topic="compute" aria-pressed="${topicKey === 'compute'}">${topics.compute.tab}</button>
-            <button type="button" class="sb-tab" data-afr-topic="physical" aria-pressed="${topicKey === 'physical'}">${topics.physical.tab}</button>
+            <button type="button" class="sb-tab" data-feel="off" data-afr-topic="compute" aria-pressed="${topicKey === 'compute'}">${topics.compute.tab}</button>
+            <button type="button" class="sb-tab" data-feel="off" data-afr-topic="physical" aria-pressed="${topicKey === 'physical'}">${topics.physical.tab}</button>
           </div>
         </div>
 
         <div class="afr-search-bar">
-          <span class="afr-search-label">${en ? 'ONE-SHOT RESEARCH PACK · ALIAS SEARCH' : '防 RAG 漏检试搜（中英文别名自动扩展）'}</span>
+          <span class="afr-search-label ut-caption">${en ? 'ONE-SHOT RESEARCH PACK · ALIAS FILTER' : '防 RAG 漏检试搜（中英文别名自动扩展）'}</span>
           <div class="afr-alias-chips" id="sb-afr-aliases"></div>
-          <div class="afr-search-note" id="sb-afr-search-note"></div>
+          <div data-feel-slot>
+            <div class="afr-search-note ut-summary" id="sb-afr-search-note"></div>
+            <div class="afr-search-note ut-summary" aria-hidden="true" inert data-feel-space>${en
+              ? 'Bilingual alias expansion matched 4 cross-month views (no missed English ticker)'
+              : '自动识别中英文别名与公司简称，一次性召回全部 4 份跨月纪要，不因英文代号漏检。'}</div>
+          </div>
         </div>
 
         <div class="sb-grid-2">
           <div class="sb-panel">
-            <div class="sb-panel-title"><span id="sb-afr-board-title"></span><span id="sb-afr-count"></span></div>
-            <div class="sb-card-list" id="sb-afr-cards"></div>
+            <div class="sb-panel-title">
+              <span id="sb-afr-board-title"></span>
+              <span class="ut-unit">${en ? 'MATCHED ' : '显示 '}<span class="m-total"><span id="sb-afr-count-num">4</span></span>${en ? ' DOCS' : ' 份研报'}</span>
+            </div>
+            <div class="sb-card-list" id="sb-afr-cards" data-m-filter></div>
             <div class="sb-hand-note" id="sb-afr-hand-box" hidden>
               <div class="sb-hand-note-head"><span>${en ? 'YOUR HANDWRITTEN NOTE' : '你的手写批注'}</span><span>${en ? 'HASH PROTECTED' : '哈希受保护'}</span></div>
               <div id="sb-afr-hand-text"></div>
@@ -274,17 +312,20 @@ window.PortfolioSandboxes = (() => {
           </div>
 
           <div class="sb-panel">
-            <div class="sb-panel-title"><span>${en ? 'FIXED SOURCE READER · PARAGRAPH + CONTEXT' : '固定原文核对抽屉 · 命中段与前后上下文'}</span><span id="sb-afr-hit"></span></div>
+            <div class="sb-panel-title"><span>${en ? 'FIXED SOURCE READER · PARAGRAPH + CONTEXT' : '固定原文核对抽屉 · 命中段与前后上下文'}</span><span class="ut-number ut-unit" id="sb-afr-hit"></span></div>
             <div class="afr-reader" id="sb-afr-reader"></div>
           </div>
         </div>
 
         <div class="sb-toolbar">
           <div class="sb-btn-group">
-            <button type="button" class="sb-btn" id="sb-afr-note-btn" aria-pressed="false"></button>
-            <button type="button" class="sb-btn primary" id="sb-afr-update-btn"></button>
+            <button type="button" class="sb-btn" data-feel="quiet" data-intent="add" id="sb-afr-note-btn" aria-pressed="false"><span data-press-face><span data-feel-slot><span data-face-label></span><span aria-hidden="true" inert data-feel-space>${en ? '1. Pin my handwritten note' : '1. 贴一条我的手写笔记'}</span></span></span></button>
+            <button type="button" class="sb-btn primary" data-feel="solid" data-intent="next" id="sb-afr-update-btn"><span data-press-face><span data-feel-slot><span data-face-label></span><span aria-hidden="true" inert data-feel-space>${en ? '2. Ingest new Dec filing (auto-update)' : '2. 入库 12 月新研报（自动更新）'}</span></span></span></button>
           </div>
-          <div class="sb-status is-ok" id="sb-afr-status" role="status"></div>
+          <div class="sb-status-slot" data-feel-slot>
+            <div class="sb-status" aria-hidden="true" inert data-feel-space>${longestStatus}</div>
+            <div class="sb-status is-ok" id="sb-afr-status" role="status"></div>
+          </div>
         </div>
       </section>
     `;
@@ -292,7 +333,7 @@ window.PortfolioSandboxes = (() => {
     const aliasesEl = host.querySelector('#sb-afr-aliases');
     const searchNoteEl = host.querySelector('#sb-afr-search-note');
     const boardTitleEl = host.querySelector('#sb-afr-board-title');
-    const countEl = host.querySelector('#sb-afr-count');
+    const countNumEl = host.querySelector('#sb-afr-count-num');
     const cardsEl = host.querySelector('#sb-afr-cards');
     const readerEl = host.querySelector('#sb-afr-reader');
     const handBox = host.querySelector('#sb-afr-hand-box');
@@ -304,63 +345,108 @@ window.PortfolioSandboxes = (() => {
 
     const syncTabs = switcher(host, '[data-afr-topic]', kit);
 
-    function currentItems() {
+    function allTopicCards() {
       const t = topics[topicKey];
-      return updatedBoard ? [...t.cards, t.incoming] : t.cards;
+      return [...t.cards, t.incoming];
     }
 
-    function render(eventType) {
+    function buildTopicDOM() {
       const t = topics[topicKey];
-      const list = currentItems();
-      if (!list.some(c => c.id === activeId)) activeId = list[0].id;
+      aliasesEl.innerHTML = [
+        `<button type="button" class="ww-mode-pill" data-feel="item" data-intent="select" data-afr-alias="-1" aria-pressed="false"><span data-press-face>${en ? 'All Timeline' : '全部时间线'}</span></button>`,
+        ...t.aliases.map((a, idx) => `<button type="button" class="ww-mode-pill" data-feel="item" data-intent="select" data-afr-alias="${idx}" aria-pressed="false"><span data-press-face>${a.q}</span></button>`)
+      ].join('');
+
+      aliasesEl.querySelectorAll('[data-afr-alias]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          prevAliasIdx = aliasIdx;
+          aliasIdx = Number(btn.dataset.afrAlias);
+          const nextAlias = aliasIdx >= 0 ? topics[topicKey].aliases[aliasIdx] : null;
+          if (nextAlias && nextAlias.matched.includes(topics[topicKey].incoming.id) && !updatedBoard && !hasHandNote) {
+            updatedBoard = true;
+          }
+          render('alias', btn);
+        });
+      });
+
+      const all = allTopicCards();
+      cardsEl.innerHTML = all.map((c, idx) => `
+        <div class="sb-arg-slot" data-id="${c.id}">
+          <button type="button" class="sb-arg-card ${idx === all.length - 1 ? 'is-incoming' : ''}" data-feel="item" data-intent="select" data-sb-arg="${c.id}" aria-pressed="false">
+            <span class="sb-arg-face" data-press-face>
+              <span class="sb-arg-top"><span class="sb-badge ${c.tone}">${c.badge}</span><span class="ut-number ut-unit">#^${c.id} →</span></span>
+              <strong>${c.title}</strong>
+              <small>${c.note}</small>
+            </span>
+          </button>
+        </div>
+      `).join('');
+
+      cardsEl.querySelectorAll('[data-sb-arg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeId = btn.dataset.sbArg;
+          blockedUpdate = false;
+          render('jump', btn);
+        });
+      });
+    }
+
+    function render(eventType, triggerEl) {
+      const t = topics[topicKey];
+      const all = allTopicCards();
+      const availableIds = new Set(updatedBoard ? all.map(c => c.id) : t.cards.map(c => c.id));
       const activeAlias = aliasIdx >= 0 && aliasIdx < t.aliases.length ? t.aliases[aliasIdx] : null;
-      const matchedSet = activeAlias ? new Set(activeAlias.matched) : null;
+      const visibleIds = new Set(
+        [...availableIds].filter(id => !activeAlias || activeAlias.matched.includes(id))
+      );
+      if (!visibleIds.size) visibleIds.add(t.cards[0].id);
+      if (!visibleIds.has(activeId)) activeId = [...visibleIds][0];
 
       host.querySelectorAll('[data-afr-topic]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.afrTopic === topicKey)));
       syncTabs();
 
-      aliasesEl.innerHTML = [
-        `<button type="button" class="ww-mode-pill" data-afr-alias="-1" aria-pressed="${aliasIdx === -1}">${en ? 'All Timeline' : '全部时间线'}</button>`,
-        ...t.aliases.map((a, idx) => `<button type="button" class="ww-mode-pill" data-afr-alias="${idx}" aria-pressed="${aliasIdx === idx}">${a.q}</button>`)
-      ].join('');
+      aliasesEl.querySelectorAll('[data-afr-alias]').forEach(b => {
+        b.setAttribute('aria-pressed', String(Number(b.dataset.afrAlias) === aliasIdx));
+      });
       searchNoteEl.textContent = activeAlias
         ? activeAlias.note
         : (en ? 'Showing full chronological timeline across all archived reports on this topic.' : '当前展示本议题完整跨月时间线；点上方检索词测试中英文别名扩展与分歧召回。');
 
       boardTitleEl.textContent = t.title;
-      const visibleMatches = matchedSet ? list.filter(c => matchedSet.has(c.id)).length : list.length;
-      countEl.textContent = matchedSet
-        ? (en ? `${visibleMatches} / ${list.length} MATCHED` : `命中 ${visibleMatches} / ${list.length} 份`)
-        : (en ? `${list.length} REPORTS` : `${list.length} 份研报对照`);
-      hitEl.textContent = `#^${activeId}`;
+      const dir = aliasIdx >= prevAliasIdx ? 1 : -1;
+      if (eventType === 'init' || eventType === 'topic') {
+        fx.finishFilter(cardsEl);
+        for (const slot of cardsEl.children) slot.hidden = !visibleIds.has(slot.dataset.id);
+        fx.total(countNumEl, visibleIds.size, { instant: true });
+      } else {
+        fx.filter(cardsEl, el => visibleIds.has(el.dataset.id), {
+          direction: dir,
+          focus: () => aliasesEl.querySelector(`[data-afr-alias="${aliasIdx}"]`) || updateBtn
+        });
+        fx.total(countNumEl, visibleIds.size);
+      }
 
-      cardsEl.innerHTML = list.map((c, idx) => {
-        const dimmed = matchedSet && !matchedSet.has(c.id);
-        return `
-          <button type="button" class="sb-arg-card ${updatedBoard && idx === list.length - 1 ? 'is-incoming' : ''} ${dimmed ? 'is-dimmed' : ''}" data-sb-arg="${c.id}" aria-pressed="${c.id === activeId}">
-            <div class="sb-arg-top"><span class="sb-badge ${c.tone}">${c.badge}</span><span>#^${c.id} →</span></div>
-            <strong>${c.title}</strong>
-            <small>${c.note}</small>
-          </button>
-        `;
-      }).join('');
+      cardsEl.querySelectorAll('[data-sb-arg]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.sbArg === activeId));
+      });
 
-      const active = list.find(c => c.id === activeId) || list[0];
+      const active = all.find(c => c.id === activeId) || t.cards[0];
+      hitEl.textContent = `#^${active.id}`;
       readerEl.innerHTML = `
         <div class="afr-doc-banner">
           <strong>${active.doc}</strong>
-          <span>${en ? 'Fixed Verbatim Markdown' : '固定原文.md · 只读核对'}</span>
+          <span class="ut-caption">${en ? 'Fixed Verbatim Markdown' : '固定原文.md · 只读核对'}</span>
         </div>
         <div class="sb-source-para afr-ctx-para">
-          <div class="sb-source-meta"><span class="sb-anchor-tag">^${active.prevId}</span><span>${en ? 'Previous paragraph (context)' : '上一段上下文'}</span></div>
+          <div class="sb-source-meta"><span class="sb-anchor-tag ut-number">^${active.prevId}</span><span>${en ? 'Previous paragraph (context)' : '上一段上下文'}</span></div>
           <div>${active.prevText}</div>
         </div>
-        <div class="sb-source-para is-hit">
-          <div class="sb-source-meta"><span class="sb-anchor-tag">^${active.id}</span><span>${en ? 'Exact anchored evidence' : '当前卡片绑定原句（逐字核对）'}</span></div>
+        <div class="sb-source-para is-hit" id="sb-afr-hit-box">
+          <div class="sb-source-meta"><span class="sb-anchor-tag ut-number" id="sb-afr-dest-anchor">^${active.id}</span><span>${en ? 'Exact anchored evidence' : '当前卡片绑定原句（逐字核对）'}</span></div>
           <div>${active.src}</div>
         </div>
         <div class="sb-source-para afr-ctx-para">
-          <div class="sb-source-meta"><span class="sb-anchor-tag">^${active.nextId}</span><span>${en ? 'Next paragraph / extracted table' : '下一段 / 表格与待核备注'}</span></div>
+          <div class="sb-source-meta"><span class="sb-anchor-tag ut-number">^${active.nextId}</span><span>${en ? 'Next paragraph / extracted table' : '下一段 / 表格与待核备注'}</span></div>
           <div>${active.nextText}</div>
         </div>
       `;
@@ -369,65 +455,59 @@ window.PortfolioSandboxes = (() => {
       handText.textContent = t.handNote;
 
       noteBtn.setAttribute('aria-pressed', String(hasHandNote));
-      noteBtn.textContent = hasHandNote
+      setFace(noteBtn, hasHandNote
         ? (en ? 'Remove my hand note' : '撕下我的手写笔记')
-        : (en ? 'Pin a handwritten note' : '在白板贴一条手写笔记');
-
-      updateBtn.textContent = updatedBoard
+        : (en ? 'Pin a handwritten note' : '在白板贴一条手写笔记'));
+      setFace(updateBtn, updatedBoard
         ? (en ? 'Reset to 4 reports ↻' : '恢复 4 份研报初始态 ↻')
-        : (en ? 'Ingest new report & update canvas' : '入库新研报并更新白板');
+        : (en ? 'Ingest new report & update canvas' : '入库新研报并更新白板'));
 
       if (eventType === 'blocked') {
         statusEl.className = 'sb-status is-warn';
         statusEl.textContent = en
           ? 'Protected your hand note: manual edit hash mismatch detected, so auto-relayout paused without overwriting anything.'
           : '已保护你的手写笔记：检测到白板含人工批注（user_edit_conflict），暂停自动重排，原有笔记完好保留。';
+        fx.pulse(handBox, 1.15);
       } else if (eventType === 'updated') {
         statusEl.className = 'sb-status is-ok';
         statusEl.textContent = en
           ? `New report filed into timeline (#^${t.incoming.id}) with zero changes to prior anchors.`
           : `新研报已排入时间线（#^${t.incoming.id}），既有观点与原文锚点保持不变。`;
+        fx.flight({
+          key: 'afr-ingest',
+          from: updateBtn,
+          to: () => cardsEl.querySelector(`[data-id="${t.incoming.id}"]`),
+          art: () => makeFlightSvg('anchor'),
+          valid: () => updatedBoard
+        });
       } else if (eventType === 'alias') {
         statusEl.className = 'sb-status is-ok';
         statusEl.textContent = activeAlias
-          ? (en ? `Alias query "${activeAlias.q}" matched ${visibleMatches} report(s) with exact anchors.` : `别名检索「${activeAlias.q}」精准命中 ${visibleMatches} 份研报并定位原文段落。`)
+          ? (en ? `Alias query "${activeAlias.q}" matched ${visibleIds.size} report(s) with exact anchors.` : `别名检索「${activeAlias.q}」精准命中 ${visibleIds.size} 份研报并定位原文段落。`)
           : (en ? 'Cleared search filter — showing full cross-month timeline.' : '已恢复显示本议题全部跨月时间线。');
       } else if (eventType === 'note') {
         statusEl.className = hasHandNote ? 'sb-status is-warn' : 'sb-status is-ok';
         statusEl.textContent = hasHandNote
           ? (en ? 'Handwritten note pinned. Click “Ingest new report” now to see how AFR protects it.' : '已贴上手写笔记。现在点“入库新研报并更新白板”，看看系统如何保护你的批注不被覆盖。')
           : (en ? 'Handwritten note removed. Canvas is clean for automatic updates.' : '已移除手写笔记，白板可自动排入新研报。');
+        if (hasHandNote) fx.pulse(handBox, .95);
       } else {
         statusEl.className = hasHandNote ? 'sb-status is-warn' : 'sb-status is-ok';
         statusEl.textContent = en
           ? `Verified ${active.doc} · paragraph #^${active.id} with surrounding context`
           : `已定位至 ${active.doc} 原文 #^${active.id} 及前后上下文`;
+        if (eventType === 'jump' && triggerEl) {
+          fx.flight({
+            key: `afr-jump-${active.id}`,
+            from: triggerEl.querySelector('.sb-arg-top span:last-child') || triggerEl,
+            fallback: triggerEl,
+            to: () => readerEl.querySelector('#sb-afr-dest-anchor'),
+            art: () => makeFlightSvg('anchor'),
+            valid: () => activeId === active.id
+          });
+        }
       }
-
-      aliasesEl.querySelectorAll('[data-afr-alias]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          aliasIdx = Number(btn.dataset.afrAlias);
-          const nextAlias = aliasIdx >= 0 ? topics[topicKey].aliases[aliasIdx] : null;
-          if (nextAlias) {
-            if (nextAlias.matched.includes(topics[topicKey].incoming.id) && !updatedBoard && !hasHandNote) {
-              updatedBoard = true;
-            }
-            const firstHit = currentItems().find(c => nextAlias.matched.includes(c.id));
-            if (firstHit) activeId = firstHit.id;
-          }
-          render('alias');
-          accent(kit, readerEl, [{ opacity: .6, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], 220);
-        });
-      });
-
-      cardsEl.querySelectorAll('[data-sb-arg]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeId = btn.dataset.sbArg;
-          blockedUpdate = false;
-          render('jump');
-          accent(kit, readerEl.querySelector('.is-hit'), [{ opacity: .5, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], 230);
-        });
-      });
+      fx.reconcile();
     }
 
     host.querySelectorAll('[data-afr-topic]').forEach(btn => {
@@ -435,8 +515,10 @@ window.PortfolioSandboxes = (() => {
         topicKey = btn.dataset.afrTopic;
         activeId = topics[topicKey].cards[0].id;
         aliasIdx = -1;
+        prevAliasIdx = -1;
         updatedBoard = false;
         blockedUpdate = false;
+        buildTopicDOM();
         render('topic');
       });
     });
@@ -445,7 +527,6 @@ window.PortfolioSandboxes = (() => {
       hasHandNote = !hasHandNote;
       blockedUpdate = false;
       render('note');
-      if (hasHandNote) accent(kit, handBox, [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], 240);
     });
 
     updateBtn.addEventListener('click', () => {
@@ -459,25 +540,23 @@ window.PortfolioSandboxes = (() => {
       if (hasHandNote) {
         blockedUpdate = true;
         render('blocked');
-        accent(kit, handBox, [{ transform: 'scale(1)' }, { transform: 'scale(1.025)' }, { transform: 'scale(1)' }], 240);
       } else {
         updatedBoard = true;
         blockedUpdate = false;
         activeId = topics[topicKey].incoming.id;
         render('updated');
-        accent(kit, cardsEl.querySelector('.is-incoming'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], 280);
       }
     });
 
+    buildTopicDOM();
     render(blockedUpdate ? 'blocked' : (updatedBoard ? 'updated' : 'init'));
     return () => ({ topicKey, activeId, aliasIdx, hasHandNote, updatedBoard, blockedUpdate });
   }
 
   /* =====================================================================
-     2. ChainPulse · 链脉 · 完整四级产业链穿刺拓扑 × 四级降噪 × 活逻辑演化 × 池外异动反查
-        （严格源自 dinggegu-dot/chainpulse 公开仓三条完整产业链 JSON）
+     2. ChainPulse · 链脉 · 完整四级产业链穿刺（contact.js dense 弹簧 × outcome.js 飞入与版本滚动）
      ===================================================================== */
-  function mountChainPulse(host, kit, saved) {
+  function mountChainPulse(host, kit, fx, saved) {
     const en = isEn();
     const chains = en ? {
       embodied: {
@@ -488,125 +567,22 @@ window.PortfolioSandboxes = (() => {
         shift: 'Shift Condition: Once roller screws, micro-drives & 6-axis sensors achieve automated grinding & calibration, the bottleneck shifts to real-world data flywheels.',
         indicator: 'Leading Indicators: OEM annual shipment count · Domestic thread-grinder deliveries · Dexterous hand BOM curve',
         branches: [
-          {
-            title: 'Branch A · Actuation → Screws → Grinders → Bearing Steel (4-Tier Upstream Trace)',
-            nodes: ['ea_l1_actuation', 'ea_l2_screw', 'ea_l3_grinder', 'ea_l4_bearing_steel']
-          },
-          {
-            title: 'Branch B · Lightweighting → PEEK Resin → DFBP Monomer (Hidden Upstream Trace)',
-            nodes: ['ea_l2_lightweight', 'ea_l3_peek', 'ea_l4_dfbp']
-          },
-          {
-            title: 'Branch C · Dexterous Hand & Force / Tactile Sensing',
-            nodes: ['ea_l1_hand', 'ea_l2_micro_drive', 'ea_l2_tactile', 'ea_l1_sensing']
-          }
+          { title: 'Branch A · Actuation → Screws → Grinders → Bearing Steel (4-Tier Upstream Trace)', nodes: ['ea_l1_actuation', 'ea_l2_screw', 'ea_l3_grinder', 'ea_l4_bearing_steel'] },
+          { title: 'Branch B · Lightweighting → PEEK Resin → DFBP Monomer (Hidden Upstream Trace)', nodes: ['ea_l2_lightweight', 'ea_l3_peek', 'ea_l4_dfbp'] },
+          { title: 'Branch C · Dexterous Hand & Force / Tactile Sensing', nodes: ['ea_l1_hand', 'ea_l2_micro_drive', 'ea_l2_tactile', 'ea_l1_sensing'] }
         ],
         nodes: {
-          ea_l1_actuation: {
-            depth: 1, tier: 'L1 MAIN SYSTEM', name: 'Joint Actuators (Linear & Rotary)',
-            stage: 'L4 Small Batch', state: 'Advancing', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'Balancing high force-to-weight ratio, impact resistance & cost curve at scale.',
-            localization: 'Rotary reducers localize fast; precision linear screws & grinders are the key frontier.',
-            role: 'Core Tier · Integrated actuator module',
-            falsification: 'Falsified if top OEMs shift away from planetary roller-screw linear joints.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Anchored torso & limb actuators as ~35% of humanoid BOM.' }]
-          },
-          ea_l2_screw: {
-            depth: 2, tier: 'L2 BOTTLENECK', name: 'Planetary Roller Screws',
-            stage: 'L3–L4 Cert/Small Batch', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'Micron-level internal thread accuracy, heat-treatment consistency & cycle time per screw.',
-            localization: 'Overseas leaders dominate high-end; domestic firms crossing from L3 certification to L4 small batch.',
-            role: 'Tier B (0→1 High-Odds) · Precision linear transmission leader',
-            falsification: 'Falsified if internal thread yield misses target for two straight quarters.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Key linear-joint bottleneck; tracked domestic grinding & sampling milestones.' }],
-            update: {
-              state: 'Revised / Contested', stateTone: 'warn',
-              entryTag: 'A-Grade Filing · Condition Revised',
-              entryText: 'OEM endurance testing flagged yield variance in small-batch roller screw trials; volume schedule pushed back 1 quarter while long-term barrier thesis stays archived below.',
-              bottleneck: 'Micron internal-thread yield remains the gating factor; near-term ramp revised outward pending next endurance batch.'
-            }
-          },
-          ea_l3_grinder: {
-            depth: 3, tier: 'L3 UPSTREAM EQUIP', name: 'Internal Thread Grinders & Whirling Machines',
-            stage: 'L3–L4 Cert/Small Batch', state: 'Advancing', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'Imported grinders carry long lead times & high CapEx, capping screw capacity expansion.',
-            localization: 'Domestic high-precision grinding equipment in accelerated qualification.',
-            role: 'Upstream Equipment · Determines screw factory CapEx & throughput',
-            falsification: 'Falsified if cold-rolling/alternative forming replaces high-end grinding at required precision.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Traced one tier upstream from screws to the machine tools gating capacity.' }]
-          },
-          ea_l4_bearing_steel: {
-            depth: 4, tier: 'L4 RAW MATERIAL', name: 'Ultra-Pure Bearing Steel & Superabrasive Wheels',
-            stage: 'L4 Small Batch', state: 'Watching', stateTone: 'muted', profit: 'Medium Retention',
-            bottleneck: 'Metallurgical purity & microstructure uniformity decide high-load contact fatigue life.',
-            localization: 'Specialty steel progressing steadily; ultra-precision dressing wheels keep high barriers.',
-            role: 'Tier C (Hidden Upstream) · Low BOM share, high impact on fatigue life',
-            falsification: 'Falsified if standard bearing steel passes 3-year humanoid load endurance tests.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Traced two tiers upstream to fatigue-critical metallurgy & consumables.' }]
-          },
-          ea_l2_lightweight: {
-            depth: 2, tier: 'L2 SUBSYSTEM', name: 'Lightweight Structural & Transmission Parts',
-            stage: 'L4 Small Batch', state: 'Advancing', stateTone: 'pass', profit: 'Medium Retention',
-            bottleneck: 'Cutting joint self-weight to extend battery runtime without sacrificing stiffness or wear life.',
-            localization: 'Engineering plastics & Mg-Al alloys entering engineering freeze.',
-            role: 'Midstream Module · Weight reduction directly lifts battery life',
-            falsification: 'Falsified if metal-only housings win on cost and thermal dissipation.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Tracked weight reduction as direct lever for compact actuator heat & runtime.' }]
-          },
-          ea_l3_peek: {
-            depth: 3, tier: 'L3 UPSTREAM MAT', name: 'PEEK Lightweight Resin & Gear Compounds',
-            stage: 'L4–L5 Volume', state: 'Strengthened', stateTone: 'pass', profit: 'Medium Retention',
-            bottleneck: 'High strength-to-weight ratio, self-lubrication & thermal stability inside compact joints.',
-            localization: 'Domestic polymerization scaled; true supply choke sits one layer further up in DFBP monomer.',
-            role: 'Upstream Material · Multi-sector resonance (robotics + EV + aero)',
-            falsification: 'Falsified if cheaper PA/PPS blends meet fatigue requirements.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Followed lightweighting upstream into specialty engineering polymers.' }]
-          },
-          ea_l4_dfbp: {
-            depth: 4, tier: 'L4 HIDDEN MONOMER', name: 'High-Purity DFBP Chemical Monomer',
-            stage: 'L5 Volume Delivery', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'Core synthesis monomer for PEEK; purification yields & environmental permits restrict new supply.',
-            localization: 'Domestic leaders hold global cost & scale leadership across EV, aerospace & robotics.',
-            role: 'Tier C (Hidden Winner) · Multi-demand upstream chemical bottleneck',
-            falsification: 'Falsified if concentrated industry capacity expansion collapses processing spreads.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Two-tier upstream trace uncovered DFBP as shared profit pool across EV/Aero/Robotics.' }]
-          },
-          ea_l1_hand: {
-            depth: 1, tier: 'L1 END-EFFECTOR', name: 'Multi-DOF Dexterous Hand Assembly',
-            stage: 'L3–L4 Cert/Small Batch', state: 'Contested', stateTone: 'warn', profit: 'High Retention',
-            bottleneck: 'Packing grasp force, speed, tactile feedback & 3-year durability into palm-sized volume.',
-            localization: 'Linkage / tendon / direct-drive routes still competing rapidly (~30% of total BOM).',
-            role: 'Core Tier · Highest complexity end-effector subsystem',
-            falsification: 'Falsified if industrial deployments stick to simple 2-finger grippers long-term.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Tracked dexterous hand BOM (~30%) and route convergence.' }]
-          },
-          ea_l2_micro_drive: {
-            depth: 2, tier: 'L2 BOTTLENECK', name: 'Coreless Motors, Micro-Gearboxes & Tendons',
-            stage: 'L4 Small Batch', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'Ultra-small coil winding, low-noise torque density & anti-creep tendon endurance.',
-            localization: 'Domestic leaders entering top-OEM qualification and small-batch delivery.',
-            role: 'Tier A/B · Precision micro-transmission bottleneck inside hands',
-            falsification: 'Falsified if tendon fatigue fails industrial 24/7 duty cycles.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Core micro-actuation inside dexterous hands.' }]
-          },
-          ea_l2_tactile: {
-            depth: 2, tier: 'L2 EMERGING', name: 'Electronic Skin & Flexible Tactile Arrays',
-            stage: 'L2–L3 Sampling', state: 'Proposed', stateTone: 'muted', profit: 'High Retention',
-            bottleneck: 'Multi-axis force/slip decoupling, bend-drift stability & real-time VLA fusion.',
-            localization: 'Greenfield race with domestic and global teams starting close together.',
-            role: 'Watch Pool (L2–L3) · High upside, unverified mass-yield',
-            falsification: 'Falsified if pure vision + wrist torque proves sufficient for target tasks.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Placed in L2–L3 watch pool pending durability & drift data.' }]
-          },
-          ea_l1_sensing: {
-            depth: 1, tier: 'L1 FORCE SENSING', name: '6-Axis Force/Torque Sensors (Wrist & Ankle)',
-            stage: 'L3 Certification', state: 'Advancing', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'Cross-talk decoupling, strain-gauge yield & automated 6-axis calibration throughput.',
-            localization: 'Automated calibration is the decisive 0→1 domestic cost lever.',
-            role: 'Tier B (0→1) · High gross margin, calibration-gated supply',
-            falsification: 'Falsified if current-loop estimation replaces physical 6-axis wrist sensors.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Zero-drift 10k-unit calibration tracked as gating milestone.' }]
-          }
+          ea_l1_actuation: { depth: 1, tier: 'L1 MAIN SYSTEM', name: 'Joint Actuators (Linear & Rotary)', stage: 'L4 Small Batch', state: 'Advancing', stateTone: 'pass', profit: 'High Retention', bottleneck: 'Balancing high force-to-weight ratio, impact resistance & cost curve at scale.', localization: 'Rotary reducers localize fast; precision linear screws & grinders are the key frontier.', role: 'Core Tier · Integrated actuator module', falsification: 'Falsified if top OEMs shift away from planetary roller-screw linear joints.', history: [{ tag: 'Baseline · 2026-11', text: 'Anchored torso & limb actuators as ~35% of humanoid BOM.' }] },
+          ea_l2_screw: { depth: 2, tier: 'L2 BOTTLENECK', name: 'Planetary Roller Screws', stage: 'L3–L4 Cert/Small Batch', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention', bottleneck: 'Micron-level internal thread accuracy, heat-treatment consistency & cycle time per screw.', localization: 'Overseas leaders dominate high-end; domestic firms crossing from L3 certification to L4 small batch.', role: 'Tier B (0→1 High-Odds) · Precision linear transmission leader', falsification: 'Falsified if internal thread yield misses target for two straight quarters.', history: [{ tag: 'Baseline · 2026-11', text: 'Key linear-joint bottleneck; tracked domestic grinding & sampling milestones.' }], update: { state: 'Revised / Contested', stateTone: 'warn', entryTag: 'A-Grade Filing · Condition Revised', entryText: 'OEM endurance testing flagged yield variance in small-batch roller screw trials; volume schedule pushed back 1 quarter while long-term barrier thesis stays archived below.', bottleneck: 'Micron internal-thread yield remains the gating factor; near-term ramp revised outward pending next endurance batch.' } },
+          ea_l3_grinder: { depth: 3, tier: 'L3 UPSTREAM EQUIP', name: 'Internal Thread Grinders & Whirling Machines', stage: 'L3–L4 Cert/Small Batch', state: 'Advancing', stateTone: 'pass', profit: 'High Retention', bottleneck: 'Imported grinders carry long lead times & high CapEx, capping screw capacity expansion.', localization: 'Domestic high-precision grinding equipment in accelerated qualification.', role: 'Upstream Equipment · Determines screw factory CapEx & throughput', falsification: 'Falsified if cold-rolling/alternative forming replaces high-end grinding at required precision.', history: [{ tag: 'Baseline · 2026-11', text: 'Traced one tier upstream from screws to the machine tools gating capacity.' }] },
+          ea_l4_bearing_steel: { depth: 4, tier: 'L4 RAW MATERIAL', name: 'Ultra-Pure Bearing Steel & Superabrasive Wheels', stage: 'L4 Small Batch', state: 'Watching', stateTone: 'muted', profit: 'Medium Retention', bottleneck: 'Metallurgical purity & microstructure uniformity decide high-load contact fatigue life.', localization: 'Specialty steel progressing steadily; ultra-precision dressing wheels keep high barriers.', role: 'Tier C (Hidden Upstream) · Low BOM share, high impact on fatigue life', falsification: 'Falsified if standard bearing steel passes 3-year humanoid load endurance tests.', history: [{ tag: 'Baseline · 2026-11', text: 'Traced two tiers upstream to fatigue-critical metallurgy & consumables.' }] },
+          ea_l2_lightweight: { depth: 2, tier: 'L2 SUBSYSTEM', name: 'Lightweight Structural & Transmission Parts', stage: 'L4 Small Batch', state: 'Advancing', stateTone: 'pass', profit: 'Medium Retention', bottleneck: 'Cutting joint self-weight to extend battery runtime without sacrificing stiffness or wear life.', localization: 'Engineering plastics & Mg-Al alloys entering engineering freeze.', role: 'Midstream Module · Weight reduction directly lifts battery life', falsification: 'Falsified if metal-only housings win on cost and thermal dissipation.', history: [{ tag: 'Baseline · 2026-11', text: 'Tracked weight reduction as direct lever for compact actuator heat & runtime.' }] },
+          ea_l3_peek: { depth: 3, tier: 'L3 UPSTREAM MAT', name: 'PEEK Lightweight Resin & Gear Compounds', stage: 'L4–L5 Volume', state: 'Strengthened', stateTone: 'pass', profit: 'Medium Retention', bottleneck: 'High strength-to-weight ratio, self-lubrication & thermal stability inside compact joints.', localization: 'Domestic polymerization scaled; true supply choke sits one layer further up in DFBP monomer.', role: 'Upstream Material · Multi-sector resonance (robotics + EV + aero)', falsification: 'Falsified if cheaper PA/PPS blends meet fatigue requirements.', history: [{ tag: 'Baseline · 2026-11', text: 'Followed lightweighting upstream into specialty engineering polymers.' }] },
+          ea_l4_dfbp: { depth: 4, tier: 'L4 HIDDEN MONOMER', name: 'High-Purity DFBP Chemical Monomer', stage: 'L5 Volume Delivery', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention', bottleneck: 'Core synthesis monomer for PEEK; purification yields & environmental permits restrict new supply.', localization: 'Domestic leaders hold global cost & scale leadership across EV, aerospace & robotics.', role: 'Tier C (Hidden Winner) · Multi-demand upstream chemical bottleneck', falsification: 'Falsified if concentrated industry capacity expansion collapses processing spreads.', history: [{ tag: 'Baseline · 2026-11', text: 'Two-tier upstream trace uncovered DFBP as shared profit pool across EV/Aero/Robotics.' }] },
+          ea_l1_hand: { depth: 1, tier: 'L1 END-EFFECTOR', name: 'Multi-DOF Dexterous Hand Assembly', stage: 'L3–L4 Cert/Small Batch', state: 'Contested', stateTone: 'warn', profit: 'High Retention', bottleneck: 'Packing grasp force, speed, tactile feedback & 3-year durability into palm-sized volume.', localization: 'Linkage / tendon / direct-drive routes still competing rapidly (~30% of total BOM).', role: 'Core Tier · Highest complexity end-effector subsystem', falsification: 'Falsified if industrial deployments stick to simple 2-finger grippers long-term.', history: [{ tag: 'Baseline · 2026-11', text: 'Tracked dexterous hand BOM (~30%) and route convergence.' }] },
+          ea_l2_micro_drive: { depth: 2, tier: 'L2 BOTTLENECK', name: 'Coreless Motors, Micro-Gearboxes & Tendons', stage: 'L4 Small Batch', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention', bottleneck: 'Ultra-small coil winding, low-noise torque density & anti-creep tendon endurance.', localization: 'Domestic leaders entering top-OEM qualification and small-batch delivery.', role: 'Tier A/B · Precision micro-transmission bottleneck inside hands', falsification: 'Falsified if tendon fatigue fails industrial 24/7 duty cycles.', history: [{ tag: 'Baseline · 2026-11', text: 'Core micro-actuation inside dexterous hands.' }] },
+          ea_l2_tactile: { depth: 2, tier: 'L2 EMERGING', name: 'Electronic Skin & Flexible Tactile Arrays', stage: 'L2–L3 Sampling', state: 'Proposed', stateTone: 'muted', profit: 'High Retention', bottleneck: 'Multi-axis force/slip decoupling, bend-drift stability & real-time VLA fusion.', localization: 'Greenfield race with domestic and global teams starting close together.', role: 'Watch Pool (L2–L3) · High upside, unverified mass-yield', falsification: 'Falsified if pure vision + wrist torque proves sufficient for target tasks.', history: [{ tag: 'Baseline · 2026-11', text: 'Placed in L2–L3 watch pool pending durability & drift data.' }] },
+          ea_l1_sensing: { depth: 1, tier: 'L1 FORCE SENSING', name: '6-Axis Force/Torque Sensors (Wrist & Ankle)', stage: 'L3 Certification', state: 'Advancing', stateTone: 'pass', profit: 'High Retention', bottleneck: 'Cross-talk decoupling, strain-gauge yield & automated 6-axis calibration throughput.', localization: 'Automated calibration is the decisive 0→1 domestic cost lever.', role: 'Tier B (0→1) · High gross margin, calibration-gated supply', falsification: 'Falsified if current-loop estimation replaces physical 6-axis wrist sensors.', history: [{ tag: 'Baseline · 2026-11', text: 'Zero-drift 10k-unit calibration tracked as gating milestone.' }] }
         },
         updateTarget: 'ea_l2_screw',
         anomalyTarget: 'ea_l4_dfbp',
@@ -622,85 +598,17 @@ window.PortfolioSandboxes = (() => {
         shift: 'Shift Condition: As 1.6T optics & full liquid cooling become standard, supply elasticity in upstream low-Df materials & laser chips captures the margin pool.',
         indicator: 'Leading Indicators: Cloud CapEx guidance · 1.6T shipment share · M8 resin & quartz cloth lead times',
         branches: [
-          {
-            title: 'Branch A · 1.6T Interconnect → M8 PCB → Specialty Resin/Foil → Spherical Silica (4-Tier Trace)',
-            nodes: ['ac_l1_interconnect', 'ac_l2_pcb', 'ac_l3_resin_foil', 'ac_l4_silica']
-          },
-          {
-            title: 'Branch B · Optical Laser Chips & Full Liquid Cooling',
-            nodes: ['ac_l2_opt_chip', 'ac_l1_cooling', 'ac_l2_qd_cdu']
-          }
+          { title: 'Branch A · 1.6T Interconnect → M8 PCB → Specialty Resin/Foil → Spherical Silica (4-Tier Trace)', nodes: ['ac_l1_interconnect', 'ac_l2_pcb', 'ac_l3_resin_foil', 'ac_l4_silica'] },
+          { title: 'Branch B · Optical Laser Chips & Full Liquid Cooling', nodes: ['ac_l2_opt_chip', 'ac_l1_cooling', 'ac_l2_qd_cdu'] }
         ],
         nodes: {
-          ac_l1_interconnect: {
-            depth: 1, tier: 'L1 MAIN SYSTEM', name: '1.6T Optical Interconnect & High-Speed Backplanes',
-            stage: 'L4–L5 Volume', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'At 224G SerDes speeds, signal attenuation & power budgets spike sharply.',
-            localization: 'Module packaging leads globally; upstream laser chips & substrates hold the widest gap.',
-            role: 'Tier A · Volume cluster interconnect backbone',
-            falsification: 'Falsified if cloud inference clusters pause 1.6T upgrades.',
-            history: [{ tag: 'Baseline · 2026-10', text: 'Cluster scale shifted primary constraint from single chip to interconnect.' }]
-          },
-          ac_l2_pcb: {
-            depth: 2, tier: 'L2 BOTTLENECK', name: 'Ultra-High-Layer AI PCB & M8 Copper Clad Laminate',
-            stage: 'L5 Volume Delivery', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'Ultra-low dielectric loss (Df), high-aspect drilling & layer alignment yield.',
-            localization: 'Midstream PCB/CCL格局 clear; tightest chokepoint sits one layer further up in resins & cloth.',
-            role: 'Tier A · High-margin confirmed volume delivery',
-            falsification: 'Falsified if cable-only backplanes materially shrink PCB layer counts.',
-            history: [{ tag: 'Baseline · 2026-10', text: 'Confirmed L5 delivery; traced upstream to M8 material stack.' }]
-          },
-          ac_l3_resin_foil: {
-            depth: 3, tier: 'L3 UPSTREAM MAT', name: 'Hydrocarbon/PPO Resin, HVLP Foil & Low-Dk Glass Cloth',
-            stage: 'L3–L4 Cert/Small Batch', state: 'Advancing', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'Ultra-smooth copper surface treatment & low-Df resin formulas face 12–18 month qualification.',
-            localization: 'Japanese/US incumbents dominate; domestic leaders entering 0→1 to 1→N inflection.',
-            role: 'Tier C (Hidden Winner) · Low cost share, decisive high-frequency impact',
-            falsification: 'Falsified if CCL leader qualification slips >2 quarters or overseas rivals slash prices.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Traced one layer above M8 CCL to identify 12–18m certified material barrier.' }],
-            update: {
-              state: 'Strengthened', stateTone: 'pass',
-              entryTag: 'S-Grade Supply Check · Strengthened',
-              entryText: 'Top M8 CCL vendor confirmed domestic HVLP foil & low-Dk cloth passing reliability trials with tight overseas lead times — thesis upgraded from Advancing to Strengthened.',
-              bottleneck: 'Qualification cycle crossed key milestone; supply tightness shifts spotlight to capacity ramp.'
-            }
-          },
-          ac_l4_silica: {
-            depth: 4, tier: 'L4 RAW FILLER', name: 'Low-Alpha Spherical Silica & Quartz Fiber Feedstock',
-            stage: 'L4 Small Batch', state: 'Advancing', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'Ultra-low radioactive impurities & particle distribution control thermal expansion & signal loss.',
-            localization: 'Tiny BOM cost share but critical for high-frequency reliability.',
-            role: 'Tier C (Hidden Upstream) · High switching cost specialty filler',
-            falsification: 'Falsified if alternative fillers meet M8 Df & CTE targets at lower cost.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Two-tier upstream trace located spherical silica & quartz feedstock.' }]
-          },
-          ac_l2_opt_chip: {
-            depth: 2, tier: 'L2 BOTTLENECK', name: 'High-End EML / Silicon-Photonics CW Laser Chips',
-            stage: 'L3–L4 Cert/Small Batch', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'InP epitaxial wafer yield & high-speed modulation bandwidth; multi-year fab expansion.',
-            localization: 'Concentrated overseas supply; leading domestic laser suppliers accelerating qualification.',
-            role: 'Tier B · Tightest optical supply choke',
-            falsification: 'Falsified if rapid overseas InP fab expansion eases shortage ahead of schedule.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Tracked optical laser chip capacity as primary 1.6T supply constraint.' }]
-          },
-          ac_l1_cooling: {
-            depth: 1, tier: 'L1 THERMAL INFRA', name: 'Full Liquid Cooling (Cold-Plate & Immersion)',
-            stage: 'L4–L5 Volume', state: 'Strengthened', stateTone: 'pass', profit: 'Medium Retention',
-            bottleneck: 'Racks crossing 100kW+ break air-cooling limits; zero-leak reliability becomes mandatory.',
-            localization: 'Shifted from optional upgrade to baseline requirement; sharp value jump per rack.',
-            role: 'Tier A · Mandatory high-density rack infrastructure',
-            falsification: 'Falsified if next-gen inference racks drop below air-cooling thresholds.',
-            history: [{ tag: 'Baseline · 2026-10', text: 'Liquid cooling crossed from L3 pilot into L5 batch tenders.' }]
-          },
-          ac_l2_qd_cdu: {
-            depth: 2, tier: 'L2 BOTTLENECK', name: 'Blind-Mate Quick Disconnects (UQD), CDUs & Micro-Plates',
-            stage: 'L4 Small Batch', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'Zero-drip reliability over 1,000+ pressurized cycles — one leak destroys million-dollar nodes.',
-            localization: 'Overseas UQDs hold high premiums; certified domestic suppliers breaking into racks.',
-            role: 'Tier B/C · Tiny cost share, catastrophic failure penalty',
-            falsification: 'Falsified if price competition erodes certified UQD gross margins.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Highlighted UQD quick-disconnects as highest-margin sub-component inside liquid cooling.' }]
-          }
+          ac_l1_interconnect: { depth: 1, tier: 'L1 MAIN SYSTEM', name: '1.6T Optical Interconnect & High-Speed Backplanes', stage: 'L4–L5 Volume', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention', bottleneck: 'At 224G SerDes speeds, signal attenuation & power budgets spike sharply.', localization: 'Module packaging leads globally; upstream laser chips & substrates hold the widest gap.', role: 'Tier A · Volume cluster interconnect backbone', falsification: 'Falsified if cloud inference clusters pause 1.6T upgrades.', history: [{ tag: 'Baseline · 2026-10', text: 'Cluster scale shifted primary constraint from single chip to interconnect.' }] },
+          ac_l2_pcb: { depth: 2, tier: 'L2 BOTTLENECK', name: 'Ultra-High-Layer AI PCB & M8 Copper Clad Laminate', stage: 'L5 Volume Delivery', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention', bottleneck: 'Ultra-low dielectric loss (Df), high-aspect drilling & layer alignment yield.', localization: 'Midstream PCB/CCL competition is clear; tightest chokepoint sits upstream in resins & cloth.', role: 'Tier A · High-margin confirmed volume delivery', falsification: 'Falsified if cable-only backplanes materially shrink PCB layer counts.', history: [{ tag: 'Baseline · 2026-10', text: 'Confirmed L5 delivery; traced upstream to M8 material stack.' }] },
+          ac_l3_resin_foil: { depth: 3, tier: 'L3 UPSTREAM MAT', name: 'Hydrocarbon/PPO Resin, HVLP Foil & Low-Dk Glass Cloth', stage: 'L3–L4 Cert/Small Batch', state: 'Advancing', stateTone: 'pass', profit: 'High Retention', bottleneck: 'Ultra-smooth copper surface treatment & low-Df resin formulas face 12–18 month qualification.', localization: 'Japanese/US incumbents dominate; domestic leaders entering 0→1 to 1→N inflection.', role: 'Tier C (Hidden Winner) · Low cost share, decisive high-frequency impact', falsification: 'Falsified if CCL leader qualification slips >2 quarters or overseas rivals slash prices.', history: [{ tag: 'Baseline · 2026-11', text: 'Traced one layer above M8 CCL to identify 12–18m certified material barrier.' }], update: { state: 'Strengthened', stateTone: 'pass', entryTag: 'S-Grade Supply Check · Strengthened', entryText: 'Top M8 CCL vendor confirmed domestic HVLP foil & low-Dk cloth passing reliability trials with tight overseas lead times — thesis upgraded from Advancing to Strengthened.', bottleneck: 'Qualification cycle crossed key milestone; supply tightness shifts spotlight to capacity ramp.' } },
+          ac_l4_silica: { depth: 4, tier: 'L4 RAW FILLER', name: 'Low-Alpha Spherical Silica & Quartz Fiber Feedstock', stage: 'L4 Small Batch', state: 'Advancing', stateTone: 'pass', profit: 'High Retention', bottleneck: 'Ultra-low radioactive impurities & particle distribution control thermal expansion & signal loss.', localization: 'Tiny BOM cost share but critical for high-frequency reliability.', role: 'Tier C (Hidden Upstream) · High switching cost specialty filler', falsification: 'Falsified if alternative fillers meet M8 Df & CTE targets at lower cost.', history: [{ tag: 'Baseline · 2026-11', text: 'Two-tier upstream trace located spherical silica & quartz feedstock.' }] },
+          ac_l2_opt_chip: { depth: 2, tier: 'L2 BOTTLENECK', name: 'High-End EML / Silicon-Photonics CW Laser Chips', stage: 'L3–L4 Cert/Small Batch', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention', bottleneck: 'InP epitaxial wafer yield & high-speed modulation bandwidth; multi-year fab expansion.', localization: 'Concentrated overseas supply; leading domestic laser suppliers accelerating qualification.', role: 'Tier B · Tightest optical supply choke', falsification: 'Falsified if rapid overseas InP fab expansion eases shortage ahead of schedule.', history: [{ tag: 'Baseline · 2026-11', text: 'Tracked optical laser chip capacity as primary 1.6T supply constraint.' }] },
+          ac_l1_cooling: { depth: 1, tier: 'L1 THERMAL INFRA', name: 'Full Liquid Cooling (Cold-Plate & Immersion)', stage: 'L4–L5 Volume', state: 'Strengthened', stateTone: 'pass', profit: 'Medium Retention', bottleneck: 'Racks crossing 100kW+ break air-cooling limits; zero-leak reliability becomes mandatory.', localization: 'Shifted from optional upgrade to baseline requirement; sharp value jump per rack.', role: 'Tier A · Mandatory high-density rack infrastructure', falsification: 'Falsified if next-gen inference racks drop below air-cooling thresholds.', history: [{ tag: 'Baseline · 2026-10', text: 'Liquid cooling crossed from L3 pilot into L5 batch tenders.' }] },
+          ac_l2_qd_cdu: { depth: 2, tier: 'L2 BOTTLENECK', name: 'Blind-Mate Quick Disconnects (UQD), CDUs & Micro-Plates', stage: 'L4 Small Batch', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention', bottleneck: 'Zero-drip reliability over 1,000+ pressurized cycles — one leak destroys million-dollar nodes.', localization: 'Overseas UQDs hold high premiums; certified domestic suppliers breaking into racks.', role: 'Tier B/C · Tiny cost share, catastrophic failure penalty', falsification: 'Falsified if price competition erodes certified UQD gross margins.', history: [{ tag: 'Baseline · 2026-11', text: 'Highlighted UQD quick-disconnects as highest-margin sub-component inside liquid cooling.' }] }
         },
         updateTarget: 'ac_l3_resin_foil',
         anomalyTarget: 'ac_l4_silica',
@@ -716,85 +624,17 @@ window.PortfolioSandboxes = (() => {
         shift: 'Shift Condition: Once global transformer capacity catches up, value migrates toward 800V HVDC/SST rack power & grid-forming storage.',
         indicator: 'Leading Indicators: Transformer export backlog · UHV approvals · 800V HVDC / SST tender share',
         branches: [
-          {
-            title: 'Branch A · Main Transformers → Tap Changers / Core Assembly → HiB Silicon Steel (3-Tier Trace)',
-            nodes: ['gp_l1_transformer', 'gp_l2_tap_changer', 'gp_l2_core_assembly', 'gp_l3_silicon_steel']
-          },
-          {
-            title: 'Branch B · UHV Flexible DC Transmission & AIDC 800V HVDC / SST Distribution',
-            nodes: ['gp_l1_uhv', 'gp_l2_valve', 'gp_l1_aidc_power']
-          }
+          { title: 'Branch A · Main Transformers → Tap Changers / Core Assembly → HiB Silicon Steel (3-Tier Trace)', nodes: ['gp_l1_transformer', 'gp_l2_tap_changer', 'gp_l2_core_assembly', 'gp_l3_silicon_steel'] },
+          { title: 'Branch B · UHV Flexible DC Transmission & AIDC 800V HVDC / SST Distribution', nodes: ['gp_l1_uhv', 'gp_l2_valve', 'gp_l1_aidc_power'] }
         ],
         nodes: {
-          gp_l1_transformer: {
-            depth: 1, tier: 'L1 GLOBAL SHORTAGE', name: 'Main Grid Transformers & Overseas Exports',
-            stage: 'L5 Volume Delivery', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'Aging Western grids + AI data centers stretched delivery queues to 2–3 years.',
-            localization: 'Certified domestic exporters capture strong volume & price tailwinds.',
-            role: 'Tier A · Confirmed export order backlog',
-            falsification: 'Falsified if overseas trade barriers block export deliveries or grid CapEx rolls over.',
-            history: [{ tag: 'Baseline · 2026-10', text: 'Confirmed 2–3 year transformer backlog via export data & utility filings.' }]
-          },
-          gp_l2_tap_changer: {
-            depth: 2, tier: 'L2 BOTTLENECK', name: 'UHV On-Load Tap Changers & High-Voltage Bushings',
-            stage: 'L4–L5 Volume', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'Arc-quenching reliability under live load; failure shuts down the entire transformer.',
-            localization: 'Global duopoly moat; domestic champion achieved 0→1 breakthrough at UHV grade.',
-            role: 'Tier A · Small cost share, critical grid qualification moat',
-            falsification: 'Falsified if global grid CapEx slows sharply or export approvals stall.',
-            history: [{ tag: 'Baseline · 2026-10', text: 'Flagged tap changers as highest profit-retention node inside transformers.' }]
-          },
-          gp_l2_core_assembly: {
-            depth: 2, tier: 'L2 SUBSYSTEM', name: 'Low-Loss Transformer Cores & Winding Assemblies',
-            stage: 'L5 Volume Delivery', state: 'Advancing', stateTone: 'pass', profit: 'Medium Retention',
-            bottleneck: 'Strict overseas efficiency & noise standards rely heavily on lamination precision & steel grade.',
-            localization: 'Strong domestic manufacturing; constrained upstream by HiB silicon steel supply.',
-            role: 'Midstream Manufacturing · Links main equipment to specialty steel',
-            falsification: 'Falsified if amorphous-alloy alternatives rapidly displace core demand.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Mapped core assembly dependence on high-grade electrical steel.' }]
-          },
-          gp_l3_silicon_steel: {
-            depth: 3, tier: 'L3 UPSTREAM MAT', name: 'HiB Grain-Oriented Silicon Steel & Specialty Insulation Paper',
-            stage: 'L5 Volume Delivery', state: 'Strengthened', stateTone: 'pass', profit: 'Medium Retention',
-            bottleneck: 'Determines no-load iron loss; cold-rolling & high-temp annealing barriers keep supply rigid.',
-            localization: 'Top-grade capacity is highly concentrated with inelastic supply.',
-            role: 'Tier C (Upstream Base) · Rigid supply curve underpins pricing',
-            falsification: 'Falsified if large new HiB lines flood supply faster than grid demand.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Traced transformer bottleneck upstream to HiB silicon steel & insulation paper.' }]
-          },
-          gp_l1_uhv: {
-            depth: 1, tier: 'L1 BACKBONE', name: 'UHV Flexible DC Transmission Systems',
-            stage: 'L5 Volume Delivery', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'Long-distance green-power delivery & millisecond grid stability for western compute hubs.',
-            localization: 'Full-chain domestic global leadership with high oligopoly concentration.',
-            role: 'Tier A · Long-cycle national grid CapEx anchor',
-            falsification: 'Falsified if annual UHV line approvals fall materially below plan.',
-            history: [{ tag: 'Baseline · 2026-10', text: 'Anchored UHV lines as compute-power co-location backbone.' }]
-          },
-          gp_l2_valve: {
-            depth: 2, tier: 'L2 BOTTLENECK', name: 'Flexible DC Converter Valves, Protection & HV IGBTs',
-            stage: 'L5 Volume Delivery', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention',
-            bottleneck: 'High-voltage IGBT reliability & millisecond fault-protection control systems.',
-            localization: 'Extremely concentrated domestic oligopoly with durable margins.',
-            role: 'Tier A · Highest technical barrier inside UHV projects',
-            falsification: 'Falsified if flexible-DC share drops in newly approved transmission corridors.',
-            history: [{ tag: 'Baseline · 2026-10', text: 'Converter valves & protection hold top margin share in UHV tenders.' }]
-          },
-          gp_l1_aidc_power: {
-            depth: 1, tier: 'L1 RACK POWER', name: 'AIDC 800V HVDC, Solid-State Transformers (SST) & Backup',
-            stage: 'L3–L4 Cert/Small Batch', state: 'Proposed', stateTone: 'muted', profit: 'High Retention',
-            bottleneck: 'AI clusters cause millisecond load spikes demanding higher efficiency & smaller footprint.',
-            localization: 'Transitioning from legacy UPS to HVDC/SST — major value-per-MW jump.',
-            role: 'Tier B (0→1) · Next-gen data-center rack power shift',
-            falsification: 'Falsified if hyperscalers stick with upgraded legacy UPS architectures.',
-            history: [{ tag: 'Baseline · 2026-11', text: 'Proposed thesis: high-density racks force shift from UPS to HVDC/SST.' }],
-            update: {
-              state: 'Strengthened', stateTone: 'pass',
-              entryTag: 'S-Grade Tender · Strengthened',
-              entryText: 'New regional AIDC tenders explicitly mandate 800V HVDC & grid-forming storage specs — thesis upgraded from Proposed to Strengthened with formal bidding evidence.',
-              bottleneck: 'Formal tender adoption confirmed; focus moves to SiC power device cost & delivery lead times.'
-            }
-          }
+          gp_l1_transformer: { depth: 1, tier: 'L1 GLOBAL SHORTAGE', name: 'Main Grid Transformers & Overseas Exports', stage: 'L5 Volume Delivery', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention', bottleneck: 'Aging Western grids + AI data centers stretched delivery queues to 2–3 years.', localization: 'Certified domestic exporters capture strong volume & price tailwinds.', role: 'Tier A · Confirmed export order backlog', falsification: 'Falsified if overseas trade barriers block export deliveries or grid CapEx rolls over.', history: [{ tag: 'Baseline · 2026-10', text: 'Confirmed 2–3 year transformer backlog via export data & utility filings.' }] },
+          gp_l2_tap_changer: { depth: 2, tier: 'L2 BOTTLENECK', name: 'UHV On-Load Tap Changers & High-Voltage Bushings', stage: 'L4–L5 Volume', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention', bottleneck: 'Arc-quenching reliability under live load; failure shuts down the entire transformer.', localization: 'Global duopoly moat; domestic champion achieved 0→1 breakthrough at UHV grade.', role: 'Tier A · Small cost share, critical grid qualification moat', falsification: 'Falsified if global grid CapEx slows sharply or export approvals stall.', history: [{ tag: 'Baseline · 2026-10', text: 'Flagged tap changers as highest profit-retention node inside transformers.' }] },
+          gp_l2_core_assembly: { depth: 2, tier: 'L2 SUBSYSTEM', name: 'Low-Loss Transformer Cores & Winding Assemblies', stage: 'L5 Volume Delivery', state: 'Advancing', stateTone: 'pass', profit: 'Medium Retention', bottleneck: 'Strict overseas efficiency & noise standards rely heavily on lamination precision & steel grade.', localization: 'Strong domestic manufacturing; constrained upstream by HiB silicon steel supply.', role: 'Midstream Manufacturing · Links main equipment to specialty steel', falsification: 'Falsified if amorphous-alloy alternatives rapidly displace core demand.', history: [{ tag: 'Baseline · 2026-11', text: 'Mapped core assembly dependence on high-grade electrical steel.' }] },
+          gp_l3_silicon_steel: { depth: 3, tier: 'L3 UPSTREAM MAT', name: 'HiB Grain-Oriented Silicon Steel & Specialty Insulation Paper', stage: 'L5 Volume Delivery', state: 'Strengthened', stateTone: 'pass', profit: 'Medium Retention', bottleneck: 'Determines no-load iron loss; cold-rolling & high-temp annealing barriers keep supply rigid.', localization: 'Top-grade capacity is highly concentrated with inelastic supply.', role: 'Tier C (Upstream Base) · Rigid supply curve underpins pricing', falsification: 'Falsified if large new HiB lines flood supply faster than grid demand.', history: [{ tag: 'Baseline · 2026-11', text: 'Traced transformer bottleneck upstream to HiB silicon steel & insulation paper.' }] },
+          gp_l1_uhv: { depth: 1, tier: 'L1 BACKBONE', name: 'UHV Flexible DC Transmission Systems', stage: 'L5 Volume Delivery', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention', bottleneck: 'Long-distance green-power delivery & millisecond grid stability for western compute hubs.', localization: 'Full-chain domestic global leadership with high oligopoly concentration.', role: 'Tier A · Long-cycle national grid CapEx anchor', falsification: 'Falsified if annual UHV line approvals fall materially below plan.', history: [{ tag: 'Baseline · 2026-10', text: 'Anchored UHV lines as compute-power co-location backbone.' }] },
+          gp_l2_valve: { depth: 2, tier: 'L2 BOTTLENECK', name: 'Flexible DC Converter Valves, Protection & HV IGBTs', stage: 'L5 Volume Delivery', state: 'Strengthened', stateTone: 'pass', profit: 'High Retention', bottleneck: 'High-voltage IGBT reliability & millisecond fault-protection control systems.', localization: 'Extremely concentrated domestic oligopoly with durable margins.', role: 'Tier A · Highest technical barrier inside UHV projects', falsification: 'Falsified if flexible-DC share drops in newly approved transmission corridors.', history: [{ tag: 'Baseline · 2026-10', text: 'Converter valves & protection hold top margin share in UHV tenders.' }] },
+          gp_l1_aidc_power: { depth: 1, tier: 'L1 RACK POWER', name: 'AIDC 800V HVDC, Solid-State Transformers (SST) & Backup', stage: 'L3–L4 Cert/Small Batch', state: 'Proposed', stateTone: 'muted', profit: 'High Retention', bottleneck: 'AI clusters cause millisecond load spikes demanding higher efficiency & smaller footprint.', localization: 'Transitioning from legacy UPS to HVDC/SST — major value-per-MW jump.', role: 'Tier B (0→1) · Next-gen data-center rack power shift', falsification: 'Falsified if hyperscalers stick with upgraded legacy UPS architectures.', history: [{ tag: 'Baseline · 2026-11', text: 'Proposed thesis: high-density racks force shift from UPS to HVDC/SST.' }], update: { state: 'Strengthened', stateTone: 'pass', entryTag: 'S-Grade Tender · Strengthened', entryText: 'New regional AIDC tenders explicitly mandate 800V HVDC & grid-forming storage specs — thesis upgraded from Proposed to Strengthened with formal bidding evidence.', bottleneck: 'Formal tender adoption confirmed; focus moves to SiC power device cost & delivery lead times.' } }
         },
         updateTarget: 'gp_l1_aidc_power',
         anomalyTarget: 'gp_l3_silicon_steel',
@@ -811,125 +651,22 @@ window.PortfolioSandboxes = (() => {
         shift: '矛盾转化条件：当丝杠磨削、微传动与六维力标定实现自动化降本，主矛盾将转向真机数据闭环与泛化能力。',
         indicator: '领先指标：头部整机厂年度交付台数 · 国产内螺纹磨床进度 · 灵巧手单手成本降幅',
         branches: [
-          {
-            title: '主线 A · 关节执行器 → 丝杠 → 磨床母机 → 特种轴承钢（向上游连追 4 层）',
-            nodes: ['ea_l1_actuation', 'ea_l2_screw', 'ea_l3_grinder', 'ea_l4_bearing_steel']
-          },
-          {
-            title: '主线 B · 整机轻量化 → PEEK 树脂 → 氟酮 DFBP 单体（挖出隐藏上游材料）',
-            nodes: ['ea_l2_lightweight', 'ea_l3_peek', 'ea_l4_dfbp']
-          },
-          {
-            title: '主线 C · 灵巧手总成、微传动与力/触觉感知',
-            nodes: ['ea_l1_hand', 'ea_l2_micro_drive', 'ea_l2_tactile', 'ea_l1_sensing']
-          }
+          { title: '主线 A · 关节执行器 → 丝杠 → 磨床母机 → 特种轴承钢（向上游连追 4 层）', nodes: ['ea_l1_actuation', 'ea_l2_screw', 'ea_l3_grinder', 'ea_l4_bearing_steel'] },
+          { title: '主线 B · 整机轻量化 → PEEK 树脂 → 氟酮 DFBP 单体（挖出隐藏上游材料）', nodes: ['ea_l2_lightweight', 'ea_l3_peek', 'ea_l4_dfbp'] },
+          { title: '主线 C · 灵巧手总成、微传动与力/触觉感知', nodes: ['ea_l1_hand', 'ea_l2_micro_drive', 'ea_l2_tactile', 'ea_l1_sensing'] }
         ],
         nodes: {
-          ea_l1_actuation: {
-            depth: 1, tier: 'L1 核心系统', name: '躯干与四肢高精度关节执行器',
-            stage: 'L4 小批量', state: '推进', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '高推重比、抗冲击与规模化降本的工程平衡。',
-            localization: '旋转减速器国产化较快，高端线性丝杠与精密母机仍是核心突破口。',
-            role: '核心主环节 · 占整机硬件成本约 35%',
-            falsification: '若主流本体厂大幅放弃线性丝杠路线，执行器结构逻辑需重写。',
-            history: [{ tag: '基准判断 · 2026-11', text: '将线性与旋转关节执行器列为整机硬件核心主线。' }]
-          },
-          ea_l2_screw: {
-            depth: 2, tier: 'L2 核心卡点', name: '行星滚柱丝杠（线性关节核心）',
-            stage: 'L3–L4 认证小批', state: '强化', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '螺母内螺纹微米级加工精度、热处理一致性与单根加工节拍。',
-            localization: '高端海外仍占主导，国内正处于 L3 送样认证向 L4 小批量跨越阶段。',
-            role: 'B 类（0→1 高赔率）· 精密线性传动与磨削工艺代表',
-            falsification: '若内螺纹加工良率连续两季无法达标，或被低成本方案替代则证伪。',
-            history: [{ tag: '基准判断 · 2026-11', text: '锁定行星滚柱丝杠为线性关节最大卡点，持续跟踪送样与节拍。' }],
-            update: {
-              state: '条件修正', stateTone: 'warn',
-              entryTag: 'A 级新证据 · 条件修正',
-              entryText: '头部整机厂小批耐久测试反馈内螺纹一致性良率仍需打磨，规模定点延后一季；原有长期壁垒判断完整保留在下方，不作覆盖。',
-              bottleneck: '微米级内螺纹批量一致性良率成为短期兑现卡点，放量节奏向后修正一季等待复测。'
-            }
-          },
-          ea_l3_grinder: {
-            depth: 3, tier: 'L3 一级上游母机', name: '高精度内螺纹磨床与旋风铣设备',
-            stage: 'L3–L4 认证小批', state: '推进', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '海外顶级磨床交期长、单价极高，直接卡住丝杠产能扩张速度与单位折旧。',
-            localization: '国产高端内螺纹磨床处于加速验证替代窗口。',
-            role: '上游卖铲人 · 决定丝杠扩产节拍与资本开支天花板',
-            falsification: '若冷轧等非磨削工艺在不降精度前提下跑通量产则逻辑削弱。',
-            history: [{ tag: '基准判断 · 2026-11', text: '沿丝杠向上游追一层设备，锁定决定扩产上限的内螺纹磨床。' }]
-          },
-          ea_l4_bearing_steel: {
-            depth: 4, tier: 'L4 二级上游材料', name: '高纯净度特种轴承钢与超硬砂轮',
-            stage: 'L4 小批量', state: '观察', stateTone: 'muted', profit: '利润留存中',
-            bottleneck: '冶金纯净度与金相均匀性直接决定高负载丝杠的接触疲劳寿命。',
-            localization: '特钢国产稳步推进，高端精密修整砂轮耗材仍具高壁垒。',
-            role: 'C 类（隐形上游）· 成本占比低但直接决定耐久寿命',
-            falsification: '若普通轴承钢可满足三年高负载寿命要求则溢价证伪。',
-            history: [{ tag: '基准判断 · 2026-11', text: '继续向上游追第二层，定位决定疲劳寿命的特钢与耗材。' }]
-          },
-          ea_l2_lightweight: {
-            depth: 2, tier: 'L2 核心卡点', name: '整机轻量化结构件与传动减重模块',
-            stage: 'L4 小批量', state: '推进', stateTone: 'pass', profit: '利润留存中',
-            bottleneck: '在不牺牲刚度与耐磨性的前提下压降关节自重，延长续航与动态响应。',
-            localization: '工程塑料与镁铝合金替代方案处于工程定型期。',
-            role: '中游减重模块 · 直接改善续航与电机热负荷',
-            falsification: '若整机出于成本/散热回归全金属结构则轻量化渗透放缓。',
-            history: [{ tag: '基准判断 · 2026-11', text: '从续航与散热约束切入，追踪关节轻量化减重方案。' }]
-          },
-          ea_l3_peek: {
-            depth: 3, tier: 'L3 一级上游材料', name: 'PEEK 轻量化树脂与齿轮改性料',
-            stage: 'L4–L5 批量', state: '强化', stateTone: 'pass', profit: '利润留存中',
-            bottleneck: '兼顾高比强度、耐磨自润滑与耐高温，显著降低关节能耗。',
-            localization: '国内已实现树脂聚合量产，更上游卡点在氟酮（DFBP）核心单体。',
-            role: '上游特种材料 · 兼具新能源、航空与具身多主线需求',
-            falsification: '若更低价工程塑料满足齿轮耐磨要求则单机用量承压。',
-            history: [{ tag: '基准判断 · 2026-11', text: '沿轻量化向上追至 PEEK 树脂，并继续下钻单体供给格局。' }]
-          },
-          ea_l4_dfbp: {
-            depth: 4, tier: 'L4 二级上游单体', name: '氟酮（DFBP）高纯化学单体',
-            stage: 'L5 批量量产', state: '强化', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '合成 PEEK 的关键上游单体，高纯提纯工艺与环保审批构成供给硬壁垒。',
-            localization: '国内龙头具备全球成本与规模竞争力，享受多下游共振弹性。',
-            role: 'C 类（隐形材料冠军）· 跨行业共振的高壁垒上游单体',
-            falsification: '若行业新增单体产能集中释放导致加工费大幅下行则利润弹性证伪。',
-            history: [{ tag: '基准判断 · 2026-11', text: '向上游连追两层挖出氟酮单体，规避下游概念内卷。' }]
-          },
-          ea_l1_hand: {
-            depth: 1, tier: 'L1 末端执行', name: '多自由度灵巧手总成',
-            stage: 'L3–L4 认证小批', state: '分歧', stateTone: 'warn', profit: '利润留存高',
-            bottleneck: '在手掌极小体积内兼顾抓取力、响应速度、触觉反馈与三年寿命。',
-            localization: '连杆/腱绳/直驱路线并行迭代极快，单手约占整机 BOM 的 30%。',
-            role: '核心主环节 · 复杂度最高、迭代最快',
-            falsification: '若工业落地长期停留在简单二指夹爪，灵巧手渗透曲线将拉长。',
-            history: [{ tag: '基准判断 · 2026-11', text: '重点追踪灵巧手方案收敛与单手成本曲线。' }]
-          },
-          ea_l2_micro_drive: {
-            depth: 2, tier: 'L2 核心卡点', name: '灵巧手微传动（空心杯 / 微型齿轮箱 / 腱绳）',
-            stage: 'L4 小批量', state: '强化', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '极小口径绕线工艺、低噪声高扭矩密度与长周期弯折抗蠕变。',
-            localization: '国内空心杯与微型行星齿轮箱已切入头部验证与小批交付。',
-            role: 'A/B 类 · 灵巧手内部确定性最高的核心驱动件',
-            falsification: '若腱绳疲劳寿命无法通过工业 24 小时连续作业测试则路线承压。',
-            history: [{ tag: '基准判断 · 2026-11', text: '无论连杆还是腱绳，微型高精度驱动均是必选硬部件。' }]
-          },
-          ea_l2_tactile: {
-            depth: 2, tier: 'L2 新兴增量', name: '电子皮肤与柔性触觉传感阵列',
-            stage: 'L2–L3 送样认证', state: '新增', stateTone: 'muted', profit: '利润留存高',
-            bottleneck: '多维力/滑移信号解耦、耐弯折漂移控制及与视觉-动作模型实时融合。',
-            localization: '新兴增量赛道，国内外几乎同一起跑线，暂归观察池等待良率验证。',
-            role: '观察池（L2–L3）· 赔率高但量产漂移尚未过关',
-            falsification: '若纯视觉+腕部力控即可满足主流抓取任务则标配进度推迟。',
-            history: [{ tag: '基准判断 · 2026-11', text: '严格按 L2–L3 观察池管理，不把早期送样等同批量供货。' }]
-          },
-          ea_l1_sensing: {
-            depth: 1, tier: 'L1 力控感知', name: '六维力/力矩传感器（手腕与脚踝）',
-            stage: 'L3 客户认证', state: '推进', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '高维串扰解耦算法、微应变片贴片良率与六维联合标定效率。',
-            localization: '自动化标定设备是当前国产降本 0→1 的决定性卡点。',
-            role: 'B 类（0→1）· 毛利极高但产能受制于标定节拍',
-            falsification: '若纯电流环力估计替代手腕物理六维力传感器则单机用量下降。',
-            history: [{ tag: '基准判断 · 2026-11', text: '跟踪六维力自动化标定降本与零漂移批量一致性。' }]
-          }
+          ea_l1_actuation: { depth: 1, tier: 'L1 核心系统', name: '躯干与四肢高精度关节执行器', stage: 'L4 小批量', state: '推进', stateTone: 'pass', profit: '利润留存高', bottleneck: '高推重比、抗冲击与规模化降本的工程平衡。', localization: '旋转减速器国产化较快，高端线性丝杠与精密母机仍是核心突破口。', role: '核心主环节 · 占整机硬件成本约 35%', falsification: '若主流本体厂大幅放弃线性丝杠路线，执行器结构逻辑需重写。', history: [{ tag: '基准判断 · 2026-11', text: '将线性与旋转关节执行器列为整机硬件核心主线。' }] },
+          ea_l2_screw: { depth: 2, tier: 'L2 核心卡点', name: '行星滚柱丝杠（线性关节核心）', stage: 'L3–L4 认证小批', state: '强化', stateTone: 'pass', profit: '利润留存高', bottleneck: '螺母内螺纹微米级加工精度、热处理一致性与单根加工节拍。', localization: '高端海外仍占主导，国内正处于 L3 送样认证向 L4 小批量跨越阶段。', role: 'B 类（0→1 高赔率）· 精密线性传动与磨削工艺代表', falsification: '若内螺纹加工良率连续两季无法达标，或被低成本方案替代则证伪。', history: [{ tag: '基准判断 · 2026-11', text: '锁定行星滚柱丝杠为线性关节最大卡点，持续跟踪送样与节拍。' }], update: { state: '条件修正', stateTone: 'warn', entryTag: 'A 级新证据 · 条件修正', entryText: '头部整机厂小批耐久测试反馈内螺纹一致性良率仍需打磨，规模定点延后一季；原有长期壁垒判断完整保留在下方，不作覆盖。', bottleneck: '微米级内螺纹批量一致性良率成为短期兑现卡点，放量节奏向后修正一季等待复测。' } },
+          ea_l3_grinder: { depth: 3, tier: 'L3 一级上游母机', name: '高精度内螺纹磨床与旋风铣设备', stage: 'L3–L4 认证小批', state: '推进', stateTone: 'pass', profit: '利润留存高', bottleneck: '海外顶级磨床交期长、单价极高，直接卡住丝杠产能扩张速度与单位折旧。', localization: '国产高端内螺纹磨床处于加速验证替代窗口。', role: '上游卖铲人 · 决定丝杠扩产节拍与资本开支天花板', falsification: '若冷轧等非磨削工艺在不降精度前提下跑通量产则逻辑削弱。', history: [{ tag: '基准判断 · 2026-11', text: '沿丝杠向上游追一层设备，锁定决定扩产上限的内螺纹磨床。' }] },
+          ea_l4_bearing_steel: { depth: 4, tier: 'L4 二级上游材料', name: '高纯净度特种轴承钢与超硬砂轮', stage: 'L4 小批量', state: '观察', stateTone: 'muted', profit: '利润留存中', bottleneck: '冶金纯净度与金相均匀性直接决定高负载丝杠的接触疲劳寿命。', localization: '特钢国产稳步推进，高端精密修整砂轮耗材仍具高壁垒。', role: 'C 类（隐形上游）· 成本占比低但直接决定耐久寿命', falsification: '若普通轴承钢可满足三年高负载寿命要求则溢价证伪。', history: [{ tag: '基准判断 · 2026-11', text: '继续向上游追第二层，定位决定疲劳寿命的特钢与耗材。' }] },
+          ea_l2_lightweight: { depth: 2, tier: 'L2 核心卡点', name: '整机轻量化结构件与传动减重模块', stage: 'L4 小批量', state: '推进', stateTone: 'pass', profit: '利润留存中', bottleneck: '在不牺牲刚度与耐磨性的前提下压降关节自重，延长续航与动态响应。', localization: '工程塑料与镁铝合金替代方案处于工程定型期。', role: '中游减重模块 · 直接改善续航与电机热负荷', falsification: '若整机出于成本/散热回归全金属结构则轻量化渗透放缓。', history: [{ tag: '基准判断 · 2026-11', text: '从续航与散热约束切入，追踪关节轻量化减重方案。' }] },
+          ea_l3_peek: { depth: 3, tier: 'L3 一级上游材料', name: 'PEEK 轻量化树脂与齿轮改性料', stage: 'L4–L5 批量', state: '强化', stateTone: 'pass', profit: '利润留存中', bottleneck: '兼顾高比强度、耐磨自润滑与耐高温，显著降低关节能耗。', localization: '国内已实现树脂聚合量产，更上游卡点在氟酮（DFBP）核心单体。', role: '上游特种材料 · 兼具新能源、航空与具身多主线需求', falsification: '若更低价工程塑料满足齿轮耐磨要求则单机用量承压。', history: [{ tag: '基准判断 · 2026-11', text: '沿轻量化向上追至 PEEK 树脂，并继续下钻单体供给格局。' }] },
+          ea_l4_dfbp: { depth: 4, tier: 'L4 二级上游单体', name: '氟酮（DFBP）高纯化学单体', stage: 'L5 批量量产', state: '强化', stateTone: 'pass', profit: '利润留存高', bottleneck: '合成 PEEK 的关键上游单体，高纯提纯工艺与环保审批构成供给硬壁垒。', localization: '国内龙头具备全球成本与规模竞争力，享受多下游共振弹性。', role: 'C 类（隐形材料冠军）· 跨行业共振的高壁垒上游单体', falsification: '若行业新增单体产能集中释放导致加工费大幅下行则利润弹性证伪。', history: [{ tag: '基准判断 · 2026-11', text: '向上游连追两层挖出氟酮单体，规避下游概念内卷。' }] },
+          ea_l1_hand: { depth: 1, tier: 'L1 末端执行', name: '多自由度灵巧手总成', stage: 'L3–L4 认证小批', state: '分歧', stateTone: 'warn', profit: '利润留存高', bottleneck: '在手掌极小体积内兼顾抓取力、响应速度、触觉反馈与三年寿命。', localization: '连杆/腱绳/直驱路线并行迭代极快，单手约占整机 BOM 的 30%。', role: '核心主环节 · 复杂度最高、迭代最快', falsification: '若工业落地长期停留在简单二指夹爪，灵巧手渗透曲线将拉长。', history: [{ tag: '基准判断 · 2026-11', text: '重点追踪灵巧手方案收敛与单手成本曲线。' }] },
+          ea_l2_micro_drive: { depth: 2, tier: 'L2 核心卡点', name: '灵巧手微传动（空心杯 / 微型齿轮箱 / 腱绳）', stage: 'L4 小批量', state: '强化', stateTone: 'pass', profit: '利润留存高', bottleneck: '极小口径绕线工艺、低噪声高扭矩密度与长周期弯折抗蠕变。', localization: '国内空心杯与微型行星齿轮箱已切入头部验证与小批交付。', role: 'A/B 类 · 灵巧手内部确定性最高的核心驱动件', falsification: '若腱绳疲劳寿命无法通过工业 24 小时连续作业测试则路线承压。', history: [{ tag: '基准判断 · 2026-11', text: '无论连杆还是腱绳，微型高精度驱动均是必选硬部件。' }] },
+          ea_l2_tactile: { depth: 2, tier: 'L2 新兴增量', name: '电子皮肤与柔性触觉传感阵列', stage: 'L2–L3 送样认证', state: '新增', stateTone: 'muted', profit: '利润留存高', bottleneck: '多维力/滑移信号解耦、耐弯折漂移控制及与视觉-动作模型实时融合。', localization: '新兴增量赛道，国内外几乎同一起跑线，暂归观察池等待良率验证。', role: '观察池（L2–L3）· 赔率高但量产漂移尚未过关', falsification: '若纯视觉+腕部力控即可满足主流抓取任务则标配进度推迟。', history: [{ tag: '基准判断 · 2026-11', text: '严格按 L2–L3 观察池管理，不把早期送样等同批量供货。' }] },
+          ea_l1_sensing: { depth: 1, tier: 'L1 力控感知', name: '六维力/力矩传感器（手腕与脚踝）', stage: 'L3 客户认证', state: '推进', stateTone: 'pass', profit: '利润留存高', bottleneck: '高维串扰解耦算法、微应变片贴片良率与六维联合标定效率。', localization: '自动化标定设备是当前国产降本 0→1 的决定性卡点。', role: 'B 类（0→1）· 毛利极高但产能受制于标定节拍', falsification: '若纯电流环力估计替代手腕物理六维力传感器则单机用量下降。', history: [{ tag: '基准判断 · 2026-11', text: '跟踪六维力自动化标定降本与零漂移批量一致性。' }] }
         },
         updateTarget: 'ea_l2_screw',
         anomalyTarget: 'ea_l4_dfbp',
@@ -945,85 +682,17 @@ window.PortfolioSandboxes = (() => {
         shift: '矛盾转化条件：1.6T 光模块与全液冷成为标配后，利润焦点将向更上游低介电特种材料与激光器芯片转移。',
         indicator: '领先指标：云厂资本开支指引 · 1.6T 光互联占比 · M8 特种树脂与低介电电子布交期',
         branches: [
-          {
-            title: '主线 A · 1.6T 光互联 → M8 高速覆铜板 → 特种树脂/铜箔/电子布 → 球形硅微粉（4 级穿刺）',
-            nodes: ['ac_l1_interconnect', 'ac_l2_pcb', 'ac_l3_resin_foil', 'ac_l4_silica']
-          },
-          {
-            title: '主线 B · 高端光芯片与全液冷高密机柜热管理',
-            nodes: ['ac_l2_opt_chip', 'ac_l1_cooling', 'ac_l2_qd_cdu']
-          }
+          { title: '主线 A · 1.6T 光互联 → M8 高速覆铜板 → 特种树脂/铜箔/电子布 → 球形硅微粉（4 级穿刺）', nodes: ['ac_l1_interconnect', 'ac_l2_pcb', 'ac_l3_resin_foil', 'ac_l4_silica'] },
+          { title: '主线 B · 高端光芯片与全液冷高密机柜热管理', nodes: ['ac_l2_opt_chip', 'ac_l1_cooling', 'ac_l2_qd_cdu'] }
         ],
         nodes: {
-          ac_l1_interconnect: {
-            depth: 1, tier: 'L1 互联主线', name: '1.6T 光互联与高速铜缆/背板系统',
-            stage: 'L4–L5 批量', state: '强化', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '224G 速率下信号衰减急剧放大，功耗、误码率与成本平衡难度跃升。',
-            localization: '光模块封装全球领先，真正高弹性替代在更上游的光芯片与高速基材。',
-            role: 'A 类（核心确定性）· 万卡推理集群刚需主干',
-            falsification: '若头部云厂放缓 1.6T 迭代节奏则景气斜率下修。',
-            history: [{ tag: '基准判断 · 2026-10', text: '单卡制程逼近边际，集群效率瓶颈转向柜间高速互联。' }]
-          },
-          ac_l2_pcb: {
-            depth: 2, tier: 'L2 核心卡点', name: 'AI 服务器超高多层高速 PCB / 覆铜板（M8 级）',
-            stage: 'L5 批量量产', state: '强化', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '超低介电损耗（Df）、高频信号完整性、高厚径比钻孔与层间对准良率。',
-            localization: 'PCB 与覆铜板中游格局清晰，更紧的卡脖子环节在再往上一层的特种材料。',
-            role: 'A 类 · 已进入批量交付与业绩兑现阶段',
-            falsification: '若无背板纯铜缆方案大幅压缩 PCB 层数则单机价值量承压。',
-            history: [{ tag: '基准判断 · 2026-10', text: '中游进入 L5 放量期，研究重心沿供应链向上游追两层。' }]
-          },
-          ac_l3_resin_foil: {
-            depth: 3, tier: 'L3 一级上游材料', name: '碳氢/PPO 特种树脂、HVLP 铜箔与低介电电子布',
-            stage: 'L3–L4 认证小批', state: '推进', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '极低粗糙度铜箔表面处理与低 Df 树脂配方长期被日美龙头垄断，认证长达 12–18 个月。',
-            localization: '正处 0→1 向 1→N 突破的关键窗口期，预期差显著大于中游组装。',
-            role: 'C 类（隐藏材料冠军）· 成本占比低、性能影响大、认证周期长',
-            falsification: '若覆铜板头部客户验证延期超两季，或海外龙头大幅降价扩产则预期差收窄。',
-            history: [{ tag: '基准判断 · 2026-11', text: '从 M8 覆铜板向上追一层，定位日美垄断且认证极长的特种材料。' }],
-            update: {
-              state: '强化确认', stateTone: 'pass',
-              entryTag: 'S 级供应链实锤 · 强化确认',
-              entryText: '头部覆铜板厂确认国产 HVLP 铜箔与低介电电子布通过高温高湿可靠性验证，且海外材料交期继续拉长——逻辑由「推进」升格为「强化确认」。',
-              bottleneck: '关键可靠性认证过关，下一步看产能爬坡与二线客户批量导入进度。'
-            }
-          },
-          ac_l4_silica: {
-            depth: 4, tier: 'L4 二级上游填料', name: '低 α 球形硅微粉与特种石英纤维原料',
-            stage: 'L4 小批量', state: '推进', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '极低放射性杂质与粒度一致性，直接决定高频覆铜板热膨胀系数与信号损耗。',
-            localization: '成本占比极低但不可替代，属于典型的“上游两层隐形卡点”。',
-            role: 'C 类（隐形上游）· 切换风险高、客户粘性极强',
-            falsification: '若替代填料能以更低成本满足 M8 级热膨胀与损耗指标则逻辑修正。',
-            history: [{ tag: '基准判断 · 2026-11', text: '继续向上追第二层填料原料，完成完整四级穿刺。' }]
-          },
-          ac_l2_opt_chip: {
-            depth: 2, tier: 'L2 核心卡点', name: '高端 EML / 硅光 CW 激光器芯片与耦合设备',
-            stage: 'L3–L4 认证小批', state: '强化', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '磷化铟外延生长良率与高速调制带宽，扩产周期长导致长期紧平衡。',
-            localization: '海外龙头份额集中，国产头部光芯片厂加速验证导入。',
-            role: 'B 类 · 光模块内部最紧缺的上游芯片',
-            falsification: '若海外光芯片巨头产能提前大幅释放则紧缺预期缓解。',
-            history: [{ tag: '基准判断 · 2026-11', text: '紧盯磷化铟激光器芯片扩产节奏与良率拐点。' }]
-          },
-          ac_l1_cooling: {
-            depth: 1, tier: 'L1 热管理主线', name: '全液冷散热架构（冷板式 / 浸没式）',
-            stage: 'L4–L5 批量', state: '强化', stateTone: 'pass', profit: '利润留存中',
-            bottleneck: '单机柜功耗跨越 100kW+ 后风冷触及物理天花板，零泄漏成为刚性门槛。',
-            localization: '从可选升级为刚需，单机柜散热价值量实现非线性跃升。',
-            role: 'A 类 · 已进入招标与批量交付周期',
-            falsification: '若新一代推理机柜功耗回落至风冷区间则渗透放缓。',
-            history: [{ tag: '基准判断 · 2026-10', text: '液冷由试点验证正式跨入批量招采交付。' }]
-          },
-          ac_l2_qd_cdu: {
-            depth: 2, tier: 'L2 核心卡点', name: '盲插快接头（UQD）、CDU 分配单元与微通道冷板',
-            stage: 'L4 小批量', state: '强化', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '千次带压插拔零滴漏——失效一次即损毁百万元级算力节点，验证代价极高。',
-            localization: '海外快接头长期高溢价，通过严苛认证的国内厂商开始切入。',
-            role: 'B/C 类 · 价值占比小但失效代价极大，毛利显著高于整机壳体',
-            falsification: '若行业降本引发快接头价格战则高毛利假设修正。',
-            history: [{ tag: '基准判断 · 2026-11', text: '在液冷内部精准锁定利润留存最高的盲插快接头卡点。' }]
-          }
+          ac_l1_interconnect: { depth: 1, tier: 'L1 互联主线', name: '1.6T 光互联与高速铜缆/背板系统', stage: 'L4–L5 批量', state: '强化', stateTone: 'pass', profit: '利润留存高', bottleneck: '224G 速率下信号衰减急剧放大，功耗、误码率与成本平衡难度跃升。', localization: '光模块封装全球领先，真正高弹性替代在更上游的光芯片与高速基材。', role: 'A 类（核心确定性）· 万卡推理集群刚需主干', falsification: '若头部云厂放缓 1.6T 迭代节奏则景气斜率下修。', history: [{ tag: '基准判断 · 2026-10', text: '单卡制程逼近边际，集群效率瓶颈转向柜间高速互联。' }] },
+          ac_l2_pcb: { depth: 2, tier: 'L2 核心卡点', name: 'AI 服务器超高多层高速 PCB / 覆铜板（M8 级）', stage: 'L5 批量量产', state: '强化', stateTone: 'pass', profit: '利润留存高', bottleneck: '超低介电损耗（Df）、高频信号完整性、高厚径比钻孔与层间对准良率。', localization: 'PCB 与覆铜板中游格局清晰，更紧的卡脖子环节在再往上一层的特种材料。', role: 'A 类 · 已进入批量交付与业绩兑现阶段', falsification: '若无背板纯铜缆方案大幅压缩 PCB 层数则单机价值量承压。', history: [{ tag: '基准判断 · 2026-10', text: '中游进入 L5 放量期，研究重心沿供应链向上游追两层。' }] },
+          ac_l3_resin_foil: { depth: 3, tier: 'L3 一级上游材料', name: '碳氢/PPO 特种树脂、HVLP 铜箔与低介电电子布', stage: 'L3–L4 认证小批', state: '推进', stateTone: 'pass', profit: '利润留存高', bottleneck: '极低粗糙度铜箔表面处理与低 Df 树脂配方长期被日美龙头垄断，认证长达 12–18 个月。', localization: '正处 0→1 向 1→N 突破的关键窗口期，预期差显著大于中游组装。', role: 'C 类（隐藏材料冠军）· 成本占比低、性能影响大、认证周期长', falsification: '若覆铜板头部客户验证延期超两季，或海外龙头大幅降价扩产则预期差收窄。', history: [{ tag: '基准判断 · 2026-11', text: '从 M8 覆铜板向上追一层，定位日美垄断且认证极长的特种材料。' }], update: { state: '强化确认', stateTone: 'pass', entryTag: 'S 级供应链实锤 · 强化确认', entryText: '头部覆铜板厂确认国产 HVLP 铜箔与低介电电子布通过高温高湿可靠性验证，且海外材料交期继续拉长——逻辑由「推进」升格为「强化确认」。', bottleneck: '关键可靠性认证过关，下一步看产能爬坡与二线客户批量导入进度。' } },
+          ac_l4_silica: { depth: 4, tier: 'L4 二级上游填料', name: '低 α 球形硅微粉与特种石英纤维原料', stage: 'L4 小批量', state: '推进', stateTone: 'pass', profit: '利润留存高', bottleneck: '极低放射性杂质与粒度一致性，直接决定高频覆铜板热膨胀系数与信号损耗。', localization: '成本占比极低但不可替代，属于典型的“上游两层隐形卡点”。', role: 'C 类（隐形上游）· 切换风险高、客户粘性极强', falsification: '若替代填料能以更低成本满足 M8 级热膨胀与损耗指标则逻辑修正。', history: [{ tag: '基准判断 · 2026-11', text: '继续向上追第二层填料原料，完成完整四级穿刺。' }] },
+          ac_l2_opt_chip: { depth: 2, tier: 'L2 核心卡点', name: '高端 EML / 硅光 CW 激光器芯片与耦合设备', stage: 'L3–L4 认证小批', state: '强化', stateTone: 'pass', profit: '利润留存高', bottleneck: '磷化铟外延生长良率与高速调制带宽，扩产周期长导致长期紧平衡。', localization: '海外龙头份额集中，国产头部光芯片厂加速验证导入。', role: 'B 类 · 光模块内部最紧缺的上游芯片', falsification: '若海外光芯片巨头产能提前大幅释放则紧缺预期缓解。', history: [{ tag: '基准判断 · 2026-11', text: '紧盯磷化铟激光器芯片扩产节奏与良率拐点。' }] },
+          ac_l1_cooling: { depth: 1, tier: 'L1 热管理主线', name: '全液冷散热架构（冷板式 / 浸没式）', stage: 'L4–L5 批量', state: '强化', stateTone: 'pass', profit: '利润留存中', bottleneck: '单机柜功耗跨越 100kW+ 后风冷触及物理天花板，零泄漏成为刚性门槛。', localization: '从可选升级为刚需，单机柜散热价值量实现非线性跃升。', role: 'A 类 · 已进入招标与批量交付周期', falsification: '若新一代推理机柜功耗回落至风冷区间则渗透放缓。', history: [{ tag: '基准判断 · 2026-10', text: '液冷由试点验证正式跨入批量招采交付。' }] },
+          ac_l2_qd_cdu: { depth: 2, tier: 'L2 核心卡点', name: '盲插快接头（UQD）、CDU 分配单元与微通道冷板', stage: 'L4 小批量', state: '强化', stateTone: 'pass', profit: '利润留存高', bottleneck: '千次带压插拔零滴漏——失效一次即损毁百万元级算力节点，验证代价极高。', localization: '海外快接头长期高溢价，通过严苛认证的国内厂商开始切入。', role: 'B/C 类 · 价值占比小但失效代价极大，毛利显著高于整机壳体', falsification: '若行业降本引发快接头价格战则高毛利假设修正。', history: [{ tag: '基准判断 · 2026-11', text: '在液冷内部精准锁定利润留存最高的盲插快接头卡点。' }] }
         },
         updateTarget: 'ac_l3_resin_foil',
         anomalyTarget: 'ac_l4_silica',
@@ -1039,85 +708,17 @@ window.PortfolioSandboxes = (() => {
         shift: '矛盾转化条件：传统主变产能补齐后，利润焦点将从一次设备向 AIDC 800V 高压直流/固态变压器与构网型储能迁移。',
         indicator: '领先指标：电力设备出口订单排期 · 特高压核准线路数 · AIDC 800V 直流招采占比',
         branches: [
-          {
-            title: '主线 A · 主网变压器出海 → 分接开关 / 铁芯总成 → 高磁感取向硅钢（3 级穿刺）',
-            nodes: ['gp_l1_transformer', 'gp_l2_tap_changer', 'gp_l2_core_assembly', 'gp_l3_silicon_steel']
-          },
-          {
-            title: '主线 B · 特高压柔直主干与 AIDC 机柜末端 800V 供电革命',
-            nodes: ['gp_l1_uhv', 'gp_l2_valve', 'gp_l1_aidc_power']
-          }
+          { title: '主线 A · 主网变压器出海 → 分接开关 / 铁芯总成 → 高磁感取向硅钢（3 级穿刺）', nodes: ['gp_l1_transformer', 'gp_l2_tap_changer', 'gp_l2_core_assembly', 'gp_l3_silicon_steel'] },
+          { title: '主线 B · 特高压柔直主干与 AIDC 机柜末端 800V 供电革命', nodes: ['gp_l1_uhv', 'gp_l2_valve', 'gp_l1_aidc_power'] }
         ],
         nodes: {
-          gp_l1_transformer: {
-            depth: 1, tier: 'L1 全球紧缺', name: '主网变压器与海外电网出海',
-            stage: 'L5 批量量产', state: '强化', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '欧美老旧电网改造叠加 AI 数据中心新建，交付周期拉长至 2–3 年，海外认证门槛极高。',
-            localization: '具备海外准入认证与产能布局的国内龙头享有显著量价红利。',
-            role: 'A 类（核心确定性）· 订单排期饱满、出海业绩兑现',
-            falsification: '若海外贸易壁垒受阻或全球电网资本开支增速显著回落则景气修正。',
-            history: [{ tag: '基准判断 · 2026-10', text: '海关出口数据与海外电网指引相互印证，确认长交付周期。' }]
-          },
-          gp_l2_tap_changer: {
-            depth: 2, tier: 'L2 核心卡点', name: '特高压有载分接开关与高压套管',
-            stage: 'L4–L5 批量', state: '强化', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '带负载切档的机械与灭弧可靠性——失效即导致整台主变停运，更换代价极高。',
-            localization: '全球双寡头格局极稳固，国内龙头在超高压/特高压级实现 0→1 突破。',
-            role: 'A 类 · 单台成本占比不高但利润留存度最高的核心卡点',
-            falsification: '若特高压核准节奏放缓或海外市场拓展不及预期则弹性下修。',
-            history: [{ tag: '基准判断 · 2026-10', text: '锁定分接开关为变压器整机中壁垒最厚、毛利最高的单环节。' }]
-          },
-          gp_l2_core_assembly: {
-            depth: 2, tier: 'L2 中游组件', name: '高能效低损耗变压器铁芯与绕组总成',
-            stage: 'L5 批量量产', state: '推进', stateTone: 'pass', profit: '利润留存中',
-            bottleneck: '满足海外严苛能效与低噪声标准，叠片工艺与绝缘可靠性决定设备运行寿命。',
-            localization: '国内高端制造具备全球交付力，上游强依赖高等级取向硅钢。',
-            role: '中游核心制造 · 承接整机产能并向上游传导材料需求',
-            falsification: '若非晶合金等替代铁芯快速普及则传统硅钢铁芯需求受影响。',
-            history: [{ tag: '基准判断 · 2026-11', text: '顺着能效标准继续向上游追问核心基材。' }]
-          },
-          gp_l3_silicon_steel: {
-            depth: 3, tier: 'L3 一级上游基材', name: '高磁感取向硅钢（HiB 级）与特种绝缘纸',
-            stage: 'L5 批量量产', state: '强化', stateTone: 'pass', profit: '利润留存中',
-            bottleneck: '直接决定变压器空载铁损，冶炼冷轧与高温退火工艺门槛极高、扩产慢。',
-            localization: '高等级产能高度集中，供给刚性强。',
-            role: 'C 类（上游刚性基材）· 产能壁垒支撑高景气价格',
-            falsification: '若高等级取向硅钢新增产线集中投放导致加工费下滑则逻辑削弱。',
-            history: [{ tag: '基准判断 · 2026-11', text: '沿主变向上游穿刺至 HiB 硅钢与特种绝缘纸。' }]
-          },
-          gp_l1_uhv: {
-            depth: 1, tier: 'L1 输电主干', name: '特高压柔性直流输电系统',
-            stage: 'L5 批量量产', state: '强化', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '跨区域绿电远距离外送，以及西部算力枢纽的电网稳定性支撑。',
-            localization: '国内全链条技术全球领先，高集中度寡头格局。',
-            role: 'A 类 · 国家能源主干网长周期确定性底座',
-            falsification: '若年度核准开工线路数明显低于规划则景气周期延后。',
-            history: [{ tag: '基准判断 · 2026-10', text: '“算力的尽头是电力”，特高压承载跨区算电协同。' }]
-          },
-          gp_l2_valve: {
-            depth: 2, tier: 'L2 核心卡点', name: '柔直换流阀、直流控保与高压功率半导体',
-            stage: 'L5 批量量产', state: '强化', stateTone: 'pass', profit: '利润留存高',
-            bottleneck: '大功率高压 IGBT 长期可靠性与毫秒级故障保护算法。',
-            localization: '控保与换流阀壁垒极高、竞争格局极度集中。',
-            role: 'A 类 · 特高压项目内技术壁垒最高的利润核心',
-            falsification: '若柔直线路在新批特高压中占比下滑则价值量预期修正。',
-            history: [{ tag: '基准判断 · 2026-10', text: '确认柔直换流阀与控保占据特高压核心利润池。' }]
-          },
-          gp_l1_aidc_power: {
-            depth: 1, tier: 'L1 末端配电革命', name: 'AIDC 800V 高压直流（HVDC）/ 固态变压器（SST）',
-            stage: 'L3–L4 认证小批', state: '新增', stateTone: 'muted', profit: '利润留存高',
-            bottleneck: 'AI 集群引发毫秒级阶跃功率波动，要求更高供电效率、更小占地与极速备电。',
-            localization: '从传统 UPS 向 800V HVDC / SST 升级，单兆瓦价值量跃迁。',
-            role: 'B 类（0→1 新趋势）· 数据中心机柜末端配电架构迭代',
-            falsification: '若主流云厂维持改良型传统 UPS 而不切换直流架构则进展延后。',
-            history: [{ tag: '基准判断 · 2026-11', text: '新提出因果链：高密 AI 机柜倒逼末端供电向高压直流升级。' }],
-            update: {
-              state: '强化确认', stateTone: 'pass',
-              entryTag: 'S 级招采实锤 · 强化确认',
-              entryText: '多地新批次智算中心正式招标文件明确要求 800V 高压直流与构网型储能配套——逻辑由「新增」跃迁为「强化确认」，兑现锚点推进至招采落地。',
-              bottleneck: '招采细则落地印证架构迭代提速，焦点转向碳化硅功率器件成本与交付周期。'
-            }
-          }
+          gp_l1_transformer: { depth: 1, tier: 'L1 全球紧缺', name: '主网变压器与海外电网出海', stage: 'L5 批量量产', state: '强化', stateTone: 'pass', profit: '利润留存高', bottleneck: '欧美老旧电网改造叠加 AI 数据中心新建，交付周期拉长至 2–3 年，海外认证门槛极高。', localization: '具备海外准入认证与产能布局的国内龙头享有显著量价红利。', role: 'A 类（核心确定性）· 订单排期饱满、出海业绩兑现', falsification: '若海外贸易壁垒受阻或全球电网资本开支增速显著回落则景气修正。', history: [{ tag: '基准判断 · 2026-10', text: '海关出口数据与海外电网指引相互印证，确认长交付周期。' }] },
+          gp_l2_tap_changer: { depth: 2, tier: 'L2 核心卡点', name: '特高压有载分接开关与高压套管', stage: 'L4–L5 批量', state: '强化', stateTone: 'pass', profit: '利润留存高', bottleneck: '带负载切档的机械与灭弧可靠性——失效即导致整台主变停运，更换代价极高。', localization: '全球双寡头格局极稳固，国内龙头在超高压/特高压级实现 0→1 突破。', role: 'A 类 · 单台成本占比不高但利润留存度最高的核心卡点', falsification: '若特高压核准节奏放缓或海外市场拓展不及预期则弹性下修。', history: [{ tag: '基准判断 · 2026-10', text: '锁定分接开关为变压器整机中壁垒最厚、毛利最高的单环节。' }] },
+          gp_l2_core_assembly: { depth: 2, tier: 'L2 中游组件', name: '高能效低损耗变压器铁芯与绕组总成', stage: 'L5 批量量产', state: '推进', stateTone: 'pass', profit: '利润留存中', bottleneck: '满足海外严苛能效与低噪声标准，叠片工艺与绝缘可靠性决定设备运行寿命。', localization: '国内高端制造具备全球交付力，上游强依赖高等级取向硅钢。', role: '中游核心制造 · 承接整机产能并向上游传导材料需求', falsification: '若非晶合金等替代铁芯快速普及则传统硅钢铁芯需求受影响。', history: [{ tag: '基准判断 · 2026-11', text: '顺着能效标准继续向上游追问核心基材。' }] },
+          gp_l3_silicon_steel: { depth: 3, tier: 'L3 一级上游基材', name: '高磁感取向硅钢（HiB 级）与特种绝缘纸', stage: 'L5 批量量产', state: '强化', stateTone: 'pass', profit: '利润留存中', bottleneck: '直接决定变压器空载铁损，冶炼冷轧与高温退火工艺门槛极高、扩产慢。', localization: '高等级产能高度集中，供给刚性强。', role: 'C 类（上游刚性基材）· 产能壁垒支撑高景气价格', falsification: '若高等级取向硅钢新增产线集中投放导致加工费下滑则逻辑削弱。', history: [{ tag: '基准判断 · 2026-11', text: '沿主变向上游穿刺至 HiB 硅钢与特种绝缘纸。' }] },
+          gp_l1_uhv: { depth: 1, tier: 'L1 输电主干', name: '特高压柔性直流输电系统', stage: 'L5 批量量产', state: '强化', stateTone: 'pass', profit: '利润留存高', bottleneck: '跨区域绿电远距离外送，以及西部算力枢纽的电网稳定性支撑。', localization: '国内全链条技术全球领先，高集中度寡头格局。', role: 'A 类 · 国家能源主干网长周期确定性底座', falsification: '若年度核准开工线路数明显低于规划则景气周期延后。', history: [{ tag: '基准判断 · 2026-10', text: '“算力的尽头是电力”，特高压承载跨区算电协同。' }] },
+          gp_l2_valve: { depth: 2, tier: 'L2 核心卡点', name: '柔直换流阀、直流控保与高压功率半导体', stage: 'L5 批量量产', state: '强化', stateTone: 'pass', profit: '利润留存高', bottleneck: '大功率高压 IGBT 长期可靠性与毫秒级故障保护算法。', localization: '控保与换流阀壁垒极高、竞争格局极度集中。', role: 'A 类 · 特高压项目内技术壁垒最高的利润核心', falsification: '若柔直线路在新批特高压中占比下滑则价值量预期修正。', history: [{ tag: '基准判断 · 2026-10', text: '确认柔直换流阀与控保占据特高压核心利润池。' }] },
+          gp_l1_aidc_power: { depth: 1, tier: 'L1 末端配电革命', name: 'AIDC 800V 高压直流（HVDC）/ 固态变压器（SST）', stage: 'L3–L4 认证小批', state: '新增', stateTone: 'muted', profit: '利润留存高', bottleneck: 'AI 集群引发毫秒级阶跃功率波动，要求更高供电效率、更小占地与极速备电。', localization: '从传统 UPS 向 800V HVDC / SST 升级，单兆瓦价值量跃迁。', role: 'B 类（0→1 新趋势）· 数据中心机柜末端配电架构迭代', falsification: '若主流云厂维持改良型传统 UPS 而不切换直流架构则进展延后。', history: [{ tag: '基准判断 · 2026-11', text: '新提出因果链：高密 AI 机柜倒逼末端供电向高压直流升级。' }], update: { state: '强化确认', stateTone: 'pass', entryTag: 'S 级招采实锤 · 强化确认', entryText: '多地新批次智算中心正式招标文件明确要求 800V 高压直流与构网型储能配套——逻辑由「新增」跃迁为「强化确认」，兑现锚点推进至招采落地。', bottleneck: '招采细则落地印证架构迭代提速，焦点转向碳化硅功率器件成本与交付周期。' } }
         },
         updateTarget: 'gp_l1_aidc_power',
         anomalyTarget: 'gp_l3_silicon_steel',
@@ -1133,18 +734,22 @@ window.PortfolioSandboxes = (() => {
     let noiseBlocked = !!saved.noiseBlocked;
     let anomalyOn = !!saved.anomalyOn;
 
+    const longestStatus = en
+      ? 'Off-core anomaly mapped directly to High-Purity DFBP Chemical Monomer — prompts blind-spot check while Core Pool stays locked.'
+      : '池外异动已反向定位至「氟酮（DFBP）高纯化学单体」，提示补盲核查且不擅改 A 轨核心池。';
+
     host.innerHTML = `
       <section class="sandbox-wrap" aria-label="${en ? 'ChainPulse Complete Industrial Chain Workbench' : 'ChainPulse 完整产业链与动态演化演示'}">
         <div class="sb-head">
           <div>
-            <span class="sb-eyebrow">ChainPulse　/　${en ? 'COMPLETE CHAIN WORKFLOW' : '完整产业链工作台体验'}</span>
-            <h2>${en ? 'Trace complete 4-tier supply chains upstream, filter noise, evolve living logic & catch market blind spots' : '浏览完整 4 级上游穿刺产业链，体验四级降噪、活逻辑演化与池外异动反查'}</h2>
-            <p class="sb-sub">${en ? 'Switch between 3 complete open-source chains (11 / 7 / 7 real nodes). Click any node down to L4 hidden raw materials, try feeding noise vs real evidence, or trigger an off-core market anomaly.' : '切换三条完整开源产业链（具身智能 11 节点 / 算力 7 节点 / 电力 7 节点），从终端一路点到 L4 隐形上游原料；试投一条水稿看如何拦截，再投实锤证据与池外异动。'}</p>
+            <span class="sb-eyebrow ut-caption">ChainPulse　/　${en ? 'COMPLETE CHAIN WORKFLOW' : '完整产业链工作台体验'}</span>
+            <h2 class="ut-section">${en ? 'Trace complete 4-tier supply chains upstream, filter noise, evolve living logic & catch market blind spots' : '浏览完整 4 级上游穿刺产业链，体验四级降噪、活逻辑演化与池外异动反查'}</h2>
+            <p class="sb-sub ut-summary">${en ? 'Switch between 3 complete open-source chains (11 / 7 / 7 real nodes). Click any node down to L4 hidden raw materials, try feeding noise vs real evidence, or trigger an off-core market anomaly.' : '切换三条完整开源产业链（具身智能 11 节点 / 算力 7 节点 / 电力 7 节点），从终端一路点到 L4 隐形上游原料；试投一条水稿看如何拦截，再投实锤证据与池外异动。'}</p>
           </div>
           <div class="sb-tabs" role="group" aria-label="${en ? 'Select industrial chain' : '切换产业链'}">
-            <button type="button" class="sb-tab" data-cp-chain="embodied" aria-pressed="${chainKey === 'embodied'}">${chains.embodied.shortTab}</button>
-            <button type="button" class="sb-tab" data-cp-chain="compute" aria-pressed="${chainKey === 'compute'}">${chains.compute.shortTab}</button>
-            <button type="button" class="sb-tab" data-cp-chain="power" aria-pressed="${chainKey === 'power'}">${chains.power.shortTab}</button>
+            <button type="button" class="sb-tab" data-feel="off" data-cp-chain="embodied" aria-pressed="${chainKey === 'embodied'}">${chains.embodied.shortTab}</button>
+            <button type="button" class="sb-tab" data-feel="off" data-cp-chain="compute" aria-pressed="${chainKey === 'compute'}">${chains.compute.shortTab}</button>
+            <button type="button" class="sb-tab" data-feel="off" data-cp-chain="power" aria-pressed="${chainKey === 'power'}">${chains.power.shortTab}</button>
           </div>
         </div>
 
@@ -1157,8 +762,8 @@ window.PortfolioSandboxes = (() => {
           </div>
 
           <div class="cp-inspector-col">
-            <div class="sb-panel">
-              <div class="sb-panel-title"><span id="sb-cp-node-title"></span><span id="sb-cp-node-stage"></span></div>
+            <div class="sb-panel" id="sb-cp-node-panel">
+              <div class="sb-panel-title"><span id="sb-cp-node-title"></span><span class="ut-number ut-unit" id="sb-cp-node-stage"></span></div>
               <div class="cp-node-meta-row" id="sb-cp-node-meta"></div>
               <div class="cp-thesis-box">
                 <p class="cp-thesis-main" id="sb-cp-bottleneck"></p>
@@ -1167,8 +772,11 @@ window.PortfolioSandboxes = (() => {
               </div>
             </div>
 
-            <div class="sb-panel">
-              <div class="sb-panel-title"><span>${en ? 'LIVING LOGIC HISTORY · NEVER OVERWRITTEN' : '活逻辑演化记录（留痕不覆盖旧判断）'}</span><span id="sb-cp-hist-count"></span></div>
+            <div class="sb-panel" id="sb-cp-hist-panel">
+              <div class="sb-panel-title">
+                <span>${en ? 'LIVING LOGIC HISTORY · NEVER OVERWRITTEN' : '活逻辑演化记录（留痕不覆盖旧判断）'}</span>
+                <span class="ut-unit"><span class="m-total"><span id="sb-cp-hist-num">1</span></span>${en ? ' VER' : ' 条留痕'}</span>
+              </div>
               <ul class="cp-history-list" id="sb-cp-history"></ul>
               <div class="cp-noise-box" id="sb-cp-noise" hidden></div>
               <div class="cp-radar-box" id="sb-cp-radar">
@@ -1181,12 +789,15 @@ window.PortfolioSandboxes = (() => {
 
         <div class="sb-toolbar">
           <div class="sb-btn-group">
-            <button type="button" class="sb-btn" id="sb-cp-noise-btn"></button>
-            <button type="button" class="sb-btn primary" id="sb-cp-feed"></button>
-            <button type="button" class="sb-btn" id="sb-cp-anomaly" aria-pressed="false"></button>
-            <button type="button" class="sb-btn" id="sb-cp-reset">${en ? 'Reset ↻' : '重置 ↻'}</button>
+            <button type="button" class="sb-btn" data-feel="quiet" data-intent="select" id="sb-cp-noise-btn" aria-pressed="false"><span data-press-face><span data-feel-slot><span data-face-label></span><span aria-hidden="true" inert data-feel-space>${en ? '1. Feed N-tier noise (filter test)' : '1. 投一条 N 级水稿（测试降噪）'}</span></span></span></button>
+            <button type="button" class="sb-btn primary" data-feel="solid" data-intent="add" id="sb-cp-feed"><span data-press-face><span data-feel-slot><span data-face-label></span><span aria-hidden="true" inert data-feel-space>${en ? '2. Feed S/A real evidence (evolve)' : '2. 投入 S/A 级实锤证据（演进留痕）'}</span></span></span></button>
+            <button type="button" class="sb-btn" data-feel="quiet" data-intent="select" id="sb-cp-anomaly" aria-pressed="false"><span data-press-face><span data-feel-slot><span data-face-label></span><span aria-hidden="true" inert data-feel-space>${en ? '3. Trigger off-core anomaly (B-track)' : '3. 触发池外异动反查（B轨雷达）'}</span></span></span></button>
+            <button type="button" class="sb-btn" data-feel="quiet" data-intent="back" id="sb-cp-reset"><span data-press-face>${en ? 'Reset ↻' : '重置 ↻'}</span></button>
           </div>
-          <div class="sb-status is-ok" id="sb-cp-status" role="status"></div>
+          <div class="sb-status-slot" data-feel-slot>
+            <div class="sb-status" aria-hidden="true" inert data-feel-space>${longestStatus}</div>
+            <div class="sb-status is-ok" id="sb-cp-status" role="status"></div>
+          </div>
         </div>
       </section>
     `;
@@ -1195,13 +806,15 @@ window.PortfolioSandboxes = (() => {
     const treeTitleEl = host.querySelector('#sb-cp-tree-title');
     const archTagEl = host.querySelector('#sb-cp-arch-tag');
     const branchesEl = host.querySelector('#sb-cp-branches');
+    const nodePanelEl = host.querySelector('#sb-cp-node-panel');
+    const histPanelEl = host.querySelector('#sb-cp-hist-panel');
     const titleEl = host.querySelector('#sb-cp-node-title');
     const stageEl = host.querySelector('#sb-cp-node-stage');
     const metaEl = host.querySelector('#sb-cp-node-meta');
     const bottleneckEl = host.querySelector('#sb-cp-bottleneck');
     const localizationEl = host.querySelector('#sb-cp-localization');
     const falsifyEl = host.querySelector('#sb-cp-falsify');
-    const histCountEl = host.querySelector('#sb-cp-hist-count');
+    const histNumEl = host.querySelector('#sb-cp-hist-num');
     const histEl = host.querySelector('#sb-cp-history');
     const noiseEl = host.querySelector('#sb-cp-noise');
     const radarEl = host.querySelector('#sb-cp-radar');
@@ -1215,6 +828,41 @@ window.PortfolioSandboxes = (() => {
     const statusEl = host.querySelector('#sb-cp-status');
 
     const syncTabs = switcher(host, '[data-cp-chain]', kit);
+
+    function buildBranchesDOM() {
+      const chain = chains[chainKey];
+      branchesEl.innerHTML = chain.branches.map(br => `
+        <div class="cp-branch">
+          <div class="cp-branch-head">${br.title}</div>
+          <div class="cp-branch-nodes">
+            ${br.nodes.map(id => {
+              const n = chain.nodes[id];
+              return `
+                <button type="button" class="cp-tree-node depth-${n.depth}" data-feel="item" data-intent="select" data-cp-node="${id}" aria-pressed="false">
+                  <span class="cp-node-face" data-press-face>
+                    <span class="cp-tree-left">
+                      <span class="cp-tier ut-caption">${n.tier}</span>
+                      <strong>${n.name}</strong>
+                    </span>
+                    <span class="cp-tree-right">
+                      <span class="cp-stage-chip ut-number ut-unit">${n.stage}</span>
+                      <span class="sb-badge" data-node-badge></span>
+                    </span>
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      branchesEl.querySelectorAll('[data-cp-node]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          nodeId = btn.dataset.cpNode;
+          render('node');
+        });
+      });
+    }
 
     function render(eventType) {
       const chain = chains[chainKey];
@@ -1230,32 +878,21 @@ window.PortfolioSandboxes = (() => {
       treeTitleEl.textContent = chain.tab;
       archTagEl.textContent = chain.archetype;
 
-      branchesEl.innerHTML = chain.branches.map(br => `
-        <div class="cp-branch">
-          <div class="cp-branch-head">${br.title}</div>
-          <div class="cp-branch-nodes">
-            ${br.nodes.map(id => {
-              const n = chain.nodes[id];
-              const evolved = appliedUpdate && id === chain.updateTarget && n.update;
-              const alerted = anomalyOn && id === chain.anomalyTarget;
-              const stText = evolved ? n.update.state : n.state;
-              const stTone = evolved ? n.update.stateTone : n.stateTone;
-              return `
-                <button type="button" class="cp-tree-node depth-${n.depth} ${alerted ? 'is-alert' : ''}" data-cp-node="${id}" aria-pressed="${id === nodeId}">
-                  <div class="cp-tree-left">
-                    <span class="cp-tier">${n.tier}</span>
-                    <strong>${n.name}</strong>
-                  </div>
-                  <div class="cp-tree-right">
-                    <span class="cp-stage-chip">${n.stage}</span>
-                    <span class="sb-badge ${alerted ? 'fail' : stTone}">${alerted ? (en ? 'Anomaly' : '池外异动') : stText}</span>
-                  </div>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `).join('');
+      branchesEl.querySelectorAll('[data-cp-node]').forEach(btn => {
+        const id = btn.dataset.cpNode;
+        const n = chain.nodes[id];
+        const evolved = appliedUpdate && id === chain.updateTarget && n.update;
+        const alerted = anomalyOn && id === chain.anomalyTarget;
+        const stText = evolved ? n.update.state : n.state;
+        const stTone = evolved ? n.update.stateTone : n.stateTone;
+        btn.setAttribute('aria-pressed', String(id === nodeId));
+        btn.classList.toggle('is-alert', alerted);
+        const badge = btn.querySelector('[data-node-badge]');
+        if (badge) {
+          badge.className = `sb-badge ${alerted ? 'fail' : stTone}`;
+          badge.textContent = alerted ? (en ? 'Anomaly' : '池外异动') : stText;
+        }
+      });
 
       const active = chain.nodes[nodeId];
       const activeEvolved = appliedUpdate && nodeId === chain.updateTarget && active.update;
@@ -1275,7 +912,7 @@ window.PortfolioSandboxes = (() => {
         ? [{ tag: active.update.entryTag, text: active.update.entryText, isNew: true }, ...active.history.map(h => ({ ...h, isArchived: true }))]
         : active.history.map(h => ({ ...h, isNew: false }));
 
-      histCountEl.textContent = en ? `${historyItems.length} VERSION${historyItems.length > 1 ? 'S' : ''}` : `${historyItems.length} 条演化留痕`;
+      fx.total(histNumEl, historyItems.length, { instant: eventType === 'init' || eventType === 'chain' });
       histEl.innerHTML = historyItems.map(h => `
         <li class="cp-history-item ${h.isNew ? 'is-new' : ''} ${h.isArchived ? 'is-archived' : ''}">
           <div class="cp-history-head"><span>${h.tag}</span><span>${h.isArchived ? (en ? 'Archived' : '旧判断留痕') : (en ? 'Active' : '当前生效')}</span></div>
@@ -1296,20 +933,20 @@ window.PortfolioSandboxes = (() => {
         ? chain.anomalyText
         : (en ? 'Core Pool stays human-locked. When an off-core stock moves abnormally, ChainPulse maps it back to the matching upstream tier for verification.' : 'A 轨核心池由人工锁定；当池外标的走出反常强弱时，系统自动定位到对应上游卡点并提示核查基本面。');
 
-      noiseBtn.textContent = noiseBlocked
-        ? (en ? 'Noise blocked (N-Tier) ✓' : '水稿已拦截（N 级）✓')
-        : (en ? 'Test noise rumor (N-Tier)' : '试投一条水稿（测试降噪）');
       noiseBtn.setAttribute('aria-pressed', String(noiseBlocked));
+      setFace(noiseBtn, noiseBlocked
+        ? (en ? 'Noise blocked (N-Tier) ✓' : '水稿已拦截（N 级）✓')
+        : (en ? 'Test noise rumor (N-Tier)' : '试投一条水稿（测试降噪）'));
 
-      feedBtn.textContent = appliedUpdate
-        ? (en ? 'Real evidence evolved ✓' : '实锤证据已演化 ✓')
-        : (en ? 'Feed S/A-Tier real evidence' : '投递 S/A 级实锤证据');
       feedBtn.disabled = appliedUpdate;
+      setFace(feedBtn, appliedUpdate
+        ? (en ? 'Real evidence evolved ✓' : '实锤证据已演化 ✓')
+        : (en ? 'Feed S/A-Tier real evidence' : '投递 S/A 级实锤证据'));
 
       anomalyBtn.setAttribute('aria-pressed', String(anomalyOn));
-      anomalyBtn.textContent = anomalyOn
+      setFace(anomalyBtn, anomalyOn
         ? (en ? 'Clear market anomaly' : '清除池外异动')
-        : (en ? 'Trigger off-core anomaly' : '触发池外异动反查');
+        : (en ? 'Trigger off-core anomaly' : '触发池外异动反查'));
 
       resetBtn.disabled = !appliedUpdate && !anomalyOn && !noiseBlocked;
 
@@ -1318,30 +955,42 @@ window.PortfolioSandboxes = (() => {
         statusEl.textContent = en
           ? '4-tier filter intercepted an N-grade rumor with zero specs — chain nodes stayed clean.'
           : '四级降噪漏斗拦截了无金额无产品的 N 级水稿，产业链主视图零污染。';
+        if (noiseBlocked) fx.pulse(noiseEl, .9);
       } else if (eventType === 'feed') {
         statusEl.className = 'sb-status is-ok';
         statusEl.textContent = en
           ? `Real evidence evolved "${active.name}" — previous baseline stays archived below.`
           : `实锤证据已驱动「${active.name}」状态演化，旧基准完整保留在历史轨中。`;
+        fx.flight({
+          key: 'cp-feed',
+          from: feedBtn,
+          to: () => histEl.querySelector('.is-new') || histPanelEl,
+          art: () => makeFlightSvg('doc'),
+          valid: () => appliedUpdate
+        });
       } else if (eventType === 'anomaly') {
         statusEl.className = anomalyOn ? 'sb-status is-warn' : 'sb-status is-ok';
         statusEl.textContent = anomalyOn
-          ? (en ? `Off-core anomaly mapped directly to "${active.name}" — prompts blind-spot check while Core Pool stays locked.` : `池外异动已反向定位至「${active.name}」，提示补盲核查且不擅改核心池。`)
+          ? (en ? `Off-core anomaly mapped directly to "${active.name}" — prompts blind-spot check while Core Pool stays locked.` : `池外异动已反向定位至「${active.name}」，提示补盲核查且不擅改 A 轨核心池。`)
           : (en ? 'Market anomaly cleared.' : '已清除池外异动信号，恢复常规监控。');
+        if (anomalyOn) {
+          fx.flight({
+            key: 'cp-anomaly',
+            from: anomalyBtn,
+            to: () => branchesEl.querySelector(`[data-cp-node="${chain.anomalyTarget}"]`),
+            art: () => makeFlightSvg('radar'),
+            valid: () => anomalyOn
+          });
+          fx.pulse(radarEl, 1);
+        }
       } else {
         statusEl.className = 'sb-status is-ok';
         statusEl.textContent = en
           ? `Inspecting ${active.tier}: ${active.name} (${active.stage})`
           : `当前查看 ${active.tier}：${active.name}（${active.stage}）`;
+        if (eventType === 'node') fx.pulse(nodePanelEl, .65);
       }
-
-      branchesEl.querySelectorAll('[data-cp-node]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          nodeId = btn.dataset.cpNode;
-          render('node');
-          accent(kit, bottleneckEl, [{ opacity: .55, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], 210);
-        });
-      });
+      fx.reconcile();
     }
 
     host.querySelectorAll('[data-cp-chain]').forEach(btn => {
@@ -1351,30 +1000,18 @@ window.PortfolioSandboxes = (() => {
         appliedUpdate = false;
         noiseBlocked = false;
         anomalyOn = false;
+        buildBranchesDOM();
         render('chain');
       });
     });
 
-    noiseBtn.addEventListener('click', () => {
-      noiseBlocked = !noiseBlocked;
-      render('noise');
-      if (noiseBlocked) accent(kit, noiseEl, [{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], 230);
-    });
-
-    feedBtn.addEventListener('click', () => {
-      appliedUpdate = true;
-      nodeId = chains[chainKey].updateTarget;
-      render('feed');
-      accent(kit, histEl.querySelector('.is-new'), [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], 260);
-    });
-
+    noiseBtn.addEventListener('click', () => { noiseBlocked = !noiseBlocked; render('noise'); });
+    feedBtn.addEventListener('click', () => { appliedUpdate = true; nodeId = chains[chainKey].updateTarget; render('feed'); });
     anomalyBtn.addEventListener('click', () => {
       anomalyOn = !anomalyOn;
       if (anomalyOn) nodeId = chains[chainKey].anomalyTarget;
       render('anomaly');
-      if (anomalyOn) accent(kit, radarEl, [{ transform: 'scale(.985)', opacity: .75 }, { transform: 'none', opacity: 1 }], 240);
     });
-
     resetBtn.addEventListener('click', () => {
       appliedUpdate = false;
       noiseBlocked = false;
@@ -1382,14 +1019,15 @@ window.PortfolioSandboxes = (() => {
       render('reset');
     });
 
+    buildBranchesDOM();
     render('init');
     return () => ({ chainKey, nodeId, appliedUpdate, noiseBlocked, anomalyOn });
   }
 
   /* =====================================================================
-     3. Threadline · 完整多 AI 协同现场：派单写码与多轮审查 / 跨端改界面 / 三引擎冻结快照并发盲审
+     3. Threadline · 完整多 AI 协同现场（合入沙箱→主目录 / 撤回反向物理去向 fx.flight + contact.js）
      ===================================================================== */
-  function mountThreadline(host, kit, saved) {
+  function mountThreadline(host, kit, fx, saved) {
     const en = isEn();
     const scenarios = en ? {
       backend: {
@@ -1526,18 +1164,22 @@ window.PortfolioSandboxes = (() => {
     let scKey = scenarios[saved.scKey] ? saved.scKey : 'backend';
     let phase = ['idle', 'sandbox', 'merged', 'undone'].includes(saved.phase) ? saved.phase : 'idle';
 
+    const longestStatus = en
+      ? 'Multi-round review passed in isolated copy while main workspace stayed untouched. Ready to merge safely.'
+      : '对端已在隔离副本跑通多轮审查与测试，主目录仍零写入；下一步可校验冲突并安全合入。';
+
     host.innerHTML = `
       <section class="sandbox-wrap" aria-label="${en ? 'Threadline Complete Multi-AI Collaboration Demo' : 'Threadline 完整多 AI 协同演示'}">
         <div class="sb-head">
           <div>
-            <span class="sb-eyebrow">Threadline　/　${en ? 'FULL WORKFLOW DEMO' : '完整协作现场体验'}</span>
-            <h2>${en ? 'Call peer AIs in-place, run multi-round reviews in an isolated copy & undo in one click' : '不切窗口调用多款 AI 长板：看共享记忆、多轮复核、隔离 Diff 与一键撤回'}</h2>
-            <p class="sb-sub">${en ? 'Switch between 3 real workflows (including a 3-engine frozen blind panel). Step 1 runs edits in an isolated copy with 0 writes to your files; Step 2 merges safely with backup; Step 3 rolls back byte-for-byte.' : '切换三种真实协同场景（含三引擎并发盲审）。按 1 → 2 → 3 体验：先在隔离副本跑通多轮审查与测试，看主目录保持零写入，再校验合入与一键无损撤回。'}</p>
+            <span class="sb-eyebrow ut-caption">Threadline　/　${en ? 'FULL WORKFLOW DEMO' : '完整协作现场体验'}</span>
+            <h2 class="ut-section">${en ? 'Call peer AIs in-place, run multi-round reviews in an isolated copy & undo in one click' : '不切窗口调用多款 AI 长板：看共享记忆、多轮复核、隔离 Diff 与一键撤回'}</h2>
+            <p class="sb-sub ut-summary">${en ? 'Switch between 3 real workflows (including a 3-engine frozen blind panel). Step 1 runs edits in an isolated copy with 0 writes to your files; Step 2 merges safely with backup; Step 3 rolls back byte-for-byte.' : '切换三种真实协同场景（含三引擎并发盲审）。按 1 → 2 → 3 体验：先在隔离副本跑通多轮审查与测试，看主目录保持零写入，再校验合入与一键无损撤回。'}</p>
           </div>
           <div class="sb-tabs" role="group" aria-label="${en ? 'Select workflow scenario' : '切换协作场景'}">
-            <button type="button" class="sb-tab" data-tl-sc="backend" aria-pressed="${scKey === 'backend'}">${scenarios.backend.tab}</button>
-            <button type="button" class="sb-tab" data-tl-sc="ui" aria-pressed="${scKey === 'ui'}">${scenarios.ui.tab}</button>
-            <button type="button" class="sb-tab" data-tl-sc="panel" aria-pressed="${scKey === 'panel'}">${scenarios.panel.tab}</button>
+            <button type="button" class="sb-tab" data-feel="off" data-tl-sc="backend" aria-pressed="${scKey === 'backend'}">${scenarios.backend.tab}</button>
+            <button type="button" class="sb-tab" data-feel="off" data-tl-sc="ui" aria-pressed="${scKey === 'ui'}">${scenarios.ui.tab}</button>
+            <button type="button" class="sb-tab" data-feel="off" data-tl-sc="panel" aria-pressed="${scKey === 'panel'}">${scenarios.panel.tab}</button>
           </div>
         </div>
 
@@ -1571,11 +1213,14 @@ window.PortfolioSandboxes = (() => {
 
         <div class="sb-toolbar">
           <div class="sb-btn-group">
-            <button type="button" class="sb-btn" id="sb-tl-run"></button>
-            <button type="button" class="sb-btn" id="sb-tl-apply"></button>
-            <button type="button" class="sb-btn" id="sb-tl-undo">${en ? '3. One-click undo' : '3. 一键无损撤回'}</button>
+            <button type="button" class="sb-btn primary" data-feel="solid" data-intent="next" id="sb-tl-run"><span data-press-face></span></button>
+            <button type="button" class="sb-btn" data-feel="quiet" data-intent="next" id="sb-tl-apply"><span data-press-face></span></button>
+            <button type="button" class="sb-btn" data-feel="quiet" data-intent="back" id="sb-tl-undo"><span data-press-face>${en ? '3. One-click undo' : '3. 一键无损撤回'}</span></button>
           </div>
-          <div class="sb-status" id="sb-tl-status" role="status"></div>
+          <div class="sb-status-slot" data-feel-slot>
+            <div class="sb-status" aria-hidden="true" inert data-feel-space>${longestStatus}</div>
+            <div class="sb-status" id="sb-tl-status" role="status"></div>
+          </div>
         </div>
       </section>
     `;
@@ -1623,12 +1268,12 @@ window.PortfolioSandboxes = (() => {
       sbZone.classList.remove('is-active', 'is-safe');
       mainZone.classList.remove('is-active', 'is-safe');
 
-      runBtn.textContent = isPanel
+      setFace(runBtn, isPanel
         ? (en ? '1. Run frozen blind panel' : '1. 启动三端冻结盲审')
-        : (en ? '1. Run in isolated copy' : '1. 在隔离副本执行并复核');
-      applyBtn.textContent = isPanel
+        : (en ? '1. Run in isolated copy' : '1. 在隔离副本执行并复核'));
+      setFace(applyBtn, isPanel
         ? (en ? '2. Pin findings to memory' : '2. 将盲审结论固定进记忆板')
-        : (en ? '2. Check conflicts & merge' : '2. 校验冲突并合入主目录');
+        : (en ? '2. Check conflicts & merge' : '2. 校验冲突并合入主目录'));
 
       if (phase === 'idle' || phase === 'undone') {
         stageBadge.textContent = phase === 'undone' ? (en ? 'RESTORED' : '已无损复原') : (en ? 'STANDBY' : '待派单');
@@ -1680,9 +1325,9 @@ window.PortfolioSandboxes = (() => {
       applyBtn.disabled = phase !== 'sandbox';
       undoBtn.disabled = phase !== 'merged';
 
-      runBtn.classList.toggle('primary', phase === 'idle' || phase === 'undone');
-      applyBtn.classList.toggle('primary', phase === 'sandbox');
-      undoBtn.classList.toggle('primary', phase === 'merged');
+      setFeelRole(runBtn, phase === 'idle' || phase === 'undone');
+      setFeelRole(applyBtn, phase === 'sandbox');
+      setFeelRole(undoBtn, phase === 'merged');
 
       if (phase === 'sandbox') {
         statusEl.className = 'sb-status is-warn';
@@ -1706,9 +1351,37 @@ window.PortfolioSandboxes = (() => {
           : '按顺序点 1 → 2 → 3，完整走一遍多轮隔离审查、冲突合入与一键撤回。';
       }
 
-      if (triggered === 'run') accent(kit, sbZone, [{ opacity: .65, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], 260);
-      if (triggered === 'apply') accent(kit, mainZone, [{ opacity: .65, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], 260);
-      if (triggered === 'undo') accent(kit, mainZone, [{ transform: 'scale(.985)' }, { transform: 'none' }], 240);
+      if (triggered === 'run') {
+        fx.flight({
+          key: 'tl-run',
+          from: runBtn,
+          to: sbZone,
+          art: () => makeFlightSvg('patch'),
+          valid: () => phase === 'sandbox'
+        });
+      } else if (triggered === 'apply') {
+        fx.flight({
+          key: 'tl-apply',
+          from: sbZone,
+          fallback: applyBtn,
+          to: mainZone,
+          art: () => makeFlightSvg('patch'),
+          valid: () => phase === 'merged'
+        });
+        applyBtn.blur();
+        undoBtn.focus({ preventScroll: true });
+      } else if (triggered === 'undo') {
+        fx.flight({
+          key: 'tl-undo',
+          from: mainZone,
+          fallback: undoBtn,
+          to: sbZone,
+          art: () => makeFlightSvg('doc', '#0e7490'),
+          valid: () => phase === 'undone'
+        });
+        runBtn.focus({ preventScroll: true });
+      }
+      fx.reconcile();
     }
 
     host.querySelectorAll('[data-tl-sc]').forEach(btn => {
@@ -1727,9 +1400,9 @@ window.PortfolioSandboxes = (() => {
   }
 
   /* =====================================================================
-     4. WearWise · 完整三步体验：拍照本机免密钥入库 × 实穿记录唤醒闲置 × 雨天只换鞋与记忆分流
+     4. WearWise · 完整三步体验（fx.total 离散数字同向滚动 + fx.flight 唤醒入账 + contact.js）
      ===================================================================== */
-  function mountWearWise(host, kit, saved) {
+  function mountWearWise(host, kit, fx, saved) {
     const en = isEn();
     let tab = ['intake', 'rotation', 'swap'].includes(saved.tab) ? saved.tab : 'rotation';
     let intakeStep = ['raw', 'cutout', 'saved'].includes(saved.intakeStep) ? saved.intakeStep : 'raw';
@@ -1842,18 +1515,22 @@ window.PortfolioSandboxes = (() => {
       <path d="M36 10 21 17 11 58l12 4 7-25-2 39h44l-2-39 7 25 12-4-10-41-15-7-14 9Z" fill="#5b738c" stroke="#2b3a4a"/>
       <path d="M36 10 50 22 64 10M50 22v54M34 34h11v12H34zm21 0h11v12H55z" stroke="#d9e2ec" stroke-width="1.2"/>`);
 
+    const longestStatus = en
+      ? 'Confirmed worn: 30-day count 9 → 10 days, denim jacket cleared from idle list (2 → 1) without affecting unworn pieces.'
+      : '已确认“按这套穿了”：近 30 天实穿 9 天 → 10 天，水洗牛仔夹克移出闲置列表（剩余 1 件风衣）。';
+
     host.innerHTML = `
       <section class="sandbox-wrap" aria-label="${en ? 'WearWise Complete 3-Step Demo' : 'WearWise 完整三步体验'}">
         <div class="sb-head">
           <div>
-            <span class="sb-eyebrow">WearWise　/　${en ? 'COMPLETE 3-STEP WORKFLOW' : '完整三步体验'}</span>
-            <h2>${en ? 'Keyless photo cutout, 30-day wear-log rotation & single-piece swap without polluting memory' : '从拍照免密钥入库、实穿唤醒闲置，到雨天只换鞋与可控记忆'}</h2>
-            <p class="sb-sub">${en ? 'Walk through all 3 real user flows: on-device cutout with honest “Uncertain” tags, Plan vs Confirmed wear tracking, and frozen shoe swap with auditable memory.' : '点右侧切换三个完整使用环节：① 拍照在浏览器本地抠白底且拿不准标“不确定”；② 区分计划与实际穿过、唤醒 52 天闲置；③ 只换一双鞋并决定记不记住。'}</p>
+            <span class="sb-eyebrow ut-caption">WearWise　/　${en ? 'COMPLETE 3-STEP WORKFLOW' : '完整三步体验'}</span>
+            <h2 class="ut-section">${en ? 'Keyless photo cutout, 30-day wear-log rotation & single-piece swap without polluting memory' : '从拍照免密钥入库、实穿唤醒闲置，到雨天只换鞋与可控记忆'}</h2>
+            <p class="sb-sub ut-summary">${en ? 'Walk through all 3 real user flows: on-device cutout with honest “Uncertain” tags, Plan vs Confirmed wear tracking, and frozen shoe swap with auditable memory.' : '点右侧切换三个完整使用环节：① 拍照在浏览器本地抠白底且拿不准标“不确定”；② 区分计划与实际穿过、唤醒 52 天闲置；③ 只换一双鞋并决定记不记住。'}</p>
           </div>
           <div class="sb-tabs" role="group" aria-label="${en ? 'Switch WearWise workflow' : '切换 WearWise 完整环节'}">
-            <button type="button" class="sb-tab" data-ww-tab="intake" aria-pressed="${tab === 'intake'}">${en ? '1. Keyless Intake' : '1. 免密钥入库'}</button>
-            <button type="button" class="sb-tab" data-ww-tab="rotation" aria-pressed="${tab === 'rotation'}">${en ? '2. Wear Log & Idle' : '2. 实穿与唤醒闲置'}</button>
-            <button type="button" class="sb-tab" data-ww-tab="swap" aria-pressed="${tab === 'swap'}">${en ? '3. Swap & Memory' : '3. 换鞋与记忆分流'}</button>
+            <button type="button" class="sb-tab" data-feel="off" data-ww-tab="intake" aria-pressed="${tab === 'intake'}">${en ? '1. Keyless Intake' : '1. 免密钥入库'}</button>
+            <button type="button" class="sb-tab" data-feel="off" data-ww-tab="rotation" aria-pressed="${tab === 'rotation'}">${en ? '2. Wear Log & Idle' : '2. 实穿与唤醒闲置'}</button>
+            <button type="button" class="sb-tab" data-feel="off" data-ww-tab="swap" aria-pressed="${tab === 'swap'}">${en ? '3. Swap & Memory' : '3. 换鞋与记忆分流'}</button>
           </div>
         </div>
 
@@ -1871,9 +1548,9 @@ window.PortfolioSandboxes = (() => {
               <div class="ww-tag-list" id="sb-ww-tag-list"></div>
             </div>
             <div class="sb-btn-group">
-              <button type="button" class="sb-btn primary" id="sb-ww-cutout-btn"></button>
-              <button type="button" class="sb-btn" id="sb-ww-slow-btn" aria-pressed="false"></button>
-              <button type="button" class="sb-btn" id="sb-ww-save-item-btn"></button>
+              <button type="button" class="sb-btn primary" data-feel="solid" data-intent="next" id="sb-ww-cutout-btn"><span data-press-face></span></button>
+              <button type="button" class="sb-btn" data-feel="quiet" data-intent="select" id="sb-ww-slow-btn" aria-pressed="false"><span data-press-face></span></button>
+              <button type="button" class="sb-btn" data-feel="quiet" data-intent="add" id="sb-ww-save-item-btn"><span data-press-face></span></button>
             </div>
           </div>
 
@@ -1895,7 +1572,7 @@ window.PortfolioSandboxes = (() => {
 
             <div class="ww-mode-row" role="group" aria-label="${en ? 'Rotation strategy' : '选择轮换方式'}">
               ${['idle', 'balanced', 'frequent', 'ignore'].map(k => `
-                <button type="button" class="ww-mode-pill" data-ww-mode="${k}" aria-pressed="${mode === k}">${rotationPresets[k].label}</button>
+                <button type="button" class="ww-mode-pill" data-feel="item" data-intent="select" data-ww-mode="${k}" aria-pressed="${mode === k}"><span data-press-face>${rotationPresets[k].label}</span></button>
               `).join('')}
             </div>
 
@@ -1907,9 +1584,9 @@ window.PortfolioSandboxes = (() => {
             </div>
 
             <div class="sb-btn-group">
-              <button type="button" class="sb-btn" id="sb-ww-plan"></button>
-              <button type="button" class="sb-btn primary" id="sb-ww-confirm"></button>
-              <button type="button" class="sb-btn" id="sb-ww-undo-wear"></button>
+              <button type="button" class="sb-btn" data-feel="quiet" data-intent="select" id="sb-ww-plan" aria-pressed="false"><span data-press-face></span></button>
+              <button type="button" class="sb-btn primary" data-feel="solid" data-intent="add" id="sb-ww-confirm"><span data-press-face></span></button>
+              <button type="button" class="sb-btn" data-feel="quiet" data-intent="back" id="sb-ww-undo-wear"><span data-press-face></span></button>
             </div>
           </div>
 
@@ -1922,11 +1599,11 @@ window.PortfolioSandboxes = (() => {
             <div class="ww-kpi-strip">
               <div class="ww-kpi">
                 <small>${en ? '30D WORN DAYS' : '近 30 天实穿'}</small>
-                <strong id="sb-ww-kpi-days"></strong>
+                <strong id="sb-ww-kpi-days"><span class="m-total"><span id="sb-ww-kpi-days-num">9</span></span><span class="ut-unit">${en ? 'days' : '天'}</span></strong>
               </div>
               <div class="ww-kpi">
                 <small>${en ? 'IDLE (≥30D)' : '闲置衣物'}</small>
-                <strong id="sb-ww-kpi-idle"></strong>
+                <strong id="sb-ww-kpi-idle"><span class="m-total"><span id="sb-ww-kpi-idle-num">2</span></span><span class="ut-unit">${en ? 'items' : '件'}</span></strong>
               </div>
               <div class="ww-kpi">
                 <small>${en ? 'TODAY’S STATUS' : '今日状态'}</small>
@@ -1968,8 +1645,8 @@ window.PortfolioSandboxes = (() => {
             </div>
 
             <div class="sb-btn-group">
-              <button type="button" class="sb-btn primary" id="sb-ww-swap"></button>
-              <button type="button" class="sb-btn" id="sb-ww-draft" aria-pressed="false"></button>
+              <button type="button" class="sb-btn primary" data-feel="solid" data-intent="next" id="sb-ww-swap"><span data-press-face></span></button>
+              <button type="button" class="sb-btn" data-feel="quiet" data-intent="select" id="sb-ww-draft" aria-pressed="false"><span data-press-face></span></button>
             </div>
           </div>
 
@@ -1990,22 +1667,25 @@ window.PortfolioSandboxes = (() => {
             <div class="ww-mem-block" id="sb-ww-perm-box">
               <div class="ww-mem-head">
                 <span>${en ? 'Long-term taste ledger (3 sources)' : '我的长期偏好账本（带出处与快照）'}</span>
-                <span class="sb-badge pass" id="sb-ww-perm-count"></span>
+                <span class="sb-badge pass"><span class="m-total"><span id="sb-ww-perm-num">2</span></span>${en ? ' SAVED' : ' 条记录'}</span>
               </div>
               <ul class="ww-ledger-list" id="sb-ww-ledger"></ul>
             </div>
 
             <div class="sb-btn-group">
-              <button type="button" class="sb-btn" id="sb-ww-save"></button>
+              <button type="button" class="sb-btn" data-feel="quiet" data-intent="add" id="sb-ww-save"><span data-press-face></span></button>
             </div>
           </div>
         </div>
 
         <div class="sb-toolbar">
-          <div class="sb-status is-ok" id="sb-ww-status" role="status"></div>
+          <div class="sb-status-slot" data-feel-slot>
+            <div class="sb-status" aria-hidden="true" inert data-feel-space>${longestStatus}</div>
+            <div class="sb-status is-ok" id="sb-ww-status" role="status"></div>
+          </div>
           <div class="sb-btn-group">
-            <a class="sb-btn" href="https://dinggegu-dot.github.io/wearwise/journal/" target="_blank" rel="noopener noreferrer">${en ? 'Four Seasons Journal ↗' : '四季衣志 ↗'}</a>
-            <a class="sb-btn primary" href="https://dinggegu-dot.github.io/wearwise/" target="_blank" rel="noopener noreferrer">${en ? 'Launch WearWise Demo ↗' : '打开 WearWise 试玩 ↗'}</a>
+            <a class="sb-btn" data-feel="quiet" data-intent="open" href="https://dinggegu-dot.github.io/wearwise/journal/" target="_blank" rel="noopener noreferrer"><span data-press-face>${en ? 'Four Seasons Journal ↗' : '四季衣志 ↗'}</span></a>
+            <a class="sb-btn primary" data-feel="solid" data-intent="open" href="https://dinggegu-dot.github.io/wearwise/" target="_blank" rel="noopener noreferrer"><span data-press-face>${en ? 'Launch WearWise Demo ↗' : '打开 WearWise 试玩 ↗'}</span></a>
           </div>
         </div>
       </section>
@@ -2032,8 +1712,8 @@ window.PortfolioSandboxes = (() => {
     const confirmBtn = host.querySelector('#sb-ww-confirm');
     const undoWearBtn = host.querySelector('#sb-ww-undo-wear');
     const todayBadge = host.querySelector('#sb-ww-today-badge');
-    const kpiDays = host.querySelector('#sb-ww-kpi-days');
-    const kpiIdle = host.querySelector('#sb-ww-kpi-idle');
+    const kpiDaysNum = host.querySelector('#sb-ww-kpi-days-num');
+    const kpiIdleNum = host.querySelector('#sb-ww-kpi-idle-num');
     const kpiToday = host.querySelector('#sb-ww-kpi-today');
     const wardrobeList = host.querySelector('#sb-ww-wardrobe-list');
 
@@ -2049,7 +1729,7 @@ window.PortfolioSandboxes = (() => {
     const tempBox = host.querySelector('#sb-ww-temp');
     const tempBadge = host.querySelector('#sb-ww-temp-badge');
     const tempText = host.querySelector('#sb-ww-temp-text');
-    const permCount = host.querySelector('#sb-ww-perm-count');
+    const permNumEl = host.querySelector('#sb-ww-perm-num');
     const ledgerEl = host.querySelector('#sb-ww-ledger');
     const saveBtn = host.querySelector('#sb-ww-save');
     const statusEl = host.querySelector('#sb-ww-status');
@@ -2116,24 +1796,24 @@ window.PortfolioSandboxes = (() => {
         { name: '本机存衣橱 · 首屏 0.38 秒直接出穿搭', sub: '照片与实穿记录存在本机浏览器（支持一键备份导出），首次打开弱网空缓存 0.38 秒直接看到实拍穿搭。', badge: intakeStep === 'saved' ? '衣橱 +1 件' : '零密钥直用', tone: intakeStep === 'saved' ? 'pass' : 'muted', changed: intakeStep === 'saved' }
       ];
 
-      intakeRules.innerHTML = rules.map(r => `
-        <li class="ww-wardrobe-row ${r.changed ? 'is-changed' : ''}">
+      intakeRules.innerHTML = rules.map((r, i) => `
+        <li class="ww-wardrobe-row ${r.changed ? 'is-changed' : ''}" data-rule-idx="${i}">
           <div><strong>${r.name}</strong><small>${r.sub}</small></div>
           <span class="sb-badge ${r.tone}">${r.badge}</span>
         </li>
       `).join('');
 
-      cutoutBtn.textContent = doneCutout
+      setFace(cutoutBtn, doneCutout
         ? (en ? 'Reset raw photo ↻' : '恢复生活原照 ↻')
-        : (en ? 'Run on-device cutout & tag' : '本机一键抠白底并识别款式');
+        : (en ? 'Run on-device cutout & tag' : '本机一键抠白底并识别款式'));
       slowBtn.setAttribute('aria-pressed', String(slowNetFallback));
-      slowBtn.textContent = slowNetFallback
+      setFace(slowBtn, slowNetFallback
         ? (en ? 'Resume full AI tagging' : '恢复完整端侧识别')
-        : (en ? 'Simulate slow net → manual fill' : '模拟弱网：抠图后转手填');
+        : (en ? 'Simulate slow net → manual fill' : '模拟弱网：抠图后转手填'));
       saveItemBtn.disabled = !doneCutout || intakeStep === 'saved';
-      saveItemBtn.textContent = intakeStep === 'saved'
+      setFace(saveItemBtn, intakeStep === 'saved'
         ? (en ? 'Added to wardrobe ✓' : '已加入衣橱 ✓')
-        : (en ? 'Save garment to wardrobe' : '确认并存入我的衣橱');
+        : (en ? 'Save garment to wardrobe' : '确认并存入我的衣橱'));
 
       if (tab !== 'intake') return;
       if (action === 'cutout') {
@@ -2141,7 +1821,7 @@ window.PortfolioSandboxes = (() => {
         statusEl.textContent = doneCutout
           ? (en ? 'White cutout completed locally with zero API key; fabric thickness honestly marked “Uncertain”.' : '已在浏览器本机抠出白底并识别款式；看不准的面料厚度诚实标为“不确定”。')
           : (en ? 'Reset to raw living-room photo.' : '已恢复为生活原照初始态。');
-        accent(kit, photoCard, [{ transform: 'scale(.97)', opacity: .7 }, { transform: 'none', opacity: 1 }], 240);
+        fx.pulse(photoCard, .9);
       } else if (action === 'slow') {
         statusEl.className = 'sb-status is-warn';
         statusEl.textContent = slowNetFallback
@@ -2152,12 +1832,21 @@ window.PortfolioSandboxes = (() => {
         statusEl.textContent = en
           ? 'Garment saved to local wardrobe — now switch to Tab 2 to test wear-log rotation.'
           : '已存入本机衣橱！可以接着点上方「2. 实穿与唤醒闲置」体验日常推荐。';
+        fx.flight({
+          key: 'ww-intake-save',
+          from: photoCard,
+          fallback: saveItemBtn,
+          to: () => intakeRules.querySelector('[data-rule-idx="2"]'),
+          art: () => makeFlightSvg('jacket'),
+          valid: () => intakeStep === 'saved'
+        });
       } else {
         statusEl.className = 'sb-status is-ok';
         statusEl.textContent = en
           ? 'Click “Run on-device cutout & tag” to see keyless white-background cutout and honest “Uncertain” labeling.'
           : '点「本机一键抠白底并识别款式」，体验零密钥入库、诚实标“不确定”和弱网转手填。';
       }
+      fx.reconcile();
     }
 
     function renderRotation(action) {
@@ -2171,12 +1860,12 @@ window.PortfolioSandboxes = (() => {
         ? (en ? 'LOG DISABLED' : '不读穿着记录')
         : (en ? 'BEIJING TIME · MAX 1/DAY' : '北京时间 · 每日最多 1 套');
 
-      rotCards.innerHTML = preset.items.map(it => {
+      rotCards.innerHTML = preset.items.map((it, idx) => {
         const wokeNow = it.idle && wornDenim;
         const badgeText = wokeNow ? (en ? 'Worn today ✓' : '今日已唤醒 ✓') : it.meta;
         const tone = wokeNow ? 'pass' : (it.idle ? 'warn' : 'muted');
         return `
-          <div class="ww-rot-card ${it.idle && !wokeNow ? 'is-idle' : ''} ${wokeNow ? 'is-woken' : ''}">
+          <div class="ww-rot-card ${it.idle && !wokeNow ? 'is-idle' : ''} ${wokeNow ? 'is-woken' : ''}" data-rot-idx="${idx}">
             <small>${it.slot}</small>
             <strong>${it.name}</strong>
             <span class="sb-badge ${tone}">${badgeText}</span>
@@ -2188,8 +1877,9 @@ window.PortfolioSandboxes = (() => {
 
       const days = wearStatus === 'worn' ? 10 : 9;
       const idleCount = wornDenim ? 1 : 2;
-      kpiDays.textContent = en ? `${days} days` : `${days} 天`;
-      kpiIdle.textContent = en ? `${idleCount} items` : `${idleCount} 件`;
+      const quietNumber = tab !== 'rotation' || action === 'init' || action === 'silent';
+      fx.total(kpiDaysNum, days, { instant: quietNumber });
+      fx.total(kpiIdleNum, idleCount, { instant: quietNumber });
       kpiToday.textContent = wearStatus === 'worn'
         ? (en ? 'Confirmed' : '已计实穿')
         : (wearStatus === 'planned' ? (en ? 'Plan only' : '仅留计划') : (en ? 'Unlogged' : '尚未记录'));
@@ -2200,17 +1890,17 @@ window.PortfolioSandboxes = (() => {
         : (wearStatus === 'planned' ? (en ? 'PLAN · +0' : '计划 · 不计次') : (en ? 'READY' : '待确认'));
 
       const tracked = en ? [
-        { name: 'Washed Denim Jacket', sub: wornDenim ? 'Worn today · removed from idle list' : 'Last worn 52 days ago · Idle candidate', badge: wornDenim ? 'ACTIVE' : '52D IDLE', tone: wornDenim ? 'pass' : 'warn', changed: wornDenim },
-        { name: 'White Oxford Shirt / White Sneakers', sub: wornShirt ? 'Shirt 5 → 6 wears in 30d' : (wornSneaker ? 'Sneakers 5 → 6 wears in 30d' : 'Shirt 5× · Sneakers 5× in past 30d'), badge: (wornShirt || wornSneaker) ? '+1 TODAY' : '5× / 30D', tone: (wornShirt || wornSneaker) ? 'pass' : 'muted', changed: wornShirt || wornSneaker },
-        { name: 'Khaki Trench Coat', sub: 'Last worn 38 days ago · untouched by today’s choice', badge: '38D IDLE', tone: 'muted', changed: false }
+        { key: 'denim', name: 'Washed Denim Jacket', sub: wornDenim ? 'Worn today · removed from idle list' : 'Last worn 52 days ago · Idle candidate', badge: wornDenim ? 'ACTIVE' : '52D IDLE', tone: wornDenim ? 'pass' : 'warn', changed: wornDenim },
+        { key: 'shirt', name: 'White Oxford Shirt / White Sneakers', sub: wornShirt ? 'Shirt 5 → 6 wears in 30d' : (wornSneaker ? 'Sneakers 5 → 6 wears in 30d' : 'Shirt 5× · Sneakers 5× in past 30d'), badge: (wornShirt || wornSneaker) ? '+1 TODAY' : '5× / 30D', tone: (wornShirt || wornSneaker) ? 'pass' : 'muted', changed: wornShirt || wornSneaker },
+        { key: 'trench', name: 'Khaki Trench Coat', sub: 'Last worn 38 days ago · untouched by today’s choice', badge: '38D IDLE', tone: 'muted', changed: false }
       ] : [
-        { name: '水洗牛仔夹克', sub: wornDenim ? '今日已确认实穿，已移出闲置列表' : '上次实穿 52 天前 · 可唤醒闲置单品', badge: wornDenim ? '已唤醒' : '52 天未穿', tone: wornDenim ? 'pass' : 'warn', changed: wornDenim },
-        { name: '白色牛津衬衫 / 低帮小白鞋', sub: wornShirt ? '白衬衫近 30 天实穿 5 次 → 6 次' : (wornSneaker ? '小白鞋近 30 天实穿 5 次 → 6 次' : '近 30 天各实穿 5 次（计划与浏览均不计次）'), badge: (wornShirt || wornSneaker) ? '实穿 +1' : '30 天 5 次', tone: (wornShirt || wornSneaker) ? 'pass' : 'muted', changed: wornShirt || wornSneaker },
-        { name: '卡其长风衣', sub: '上次实穿 38 天前 · 未被今日穿搭选中，状态保持不变', badge: '仍闲置', tone: 'muted', changed: false }
+        { key: 'denim', name: '水洗牛仔夹克', sub: wornDenim ? '今日已确认实穿，已移出闲置列表' : '上次实穿 52 天前 · 可唤醒闲置单品', badge: wornDenim ? '已唤醒' : '52 天未穿', tone: wornDenim ? 'pass' : 'warn', changed: wornDenim },
+        { key: 'shirt', name: '白色牛津衬衫 / 低帮小白鞋', sub: wornShirt ? '白衬衫近 30 天实穿 5 次 → 6 次' : (wornSneaker ? '小白鞋近 30 天实穿 5 次 → 6 次' : '近 30 天各实穿 5 次（计划与浏览均不计次）'), badge: (wornShirt || wornSneaker) ? '实穿 +1' : '30 天 5 次', tone: (wornShirt || wornSneaker) ? 'pass' : 'muted', changed: wornShirt || wornSneaker },
+        { key: 'trench', name: '卡其长风衣', sub: '上次实穿 38 天前 · 未被今日穿搭选中，状态保持不变', badge: '仍闲置', tone: 'muted', changed: false }
       ];
 
       wardrobeList.innerHTML = tracked.map(item => `
-        <li class="ww-wardrobe-row ${item.changed ? 'is-changed' : ''}">
+        <li class="ww-wardrobe-row ${item.changed ? 'is-changed' : ''}" data-track-key="${item.key}">
           <div><strong>${item.name}</strong><small>${item.sub}</small></div>
           <span class="sb-badge ${item.tone}">${item.badge}</span>
         </li>
@@ -2218,11 +1908,11 @@ window.PortfolioSandboxes = (() => {
 
       planBtn.disabled = wearStatus === 'worn';
       planBtn.setAttribute('aria-pressed', String(wearStatus === 'planned'));
-      planBtn.textContent = wearStatus === 'planned' ? (en ? 'Planned (not counted) ✓' : '已留计划（不计次）✓') : (en ? 'Plan this outfit (+0)' : '就穿这套（仅留计划）');
+      setFace(planBtn, wearStatus === 'planned' ? (en ? 'Planned (not counted) ✓' : '已留计划（不计次）✓') : (en ? 'Plan this outfit (+0)' : '就穿这套（仅留计划）'));
       confirmBtn.disabled = wearStatus === 'worn';
-      confirmBtn.textContent = wearStatus === 'worn' ? (en ? 'Confirmed worn today ✓' : '已按这套穿了 ✓') : (en ? 'Confirm worn today (+1)' : '按这套穿了（计入实穿）');
+      setFace(confirmBtn, wearStatus === 'worn' ? (en ? 'Confirmed worn today ✓' : '已按这套穿了 ✓') : (en ? 'Confirm worn today (+1)' : '按这套穿了（计入实穿）'));
       undoWearBtn.disabled = wearStatus === 'none';
-      undoWearBtn.textContent = en ? 'Undo today ↻' : '撤销今日记录 ↻';
+      setFace(undoWearBtn, en ? 'Undo today ↻' : '撤销今日记录 ↻');
 
       if (tab !== 'rotation') return;
       if (action === 'mode') {
@@ -2230,18 +1920,26 @@ window.PortfolioSandboxes = (() => {
         statusEl.textContent = mode === 'ignore'
           ? (en ? 'Switched to Ignore Log — wear diary stays saved while ranking ignores wear counts.' : '已切至「不参考记录」：实穿日记原样保留，本轮排序不读取穿着次数。')
           : (en ? `Switched to "${preset.label}" — outfit and rationale recalculated from 30-day logs.` : `已切换为「${preset.label}」，搭配与排序理由已按近 30 天实穿记录重算。`);
-        accent(kit, rotReasonBox, [{ opacity: .55, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], 220);
+        fx.pulse(rotReasonBox, .65);
       } else if (action === 'plan') {
         statusEl.className = 'sb-status is-warn';
         statusEl.textContent = en
           ? 'Saved as today’s plan only — 30-day wear days stay at 9 until confirmed.'
           : '已记录为“就穿这套”计划：近 30 天实穿天数仍保持 9 天，闲置列表不变，只有真正穿过才计数。';
+        fx.pulse(todayBadge, .8);
       } else if (action === 'confirm') {
         statusEl.className = 'sb-status is-ok';
         statusEl.textContent = wornDenim
-          ? (en ? 'Confirmed worn: 30-day count 9 → 10 days, denim jacket cleared from idle list (2 → 1).' : '已确认“按这套穿了”：近 30 天实穿 9 天 → 10 天，水洗牛仔夹克移出闲置列表（剩余 1 件）。')
+          ? (en ? 'Confirmed worn: 30-day count 9 → 10 days, denim jacket cleared from idle list (2 → 1).' : '已确认“按这套穿了”：近 30 天实穿 9 天 → 10 天，水洗牛仔夹克移出闲置列表（剩余 1 件风衣）。')
           : (en ? 'Confirmed worn: 30-day count 9 → 10 days; unworn idle pieces stay untouched.' : '已确认“按这套穿了”：近 30 天实穿 9 天 → 10 天，未穿到的闲置衣物保持原样。');
-        accent(kit, wardrobeList, [{ opacity: .7, transform: 'translateY(-3px)' }, { opacity: 1, transform: 'none' }], 240);
+        fx.flight({
+          key: 'ww-wear-confirm',
+          from: rotCards.querySelector('[data-rot-idx="0"]') || confirmBtn,
+          fallback: confirmBtn,
+          to: () => wardrobeList.querySelector(`[data-track-key="${wornDenim ? 'denim' : 'shirt'}"]`),
+          art: () => makeFlightSvg(wornDenim ? 'jacket' : 'doc', '#0e7490'),
+          valid: () => wearStatus === 'worn'
+        });
       } else if (action === 'undo') {
         statusEl.className = 'sb-status is-ok';
         statusEl.textContent = en ? 'Undid today’s entry — stats restored.' : '已撤销今日记录，实穿天数与闲置清单已恢复原状。';
@@ -2251,6 +1949,7 @@ window.PortfolioSandboxes = (() => {
           ? 'Click “Plan this outfit” first (0 change), then “Confirm worn today” to watch the 52-day idle jacket wake up.'
           : '先点「就穿这套」看实穿天数保持 9 天不变，再点「按这套穿了」看 52 天未穿的牛仔夹克被唤醒并移出闲置。';
       }
+      fx.reconcile();
     }
 
     function renderSwap(action) {
@@ -2263,9 +1962,9 @@ window.PortfolioSandboxes = (() => {
         ? (en ? 'Wet pavement today: kept your wool cardigan and tailored trousers locked, swapping only to waterproof Chelsea boots in matching dark neutrals.' : '小雨路面湿滑，保持你满意的开衫与西裤不动，仅把鞋履换为黑色防水切尔西靴，防滑且与深灰西裤色调呼应。')
         : (en ? '18°C presentation + café walk: oatmeal wool cardigan over charcoal trousers stays crisp, paired with light white sneakers for easy walking.' : '18°C 适合汇报与步行通勤：燕麦色开衫配深灰直筒裤利落柔和，搭小白鞋轻便透气。');
 
-      swapBtn.textContent = swapped ? (en ? 'Restore white sneakers' : '换回白色小白鞋') : (en ? 'Rain today · Swap just the shoes' : '今天下雨，只换这双鞋');
+      setFace(swapBtn, swapped ? (en ? 'Restore white sneakers' : '换回白色小白鞋') : (en ? 'Rain today · Swap just the shoes' : '今天下雨，只换这双鞋'));
       draftBtn.setAttribute('aria-pressed', String(draftFormal));
-      draftBtn.textContent = draftFormal ? (en ? 'Draft filter: Formal (unapplied)' : '筛选草稿：偏正式（未应用）') : (en ? 'Stage draft filter · Formal' : '勾选筛选草稿：偏正式');
+      setFace(draftBtn, draftFormal ? (en ? 'Draft filter: Formal (unapplied)' : '筛选草稿：偏正式（未应用）') : (en ? 'Stage draft filter · Formal' : '勾选筛选草稿：偏正式'));
       draftTag.innerHTML = draftFormal
         ? `<span class="ww-draft-pill">${en ? 'Draft unapplied · outfit intact' : '草稿未应用 · 当前搭配不动'}</span>`
         : (en ? 'No pending draft' : '无未应用草稿');
@@ -2293,11 +1992,12 @@ window.PortfolioSandboxes = (() => {
           }]
         : baseItems;
 
-      permCount.textContent = en ? `${items.length} SAVED` : `${items.length} 条记录`;
+      const quietSwap = tab !== 'swap' || action === 'init' || action === 'silent';
+      fx.total(permNumEl, items.length, { instant: quietSwap });
       ledgerEl.innerHTML = items.map(item => `
         <li class="ww-ledger-item ${item.added ? 'is-added' : ''}">
           <div><span class="ww-ledger-src">${item.src}</span>${item.text}</div>
-          ${item.added ? `<button type="button" class="ww-del-btn" id="sb-ww-del">${en ? 'Delete' : '删除'}</button>` : ''}
+          ${item.added ? `<button type="button" class="ww-del-btn" data-feel="item" data-intent="remove" id="sb-ww-del"><span data-press-face>${en ? 'Delete' : '删除'}</span></button>` : ''}
         </li>
       `).join('');
 
@@ -2311,7 +2011,7 @@ window.PortfolioSandboxes = (() => {
       }
 
       saveBtn.disabled = !swapped || permanentSaved;
-      saveBtn.textContent = permanentSaved ? (en ? 'Saved to long-term ledger ✓' : '已写入长期偏好账本 ✓') : (en ? 'Save rainy-day preference permanently' : '将“雨天优先防水靴”保存为长期偏好');
+      setFace(saveBtn, permanentSaved ? (en ? 'Saved to long-term ledger ✓' : '已写入长期偏好账本 ✓') : (en ? 'Save rainy-day preference permanently' : '将“雨天优先防水靴”保存为长期偏好'));
 
       if (tab !== 'swap') return;
       if (action === 'swap') {
@@ -2319,7 +2019,7 @@ window.PortfolioSandboxes = (() => {
         statusEl.textContent = swapped
           ? (en ? 'Swapped shoes only — cardigan & trousers stayed locked, long-term preferences untouched.' : '只换了鞋，上装与下装保持原样，长期偏好账本未被改写。')
           : (en ? 'Restored white sneakers and cleared today’s temporary constraint.' : '已换回小白鞋，并清空本轮临时要求。');
-        accent(kit, reasonBox, [{ opacity: .55, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], 220);
+        fx.pulse(reasonBox, .65);
       } else if (action === 'draft') {
         statusEl.className = draftFormal ? 'sb-status is-warn' : 'sb-status is-ok';
         statusEl.textContent = draftFormal
@@ -2328,7 +2028,13 @@ window.PortfolioSandboxes = (() => {
       } else if (action === 'saved') {
         statusEl.className = 'sb-status is-ok';
         statusEl.textContent = en ? 'Added to long-term ledger with snapshot — click Delete anytime.' : '已带今日搭配快照写入长期偏好账本，可随时点“删除”撤销。';
-        accent(kit, ledgerEl.querySelector('.is-added'), [{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], 260);
+        fx.flight({
+          key: 'ww-save-pref',
+          from: saveBtn,
+          to: () => ledgerEl.querySelector('.is-added') || ledgerEl,
+          art: () => makeFlightSvg('doc', '#0e7490'),
+          valid: () => permanentSaved
+        });
       } else if (action === 'deleted') {
         statusEl.className = 'sb-status is-ok';
         statusEl.textContent = en ? 'Deleted from long-term ledger — every memory stays removable.' : '已从长期偏好账本中删除该记录，每条记忆都可查、可改、可删。';
@@ -2336,6 +2042,7 @@ window.PortfolioSandboxes = (() => {
         statusEl.className = 'sb-status is-ok';
         statusEl.textContent = en ? 'Swap the shoes on the left to compare temporary vs permanent memory.' : '先点左侧“今天下雨，只换这双鞋”，再对比“仅今日生效”与“保存为长期偏好”。';
       }
+      fx.reconcile();
     }
 
     function renderAll(action) {
@@ -2353,8 +2060,6 @@ window.PortfolioSandboxes = (() => {
       btn.addEventListener('click', () => {
         tab = btn.dataset.wwTab;
         renderAll('tab');
-        const activePane = tab === 'intake' ? intakePane : (tab === 'rotation' ? rotPane : swapPane);
-        accent(kit, activePane, [{ opacity: .65, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], 220);
       });
     });
 
@@ -2395,15 +2100,49 @@ window.PortfolioSandboxes = (() => {
     return () => ({ tab, intakeStep, slowNetFallback, mode, wearStatus, wornMode, swapped, draftFormal, permanentSaved });
   }
 
-  // 仅在同一作品切换语言时传递界面状态，关闭即释放。
+  // 挂载沙盒并接入统一弹簧手感（MotionKit.contact）与结果物理动效（MotionKit.outcome）
   const readers = new WeakMap();
+  const cleanups = new WeakMap();
   function mount(slug, host, kit, state) {
-    if (!host) return;
+    if (!host) return null;
+    cleanups.get(host)?.();
     host.classList.add('motion-ui');
     const mounts = { afr: mountAFR, chainpulse: mountChainPulse, threadline: mountThreadline, wearwise: mountWearWise };
-    if (!Object.hasOwn(mounts, slug)) return;
-    const read = mounts[slug](host, kit, state?.slug === slug ? state : {});
+    if (!Object.hasOwn(mounts, slug)) return null;
+
+    const life = new AbortController();
+    const { signal } = life;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const speed = () => (kit?.speed ? kit.speed() : (reduced.matches ? 0 : 1 / 0.75));
+    // 按住控件期间按 Escape 仅取消本次按压，阻止原生 <dialog> cancel 误退整个详情页
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && host.querySelector('[data-held]')) e.preventDefault();
+    }, { capture: true, signal });
+    const feel = window.MotionKit?.contact
+      ? window.MotionKit.contact(host, { profile: slug === 'chainpulse' ? 'dense' : 'standard', speed, signal })
+      : null;
+    const fx = window.MotionKit?.outcome
+      ? window.MotionKit.outcome({
+          speed,
+          signal,
+          onPace(fn) {
+            reduced.addEventListener('change', fn, { signal });
+            return () => reduced.removeEventListener('change', fn);
+          }
+        })
+      : { flight() {}, cancel() {}, reconcile() {}, total(el, v) { if (el) el.textContent = String(v); }, filter(h, m) { for (const c of h.children) c.hidden = !m(c); }, finishFilter() {}, pulse() {}, settle() {}, destroy() {} };
+
+    const read = mounts[slug](host, kit, fx, state?.slug === slug ? state : {});
     readers.set(host, () => ({ slug, ...read() }));
+
+    const cleanup = () => {
+      if (!signal.aborted) life.abort();
+      feel?.destroy?.();
+      fx?.destroy?.();
+      cleanups.delete(host);
+    };
+    cleanups.set(host, cleanup);
+    return cleanup;
   }
 
   return { mount, snapshot: host => readers.get(host)?.() };

@@ -63,7 +63,7 @@
   function bindTouch(scope, targetKit = controlsKit) {
     if (!scope || !targetKit) return;
     scope.querySelectorAll('button, a[href], summary').forEach(el => {
-      if (el.dataset.touch !== undefined) return;
+      if (el.dataset.touch !== undefined || el.hasAttribute('data-feel') || el.closest('[data-feel-root]')) return;
       if (el.matches('.item, .wordmark')) el.dataset.squeeze = '.986';
       else if (el.matches('.catalog-card, .plate-frame, .hlist-row, .plate-tile')) el.dataset.squeeze = '.995';
       targetKit.touch(el);
@@ -92,6 +92,7 @@
   let passage = null;
   let catalogLife = null;
   let playerCleanup = null;
+  let sandboxCleanup = null;
   let lastValidDetailFrameUrl = null;
   let cleanupCraft = null;
   let previousFocus = null;
@@ -1980,29 +1981,34 @@
       </section>
     ` : '';
 
+    const markUnits = s => String(s ?? '').replace(
+      /(#\^e\d+|L\d[–-]L\d|\d+(?:\.\d+)?(?:ms|s|%|KB|MB|px)\b|\d+\s*\/\s*\d+|\d+[–-]\d+\s*(?:日|天|个月|次|层)|2s\s*\/\s*15s|0-Token)/g,
+      '<span class="ut-number ut-unit">$1</span>'
+    );
+
     const antiRagHTML = w.antiRag ? `
             <div class="brief-section rag-section" id="anti-rag-design">
-              <div class="rag-eyebrow">${w.antiRag.eyebrow}</div>
-              <h2 class="brief-h2">${w.antiRag.heading}</h2>
-              <p class="ut-prose rag-intro">${w.antiRag.plainIntro}</p>
+              <div class="rag-eyebrow ut-caption">${w.antiRag.eyebrow}</div>
+              <h2 class="brief-h2 ut-section">${w.antiRag.heading}</h2>
+              <p class="ut-prose rag-intro">${markUnits(w.antiRag.plainIntro)}</p>
               <ul class="qa-list rag-plain-list">
                 ${w.antiRag.compare.map(row => `
                   <li>
-                    <span class="qa-tag">${row.label}</span>
-                    <p class="ut-prose">${row.text}</p>
+                    <span class="qa-tag ut-caption">${row.label}</span>
+                    <p class="ut-prose">${markUnits(row.text)}</p>
                   </li>
                 `).join('')}
               </ul>
 
               <section class="hr-tech-box" aria-label="${w.antiRag.hrHeading}">
-                <div class="hr-tech-eyebrow">${w.antiRag.hrEyebrow}</div>
-                <h3 class="hr-tech-title">${w.antiRag.hrHeading}</h3>
-                <p class="ut-prose hr-tech-intro">${w.antiRag.hrIntro}</p>
+                <div class="hr-tech-eyebrow ut-caption">${w.antiRag.hrEyebrow}</div>
+                <h3 class="hr-tech-title ut-section">${w.antiRag.hrHeading}</h3>
+                <p class="ut-prose hr-tech-intro">${markUnits(w.antiRag.hrIntro)}</p>
                 <dl class="hr-tech-list">
                   ${w.antiRag.hrPoints.map(pt => `
                     <div class="hr-tech-row">
-                      <dt>${pt.tag}</dt>
-                      <dd class="ut-prose">${pt.detail}</dd>
+                      <dt class="ut-caption">${pt.tag}</dt>
+                      <dd class="ut-prose">${markUnits(pt.detail)}</dd>
                     </div>
                   `).join('')}
                 </dl>
@@ -2082,8 +2088,8 @@
               <ul class="scoped-ledger">
                 ${w.metrics.map(m => `
                   <li>
-                    <div class="sl-top"><span>${m.k}</span><strong>${m.v}</strong></div>
-                    <small>${m.scope}</small>
+                    <div class="sl-top"><span>${m.k}</span><strong class="ut-number">${m.v}</strong></div>
+                    <small class="ut-summary">${markUnits(m.scope)}</small>
                   </li>
                 `).join('')}
               </ul>
@@ -2115,7 +2121,8 @@
     `;
 
     // 挂载 10 秒零后端交互微沙盒
-    window.PortfolioSandboxes?.mount(w.slug, $('sandbox-mount'), dialogTouchKit, opts.sandboxState);
+    sandboxCleanup?.();
+    sandboxCleanup = window.PortfolioSandboxes?.mount(w.slug, $('sandbox-mount'), dialogTouchKit, opts.sandboxState) || null;
     playerCleanup = mountProductPlayer(w, opts);
     const proof=$('sandbox-mount').querySelector('.sandbox-wrap');
     const enterProof = direct => {
@@ -2853,6 +2860,7 @@
     q('.flight.returning', dialog)?.remove();
     catalogLife?.abort();
     if (playerCleanup) { playerCleanup(); playerCleanup = null; }
+    if (sandboxCleanup) { sandboxCleanup(); sandboxCleanup = null; }
     if (cleanupCraft) { cleanupCraft(); cleanupCraft = null; }
     if (dialogTouchKit) { dialogTouchKit.destroy(); dialogTouchKit = null; }
     $('film-room')?.filmHost?.dispose();

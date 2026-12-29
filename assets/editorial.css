@@ -124,7 +124,11 @@ body.ut-scope {
 .ut-scope .product-spread .brief-deep-wrap { margin-block-start:1.25rem; }
 .ut-scope .brief-section .brief-h2 { font-size:1.58rem; line-height:1.42; margin-bottom:1rem; text-wrap:balance; }
 .ut-scope .brief-section p.ut-prose { font-size:1.03rem; line-height:1.82; }
+.ut-scope .rag-eyebrow.ut-caption, .ut-scope .hr-tech-eyebrow.ut-caption { font-size:.78rem; line-height:1.5; }
+.ut-scope .rag-plain-list .qa-tag.ut-caption { font-size:.8rem; line-height:1.5; }
+.ut-scope .hr-tech-box .hr-tech-title.ut-section { font-size:clamp(1.12rem,1.02rem + .28vw,1.28rem); line-height:1.42; text-wrap:balance; }
 .ut-scope .hr-tech-box .hr-tech-intro { font-size:.96rem; line-height:1.78; }
+.ut-scope .hr-tech-row dt.ut-caption { font-size:.8rem; line-height:1.55; }
 .ut-scope .hr-tech-row dd.ut-prose { font-size:.95rem; line-height:1.78; }
 .ut-scope .hr-tech-row dt:lang(en) { font-size:.77rem; line-height:1.5; }
 .ut-scope .rag-plain-list li:lang(en) { grid-template-columns:9.6rem minmax(0,1fr); }
