@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>摄影与产品交互 · 顾丁阁</title>
+  <link rel="stylesheet" href="assets/motion.css?v=snow-22g-4">
+  <link rel="stylesheet" href="assets/yuguang.css?v=full-20261229">
+  <link rel="stylesheet" href="assets/site.css?v=snow-22g-4">
+  <link rel="stylesheet" href="assets/craft.css?v=snow-22g-4">
+  <link rel="stylesheet" href="assets/book.css?v=wall-1">
+  <link rel="stylesheet" href="assets/folio.css?v=wall-1">
+  <link rel="stylesheet" href="assets/layout.css?v=roll-1">
+  <link rel="stylesheet" href="assets/typography.css?v=type-1">
+  <link rel="stylesheet" href="assets/editorial.css?v=ux-20261229">
+  <link rel="stylesheet" href="assets/contact.css?v=wall-1">
+  <link rel="stylesheet" href="assets/gallery.css?v=wall-1">
+  <script defer src="assets/motion.js?v=roll-1"></script>
+  <script defer src="assets/continuity.js?v=roll-1"></script>
+  <script defer src="assets/data.js?v=full-20261229"></script>
+  <script defer src="assets/i18n.js?v=notes-1"></script>
+  <script defer src="assets/book.js?v=wall-1"></script>
+  <script defer src="assets/scenes.js?v=notes-1"></script>
+  <script defer src="assets/contact.js?v=wall-1"></script>
+  <script defer src="assets/outcome.js?v=wall-1"></script>
+  <script defer src="assets/wall.js?v=wall-1"></script>
+  <script defer src="assets/gallery.js?v=wall-1"></script>
+  <script defer src="assets/craft.js?v=notes-1"></script>
+  <script defer src="assets/daylight.js?v=snow-22g-4"></script>
+  <style>
+    html,body{height:auto;min-height:0;background:transparent;overflow:clip}
+    #detail{position:relative;display:flow-root;isolation:isolate;height:auto;margin:0;overscroll-behavior:auto}
+    #detail .bar,#detail .ix-head{display:none}
+    #detail #content:has(.ix){width:auto;margin:0 clamp(12px,2.4vw,28px);padding:0;display:flow-root}
+    #detail .ix-steps{padding-block:7px;gap:8px}
+    #detail .ix-slow{display:inline-flex;position:static}
+    #detail .gl-room{height:clamp(224px,28vw,345px)}
+    /* 相纸宽度由版心决定，防止窗口反过来随相纸高度越量越窄。 */
+    @media(min-width:801px){
+      #detail .proofs{width:min(94%,810px);padding:36px 0 22px}
+      #detail .proof-grid{row-gap:16px}
+    }
+    #detail .proof-title{gap:8px;flex-wrap:wrap}
+    #detail .proof-title b{white-space:nowrap}
+    #detail .at-desk{min-height:clamp(310px,45vw,510px)}
+    @media(max-width:700px){
+      #detail .gl-room{height:clamp(148px,44vw,243px)}
+      #detail .ix-steps .ix-note{display:none}
+      #detail .ix-steps button{font-size:13px;gap:5px}
+    }
+  </style>
+</head>
+<body class="ut-scope">
+  <main id="detail">
+    <div class="bar" aria-hidden="true"></div>
+    <div id="stock" class="wash" aria-hidden="true"><i></i><b></b></div>
+    <div id="content"></div>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const frame = window.frameElement;
+      const detail = document.getElementById('detail');
+      const kit = MotionKit.mount(detail);
+      let show;
+      function openProduct(index) {
+        const work = YUGUANG_DATA.works[index];
+        if (work?.kind === 'product') {
+          (frame?.chooseCase ? window.parent : window).location.assign(new URL('#work/' + work.slug, document.baseURI).href);
+        }
+      }
+      function mount(state) {
+        document.documentElement.lang = PortfolioI18n.isEn() ? 'en' : 'zh-CN';
+        show = YuguangCraft.mount(detail, document.getElementById('content'), kit, openProduct, {
+          embedded: true, anchor: frame?.caseKey || 'craft', state,
+          change(key) { frame?.chooseCase?.(key); }
+        });
+      }
+      mount();
+      if (frame) {
+        frame.present = key => show.select(key);
+        frame.pauseStudy = () => show.pause();
+        frame.translateStudy = lang => {
+          const state = show.snapshot();
+          show();
+          PortfolioI18n.setLang(lang);
+          mount(state);
+        };
+      }
+    });
+  </script>
+</body>
+</html>

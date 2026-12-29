@@ -33,7 +33,7 @@ window.YuguangCraft = (() => {
       : [items[0].note, items[1].note, items[2].note, items[3].note, '山湖之间　/　点书看原片', '每幅宽 60 cm　/　点画框取下相片'];
     root.innerHTML=`<article class="ix motion-ui">
       <header class="ix-head"><div class="ix-title"><h1 id="heading">${I18n ? I18n.t('craft.title') : '交互设计'} <small>${I18n ? I18n.t('craft.sub') : '六件作品'}</small></h1>
-        ${MotionSheet.link()}</div>
+        ${options.embedded ? '' : MotionSheet.link()}</div>
         <div class="ix-tabs" role="tablist" aria-label="${isEn() ? 'Six interactive craft studies' : '六件独立交互作品'}">${sequence.map((i,n)=>`<button role="tab" data-feel="item" id="ix-tab-${i}" data-demo="${i}" aria-controls="ix-panel-${i}" aria-selected="false" tabindex="-1"><span data-press-face><small>${two(n+1)}</small>${displayNames[i]}</span></button>`).join('')}<i aria-hidden="true"></i></div>
       </header>
       <div id="ix-exhibit">
@@ -49,7 +49,7 @@ window.YuguangCraft = (() => {
         <span class="ix-note"></span>
         <button class="ix-onward" data-feel="item" data-intent="next"><span data-press-face></span><i data-cue>${arrow}</i></button>
         </div>
-        ${MotionSheet.sheet()}
+        ${options.embedded ? '' : MotionSheet.sheet()}
       </footer>
     </article>`;
     const page=$('.ix'),kit=MotionKit.mount(page);
@@ -62,7 +62,7 @@ window.YuguangCraft = (() => {
     const slowControl=$('.ix-slow');
     const narrow=matchMedia('(max-width:800px)');
     function placeSwitch(){
-      if(narrow.matches)$('.ix-title').after(slowControl);
+      if(narrow.matches&&!options.embedded)$('.ix-title').after(slowControl);
       else $('.ix-steps').prepend(slowControl);
     }
     placeSwitch();
@@ -138,7 +138,7 @@ window.YuguangCraft = (() => {
       if(e.key==='Escape'&&!e.target.closest?.('.ix-language')&&instances[active]?.esc?.())e.preventDefault();
     },{capture:true});
     const exhibit=$('#ix-exhibit');
-    const notes=MotionSheet.bind(dialog,root,signal,kit,()=>instances[active]?.pause?.(),i=>{
+    const notes=options.embedded?null:MotionSheet.bind(dialog,root,signal,kit,()=>instances[active]?.pause?.(),i=>{
       select(i);tabs[i].focus({preventScroll:true});
     });
     let settle=null;
@@ -220,12 +220,14 @@ window.YuguangCraft = (() => {
       session={gallery,desk,slow};
       visibility.disconnect();life.abort();kit.destroy();
     };
+    // 作品页在跨组切换时暂停回放，保留已经确认的取景与时间。
+    clean.pause=()=>instances[active]?.pause?.();
     clean.select=key=>{
-      if(key==='craft-method'){notes.visitSkill();return}
+      if(key==='craft-method'){notes?.visitSkill();return}
       select(indexOrFirst(key),false);
       dialog.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});
     };
-    if(options.anchor==='craft-method')requestAnimationFrame(()=>{if(!signal.aborted)notes.visitSkill()});
+    if(options.anchor==='craft-method')requestAnimationFrame(()=>{if(!signal.aborted)notes?.visitSkill()});
     clean.snapshot=()=>Object.assign({},state,...instances.map(s=>s?.snapshot?.()),{
       key:items[active].id,slow
     });

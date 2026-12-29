@@ -758,7 +758,7 @@
   menuToggleBtn?.addEventListener('click', () => setMobileMenu(!menuOpen));
   menuCloseBtn?.addEventListener('click', () => setMobileMenu(false));
   mobileMenu?.addEventListener('click', e => {
-    if (e.target === mobileMenu) setMobileMenu(false);
+    if (e.target === mobileMenu || e.target.closest('a[data-notes]')) setMobileMenu(false);
     const pageBtn = e.target.closest('[data-menu-page]');
     if (pageBtn) {
       const target = pageBtn.dataset.menuPage;
@@ -944,6 +944,7 @@
     syncScale(i, snap);
 
     home.classList.toggle('is-product', !isPhoto(i));
+    home.classList.toggle('snow-cover', i === DEFAULT_HOME_IDX);
     const w = I18n.work(works[i]);
     $('status').textContent = `${w.title}，${w.desc}`;
     $('open').setAttribute('aria-label', `${I18n.t('home.open')} ${w.title}`);
@@ -1171,7 +1172,7 @@
   // =====================================================================
   function updatePageTitle(page = dialog.open ? activePage : '') {
     const en = I18n.isEn();
-    const brand = en ? 'Dingge Gu · AI Builder & Photography' : '顾丁阁 · Dingge Gu — AI Builder & Photography';
+    const brand = en ? 'Dingge Gu · AI Builder · UI Design · Photography' : '顾丁阁 · Dingge Gu — AI Builder · UI Design · Photography';
     if (!dialog.open || page === '' || page === 'home') {
       document.title = brand;
       return;
@@ -2700,7 +2701,7 @@
               <h2>${I18n.t('about.exploreTitle')}</h2>
               <div class="doc-row">
                 <div><strong>${I18n.t('about.craftTitle')}</strong><small>${I18n.t('about.craftSub')}</small></div>
-                <div class="doc-ops"><button type="button" class="u-line" id="about-to-craft">${I18n.t('about.craftBtn')}</button></div>
+                <div class="doc-ops"><a href="design/" class="u-line" id="about-to-craft" data-notes>${I18n.t('about.craftBtn')}</a></div>
               </div>
               <div class="doc-row">
                 <div><strong>${I18n.t('about.filmTitle')}</strong><small>${I18n.t('about.filmSub')}</small></div>
@@ -2735,15 +2736,11 @@
     $('copy-email').addEventListener('click', () => {
       copyWithFeedback(p.email, I18n.t('toast.emailCopied') + p.email);
     });
+    $('about-to-craft').href = home.querySelector('a[data-notes]').href;
     $('about-to-outlook')?.addEventListener('click', e => {
       const snap = saveCurrentSnapshot(null);
       if (snap) { snap.focusSel = '#about-to-outlook'; navStack.push(snap); }
       openDetail('outlook', e.currentTarget, { keepStack: true });
-    });
-    $('about-to-craft').addEventListener('click', e => {
-      const snap = saveCurrentSnapshot(null);
-      if (snap) { snap.focusSel = '#about-to-craft'; navStack.push(snap); }
-      openDetail('craft', e.currentTarget, { keepStack: true });
     });
     $('about-to-finder').addEventListener('click', e => {
       const snap = saveCurrentSnapshot(null);
@@ -3252,7 +3249,7 @@
 
   // 移除产品详情阅读时的裸 ArrowLeft/ArrowRight 翻页劫持，仅保留首页方向键切换
   document.addEventListener('keydown', e => {
-    if (e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.altKey || e.metaKey || e.ctrlKey || e.target.closest?.('#ticket-entry')) return;
     if (e.defaultPrevented || e.isComposing || ['INPUT', 'TEXTAREA', 'SELECT', 'VIDEO', 'AUDIO'].includes(e.target.tagName) || e.target.closest?.('video, audio')) return;
     if (menuOpen) return;
     if (e.key === 'Escape' && !dialog.open) {

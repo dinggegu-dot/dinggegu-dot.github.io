@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-CN" class="embedded">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海岸电车 · 单程纪念票</title>
+<style>/* 左边是会随选择改变的车票，右边是操作。窄屏票面缩短并保留触点。 */
+*{box-sizing:border-box}
+body{display:grid;place-items:center;margin:0;min-height:100svh;padding:clamp(8px,4vw,48px);background:#f4f2e9;
+ color:#202d31;font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,"Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.embedded body{padding:0;min-height:0;background:transparent}
+:focus-visible{outline:2px solid var(--dg-action);outline-offset:3px}
+figure,h1,h2,p,dt,dd,dl{margin:0}
+.speak{clip-path:inset(50%);position:absolute;overflow:hidden;width:1px;height:1px;white-space:nowrap}
+#coast{display:grid;grid-template-columns:54fr 46fr;isolation:isolate;width:min(100%,1080px);min-width:0;color:var(--dg-ink);background:var(--dg-card);border-radius:4px;border:1px solid var(--dg-rule);box-shadow:0 1px #fff,0 10px 24px -20px #222d2f21;--trip-tint:color-mix(in srgb,var(--dg-accent) 17%,#edeadf)}
+#coast>*{min-width:0}
+.embedded #coast{border:0;box-shadow:none;border-radius:0}
+.pier{display:grid;place-items:center;isolation:isolate;overflow:clip;position:relative;background:linear-gradient(146deg,#fffbf25e,transparent 32%,#2226110d),var(--dg-tooth) var(--trip-tint);padding:clamp(32px,4.9vw,59px) clamp(23px,4.8vw,50px);transition:background-color var(--m-shift) var(--m-out)}
+.pier:before{position:absolute;content:'';inset:0;background-image:var(--dg-noise);background-size:202px;opacity:calc(var(--dg-grain)*.78);z-index:-1}
+.slip{width:100%;max-width:466px;isolation:isolate;position:relative;--paper-ready:0;--paper-press:0;filter:drop-shadow(0 1px .8px #3e342760) drop-shadow(0 4px 3px #372f1e24) drop-shadow(3px 13px 10px #3837242b);
+ transform:translate3d(0,calc(var(--paper-ready)*1.4% + var(--paper-press)*.75%),0) rotate(calc(-4.2deg + var(--paper-ready)*5.65deg)) scale(calc(1 + var(--paper-ready)*.048 - var(--paper-press)*.024))}
+.slip:before{position:absolute;inset:0;content:'';background:#f8f0d8;box-shadow:0 1px 1px #342c1c30;transform:translate(calc(var(--paper-stack)*1.5px),calc(var(--paper-stack)*1.9px)) rotate(calc(var(--paper-stack)*.84deg));clip-path:polygon(0 0,100% 0,100% 67.5%,97.2% 70%,100% 72.5%,100% 100%,0 100%,0 72.5%,2.8% 70%,0 67.5%);z-index:-1;opacity:min(1,calc(var(--paper-stack) * 1.8))}
+.perforation{isolation:isolate;position:relative}
+#ticket{width:100%;height:auto;display:block}
+#coast .perforation:after{position:absolute;inset:0;content:'';pointer-events:none;background-image:var(--dg-noise);background-size:180px;mix-blend-mode:multiply;opacity:calc(var(--dg-grain)*1.25);clip-path:polygon(0 0,100% 0,100% 67.5%,97.2% 70%,100% 72.5%,100% 100%,0 100%,0 72.5%,2.8% 70%,0 67.5%)}
+.station{margin:auto 0;width:100%;padding:clamp(22px,3.65vw,42px) clamp(18px,3.72vw,44px);font-size:clamp(14px,calc(var(--dg-text-body) - 1.5px),18px)}
+.operator,.tripHead,.issueLine,.travellers,.stepper,.receiptTools,.receipt dl div{display:flex;align-items:center}
+.operator{gap:11px;border-bottom:1px solid var(--dg-rule);padding-bottom:clamp(10px,var(--dg-space),22px)}
+.operator svg{color:var(--dg-action);width:29px;height:29px}
+.operator h1{font:700 clamp(22px,2.95vw,30px)/1.35 var(--dg-display);letter-spacing:.09em}
+.operator small{margin-left:auto;letter-spacing:.06em}
+.operator small,.tripHead span,.limits,.travellers div>span:not(.stepper span),.issueLine div>span,.receipt p,.receipt dt{font-size:13px;color:var(--dg-folio-ink)}
+.tripHead,.travellers,.issueLine,.receipt dl div{justify-content:space-between;gap:8px}
+.tripHead{align-items:baseline;margin:clamp(14px,calc(var(--dg-space) + 4px),26px) 0 9px}
+.tripHead span,.stepper,.receipt{font-variant-numeric:tabular-nums}
+.station b{font-weight:570;letter-spacing:.016em}
+.station button{white-space:nowrap}
+.station button svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px}
+#coast .flow-rail :is(button,.m-face){padding:0 5px;min-height:40px;font-weight:530}
+#coast #departure{font-variant-numeric:tabular-nums;--flow-soft:var(--dg-board);--flow-ink:var(--dg-card);--flow-paper:var(--dg-action)}
+#departure :is(button,.m-face){font-family:var(--dg-folio),serif;font-size:1.15em;font-weight:600;letter-spacing:.03em}
+.travellers{padding:clamp(15px,calc(var(--dg-space) + 6px),28px) 0}
+.travellers>div:first-child{display:flex;flex-direction:column;gap:1px}
+.stepper{gap:6px}
+.stepper>span{display:inline-flex;gap:6px;align-items:baseline;justify-content:center;min-width:52px;font-size:14px}
+.stepper strong{font:500 24px/1.25 var(--dg-folio)}
+.issueLine{padding-top:clamp(14px,calc(var(--dg-space) + 4px),26px);border-top:1px solid var(--dg-rule)}
+.issueLine>div,.issueLine b{display:flex;align-items:baseline;gap:5px}
+.issueLine>div{gap:12px}
+.issueLine i{font-style:normal;font-size:14px;white-space:nowrap;line-height:1.15}
+.issueLine>div{align-items:center;gap:3px;min-width:0}
+.issueLine b{align-items:center;gap:5px}
+.issueLine i{padding-top:.68em}
+.issueLine>div>span{padding-top:.7em;white-space:nowrap}
+@media(max-width:800px){.issueLine>div>span{padding-top:0}.issueLine>div{align-items:flex-start;flex-direction:column;gap:2px}.issueLine #fare{font-size:34px;min-width:0}.issueLine #fare .flow-reels{min-width:4.6ch!important}.issueLine>div{gap:1px!important}}
+#fare{font:500 clamp(34px,4.35vw,49px)/1.17 var(--dg-folio);letter-spacing:-.035em;font-variant-numeric:lining-nums tabular-nums}
+#coast :is(#issue,#takeTicket,#reviseTrip){min-height:48px;padding-inline:clamp(13px,2vw,23px);font-size:15px}
+.limits{padding-top:12px;font-size:12px}
+.receipt{padding-top:26px}
+.receipt h2{font:700 26px/1.4 var(--dg-display);letter-spacing:.04em}
+.receipt p{font-size:15px;margin-top:6px}
+.receipt dl{margin:20px 0 24px}
+.receipt dl div{border-bottom:1px solid var(--dg-rule);padding:10px 0}
+.receipt dd{font-weight:550}
+.receiptTools{justify-content:space-between;gap:8px}
+.receipt .limits{font-size:12px;margin:0}
+@media(max-width:880px) and (min-width:701px){
+ #coast{grid-template-columns:50fr 50fr}
+ .station{padding:23px}
+ .pier{padding-inline:27px}
+}
+@media(max-width:700px){
+ #coast{grid-template-columns:1fr;max-width:535px}
+ .pier{padding:22px 21px}
+ .slip{width:69%;max-width:286px}
+ .station{padding:19px clamp(14px,5.2vw,27px) 20px}
+ .operator{padding-bottom:12px;gap:8px}
+ .operator h1{font-size:22px}
+ .operator svg{width:24px;height:24px}
+ .tripHead{margin:14px 0 7px}
+ .travellers{padding:17px 0}
+ .issueLine>div{gap:9px}
+ .issueLine{padding-top:16px}
+ .limits{padding-top:9px}
+ #coast :is(#issue,#takeTicket,#reviseTrip){padding-inline:15px;min-height:46px}
+ #fare{font-size:36px}
+}
+@media(max-width:358px){
+ .station{padding-inline:13px}
+ .issueLine>div{gap:2px;flex-direction:column;line-height:1.12}
+ #fare{font-size:31px}
+ #coast :is(#issue,#takeTicket,#reviseTrip){padding-inline:12px;font-size:14px}
+ .receiptTools{gap:5px}
+ .operator small,.tripHead span,.travellers div>span:not(.stepper span){font-size:12px}
+}
+
+html.embedded body>main{width:100%;max-width:1080px}
+</style>
+</head>
+<body>
+<main id="coast">
+  <figure class="pier" aria-label="纪念车票预览">
+    <div class="slip">
+      <div class="perforation"><svg id="ticket" viewBox="0 0 780 666" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ticketDesc">
+<title id="ticketDesc">海岸电车纪念车票</title>
+<defs>
+ <linearGradient id="morning" x2="0" y2="1">
+  <stop stop-color="#739eb4"/><stop offset=".42" stop-color="#dae3da"/><stop offset=".62" stop-color="#f7e5c5"/>
+ </linearGradient>
+ <linearGradient id="noon" x2="0" y2="1">
+  <stop stop-color="#588ba8"/><stop offset=".29" stop-color="#98b9c2"/><stop offset=".65" stop-color="#fff5dc"/>
+ </linearGradient>
+ <linearGradient id="evening" x2="0" y2="1">
+  <stop stop-color="#687794"/><stop offset=".27" stop-color="#ce9988"/><stop offset=".61" stop-color="#ffd791"/>
+ </linearGradient>
+ <linearGradient id="sea" x2="0" y2="1">
+  <stop stop-color="#477c94"/><stop offset=".42" stop-color="#628f9d"/><stop offset=".76" stop-color="#477b88"/><stop offset="1" stop-color="#345c71"/>
+ </linearGradient>
+ <linearGradient id="gold" x2="0" y2="1">
+  <stop stop-color="#fcd5a3"/><stop offset=".46" stop-color="#dd9880"/><stop offset="1" stop-color="#657792"/>
+ </linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2=".99" y2=".15">
+  <stop stop-color="#f3d883" stop-opacity="0"/><stop offset=".5" stop-color="#fff4b9" stop-opacity=".82"/><stop offset="1" stop-color="#fff3bd" stop-opacity="0"/>
+ </linearGradient>
+ <pattern id="sleeper" patternUnits="userSpaceOnUse" width="18" height="8"><rect width="13" height="7" fill="#293b37"/></pattern>
+ <pattern id="seaward" patternUnits="userSpaceOnUse" width="89" height="26">
+  <path d="M0 0h32M38 1h5M62 4h17M0 15h20M45 9h9M22 24h25M3 26h14" fill="none" stroke="#ffeecd" stroke-width="1.3"/>
+  <path d="M4 5h8M19 10h34M7 19h17M60 18h29M58 3h9" fill="none" stroke="#203d48" stroke-width="1.6"/>
+ </pattern>
+ <pattern id="guilloche" patternUnits="userSpaceOnUse" width="38" height="13">
+  <path d="M0 4q9-8 19 0t19 0M0 9q9-8 19 0t19 0" fill="none" stroke="#527a7d" stroke-width=".9" opacity=".23"/>
+ </pattern>
+ <path id="roof" d="M0 0h59v-22L49-34H7L0-22Z" fill="#fcf1cd"/>
+ <g id="house"><use href="#roof"/><path d="M-6-21h71L52-36H6ZM5-16h8V-4H5zm12 0h10V-4H17zm17 0h11V0H34zm14 0h8V-4h-8z" fill="#394f51"/>
+ <path d="M2-22h55M9-34h40" stroke="#d8cbbb" stroke-width="1.8"/></g>
+ <g id="tree">
+  <path d="M-4 8q14-44 1-75l8 19 13-11-12 15-4 31L-1-26l-8-4-8-11 8 8L0-29Z"/>
+  <path d="M-10-67q-6-4-2-7 2-9 18-7 8 0 8 6 20 4 12 12-10 4-23-1c-14 5-28 5-25-1zM-5-43q-16 9-36 1-14-6 5-11 2-7 14-3 9-10 14 2 21 1 10 8l-8 1zM3-34q7-10 14-10 5-4 16 1 10-1 8 5 16 10-10 8-12 3-28-4Z"/>
+ </g>
+ <g id="pole" fill="#233d3d">
+  <path d="M-3 0l1.4-217h4.3L3 0ZM-28-194h70v3h-70zm18 22h31v2h-31zM-9-141h17v5H-9z"/>
+  <path d="M-20-193v-9m53 9v-9m-46 9v-6m32 6v-8m24 7L1-166m-21-26 21 15" stroke="#223f40" stroke-width="1.8"/>
+  <path d="M-24-202h8m-8 4h8m31-2h8m6-1h8m-8 4h8" stroke="#223f40" stroke-width="3"/>
+ </g>
+ <g id="trainWindow"><rect width="18" height="19" rx="2" fill="#344c4c"/><rect x="2" y="2" width="14" height="13" rx="1" fill="#95b7b4"/>
+  <path d="M2 10h14M9 1v14" stroke="#4c6560" stroke-width="1.2"/><path d="M11 1h5L7 15H2Z" fill="#eae0bb" opacity=".32"/></g>
+ <g id="trainDoor"><rect width="15" height="38" rx="1" fill="#39554d"/><rect x="1" y="1" width="13" height="37" fill="#cbc6a9"/><path d="M1 16h13v10H1Z" fill="#335d52"/><rect x="3" y="3" width="9" height="11" fill="#324d48"/><path d="M1 37h13" stroke="#233b3a" stroke-width="2.4"/></g>
+ <g id="wheel"><circle r="5" fill="#18292c"/><circle r="2.7" fill="#897f68"/></g>
+ <g id="gull"><path d="M-15-1Q-4-4 0 5 6-6 17-4 4-3 1 9h-2Q-5 0-15-1Z"/></g>
+ <clipPath id="sceneCut"><rect x="21" y="21" width="738" height="422"/></clipPath>
+ <clipPath id="paperCut"><path d="M0 0H780V452a16 16 0 0 0 0 32V666H0V484a16 16 0 0 0 0-32Z"/></clipPath>
+</defs>
+<g clip-path="url(#paperCut)">
+ <path fill="#fff8e4" d="M0 0h780v666H0z"/>
+ <path fill="url(#guilloche)" d="M0 472h780v200H0z"/>
+ <g clip-path="url(#sceneCut)">
+  <rect width="780" height="444" fill="url(#morning)"/>
+  <rect id="skyNoon" width="780" height="444" fill="url(#noon)"/>
+  <rect id="skyDusk" width="780" height="444" fill="url(#evening)" opacity="0"/>
+  <g fill="#f8f1d4" opacity=".9">
+   <path d="M-26 159h281l-3-4-52-4q-6-13-16-12-3-11-13-13-2-9-10-9-3-8-14-2-13-18-39-13-1-11-15-12-2-14-12-13-1-14-19-14-6-16-38-17l-12-17-37-5Z"/>
+   <path d="M90 147l101 1q3-6 15-7 5-9 15-3 13-6 19 3 18-1 23 4l63 4-23 2H101Z"/>
+   <path d="M405 134h401V92l-27 4-12-17-28-5-23 10c-10 4-19 8-20 19-10-9-22 1-22 11-15-2-22-3-31 11l-77 1-48 4Z"/>
+   <path d="M177 80h165l-26-2q-2-4-8-3-8-10-24-5-4-6-16 0l-31 4zM280 94l134-2-103 5-18-1z"/>
+  </g>
+  <g id="sunSet" transform="translate(530 112)"><circle r="60" fill="#f4bd64"/><circle id="duskSun" r="60" fill="#e4774d" opacity="0"/></g>
+  <path d="M-8 214l59-12 13-6 21 1 23-9 36-1 25-10 19 1q61-15 105-65l8 2 4-4 15 1q32 43 109 65l37 13 14 1 13 7 41-2 30 12 64-8 57 18-87 24H-8z" fill="#7895a1"/>
+  <path d="M222 163q43-19 71-50l8 2 4-4 15 1q20 27 63 48l-22-3-27-13 3 7-15-11-8 1-7-7-10 13 1-7-7 4-13 14 2-8-17 9 8-10Z" fill="#fff3d4"/>
+  <path d="M-9 221l65-20 42-2 30-6 33 2 19-7 35-3 37-9 28 3 28 8 24 1 22 5 31 12 20-2 18 6 37 1 30 10z" fill="#537b85"/>
+  <path d="M440 224l28-8 17 2 19-5 14 3 11-2 28-10 16 3 21-7 33-5 26-9 20-2 14-3 13 7 15-4 65-24v67Z" fill="#607e81"/>
+  <g fill="#fff6d7" opacity=".85"><path d="M148 206h88v2h-88zm45-6h46v2h-46zm59 6h58v1h-58zm12 5h64v2h-64zm87 3h16v2h-16zm14 2h32v3h-32zm254-12h27v2h-27z"/></g>
+  <path fill="url(#sea)" d="M0 223h780v215H0Z"/>
+  <path id="seaDusk" fill="url(#gold)" d="M0 223h780v215H0Z" opacity="0"/>
+  <path fill="url(#seaward)" opacity=".31" d="M0 223h780v215H0Z"/>
+  <g id="glitter" transform="translate(530 222)">
+    <path d="M-62 1H62l28 129H-97Z" fill="url(#shine)" opacity=".53"/>
+    <path fill="#fff6ca" d="M-30 4H21v2h-51zm3 5h72v1h-72zm-4 3h36v3h-36zm19 6h39v2h-39zm-32 4h54v1h-54zm36 3h42v2H-8zm-14 4H7v3h-29zm-27 4h38v2h-38zm20 4h70v1h-70zm29 5h47v3H0zm-48 1h35v2h-35zm7 8h68v2h-68zm6 5h18v1h-18zm36 1h36v4H1zm-33 8h44v3h-44zm0 7h56v2h-56z"/>
+  </g>
+  <path d="M-2 140l34 12 4 5 13-4 22 8 19 16 34 7 23 19 29 2 24 13 2 9 20 4 4 6-39 4-43 6H0Z" fill="#466761"/>
+  <path d="M-2 191l43-7 19 3 17 7 43 6 8 11 14-1 20 9 14 10-32 1 7 11 43 3 6 12 57 2v6H0Z" fill="#314f4d"/>
+  <path d="M541 245l24-6 17 3 22-10 20 4 24-21 17 1 23-13 40-8 16-24 39-8v103h-57l-49-11-36 1-29-9Z" fill="#3f6057"/>
+  <g transform="translate(621 237)">
+    <path d="M-11 0l5-61H6L11 0Z" fill="#fbf2d6"/>
+    <path d="M0-61h6L11 0H2Z" fill="#bbab92"/>
+    <path fill="#b2513c" d="M-9-20l1.1-13H8l1 13ZM-7-44l1-9H6l1 9Zm-3-16v-5h20v5zM-10-79 0-86l10 7Z"/>
+    <path d="M-11-65v-6H11v6M-6-65v-14H6v14M0-86v-7" stroke="#293d3c" stroke-width="2" fill="none"/>
+    <path fill="#293d3c" d="M-4 0v-11h7V0ZM-2-40h4v5h-4z"/>
+    <path d="M-4-77h8v8h-8Z" fill="#f7d785"/>
+  </g>
+  <use href="#house" transform="translate(634 234) scale(.46)"/>
+  <use href="#house" transform="translate(153 254) scale(.83)"/>
+  <use href="#house" transform="translate(90 240) scale(.9)"/>
+  <use href="#house" transform="translate(39 256) scale(1.35)"/>
+  <use href="#house" transform="translate(125 281) scale(.81)"/>
+  <g fill="#2c4f49"><use href="#tree" transform="translate(88 260) scale(.74)"/><use href="#tree" transform="translate(693 222) scale(.52)"/><use href="#tree" transform="translate(714 225) scale(.41)"/><use href="#tree" transform="translate(745 230) scale(.95)"/></g>
+  <g transform="translate(337 254)"><path d="M-16 1L-2-26V1ZM1-21L11 1H1Z" fill="#fff5d4"/><path d="M-18 3H15l-5 4h-22Z" fill="#2a4451"/><path d="M-2-29V4" stroke="#364450"/></g>
+  <path d="M123 277Q167 245 197 267l43 3 12 17 51 11 94 17 103-7 87-25 56-3 21-10 30 1 12-9 16 3 38-6 37-19v143H-38V197L24 267Z" fill="#749379"/>
+  <path d="M44 280l17-14 36 4 11-14 33 3 16 24 22-6 42 13 40 1 44 21 151 3 154-7 38-14 17 4 27-23 21 5 12-11 21 5 34-21 14 96H0V243Z" fill="#3c6554"/>
+  <path id="tintDusk" d="M0 20h780v347H0Z" fill="#9a4642" opacity="0"/>
+  <g fill="#29444d"><use href="#gull" transform="translate(385 93) rotate(-12) scale(.72)"/><use href="#gull" transform="translate(439 66) rotate(10) scale(.93)"/><use href="#gull" transform="translate(397 48) rotate(13) scale(.45)"/></g>
+  <g fill="none" stroke="#273c3b">
+    <path d="M-75 117Q-4 145 70 154 329 206 712 154L804 136M-64 101Q-4 132 70 150 276 169 712 150l112-25" stroke-width="1.4"/>
+    <path d="M-6 166l81 15q266 25 641 0l71-15" stroke-width="1.3"/>
+    <path d="M-5 251L75 254H716l72-3" stroke-width="2.4"/>
+    <path d="M75 157v97m641-99v99M76 181l49 70M716 179l-56 76" stroke-width="2.8"/>
+  </g>
+  <use href="#pole" transform="translate(75 353)"/><use href="#pole" transform="translate(716 353)"/>
+  <g id="tram" transform="translate(394 348)">
+   <path d="M-54-62l-18-15 26-15h25M-52-62l-15-14 24-16M-77-61h56M-51-94h31" fill="none" stroke="#203635" stroke-width="3"/>
+   <path d="M-101-47q-1-12 13-13H86q14 0 15 13Z" fill="#28403f"/>
+   <path d="M1-60v-5h34v5zm43 0v-5h17v5zm-103 0v-5h11v5z" fill="#283739"/>
+   <rect x="-101" y="-53" width="202" height="43" rx="4" fill="#f9edc9"/>
+   <path d="M-101-30h202v22h-202z" fill="#235344"/>
+   <path d="M-101-27h202v2h-202Z" fill="#dfb264"/>
+   <path d="M-99-11h198v6H-99ZM-40-5h80v4h-80Z" fill="#203536"/>
+   <use href="#trainDoor" x="-73" y="-50"/><use href="#trainDoor" x="58" y="-50"/>
+   <use href="#trainWindow" x="-95" y="-51"/><use href="#trainWindow" x="77" y="-51"/>
+   <use href="#trainWindow" x="-53" y="-51"/><use href="#trainWindow" x="-31" y="-51"/>
+   <use href="#trainWindow" x="-9" y="-51"/><use href="#trainWindow" x="13" y="-51"/><use href="#trainWindow" x="35" y="-51"/>
+   <path id="cabinLight" d="M-93-49h14v13h-14zm42 0h14v13h-14zm22 0h14v13h-14zm22 0H7v13H-7zm22 0h14v13H15zm22 0h14v13H37zm42 0h14v13H79z" fill="#ffee92" opacity=".07"/>
+   <use href="#wheel" x="-76"/><use href="#wheel" x="-57"/><use href="#wheel" x="57"/><use href="#wheel" x="76"/>
+   <path d="M-3-21h6v6h-6Zm98-3h6v5h-6Z" fill="#fffad3"/><rect x="-101" y="-23" width="4" height="4" fill="#e4794f"/>
+  </g>
+  <path fill="#233938" d="M0 352h780v8H0Z"/><path fill="url(#sleeper)" d="M0 359h780v13H0Z"/>
+  <path d="M0 368h780v150H0Z" fill="#294943"/>
+  <path d="M0 363l34 8 23-2 31 9 24-7 11 8 39 6 6 8 27-8 22 7 29-13 14 3 23-10 20 4 11-10 40 7 33-8 24 10 21-6 32 10 29 7 28-2 4 12 42-4 13-10 26-3 20-12 36-4 30-18 22 4 37-9 34-6v130H0Z" fill="#537657"/>
+  <path d="M-1 362l77 11 24 22 41-9 53 25 83-8 37-12 22 10 48-3 27 12 53-13 32 3 31-12 19 3 27-18 51 5 59-18 17 3 30-31 35 7 36-12v140H0Z" fill="#254941"/>
+  <g id="flowers"></g>
+  <g fill="#1e413c">
+    <use href="#tree" transform="translate(30 406) scale(2.34) rotate(-12)"/><use href="#tree" transform="translate(761 424) scale(1.58) rotate(10)"/>
+  </g>
+ </g>
+ <path d="M24 468H756" stroke="#ad9c79" stroke-width="2.8" stroke-dasharray="9 8"/>
+ <g font-family="'Songti SC','Noto Serif CJK SC',serif" font-weight="700" fill="#203c46">
+  <text x="47" y="565" font-size="66" letter-spacing="9">南港</text>
+  <path d="M222 539h96m-22-21 23 21-23 21" fill="none" stroke="#203c46" stroke-width="5"/>
+  <text x="359" y="565" id="ticketStop" font-size="66" letter-spacing="9">月浦</text>
+  <text x="50" y="624" id="ticketTime" font-size="32" font-family="Georgia,serif" letter-spacing="2"></text>
+  <text x="355" y="624" id="ticketParty" font-size="30" letter-spacing="4"></text>
+ </g>
+ <path d="M557 488v156" stroke="#b99a6a" stroke-width="2.2" stroke-dasharray="4 8"/>
+ <g fill="#304f52" text-anchor="middle">
+  <text x="664" y="526" font-size="24" letter-spacing="4" font-family="serif">海岸電車</text>
+  <text x="664" y="584" font-size="43" font-family="Georgia,serif" id="ticketFare"></text>
+  <text x="664" y="626" font-size="21" letter-spacing="4" font-family="monospace" fill="#a14832" id="ticketSerial"></text>
+ </g>
+ <g id="ticketSeal" transform="translate(563 438) rotate(-14)" opacity="0" fill="#ba422d" stroke="#ba422d">
+   <circle r="77" stroke-width="5" fill="#fff6db" fill-opacity=".9"/><circle r="69" stroke-width="2.8" fill="none"/>
+   <path d="M-59 30H59M-59-29H59" stroke-width="3"/>
+   <text text-anchor="middle" y="18" font-size="48" letter-spacing="4" font-family="serif">纪念</text>
+   <g fill="none" stroke-width="3"><path d="M-29-36a29 21 0 1 1 58 0Zm-10 77h78m-69 8h60m-48 8h36"/></g>
+ </g>
+</g>
+</svg>
+</div>
+    </div>
+  </figure>
+  <section class="station">
+    <div class="operator">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.8" stroke="currentColor" fill="none" stroke-width="2"/>
+      <path fill="currentColor" d="M8.2 14a7.8 7.8 0 0 1 15.6 0ZM1 16h30v2H1zm1 5h28v1.6H2zm3.3 4h21l-1.5 1.5H7z"/></svg>
+      <h1>海岸电车</h1><small>单程纪念票</small>
+    </div>
+    <div id="stationPanels">
+      <div class="routePanel">
+        <div class="tripHead"><b>南港出发</b><span id="travelTime"></span></div>
+        <div id="destination"><button>松原</button><button>月浦</button><button>灯台</button></div>
+        <div class="tripHead"><b>发车时间</b><span id="arrival"></span></div>
+        <div id="departure"><button>07:10</button><button>12:40</button><button>17:20</button></div>
+        <div class="travellers">
+          <div><b>乘车人数</b><span id="unitPrice"></span></div>
+          <div class="stepper">
+            <button id="removeRider" type="button" aria-label="减少一人" data-intent="remove"><svg viewBox="0 0 20 20"><path d="M3 10h14"/></svg></button>
+            <span><strong id="riders"></strong> 人</span>
+            <button id="addRider" type="button" aria-label="增加一人" data-intent="add"><svg viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></svg></button>
+          </div>
+        </div>
+        <div class="issueLine"><div><span>合计</span><b><strong id="fare"></strong><i>日元</i></b></div>
+        <button type="button" id="issue" data-intent="next">生成车票<svg viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></button></div>
+        <p class="limits" id="limitNote">虚构线路，最多 6 人，不会扣款。</p>
+      </div>
+      <div class="receipt" hidden>
+        <h2 tabindex="-1" id="issuedTitle">纪念票已生成</h2>
+        <p id="itinerary"></p>
+        <dl><div><dt>班次</dt><dd id="issuedTime"></dd></div>
+        <div><dt>人数</dt><dd id="issuedRiders"></dd></div>
+        <div><dt>合计</dt><dd id="issuedPrice"></dd></div></dl>
+        <div class="receiptTools"><button id="reviseTrip" type="button" data-intent="back"><svg viewBox="0 0 20 20"><path d="M18 10H3m6-6-6 6 6 6"/></svg>修改行程</button>
+        <button id="takeTicket" type="button" data-intent="download">保存车票<svg viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg></button></div>
+        <p class="limits">本机保存为 SVG 图片，不可乘车。</p>
+      </div>
+    </div>
+    <span class="speak" id="tripNote" role="status" aria-atomic="true"></span>
+  </section>
+</main>
+<script src="./dinge-ui.js"></script>
+<script>/* 单程样票。站点决定票价和里程，班次只影响日照与到达时间。 */
+;(()=>{
+  'use strict'
+  const $=id=>document.getElementById(id),root=$('coast'),paper=$('ticket')
+  const ui=DingeUI.mount(root)
+  const host=document.documentElement.classList.contains('embedded')?window.frameElement:null
+  const lineup=[
+    {name:'松原',fare:280,time:14,stop:196},
+    {name:'月浦',fare:480,time:27,stop:392},
+    {name:'灯台',fare:720,time:46,stop:586}
+  ]
+  const services=[430,760,1040]
+  const blank=()=>({station:1,service:1,quantity:2,issued:false})
+  const state={...blank(),...host?.dingeSeed}
+  const two=n=>String(n).padStart(2,'0'),time=m=>two(Math.floor(m/60))+':'+two(m%60)
+  const money=v=>v.toLocaleString('en-US'),total=()=>lineup[state.station].fare*state.quantity
+  const read=()=>({...state})
+  const attr=(node,key,value)=>node.setAttribute(key,String(value))
+  const talk=s=>{$('tripNote').textContent=s}
+  const put=(id,text)=>{const node=$(id);if(node.textContent!==text)node.textContent=text}
+  const slip=root.querySelector('.slip')
+  ui.film(root.querySelector('.perforation'))
+  // 纸面微小的野花用固定种子铺一次。调校、出票、切换时都沿用同一张底片。
+  let seed=902
+  const random=()=>(seed=Math.imul(seed,48271)>>>0)/4294967296
+  const weeds=['','','','']
+  for(let i=0;i<125;i++){
+    const x=20+Math.floor(random()*738),h=Math.floor(388+random()*59-18*Math.abs(x-390)/390)
+    const size=2+Math.round(random()*2)
+    weeds[0]+=`M${x} ${h}l${Math.round(random()*17-9)} 23-7-14 6 19`
+    weeds[1+Math.floor(random()*3)]+=`M${x} ${h}l${size} -2 2 ${size} -5 3Z`
+  }
+  $('flowers').innerHTML=weeds.map((p,i)=>`<path d="${p}" fill="${['#87904b','#dd9947','#d0bc62','#efdca6'][i]}"/>`).join('')
+  const station=ui.rail('#destination',state.station,i=>{if(!state.issued){state.station=i;render('station')}},{label:'从南港到达的车站'})
+  const departure=ui.rail('#departure',state.service,i=>{if(!state.issued){state.service=i;render('service')}},{label:'发车时间'})
+  const riders=ui.counter('#riders',state.quantity,{lead:0}),fare=ui.counter('#fare',total(),{format:money,places:5,lead:14})
+  const more=ui.button('#addRider','icon'),less=ui.button('#removeRider','icon')
+  const issue=ui.button('#issue'),revise=ui.button('#reviseTrip','paper'),take=ui.button('#takeTicket')
+  const hostPanels=$('stationPanels')
+  const deck=ui.flow.deck(hostPanels,hostPanels.children,+state.issued,{distance:62,frequency:16.4})
+  const within=x=>Math.max(0,Math.min(1,x))
+  const art=(sheet,id)=>sheet.querySelector('#'+id)
+  function drive(v,sheet=paper){
+    attr(art(sheet,'tram'),'transform','translate('+v.toFixed(2)+' 348)')
+  }
+  function sky(v,sheet=paper){
+    const day=within(v),sunset=within(v-1)
+    const x=170+day*344+sunset*46,y=154-day*45+sunset*91
+    attr(art(sheet,'skyNoon'),'opacity',day)
+    attr(art(sheet,'skyDusk'),'opacity',sunset)
+    attr(art(sheet,'seaDusk'),'opacity',sunset*.73)
+    attr(art(sheet,'cabinLight'),'opacity',.06+sunset*.87)
+    attr(art(sheet,'duskSun'),'opacity',.37*(1-day)+sunset*.65)
+    attr(art(sheet,'tintDusk'),'opacity',sunset*.15)
+    attr(art(sheet,'sunSet'),'transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`)
+    attr(art(sheet,'glitter'),'transform',`translate(${x.toFixed(2)} 222)`)
+  }
+  function seal(v,sheet=paper){
+    const seal=art(sheet,'ticketSeal')
+    attr(seal,'opacity',within((v-.69)*5)*.93)
+    attr(seal,'transform',`translate(551 433) rotate(${-17+v*6}) scale(${1+(1-v)*.65})`)
+  }
+  const vehicle=ui.slide(lineup[state.station].stop,v=>drive(v),14,.98,.09)
+  const light=ui.slide(state.service,v=>sky(v),12.5,.99,.001)
+  const stack=ui.slide(state.quantity-1,n=>slip.style.setProperty('--paper-stack',n),19,.88,.002)
+  const lift=ui.slide(+state.issued,v=>{
+    slip.style.setProperty('--paper-ready',v)
+    slip.style.setProperty('--paper-press',within(1-Math.abs(1-v)*10))
+    seal(v)
+  },16,.69,.001)
+  // 矢量文件只使用已确认的终值，与下载时画面正处于哪一帧无关。
+  function souvenir(){
+    const clone=paper.cloneNode(true)
+    drive(lineup[state.station].stop,clone);sky(state.service,clone);seal(1,clone)
+    attr(clone,'width',1560);attr(clone,'height',1332)
+    return new XMLSerializer().serializeToString(clone)
+  }
+  const travel=ui.readout('#travelTime',[],{places:2})
+  const arriving=ui.readout('#arrival',[],{format:time,places:5})
+  const each=ui.readout('#unitPrice',[],{places:3})
+  const routeLabel=ui.readout('#itinerary',[]),riderReceipt=ui.readout('#issuedRiders',[])
+  const priceReceipt=ui.readout('#issuedPrice',[],{format:money})
+  const schedule=ui.readout('#issuedTime',[],{format:time})
+  function render(cause='init'){
+    const snap=cause==='init',all=snap||cause==='reset'
+    const {station:index,service,quantity:n,issued}=state,stop=lineup[index],amount=total()
+    const start=time(services[service]),end=time(services[service]+stop.time)
+    const a=start+' — '+end,title='南港 → '+stop.name
+
+    travel.set(['约 ',stop.time,' 分钟'],snap)
+    arriving.set([services[service]+stop.time,' 到达'],snap)
+    each.set(['每人 ¥',stop.fare],snap)
+    put('ticketStop',stop.name)
+    put('ticketTime',a)
+    put('ticketParty',n===1?'单人票':n+' 人同行')
+    put('ticketFare','¥'+money(amount))
+    put('ticketSerial','C'+two(index+1)+' '+two(service+1)+two(n))
+    put('ticketDesc',title+'，'+a+'，'+n+' 人，共 '+amount+' 日元。'+(issued?'已生成纪念票。':'车票预览。'))
+    put('limitNote','虚构线路，'+(n===6?'已达 6 人上限':n===1?'最少 1 人':'最多 6 人')+'，不会扣款。')
+    more.ariaDisabled=String(n===6);less.ariaDisabled=String(n===1)
+    if(all||cause==='station')vehicle.to(stop.stop,snap,undefined,14.4,.973)
+    if(all||cause==='service')light.to(service,snap,undefined,13,.99)
+    if(all||cause==='quantity')stack.to(n-1,snap)
+    if(all||cause==='issued')lift.to(+issued,snap,undefined,16,.72)
+    riders.set(n,snap);fare.set(amount,snap)
+    if(issued){
+      routeLabel.set([title+'　·　',stop.time,' 分钟'],snap)
+      schedule.set([services[service],' — ',services[service]+stop.time],snap)
+      riderReceipt.set([n,' 人'],snap)
+      priceReceipt.set(['¥ ',amount],snap)
+    }
+    deck.select(+issued,issued?1:-1,snap)
+    if(!snap)talk((cause==='issued'&&!issued?'已返回修改。':cause==='reset'?'已重置。':'')+$('ticketDesc').textContent)
+    if(host)host.dingeSnapshot=read()
+  }
+  function amend(delta){
+    const n=state.quantity+delta
+    if(state.issued||n<1||n>6)return
+    state.quantity=n;render('quantity')
+  }
+  more.onclick=()=>amend(1);less.onclick=()=>amend(-1)
+  issue.onclick=()=>{
+    if(state.issued)return
+    state.issued=true;render('issued');$('issuedTitle').focus({preventScroll:true})
+  }
+  revise.onclick=()=>{
+    if(!state.issued)return
+    state.issued=false;render('issued');issue.focus({preventScroll:true})
+  }
+  take.onclick=()=>{
+    if(!state.issued)return
+    const link=document.createElement('a')
+    link.download='南港至'+lineup[state.station].name+'-纪念票.svg'
+    link.href=URL.createObjectURL(new Blob([souvenir()],{type:'image/svg+xml;charset=utf-8'}))
+    document.body.append(link);link.click();link.remove()
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+    talk('已请求下载纪念车票。')
+  }
+  function reset(){
+    Object.assign(state,blank());station.select(state.station);departure.select(state.service)
+    render('reset')
+  }
+  render()
+  if(host)host.coastTools={read,reset,tune:ui.tune,souvenir}
+})()
+</script>
+</body>
+</html>
