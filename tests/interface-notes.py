@@ -131,6 +131,13 @@ def check_home():
         assert anchor in home.ids
     assert len(re.findall(r'<a [^>]*href="design/"[^>]*data-notes', source)) == 4
     assert 'data-page="craft"' not in source
+    # 首页脚本被延后时，原生链接和封面仍可直接显示，票价控件由绑定完成的脚本开启。
+    assert re.search(r'<main id="home" class="[^"]*\bsnow-cover\b', source)
+    assert re.search(r'<div id="screen"[^>]*>\s*<div class="still"><img [^>]*src="photos/DSCF3192.JPG"', source)
+    assert '<a class="entry-main" href="design/"' in source and '<div class="entry-fare" hidden>' in source
+    order = [source.index('src="' + s) for s in ("assets/i18n.js", "design/dinge-ui.js", "assets/ticket.js",
+                                                   "assets/sandboxes.js", "assets/stage.js")]
+    assert order == sorted(order)
     assert not re.search(r'<(?:script|iframe|img) [^>]*src="design/(?:library|plates|coast\.html|album\.html)', source)
     sitemap = ET.parse(ROOT / "sitemap.xml")
     urls = {node.text for node in sitemap.findall(".//{*}loc")}

@@ -6,6 +6,8 @@
   const main = card.querySelector('.entry-main');
   const more = $('entry-more'), less = $('entry-less');
   const i18n = window.PortfolioI18n;
+  // 旧站目录尚在加载时，已选语言和车票也要可用。
+  i18n?.applyStaticDOM(document);
   const yen = n => n.toLocaleString('en-US');
   const fare = 480;
   let quantity = 2;
@@ -32,7 +34,7 @@
   const count = ui.counter('#entry-count', quantity, {lead:0});
   const total = ui.counter('#entry-total', quantity * fare, {format:yen, places:5, lead:14});
   function render(instant = false) {
-    const en = i18n.isEn();
+    const en = i18n?.isEn() ?? false;
     const cost = quantity * fare;
     card.toggleAttribute('data-short-price', cost < 1000);
     const msg = en ? quantity + (quantity === 1 ? ' rider' : ' riders') + ', ' + yen(cost) + ' yen' :
