@@ -22,6 +22,8 @@ class Page(HTMLParser):
         super().__init__()
         self.scripts = {}
         self.ids = set()
+        self.in_style = False
+        self.css = ""
         self.collect = None
         self.path = path
         self.base = urljoin(ORIGIN, path)
@@ -33,6 +35,8 @@ class Page(HTMLParser):
         if "id" in att:
             assert att["id"] not in self.ids, (self.path, att["id"])
             self.ids.add(att["id"])
+        if tag == "style":
+            self.in_style = True
         if tag == "base":
             self.base = urljoin(self.base, att["href"])
         if tag == "script" and not att.get("src"):
@@ -48,14 +52,30 @@ class Page(HTMLParser):
             assert (ROOT / unquote(local.path).lstrip("/")).exists(), (self.path, target)
 
     def handle_data(self, data):
+        if self.in_style:
+            self.css += data
         if self.collect is not None:
             self.scripts[self.collect][1] += data
 
     def handle_endtag(self, tag):
+        if tag == "style":
+            self.in_style = False
         if tag == "script":
             self.collect = None
 
     def check(self):
+        # 内联 CSS 以文档 base 为准。不能在这里直接复用外部样式中含相对路径的纹理变量。
+        css = self.css
+        if "var(--yg-grain" in css:
+            theme = (ROOT / "assets/yuguang.css").read_text()
+            for variable, value in re.findall(r"(--yg-grain[\w-]*):\s*(url\([^)]+\))", theme):
+                css = css.replace("var(" + variable + ")", value)
+        for target in re.findall(r"""url\(\s*["']?([^"')\s]+)""", css):
+            if target.startswith(("data:", "#", "https://")):
+                continue
+            local = urlsplit(urljoin(self.base, target))
+            assert local.hostname == "dinggegu-dot.github.io", self.path
+            assert (ROOT / unquote(local.path).lstrip("/")).is_file(), (self.path, target)
         for name, (kind, code) in self.scripts.items():
             if kind in ("application/json", "application/ld+json"):
                 json.loads(code)
