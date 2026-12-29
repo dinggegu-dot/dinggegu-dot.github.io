@@ -104,6 +104,7 @@
 
   <!-- 首屏优先加载《雪脊最后一束光》 -->
   <link rel="preload" as="image" href="photos/DSCF3192.JPG" fetchpriority="high">
+  <link rel="preload" as="image" href="design/coast.svg" fetchpriority="high">
 
   <!-- 全部样式表集中置于脚本之前，避免渲染阻塞交错 -->
   <link rel="stylesheet" href="assets/motion.css?v=snow-22g-4">
@@ -121,10 +122,13 @@
   <link rel="stylesheet" href="assets/contact.css?v=wall-1">
   <link rel="stylesheet" href="assets/gallery.css?v=wall-1">
   <link rel="stylesheet" href="assets/ticket.css?v=notes-1">
+  <!-- 车票先接管。无需等待摄影、作品详情和回放脚本。 -->
+  <script defer src="assets/i18n.js?v=notes-1"></script>
+  <script defer src="design/dinge-ui.js"></script>
+  <script defer src="assets/ticket.js?v=notes-2"></script>
   <script defer src="assets/motion.js?v=roll-1"></script>
   <script defer src="assets/continuity.js?v=roll-1"></script>
   <script defer src="assets/data.js?v=full-20261229"></script>
-  <script defer src="assets/i18n.js?v=notes-1"></script>
   <script defer src="assets/sandboxes.js?v=ux-20261229"></script>
   <script defer src="assets/book.js?v=wall-1"></script>
   <script defer src="assets/scenes.js?v=notes-1"></script>
@@ -136,13 +140,14 @@
   <script defer src="assets/craft.js?v=notes-1"></script>
   <script defer src="assets/daylight.js?v=snow-22g-4"></script>
   <script defer src="assets/stage.js?v=notes-1"></script>
-  <script defer src="design/dinge-ui.js"></script>
-  <script defer src="assets/ticket.js?v=notes-1"></script>
 </head>
 <body class="ut-scope">
-  <main id="home" class="motion-ui">
+  <main id="home" class="motion-ui snow-cover">
     <h1 class="sr" id="home-sr-title">顾丁阁 Dingge Gu — AI Builder · UI Design · Photography</h1>
-    <div id="screen" aria-hidden="true"></div>
+    <!-- 默认照与下方作品链接直接由 HTML 显示。相册脚本就绪后，用同一张图接续。 -->
+    <div id="screen" aria-hidden="true">
+      <div class="still"><img class="cover" src="photos/DSCF3192.JPG" alt="" fetchpriority="high"></div>
+    </div>
 
     <!-- 空间连续变形相纸层：在摄影与底片索引之间实现全幅照片到首格的无损裁切变形 -->
     <div id="print" aria-hidden="true">
@@ -179,7 +184,7 @@
     </header>
 
     <aside id="ticket-entry" data-feel-root="ticket" aria-label="界面手记" data-format="slip">
-      <a class="entry-main" href="design/" data-feel="item" data-intent="open" data-notes>
+      <a class="entry-main" href="design/" aria-label="界面手记 · 看 8 件 UI 交互作品" data-feel="item" data-intent="open" data-notes>
         <span data-press-face>
           <span class="entry-plate"><img src="design/coast.svg" alt="" width="736" height="420"></span>
           <span class="entry-info">
