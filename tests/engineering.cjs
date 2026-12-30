@@ -41,6 +41,61 @@ async function main() {
       if (await page.locator('#menu-toggle').isVisible()) await page.click('#menu-toggle');
       await page.locator('a[href="engineering/"]:visible').first().click();
       await page.waitForURL('**/engineering/');
+      await page.waitForSelector('#stack .hit');
+      assert.equal(await page.locator('#stack .hit').count(), 6);
+      const shelfFits = () => page.evaluate(() =>
+        document.body.scrollWidth <= innerWidth && document.querySelector('header').scrollWidth <= document.querySelector('header').clientWidth + 1);
+      assert(await shelfFits(), 'shelf overflow ' + width);
+      await page.click('#language');
+      assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+      assert(await shelfFits(), 'English shelf overflow ' + width);
+      await page.click('#language');
+      await page.click('nav [data-go="0:2"]');
+      const idle = () => page.waitForFunction(() =>
+        !document.querySelector('#transit').childElementCount && !document.querySelector('#leaf').childElementCount);
+      await idle();
+      const first = page.locator('#leaves .principle').first();
+      await first.press('Enter');
+      await idle();
+      assert.match(await page.innerText('#label'), /project-goals/);
+      await page.click('#leaves [data-quote]');
+      const quote = await page.locator('#plain').evaluate(e=>e.value.slice(e.selectionStart,e.selectionEnd));
+      assert.match(quote, /project-goals/);
+      await page.keyboard.press('Escape');
+      await page.click('#trail');
+      await idle();
+      assert(await first.evaluate(e=>e===document.activeElement), 'lost cross-book focus');
+      await page.click('#close');
+      await idle();
+      await page.click('#study [data-compare]');
+      assert.match(await page.locator('#answers p').last().innerText(), /恢复位置和焦点/);
+      await page.locator('#round button').last().click();
+      assert.match(await page.locator('#answers p').last().innerText(), /恢复位置和焦点/);
+      await page.click('#exitView');
+      if (!canCopy) await page.evaluate(() => { document.execCommand = () => false; });
+      await page.click('#source');
+      for (const tab of await page.locator('#libnav button').all()) {
+        await tab.click();
+        const source = await page.locator('#plain').inputValue();
+        await page.click('#one');
+        if (canCopy) assert.equal(await page.evaluate(()=>window.copied),source);
+        else assert.equal(await page.locator('#plain').evaluate(e => e.selectionEnd-e.selectionStart),source.length);
+      }
+      const [zip] = await Promise.all([page.waitForEvent('download'), page.click('#download')]);
+      const fs = require('node:fs');
+      assert.deepEqual(fs.readFileSync(await zip.path()),fs.readFileSync(join(__dirname,'../engineering/field-notes-v5.zip')));
+      await page.click('#exitLib');
+      await page.click('#essays a[href$="#thinking"]');
+      await page.waitForURL('**/album.html#thinking');
+      await page.waitForSelector('.results img[src]');
+      await page.click('.back-shelf');
+      await page.waitForURL('**/engineering/');
+      for (const id of ['quality','thinking']) {
+        await page.goto(base + '/engineering/#' + id, {waitUntil:'commit'});
+        await page.waitForURL('**/album.html#' + id);
+        assert(await page.locator('#'+id).isVisible());
+      }
+      await page.goto(base + '/engineering/album.html');
       await page.waitForSelector('.results img[src]');
       if (process.env.SHOTS) await page.screenshot({path:join(process.env.SHOTS, width + '.png'),fullPage:false});
       const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
@@ -50,14 +105,14 @@ async function main() {
       const save = page.locator('#quality button[aria-pressed]');
       const covers = () => page.locator('.results img').evaluateAll(nodes => nodes.map(n => n.alt));
       await page.locator('.contents a').first().click();
-      await page.waitForURL('**/#thinking');
+      await page.waitForURL('**/album.html#thinking');
       await pick.last().press('Space');
       assert.match(await page.locator('#thinking .answer').innerText(), /并排小样/);
       if (process.env.SHOTS && width === 1280) {
         await page.locator('#thinking .lab').screenshot({path:join(process.env.SHOTS,'thinking.png')});
       }
       await page.locator('nav a').last().click();
-      await page.waitForURL('**/#quality');
+      await page.waitForURL('**/album.html#quality');
       assert.deepEqual(await covers(),['雪山','雪山']);
       await save.last().press('Enter');
       assert.deepEqual(await covers(),['河谷','雪山']);

@@ -110,3 +110,5 @@ figure.wrong output {color:var(--red)}
   html {scroll-behavior:auto}
   *,*:before {transition:none!important}
 }
+
+.back-shelf{color:var(--red);font-size:14px;margin-bottom:10px;gap:10px}
