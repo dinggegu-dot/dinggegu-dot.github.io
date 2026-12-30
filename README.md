@@ -10,6 +10,15 @@
 
 在已有 Playwright 和正式 Google Chrome 的开发环境中运行 `node tests/routes.cjs`。脚本用本机临时端口验证首屏按需加载、四条说明、历史链接、语言切换和摄影返回路径。
 
+## 工程手记
+
+从首页「工程手记」进入[为什么我总让 AI「优化 100 倍」？](https://dinggegu-dot.github.io/engineering/)。两篇手记可以分别分享。
+
+- [如何让 AI 像工程师一样思考](https://dinggegu-dot.github.io/engineering/#thinking) · 切换看展和选片两种用途，取用可合并到 AGENTS.md 的规则片段。
+- [怎样判断代码质量过关](https://dinggegu-dot.github.io/engineering/#quality) · 模拟两次保存乱序到达，取用 code-quality 的公开精简版 SKILL.md。
+
+实验只在浏览器内运行。两个下载文件均来自当前语言的可见正文。使用现有 Chrome 环境运行 `node tests/engineering.cjs`，覆盖四档宽度、双语、键盘、下载和剪贴板受限时的手动复制。命令末尾加站点根地址（不带末尾斜杠）可复验发布版本。
+
 ## 站点内容
 
 - **AI 产品（Selected Works · 均附零后端 10 秒可交互微沙盒）**
