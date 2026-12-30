@@ -127,24 +127,20 @@ def check_home():
     home = Page("index.html")
     home.check()
     source = (ROOT / "index.html").read_text()
-    for anchor in ("entry-less", "entry-more", "entry-report", "ticket-entry", "entry-total"):
-        assert anchor in home.ids
-    assert len(re.findall(r'<a [^>]*href="design/"[^>]*data-notes', source)) == 4
+    # UI 设计通过现有导航进入。初始页面不挂载车票，也不预加载作品素材。
+    assert not any(key == "ticket-entry" or key.startswith("entry-") for key in home.ids)
+    assert not re.search(r'<(?:script|link|img|iframe) [^>]*(?:src|href)="(?:design/|assets/ticket\.)', source)
+    assert len(re.findall(r'<a [^>]*href="design/"[^>]*data-notes', source)) == 3
     assert 'data-page="craft"' not in source
-    # 首页脚本被延后时，原生链接和封面仍可直接显示，票价控件由绑定完成的脚本开启。
-    assert re.search(r'<main id="home" class="[^"]*\bsnow-cover\b', source)
     assert re.search(r'<div id="screen"[^>]*>\s*<div class="still"><img [^>]*src="photos/DSCF3192.JPG"', source)
-    assert '<a class="entry-main" href="design/"' in source and '<div class="entry-fare" hidden>' in source
-    order = [source.index('src="' + s) for s in ("assets/i18n.js", "design/dinge-ui.js", "assets/ticket.js",
-                                                   "assets/sandboxes.js", "assets/stage.js")]
-    assert order == sorted(order)
-    assert not re.search(r'<(?:script|iframe|img) [^>]*src="design/(?:library|plates|coast\.html|album\.html)', source)
+    stage = (ROOT / "assets/stage.js").read_text()
+    assert "ticket-entry" not in stage and 'href="design/" class="u-line" id="about-to-craft"' in stage
     sitemap = ET.parse(ROOT / "sitemap.xml")
     urls = {node.text for node in sitemap.findall(".//{*}loc")}
     assert {ORIGIN, ORIGIN + "design/", ORIGIN + "design/library/"} <= urls
-    for name in ("stage", "i18n", "ticket"):
+    for name in ("stage", "i18n"):
         run(["node", "--check", str(ROOT / ("assets/" + name + ".js"))], check=True)
-    print("通过 · 首屏入口、按需加载、结构化数据和站点地图。")
+    print("通过 · 雪山封面、作品导航、按需加载、结构化数据和站点地图。")
 
 
 if __name__ == "__main__":

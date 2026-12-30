@@ -4,7 +4,7 @@
 
 ## 首页与验收
 
-[界面手记](https://dinggegu-dot.github.io/design/) 收录 8 件可操作的 UI 作品。首页车票可以改人数，进入作品后继续选站、换班次、出票。[设计系统](https://dinggegu-dot.github.io/design/library/) 包含 24 项手记。更新和验收见[作品说明](docs/interface-notes.md)。
+[界面手记](https://dinggegu-dot.github.io/design/) 收录 8 件可操作的 UI 作品。从桌面导航「UI 设计」或手机菜单「界面手记」进入。[设计系统](https://dinggegu-dot.github.io/design/library/) 包含 24 项手记。更新和验收见[作品说明](docs/interface-notes.md)。
 
 首页保留《雪脊最后一束光》和四条项目说明。桌面悬停项目时显示原始信息图，移出项目和预览区域后回到照片。手机轻点项目说明可进入详情。项目及照片的直达链接仍打开对应内容。
 

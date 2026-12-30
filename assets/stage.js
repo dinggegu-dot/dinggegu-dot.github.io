@@ -944,7 +944,6 @@
     syncScale(i, snap);
 
     home.classList.toggle('is-product', !isPhoto(i));
-    home.classList.toggle('snow-cover', i === DEFAULT_HOME_IDX);
     const w = I18n.work(works[i]);
     $('status').textContent = `${w.title}，${w.desc}`;
     $('open').setAttribute('aria-label', `${I18n.t('home.open')} ${w.title}`);
@@ -2736,7 +2735,6 @@
     $('copy-email').addEventListener('click', () => {
       copyWithFeedback(p.email, I18n.t('toast.emailCopied') + p.email);
     });
-    $('about-to-craft').href = home.querySelector('a[data-notes]').href;
     $('about-to-outlook')?.addEventListener('click', e => {
       const snap = saveCurrentSnapshot(null);
       if (snap) { snap.focusSel = '#about-to-outlook'; navStack.push(snap); }
@@ -3249,7 +3247,7 @@
 
   // 移除产品详情阅读时的裸 ArrowLeft/ArrowRight 翻页劫持，仅保留首页方向键切换
   document.addEventListener('keydown', e => {
-    if (e.altKey || e.metaKey || e.ctrlKey || e.target.closest?.('#ticket-entry')) return;
+    if (e.altKey || e.metaKey || e.ctrlKey) return;
     if (e.defaultPrevented || e.isComposing || ['INPUT', 'TEXTAREA', 'SELECT', 'VIDEO', 'AUDIO'].includes(e.target.tagName) || e.target.closest?.('video, audio')) return;
     if (menuOpen) return;
     if (e.key === 'Escape' && !dialog.open) {
