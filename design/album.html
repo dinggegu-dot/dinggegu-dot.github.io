@@ -125,6 +125,7 @@ figcaption{padding:0 5px;height:clamp(48px,6vw,70px)}
 @media(max-width:450px){.processHeader{gap:6px}#work #restart{padding-inline:5px}}
 #work #calc.empty{color:var(--dg-red-ink);font-weight:600}
 #work .pay:has(#calc.empty)+.commands #next[aria-disabled=true]{color:var(--dg-folio-ink)}
+html[data-still] *{transition:none!important;animation:none!important}
 #plates>div[data-proof-label]::before{
   content:attr(data-proof-label);content:attr(data-proof-label) / "";
   position:absolute;inset:0;display:grid;place-items:center;z-index:1;opacity:0;pointer-events:none;
@@ -137,7 +138,7 @@ figcaption{padding:0 5px;height:clamp(48px,6vw,70px)}
 #plates>div[data-waiting]::before{opacity:1;transition:none}
 
 html.embedded body>main{width:100%;max-width:1080px}
-</style>
+</style><script>if(window.frameElement?.studyQuiet)document.documentElement.dataset.still=''</script>
 </head>
 <body>
 <main id="lab">
@@ -204,7 +205,7 @@ html.embedded body>main{width:100%;max-width:1080px}
 <script>/* 沿海印相室。选择、每张底片的显影参数与整张订单的设置分开保存。 */
 ;(()=>{
  'use strict'
- const $=id=>document.getElementById(id),root=$('lab'),ui=DingeUI.mount(root)
+ const $=id=>document.getElementById(id),root=$('lab'),ui=DingeUI.mount(root,window.frameElement?.studyQuiet?{rate:0}:{})
  ui.film('.imprint i')
  const host=document.documentElement.classList.contains('embedded')?window.frameElement:null
  const photos=["plates/bay.jpg", "plates/leaf.jpg", "plates/fish.jpg", "plates/field.jpg"]

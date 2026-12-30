@@ -33,7 +33,7 @@ window.PortfolioI18n = (() => {
       'home.findPhotos': '查找照片 →',
       'menu.works': 'Works · AI 产品',
       'menu.outlook': '2027 Monograph · 算力之后 × 物理 AI 双专题',
-      'menu.craft': '界面手记 · 8 件 UI 交互作品',
+      'menu.craft': '界面手记 · UI 设计系统',
       'menu.photos': 'Photography · 胶卷收藏室',
       'menu.about': 'About · 关于我',
       'menu.github': 'GitHub 开源主页',
@@ -103,7 +103,7 @@ window.PortfolioI18n = (() => {
       'about.openPlay': '打开在线试玩 ↗',
       'about.craftTitle': '界面手记 · UI 设计与前端实现',
       'about.craftSub': '从海岸电车到新疆摄影布展，体验 8 件交互作品，浏览 24 项设计手记。',
-      'about.craftBtn': '看交互作品 →',
+      'about.craftBtn': '打开界面手记 →',
       'about.filmTitle': 'Photography · 胶卷收藏室',
       'about.filmSub': '三卷新疆 21 张富士 X-T5 实拍胶片',
       'about.filmBtn': '打开卷架 →',
@@ -144,7 +144,7 @@ window.PortfolioI18n = (() => {
       'home.findPhotos': 'Search →',
       'menu.works': 'Works · AI Engineering Products',
       'menu.outlook': '2027 Monographs · After Compute × Physical AI',
-      'menu.craft': 'Interface Notes · 8 live UI studies',
+      'menu.craft': 'Interface Notes · UI design system',
       'menu.photos': 'Photography · Fujifilm Film Room',
       'menu.about': 'About · About Me',
       'menu.github': 'GitHub Open-Source Profile',
@@ -212,9 +212,9 @@ window.PortfolioI18n = (() => {
       'about.wearwiseSub': 'Wear-log rotation, keyless in-browser vision & 0.38s instant first look',
       'about.openDemo': 'Open Showcase ↗',
       'about.openPlay': 'Launch Demo ↗',
-      'about.craftTitle': 'Interface Notes · 8 live UI studies',
+      'about.craftTitle': 'Interface Notes · UI design system',
       'about.craftSub': 'Try a coastal railway ticket, curate a photo wall and browse 24 interactive design notes.',
-      'about.craftBtn': 'View UI studies →',
+      'about.craftBtn': 'Open Interface Notes →',
       'about.filmTitle': 'Photography · Fujifilm Film Room',
       'about.filmSub': '3 Xinjiang rolls (21 X-T5 plates) in leather pouch & lightbox',
       'about.filmBtn': 'Open Film Room →',
@@ -806,11 +806,11 @@ window.PortfolioI18n = (() => {
   function getLang() { return lang; }
   function isEn() { return lang === 'en'; }
 
-  function setLang(next) {
+  function setLang(next, {persist = true} = {}) {
     const clean = next === 'en' ? 'en' : 'zh';
     if (clean === lang) return lang;
     lang = clean;
-    try { localStorage.setItem(STORAGE_KEY, lang); } catch {}
+    if (persist) { try { localStorage.setItem(STORAGE_KEY, lang); } catch {} }
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
     window.dispatchEvent(new CustomEvent('dg:langchange', { detail: { lang } }));
     return lang;

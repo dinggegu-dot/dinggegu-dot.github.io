@@ -2700,7 +2700,7 @@
               <h2>${I18n.t('about.exploreTitle')}</h2>
               <div class="doc-row">
                 <div><strong>${I18n.t('about.craftTitle')}</strong><small>${I18n.t('about.craftSub')}</small></div>
-                <div class="doc-ops"><a href="design/" class="u-line" id="about-to-craft" data-notes>${I18n.t('about.craftBtn')}</a></div>
+                <div class="doc-ops"><a href="design/library/" class="u-line" id="about-to-craft" data-notes>${I18n.t('about.craftBtn')}</a></div>
               </div>
               <div class="doc-row">
                 <div><strong>${I18n.t('about.filmTitle')}</strong><small>${I18n.t('about.filmSub')}</small></div>
