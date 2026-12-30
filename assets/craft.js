@@ -52,7 +52,9 @@ window.YuguangCraft = (() => {
         ${options.embedded ? '' : MotionSheet.sheet()}
       </footer>
     </article>`;
-    const page=$('.ix'),kit=MotionKit.mount(page);
+    const page=$('.ix');
+    if(options.quiet)page.dataset.motion='off';
+    const kit=MotionKit.mount(page);
     const tabs=items.map((_,i)=>$('#ix-tab-'+i)),panels=items.map((_,i)=>$('#ix-panel-'+i));
     const contact=MotionKit.contact(page,{speed:kit.speed,signal});
     const cursor=$('.ix-tabs i');
@@ -68,19 +70,19 @@ window.YuguangCraft = (() => {
     placeSwitch();
     on(narrow,'change',placeSwitch);
     function pace(){
-      const useSlow=slow&&!reduced.matches;
+      const useSlow=slow&&!reduced.matches&&!options.quiet;
       const rate=1/(useSlow ? .4 : normal);
       page.style.setProperty('--ix-rate',rate);
       slowControl.setAttribute('aria-checked',useSlow);
-      slowControl.disabled=reduced.matches;
-      slowControl.querySelector('span').textContent=reduced.matches?(I18n?I18n.t('craft.reduced'):'已减少动效'):useSlow?(I18n?I18n.t('craft.slowOn'):'慢放 0.4×'):(I18n?I18n.t('craft.slow'):'放慢动效');
+      slowControl.disabled=reduced.matches||!!options.quiet;
+      slowControl.querySelector('span').textContent=slowControl.disabled?(I18n?I18n.t('craft.reduced'):'已减少动效'):useSlow?(I18n?I18n.t('craft.slowOn'):'慢放 0.4×'):(I18n?I18n.t('craft.slow'):'放慢动效');
       kit.setPace(rate);
       press.setPace(rate);
       page.style.setProperty('--m-factor',rate);
       page.style.setProperty('--feedback',155*rate+'ms');
       page.style.setProperty('--contact',80*rate+'ms');
       contact.sync();
-      slowControl.title=reduced.matches?'':(useSlow?(isEn()?'Return to 0.75×':'恢复 0.75×'):(isEn()?'From 0.75× to 0.4×':'从 0.75× 放慢到 0.4×'));
+      slowControl.title=slowControl.disabled?'':(useSlow?(isEn()?'Return to 0.75×':'恢复 0.75×'):(isEn()?'From 0.75× to 0.4×':'从 0.75× 放慢到 0.4×'));
     }
     on(slowControl,'click',()=>{slow=!slow;pace()});
     on(reduced,'change',pace);

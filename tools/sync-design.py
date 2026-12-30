@@ -59,6 +59,51 @@ def online_library(html, data, pics):
     return html
 
 
+def integrate_portfolio(html):
+    """公开页在手记封面下挂载作品。单文件导出不依赖站点和嵌入页。"""
+    html = once(html, "dingegu.interface-notes/3", "dingge.interface-notes/web-1")
+    html = once(html, "const brand=()=>go('home',mark()+'<span>Dinge Gu</span>',",
+                """const brand=()=>!window.NotesWorks ? go('home',mark()+'<span>Dingge Gu</span>',""")
+    html = once(html, "'brand','界面手记首页','back')",
+                """'brand','界面手记首页','back') : '<a class="brand" data-feel="line" data-intent="back" href="../../" aria-label="返回个人主页"><span data-press-face>'+mark()+'<span style="font-size:.77em">← 个人主页</span></span></a>'""")
+    html = once(html, "{id:'patterns',title:'交互案例'", "{id:'patterns',title:'交互模式'")
+    html = html.replace("交互精选", "组件练习")
+    html = once(html, '<div class="heroButtons">',
+                """<div class="heroButtons">${window.NotesWorks?go('work/coast','体验 8 件作品 '+ico('right',18),'primary seeWorks','体验 8 件交互作品','next'):''}""")
+    html = once(html, "'primary enterSample','使用雾蓝调校海岸电车'",
+                "window.NotesWorks?'labLink proofLink':'primary enterSample','使用雾蓝调校海岸电车'")
+    html = once(html, "cta.style.setProperty('--f-fill',color.action)",
+                "if(!window.NotesWorks)cta.style.setProperty('--f-fill',color.action)")
+    html = once(html, "${go('all','浏览目录 '", "${window.NotesWorks?'':go('all','浏览目录 '")
+    html = once(html, '${filmHero()}', '${filmHero()}${window.NotesWorks?.markup()||""}')
+    html = once(html, "const [part,key,shade]=route.split('/')",
+                """const [rawPart,key,shade]=route.split('/')
+ const part=rawPart==='work'&&window.NotesWorks?'home':rawPart""")
+    html = once(html, "if(part==='home'){startRoll();startStudies()}",
+                """if(part==='home'){
+   startRoll();startStudies()
+   local.workJump=window.NotesWorks?.mount({
+     flow:own,reserve,restore,start:rawPart==='work'?key:null,
+     quiet:()=>book.quiet,
+     selected:id=>{
+       route='work/'+id
+       history.replaceState(history.state,'','#'+route)
+     }
+   })
+ }""")
+    html = once(html, "if(a.hash==='#content'){screen.focus();return}",
+                """if(a.hash==='#content'){screen.focus();return}
+  if(a.hash.startsWith('#work/')&&local.workJump){local.workJump(a.hash.slice(6));return}""")
+    css = (DEST / "showcase.css").read_text(encoding="utf-8")
+    script = (DEST / "showcase.js").read_text(encoding="utf-8")
+    html = html.replace("<head>", """<head>
+<link rel="canonical" href="https://dinggegu-dot.github.io/design/library/">
+<meta property="og:image" content="https://dinggegu-dot.github.io/design/plates/bay.jpg">""", 1)
+    html = html.replace("</head>", '<style id="works-style">\n' + css + '</style>\n</head>', 1)
+    return once(html, '<script id="main">',
+                '<script id="online-works">\n' + script + '</script>\n<script id="main">')
+
+
 def public_files(src):
     html = (src / "index.html").read_text(encoding="utf-8")
     if re.findall(r'^<script [^>]*id="personal"[^>]*>(.*?)</script>', html, re.M | re.S) != ["null"]:
@@ -74,19 +119,13 @@ def public_files(src):
             raise ValueError("图版不匹配 " + path)
         out[path] = raw
 
-    html = online_library(html, data, pics)
-    # 离线副本保留自己的首页。公开页的左上角返回作品。
-    html = once(html, "dingegu.interface-notes/3", "dingge.interface-notes/web-1")
-    html = once(html, "const brand=()=>go('home',mark()+'<span>Dinge Gu</span>',",
-                """const studyRef=new URLSearchParams(location.search).get('from')
-const studiesHref='../'+(['album','gallery','folio','collect','daylight','archive','review'].includes(studyRef)?'#'+studyRef:'')
-const brand=()=>location.protocol==='file:' ? go('home',mark()+'<span>Dingge Gu</span>',""")
-    html = once(html, "'brand','界面手记首页','back')",
-                """'brand','界面手记首页','back') : '<a class="brand" data-feel="line" data-intent="back" href="'+studiesHref+'" aria-label="返回交互作品"><span data-press-face>'+mark()+'<span style="font-size:.77em">← 交互作品</span></span></a>'""")
-    html = html.replace("<head>", '<head>\n<link rel="canonical" href="https://dinggegu-dot.github.io/design/library/">', 1)
+    html = integrate_portfolio(online_library(html, data, pics))
     out["library/index.html"] = html.encode()
     for name in ("coast", "album"):
         page = data[name + "HTML"]
+        page = once(page, "DingeUI.mount(root)", "DingeUI.mount(root,window.frameElement?.studyQuiet?{rate:0}:{})")
+        page = once(page, "</style>", """html[data-still] *{transition:none!important;animation:none!important}
+</style><script>if(window.frameElement?.studyQuiet)document.documentElement.dataset.still=''</script>""")
         if name == "album":
             page = once(page, "__ALBUM_STOCK__", json.dumps(pics))
             page = once(page, "img.alt=titles[i];img.src=url;", """const ink=['blue','green','red','yellow'][i]

@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <link rel="canonical" href="https://dinggegu-dot.github.io/design/library/">
+<meta property="og:image" content="https://dinggegu-dot.github.io/design/plates/bay.jpg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f9f8f3">
@@ -2190,6 +2191,103 @@ body .turnNav b{margin-left:12px;font-size:16px;line-height:20px;padding-left:20
 .plateCarry canvas{display:block;width:100%;object-fit:cover}
 .plateCarry>div{display:flex;align-items:center;justify-content:space-between;white-space:nowrap}
 </style>
+<style id="works-style">
+/* 沿用封面的纸色、宋体和套色。作品直接挂在图版与目录之间。 */
+#hero .seeWorks{--f-fill:var(--stock-ink);color:white}
+#hero .seeWorks svg{rotate:90deg}
+#hero .proofLink{color:var(--stock-ink);white-space:nowrap}
+#portfolio{--work-ink:#405e70;--wash:color-mix(in srgb,var(--work-ink) 9%,var(--paper));overflow-anchor:none}
+#portfolio .works-heading{display:flex;align-items:baseline;gap:18px;margin-bottom:14px}
+#portfolio-title{font:600 clamp(24px,2.15vw,31px)/1.35 var(--song);letter-spacing:.06em;outline:none}
+#portfolio .works-heading>span{font:italic 18px var(--roman);color:var(--muted);letter-spacing:.025em}
+#portfolio-language{margin-left:auto;color:var(--body);font-size:14px;min-height:44px;min-width:44px}
+#portfolio .works-strip{overflow-x:auto;scrollbar-width:none;overscroll-behavior-inline:contain}
+#portfolio .flow-rail{--flow-ink:var(--work-ink);--flow-soft:transparent;--flow-paper:var(--paper);--dg-rail-radius:6px}
+#portfolio-switcher{padding:4px;min-width:max-content;gap:2px}
+#portfolio-switcher :is(.segment,.m-face){min-height:50px;padding-inline:clamp(12px,1.5vw,26px);font-size:16px;letter-spacing:.055em}
+#portfolio-switcher button{flex:auto}
+#portfolio-switcher button svg{color:var(--work-ink)}
+#portfolio-switcher [data-press-face]{gap:10px}
+#portfolio .works-sheet{
+  display:grid;position:relative;isolation:isolate;margin-top:16px;align-items:center;
+  grid-template-columns:minmax(0,1fr) minmax(390px,1.25fr);grid-template-rows:1fr auto 1fr;
+  grid-template-areas:"intro live" "notes live" "size live";column-gap:5%;
+  padding:clamp(28px,3.2vw,52px) 5% clamp(28px,3.2vw,52px) 7%;
+  background:var(--wash);border-radius:6px;transition:background-color var(--m-shift) var(--m-out)
+}
+#portfolio .works-sheet:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:calc(var(--texture,.23) * .58);
+  background:var(--noise) 0 0/236px;
+}
+#portfolio .works-intro{grid-area:intro;align-self:end}
+#portfolio .works-index{display:flex;align-items:center;gap:10px;letter-spacing:.06em;font:15px var(--roman);color:var(--work-ink)}
+#portfolio .works-index i{width:32px;height:1px;background:currentColor;opacity:.56}
+#portfolio-serial{font-size:27px;line-height:1.1}
+#portfolio-theme{font:500 14px/1.5 var(--song)}
+#portfolio-name{margin:18px 0 12px;font:600 clamp(36px,3.8vw,62px)/1.26 var(--song);letter-spacing:.075em}
+#portfolio-caption{font-size:clamp(16px,1.22vw,20px);line-height:1.7;letter-spacing:.025em}
+#portfolio .works-notes{grid-area:notes;max-width:28em;padding-top:26px;margin-top:34px;border-top:1px solid color-mix(in srgb,var(--work-ink) 29%,transparent)}
+#portfolio-point{font:600 20px/1.5 var(--song);letter-spacing:.045em}
+#portfolio-reason{margin:10px 0 12px;font-size:16px;color:var(--body);line-height:1.9;letter-spacing:.018em;text-wrap:pretty}
+#portfolio .works-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;font-size:15px;font-weight:540;color:var(--work-ink)}
+#portfolio .works-actions>*{display:inline-flex;align-items:center;color:inherit;min-height:44px}
+#portfolio-size{grid-area:size;align-self:start;justify-self:start;margin-top:30px;background-color:color-mix(in srgb,var(--paper) 71%,transparent)}
+#portfolio-size :is(.segment,.m-face){min-height:37px;font-size:14px}
+#portfolio-size svg{width:17px;height:17px}
+#portfolio .works-live{grid-area:live;min-width:0}
+#portfolio .works-frame{
+  width:min(100%,400px);margin:auto;padding:7px;
+  background:linear-gradient(122deg,#5d6260,#272b29 25%,#343938 88%,#555951);
+  border-radius:31px;box-shadow:0 0 0 1px #161b1a,0 0 0 3px #b4b5ac,0 0 0 4px #6e736d,0 24px 35px -22px #22363166,0 4px 9px #26372b1a
+}
+#portfolio-stage{border-radius:24px;background:#f3f0e7;overflow:clip;isolation:isolate;position:relative}
+#portfolio .works-scene iframe{width:100%;height:690px;border:0;display:block;position:relative;background:transparent}
+#portfolio .works-scene.pending:before{content:attr(data-message);position:absolute;inset:0;display:grid;place-items:center;font:18px var(--song);color:var(--work-ink)}
+#portfolio .works-scene.failed{display:grid;place-items:center;min-height:200px}
+#portfolio .works-scene.failed a{text-decoration:underline}
+@media(min-width:901px){
+  #portfolio.is-wide .works-sheet{grid-template-areas:"intro size" "live live" "notes notes";grid-template-columns:1fr auto;grid-template-rows:auto auto auto;padding:3.6% 4.5%;row-gap:30px}
+  #portfolio.is-wide .works-notes{max-width:100%;margin:0;border:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:4%}
+  #portfolio.is-wide #portfolio-reason{grid-area:1 / 2 / 3 / 3;margin:0}
+  #portfolio.is-wide .works-frame{width:100%;padding:0;box-shadow:0 1px 0 #fff,0 0 0 1px #362e201f,0 14px 26px -23px #2e393145;border-radius:6px}
+  #portfolio.is-wide #portfolio-stage{border-radius:6px}
+  #portfolio.is-wide #portfolio-size{justify-self:end}
+}
+@media(max-width:1100px){
+  #portfolio .works-sheet{padding:32px 4%;column-gap:4%}
+  #portfolio-switcher :is(.segment,.m-face){padding-inline:10px;font-size:15px}
+  #portfolio-switcher [data-press-face]{gap:6px}
+}
+@media(max-width:900px){
+  #portfolio .works-sheet{grid-template-areas:"intro" "live" "notes";grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:20px;padding:24px}
+  #portfolio .works-live{width:100%}
+  #portfolio .works-frame{padding:0;width:100%;box-shadow:0 0 0 1px #342e201a,0 12px 24px -18px #26372b40}
+  #portfolio .works-frame,#portfolio-stage{border-radius:5px}
+  #portfolio .works-notes{max-width:100%;padding:0;border:none;margin:0}
+  #portfolio-size{display:none}
+  #portfolio-name{font-size:30px;margin:8px 0}
+}
+@media(max-width:600px){
+  #portfolio .works-heading{margin-bottom:8px;gap:12px}
+  #portfolio .works-heading>span{font-size:15px}
+  #portfolio .works-sheet{margin:10px calc(-1 * var(--pad)) 0;border-radius:0;padding:22px var(--pad) 18px;gap:18px}
+  #portfolio .works-strip{margin-right:calc(-1 * var(--pad))}
+  #portfolio-switcher :is(.segment,.m-face){min-height:46px;padding-inline:12px}
+  #portfolio-switcher svg{width:19px;height:19px}
+  #portfolio .works-index{float:right;margin:1px 0 0 6px;gap:6px}
+  #portfolio .works-index i,#portfolio-theme{display:none}
+  #portfolio-name{font-size:27px;margin:0 0 6px}
+  #portfolio-caption,#portfolio-reason{font-size:15px}
+  #portfolio-point{font-size:19px}
+  #portfolio-reason{margin:6px 0}
+  #portfolio[lang=en] .works-heading>span{display:none}
+}
+@media(prefers-reduced-motion:reduce){#portfolio .works-sheet{transition:none}}
+#portfolio[data-still] .works-sheet{transition:none}
+@media(max-width:1100px),(pointer:coarse){
+  #portfolio-switcher,#portfolio-switcher [data-touch]{touch-action:manipulation}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#content" data-feel="line" data-intent="next"><span data-press-face>跳到内容</span></a>
@@ -2200,13 +2298,13 @@ body .turnNav b{margin-left:12px;font-size:16px;line-height:20px;padding-left:20
       <p style="color:#536873;font:italic 17px Georgia,serif">Interface Notes</p>
       <h1 style="font:600 clamp(42px,6vw,78px)/1.24 var(--song,serif);margin:14px 0">界面手记</h1>
       <p>顾丁阁的个人 UI 设计系统</p>
-      <p role="status" style="font-size:14px;margin-top:18px;color:#655f57">正在展开 24 项手记…</p>
+      <p role="status" style="font-size:14px;margin-top:18px;color:#655f57">正在展开 8 件作品与 24 项手记…</p>
     </div>
     <img src="../coast.svg" alt="" width="736" height="420" style="width:min(100%,470px);height:auto">
   </div>
   <nav style="display:flex;gap:18px 28px;flex-wrap:wrap;font-size:16px" aria-label="设计目录">
-    <a href="#foundations">设计基础</a><a href="#components">组件</a>
-    <a href="#motion">动效</a><a href="#patterns">交互案例</a><a href="../">← 交互作品</a>
+    <a href="#work/coast">交互作品</a><a href="#foundations">设计基础</a><a href="#components">组件</a>
+    <a href="#motion">动效</a><a href="#patterns">交互模式</a><a href="../../">← 个人主页</a>
   </nav>
 </section>
 </main>
@@ -4108,7 +4206,7 @@ const GROUPS=[
  {id:'foundations',title:'设计基础',en:'Foundations',tone:'雾蓝',intro:'从一张照片取色，再试试字号、间距和纸面颗粒如何影响阅读。',desc:'色彩、排版与材质'},
  {id:'components',title:'组件',en:'Components',tone:'苔绿',intro:'点一下，按住，或者滑出再松开。用鼠标和键盘试试同一个控件。',desc:'按钮、选择与输入'},
  {id:'motion',title:'动效',en:'Motion',tone:'陶红',intro:'试按按钮，增减印量，移动照片。在动作中途反向，观察变化怎样接续。',desc:'按压、滚动与转场'},
- {id:'patterns',title:'交互案例',en:'Patterns',tone:'麦黄',intro:'选座、改路线、导入资料或撤销操作。沿着八个任务，核对每一步的结果。',desc:'八个完整的任务练习'}
+ {id:'patterns',title:'交互模式',en:'Patterns',tone:'麦黄',intro:'选座、改路线、导入资料或撤销操作。沿着八个任务，核对每一步的结果。',desc:'八个完整的任务练习'}
 ]
 const BASE={colors:['#6487a4','#73937a','#c2634e','#d3a447'],tone:0,grain:23,press:2.2,damping:.78,digitSpeed:1,slideSpeed:1,rate:.75,radius:5,spacing:16,type:17}
 const RECORDS=[
@@ -7828,6 +7926,326 @@ function fileBundle(files){
  return new Blob([...parts,...directory,end],{type:'application/zip'})
 }
 </script>
+<script id="online-works">
+// 作品与设计目录共享同一个页面、动效时钟和返回历史。
+window.NotesWorks = (() => {
+  'use strict';
+  const cases = [
+    {
+      id:'coast', name:['海岸电车','Railway'], ref:'digits', theme:['数字滚动','Rolling numbers'],
+      guide:['选一站，换个班次，看看票面上的海。','Choose a stop and a departure. Watch the sea change on your ticket.'],
+      point:['换班次，票价要动吗？','Should a new departure change the fare?'],
+      reason:['同一站的票价固定。换班次时，海面变色，到达时间随之更新。多带一位朋友，人数和合计才一起滚动，车票下也多了一层纸。',
+        'The fare depends on distance and party size. A new departure changes the light and arrival time. Tap + to add a rider. The total rolls up and another ticket slips into the stack.']
+    },
+    {
+      id:'album', name:['印相室','Print lab'], ref:'switch', theme:['开关','Switches'],
+      guide:['给一张底片调曝光，换张再切回来。','Adjust exposure in 显影, then switch prints and come back.'],
+      point:['换了底片，哪些设置该留下？','What belongs to a single print?'],
+      reason:['每张底片各自记住曝光和颗粒。纸张大小与印量跟着整笔订单走。回到选片时，可以比较不同底片，又不用重新填写印量。四幅底片均为 AI 插图。',
+        'Exposure and grain belong to each image. Paper size and quantity belong to the order. You can compare all four AI illustrations without entering the order twice.']
+    },
+    {
+      id:'gallery', key:'craft', name:['布展','Gallery'], ref:'transfer', theme:['加入与移除','Moving objects'],
+      guide:['把底片挂上墙，试试「用首幅做封面」。','Hang a print and try “Make a cover”.'],
+      point:['墙上的第一幅，接着做封面。','A print leaves the wall for a book.'],
+      reason:['相片上墙时，展墙的占用宽度随之更新。选好顺序，再按「用首幅做封面」，排在最前面的照片就会落到下一件作品的书上。',
+        'The wall measurement follows the framed prints. When you make a cover, the first picture travels to the book in the next study.']
+    },
+    {
+      id:'folio', key:'craft-folio', name:['制册','Folio'], ref:'preview', theme:['试看与确认','Preview and commit'],
+      guide:['把一张相片拖到书上，再换成满版。','Drag a photo onto the book, then switch to Full.'],
+      point:['换版式，主角留在原处。','Keep the photograph in view.'],
+      reason:['把照片放上书，试着在横幅、方幅和满版之间切换。同一张照片留在书面上，边缘慢慢收放，便于比较裁切后还留下了哪些细节。',
+        'The print stays on the book while its frame changes. Compare the edges of the same picture across wide, square and full-bleed covers.']
+    },
+    {
+      id:'collect', key:'craft-button', name:['收藏','Collect'], ref:'button', theme:['按钮','Buttons'],
+      guide:['圈选两张底片，收进选集，再撤销。','Select two prints, file them with 收进选集, then undo.'],
+      point:['圈选和收好，分成两步。','A selection is still a draft.'],
+      reason:['红圈标出正在考虑的底片，按钮写明这次要收几张。确认后相片才进入选集。撤销时，之前圈好的底片还在，可以改一张再收。',
+        'The marks and button count show what is about to move. The folder changes only after confirmation. Undo restores the draft so a single choice can be corrected.']
+    },
+    {
+      id:'daylight', key:'craft-drag', name:['日照','Daylight'], ref:'range', theme:['滑杆','Sliders'],
+      guide:['拖动太阳，再把骑行换成步行。','Move the sun, then switch from 骑行 (bike) to 步行 (walk).'],
+      point:['想赶上日落，几点出发？','When should I leave for sunset?'],
+      reason:['先选希望到达湖边的时间，再换交通方式。机位的光线保持在选定的那一刻，出发时间按路程倒推。天色和耗时均为演示数据。',
+        'Choose the light you want at the lake. Changing transport recalculates departure while keeping arrival fixed. Light and travel times are illustrative.']
+    },
+    {
+      id:'archive', key:'craft-space', name:['档案','Files'], ref:'curve', theme:['回弹与接管','Spring motion'],
+      guide:['向上抽出一份项目档案，或直接点开。','Pull a project folder upwards, or tap it.'],
+      point:['抽到一半，松手会怎样？','What if you let go halfway?'],
+      reason:['档案跟着手指抬起。抽得不够远，它就回到原位。打开之后可以收回，也可以进入对应的 AI 产品，看完整工作流。',
+        'A folder follows your hand and settles back if released early. Open it to read a brief, return it, or go straight to the product workflow.']
+    },
+    {
+      id:'review', key:'craft-play', name:['回放','Replay'], ref:'timing', theme:['拖动与折返','Scrubbing'],
+      guide:['选一段演示，拖动起点，反复看这几秒。','Pick a chapter and trim its start to study a short sequence.'],
+      point:['让人看清操作发生的那一秒。','Find the moment an action happens.'],
+      reason:['章节先给出一段范围。拖动两端确定想看的几秒，再用小步进微调。回放保持原速，离开这件作品时暂停。',
+        'A chapter sets the first range. Adjust the ends in small increments to see one action again at its original speed. Playback pauses when you leave.']
+    }
+  ];
+
+  const drawings = [
+    'M5 17V6Q5 3 9 3H15Q19 3 19 6V17Q19 19 17 19H7Q5 19 5 17ZM5 12H19M12 6V12M5 6H19M8 15H9M15 15H16M9 19L6 22M15 19L18 22',
+    'M3 4H21V18H3ZM3 15L9 9L15 15M13 13L16 10L21 15M16 7H17M6 21H18',
+    'M2 5L10 3V19L2 21ZM14 3L22 5V21L14 19ZM5 9L7 8.5V13L5 13.5ZM17 8.5L19 9V13.5L17 13Z',
+    'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20M5 9H8M16 9H19',
+    'M5 21V5Q5 3 7 3H17Q19 3 19 5V21L12 16ZM9 8H15M12 5V11',
+    'M2 15H22M5 19H19M7 15A5 5 0 0 1 17 15M12 3V6M4 6L6 8M20 6L18 8M2 11L3 11.5M22 11L21 11.5',
+    'M3 4H21V9H3ZM5 9V20H19V9M9 13H15',
+    'M4 9A9 9 0 1 1 4 16M2 5L4 9L8 7M10 8V16L16 12Z'
+  ];
+  const inks = ['#405e70','#466958','#9b5344','#88652e','#905448','#805f30','#4a695b','#445e78'];
+  const group = i => Math.min(i, 2);
+  const index = id => Math.max(0,cases.findIndex(c => c.id === id));
+  const face = content => `<span data-press-face>${content}</span>`;
+  const icon = path => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg>`;
+  // 只在当前页面生命周期内记住原型进度。路由只携带作品名。
+  const progress = [];
+  let english = false, wide = false;
+  try { english = localStorage.getItem('dg_lang') === 'en'; } catch {}
+  const text = pair => pair[Number(english)];
+
+  function markup() {
+    const labels = cases.map((item,i) => `<button class="segment" type="button">${face(icon(drawings[i])+'<span>'+text(item.name)+'</span>')}</button>`);
+    return `<section id="portfolio" class="frontSection" aria-labelledby="portfolio-title">
+      <div class="works-heading">
+        <h2 id="portfolio-title" tabindex="-1">交互作品</h2>
+        <span lang="en">Interaction Studies</span>
+        <button id="portfolio-language" data-feel="line">${face('<span></span>')}</button>
+      </div>
+      <div class="works-strip"><div id="portfolio-switcher" class="flow-rail">${labels.join('')}</div></div>
+      <div class="works-sheet">
+        <div class="works-intro">
+          <div class="works-index"><span id="portfolio-serial"></span> / 08 <i></i> <span id="portfolio-theme"></span></div>
+          <h3 id="portfolio-name" aria-live="polite"></h3>
+          <p id="portfolio-caption"></p>
+        </div>
+        <div class="works-live">
+          <div class="works-frame">
+            <div id="portfolio-stage">
+              ${['coast.html?v=3','album.html?v=3','legacy.html?v=4'].map(file => `<div class="works-scene" data-file="../${file}"></div>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="works-notes">
+          <h4 id="portfolio-point"></h4>
+          <p id="portfolio-reason"></p>
+          <div class="works-actions">
+            <a id="portfolio-detail" data-feel="line">${face('<span></span> ↗')}</a>
+            <button id="portfolio-next" data-feel="quiet">${face('<span></span> →')}</button>
+          </div>
+        </div>
+        <div id="portfolio-size" class="flow-rail">
+          <button class="segment">${face(icon('M7 2H17V22H7ZM11 19H13')+'<span></span>')}</button>
+          <button class="segment">${face(icon('M2 4H22V18H2ZM12 18V21M8 21H16')+'<span></span>')}</button>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  function mount({flow,reserve,start,restore,selected,quiet}) {
+    const root = document.getElementById('portfolio');
+    const $ = id => root.querySelector('#portfolio-' + id);
+    const studies = [...$('stage').children], buttons = [...$('switcher').children];
+    const sizes = [...$('size').children], entry = document.querySelector('#hero .seeWorks');
+    const requested = new URLSearchParams(location.search).get('riders');
+    const riders = /^[1-6]$/.test(requested) ? Number(requested) : 2;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let active = index(start);
+    const serial = flow.counter($('serial'), active+1, {places:2,format:n=>String(n).padStart(2,'0'),lead:18});
+    const deck = flow.deck($('stage'),studies,group(active),{distance:46,frequency:17,effect:'paper',travel:.24});
+    const rail = flow.rail($('switcher'),active,i=>select(i),{label:'切换交互作品',drag:matchMedia('(min-width:1101px) and (pointer:fine)').matches,radius:6});
+    const behavior = () => quiet() || reduced.matches ? 'instant' : 'smooth';
+    function resize(value) {
+      wide = !!value;
+      root.classList.toggle('is-wide',wide);
+    }
+    resize(wide);
+    root.toggleAttribute('data-still',quiet());
+    flow.rail($('size'),Number(wide),value=>{
+      resize(value);
+      flow.kit.play($('stage'),[{opacity:.45,translate:'0 6px'},{opacity:1,translate:'0 0'}],260);
+      if (root.getBoundingClientRect().top < 0) reveal(true,false);
+    },{label:'预览尺寸',radius:6,drag:true});
+
+    function reveal(smooth,focus = true) {
+      if (focus) $('title').focus({preventScroll:true});
+      root.scrollIntoView({block:'start',behavior:smooth?behavior():'instant'});
+    }
+    function track(instant) {
+      const bar = $('switcher').parentElement;
+      const rect = buttons[active].getBoundingClientRect(), view = bar.getBoundingClientRect();
+      if (rect.left < view.left || rect.right > view.right) {
+        bar.scrollBy({left:rect.left-view.left+(rect.width-view.width)/2,behavior:instant?'instant':behavior()});
+      }
+    }
+    function label(node, value) {
+      node.querySelector('[data-press-face] > span').textContent = value;
+    }
+    function syncLanguage(frame) {
+      const lang = english?'en':'zh-CN';
+      if (frame?.contentDocument?.documentElement.lang !== lang) frame?.translateStudy?.(english?'en':'zh');
+    }
+    function translate() {
+      root.lang = english?'en':'zh-CN';
+      $('title').textContent = text(['交互作品','Live studies']);
+      label($('language'),text(['EN','中文']));
+      $('language').ariaLabel = text(['用英文阅读作品说明','中文作品说明']);
+      label(sizes[0],text(['手机','Phone']));
+      label(sizes[1],text(['宽屏','Wide']));
+      label($('next'),text(['下一件','Next']));
+      buttons.forEach((b,i)=>label(b,text(cases[i].name)));
+      syncLanguage(studies[2].querySelector('iframe'));
+      rail.sync();
+    }
+    function caption(dir = 0) {
+      const item = cases[active], title = text(item.name);
+      root.style.setProperty('--work-ink',inks[active]);
+      entry.href = '#work/'+item.id;
+      $('name').textContent = title;
+      $('caption').textContent = text(item.guide);
+      $('theme').textContent = text(item.theme);
+      $('point').textContent = text(item.point);
+      $('reason').textContent = text(item.reason);
+      $('next').ariaLabel = text(['下一件，','Next, '])+text(cases[(active+1)%cases.length].name);
+      $('detail').href = '#item/'+item.ref;
+      label($('detail'),text(['看手记 · ','Read · '])+text(item.theme));
+      serial.set(active+1);
+      if (dir) {
+        for (const node of [$('name'),$('caption'),$('point'),$('reason')]) {
+          flow.kit.play(node,[{opacity:.18,translate:dir*12+'px 0'},{opacity:1,translate:'0 0'}],285);
+        }
+      }
+      track(!dir);
+    }
+    function present(i) {
+      const page = group(i), scene = studies[page], item = cases[i];
+      let frame = scene.querySelector('iframe');
+      if (frame) {
+        frame.title = text(item.name);
+        frame.caseKey = item.key;
+        frame.present?.(item.key);
+        frame.measure?.();
+        return;
+      }
+      frame = document.createElement('iframe');
+      frame.title = text(item.name);
+      frame.studyQuiet = quiet();
+      if (!page) frame.dingeSeed = progress[0] || { quantity:riders };
+      if (page === 1) frame.albumSeed = progress[1];
+      if (page === 2) frame.craftSeed = progress[2];
+      frame.caseKey = item.key;
+      frame.chooseCase = key => {
+        const next = cases.findIndex(c => c.key === key);
+        if (next < 0 || group(active) !== page) return;
+        select(next);
+        buttons[next].focus({preventScroll:true});
+        reveal(true);
+      };
+      scene.classList.add('pending');
+      scene.dataset.message = text(['正在打开','Opening']) + ' · ' + frame.title;
+      scene.setAttribute('aria-busy','true');
+      // 图片可能比脚本晚到。控件可用后立即测量，避免等所有原片下载完才显示底栏。
+      let connected = false;
+      frame.studyReady = () => {
+        if (connected || !frame.isConnected) return;
+        connected = true;
+        const doc = frame.contentDocument;
+        scene.classList.remove('pending');
+        scene.removeAttribute('aria-busy');
+        const content = doc?.querySelector('main');
+        if (!content || (page === 2 ? !frame.present : !content.hasAttribute('data-dg-ui'))) {
+          const fallback = document.createElement('a');
+          fallback.href = page === 2 ? '../../#' + frame.caseKey : scene.dataset.file;
+          fallback.textContent = text(['单独打开这件作品 ↗','Open the study separately ↗']);
+          scene.classList.add('failed');
+          scene.replaceChildren(fallback);
+          return;
+        }
+        // 只测量文档主体，不用窗口高度回写自身。隐藏的场景保留最后的有效高度。
+        let scheduled = 0;
+        frame.measure = () => {
+          if (scheduled) return;
+          scheduled = requestAnimationFrame(() => {
+            scheduled = 0;
+            const height = Math.ceil(content.getBoundingClientRect().height);
+            if (height > 0 && frame.offsetHeight !== height) frame.style.height = height + 'px';
+          });
+        };
+        const observer = new ResizeObserver(frame.measure);
+        observer.observe(content);
+        reserve(() => { observer.disconnect(); cancelAnimationFrame(scheduled); });
+        if (page === 2) syncLanguage(frame);
+        frame.measure();
+      };
+      frame.addEventListener('load', frame.studyReady, {once:true});
+      frame.src = scene.dataset.file;
+      scene.classList.remove('failed');
+      scene.replaceChildren(frame);
+    }
+
+    function select(i) {
+      if (i === active) return;
+      const old = active, dir = Math.sign(i-old);
+      if (old === 7) studies[2].querySelector('iframe')?.pauseStudy?.();
+      active = i;
+      rail.select(i);
+      deck.select(group(i),dir);
+      present(i);
+      caption(dir);
+      selected(cases[i].id);
+    }
+
+    // 从图版下沿点选时把舞台带进视口，方向键切换仍保留在作品条上。
+    $('switcher').onclick = event => {
+      if (event.defaultPrevented || !event.target.closest('button')) return;
+      if (location.hash !== '#work/'+cases[active].id) selected(cases[active].id);
+      if ($('stage').getBoundingClientRect().top > innerHeight * .52) reveal(true,false);
+    };
+    $('next').onclick = () => {
+      select((active+1) % cases.length);
+      if ($('title').getBoundingClientRect().top < 0 || wide || matchMedia('(max-width:900px)').matches) reveal(true);
+    };
+    $('language').onclick = () => {
+      english = !english;
+      translate();
+      caption();
+      present(active);
+    };
+    const pause = () => studies[2].querySelector('iframe')?.pauseStudy?.();
+    window.addEventListener('pagehide',pause);
+    reserve(() => {
+      pause();
+      window.removeEventListener('pagehide',pause);
+      studies.forEach((scene,i) => {
+        const frame = scene.querySelector('iframe');
+        const state = frame?.dingeSnapshot || frame?.albumSnapshot || frame?.snapshotStudy?.();
+        if (state) progress[i] = structuredClone(state);
+      });
+    });
+    translate();
+    caption();
+    present(active);
+    // 先为首个场景占位，再按链接定位，避免浏览器把下方目录当作滚动锚点。
+    deck.sync(true);
+    if (start && !restore) {
+      const request = requestAnimationFrame(() => reveal(false));
+      reserve(() => cancelAnimationFrame(request));
+    }
+    return id => {
+      if (index(id) === active) selected(cases[active].id);
+      else select(index(id));
+      reveal(true);
+    };
+  }
+  return {markup,mount};
+})();
+</script>
 <script id="main">'use strict'
 const $=(s,p=document)=>p.querySelector(s),all=(s,p=document)=>Array.from(p.querySelectorAll(s))
 const esc=v=>String(v??'').replace(/[<>&"']/g,k=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[k]))
@@ -7843,9 +8261,7 @@ const flow=MotionKit.continuity(document.body,{...BASE}),kit=flow.kit
 document.documentElement.style.setProperty('--noise',paperNoise())
 const ac=(action,label,style='plain',title='',intent='select',attrs='')=>`<button type="button" class="${style}" ${/\b(?:soft|pill)\b/.test(style)?'data-dg-edge ':''}data-do="${action}" data-feel="${style.includes('primary')?'solid':'quiet'}" data-intent="${intent}" ${title?'aria-label="'+esc(title)+'" title="'+esc(title)+'"':''} ${attrs}><span data-press-face>${label}</span></button>`
 const go=(route,label,style='txtLink',title='',intent='next',attrs='')=>`<a href="#${route}" class="${style}" ${/\b(?:soft|pill)\b/.test(style)?'data-dg-edge ':''}data-feel="${style.includes('primary')?'solid':style.includes('card')?'item':'quiet'}" data-intent="${intent}" ${title?'aria-label="'+esc(title)+'"':''} ${attrs}><span data-press-face>${label}</span></a>`
-const studyRef=new URLSearchParams(location.search).get('from')
-const studiesHref='../'+(['album','gallery','folio','collect','daylight','archive','review'].includes(studyRef)?'#'+studyRef:'')
-const brand=()=>location.protocol==='file:' ? go('home',mark()+'<span>Dingge Gu</span>','brand','界面手记首页','back') : '<a class="brand" data-feel="line" data-intent="back" href="'+studiesHref+'" aria-label="返回交互作品"><span data-press-face>'+mark()+'<span style="font-size:.77em">← 交互作品</span></span></a>'
+const brand=()=>!window.NotesWorks ? go('home',mark()+'<span>Dingge Gu</span>','brand','界面手记首页','back') : '<a class="brand" data-feel="line" data-intent="back" href="../../" aria-label="返回个人主页"><span data-press-face>'+mark()+'<span style="font-size:.77em">← 个人主页</span></span></a>'
 const navData=[['home','概览'],...GROUPS.map(g=>[g.id,g.title]),['controls','打样台'],['plates','图版集']]
 const book=readLibrary()
 let route,local,dispose=[],demo=null,used,modalLast,cleanModal,noticeTimer,noticeUndo,routeTrack,priorPositions=new Map(),stackIndex=0
@@ -7927,7 +8343,7 @@ function filmHero(){
  <h1>界面手记${nameSeal()}</h1>
  <p>顾丁阁的个人 UI 设计系统</p>
  <div class="stock" role="group" aria-label="按色调换图与手感配方">${GROUPS.map((g,i)=>ac('printIndex','<i style="--stock:'+colors[i]+'"></i><span>'+g.tone+'</span>','printIndex',FILMS[i]+' · '+g.tone+' · '+paperNames[i],'select','data-print="'+i+'"')).join('')}<span id="inkTrack" aria-hidden="true"></span></div>
- <div class="heroButtons">${go('controls/coast','<span>用<span id="filmInk">雾蓝</span>打样</span>'+ico('right',19),'primary enterSample','使用雾蓝调校海岸电车','next','data-proof-link')}${go('all','浏览目录 '+ico('open',16),'labLink','浏览全部设计目录','open')}</div>
+ <div class="heroButtons">${window.NotesWorks?go('work/coast','体验 8 件作品 '+ico('right',18),'primary seeWorks','体验 8 件交互作品','next'):''}${go('controls/coast','<span>用<span id="filmInk">雾蓝</span>打样</span>'+ico('right',19),window.NotesWorks?'labLink proofLink':'primary enterSample','使用雾蓝调校海岸电车','next','data-proof-link')}${window.NotesWorks?'':go('all','浏览目录 '+ico('open',16),'labLink','浏览全部设计目录','open')}</div>
  </div>
  <figure class="folio">
  <div class="picture">
@@ -8002,7 +8418,7 @@ function startRoll(){
    const sample=plateSamples[idx],o=paperPreset(idx,currentPalette()),color=roleValues(o)
    cta.setAttribute('href','#'+studioRoutes[sample]);cta.dataset.proofLink=idx
    cta.ariaLabel='用'+tone+'打样，打开'+samples[sample][0]
-   cta.style.setProperty('--f-fill',color.action)
+   if(!window.NotesWorks)cta.style.setProperty('--f-fill',color.action)
    cta.style.setProperty('--flow-depth',o.press+'px')
    $('#hero').style.setProperty('--stock-ink',color.action)
    $('.nearPrint').style.setProperty('--sheet-tint',o.colors[s(idx+1)])
@@ -8097,7 +8513,7 @@ const studies=[
  ['segment','分段选择','松手时，再换图','从蓝湾拖到金鱼，松手才换图。滑到控件外松开，仍然停在蓝湾。']
 ]
 function studyPage(){
- return `<div class="sectionLine studyLine"><h2>交互精选</h2>${toggleButtons('studySwitch',studies.map(x=>x[1]),'交互精选')}</div>
+ return `<div class="sectionLine studyLine"><h2>组件练习</h2>${toggleButtons('studySwitch',studies.map(x=>x[1]),'组件练习')}</div>
  <div id="studyDeck">${studies.map(([id,label,title,intro],i)=>`<div class="spot">
  <div class="spotInfo"><span class="eyebrow">MOTION STUDY / ${fmt(i+1)}</span><h3>${title}</h3><p>${intro}</p>
  ${go('item/'+id,'调校'+label+ico('right',18),'pill','','next',`data-study="${i}"`)}</div>
@@ -8114,10 +8530,10 @@ function startStudies(){
  }
  mount(start)
  const flip=local.flow.deck(deck,deck.children,start,{effect:'paper',travel:.32,frequency:16})
- local.flow.rail($('#studySwitch'),start,(i,j)=>{mount(i);flip.select(i,Math.sign(i-j));local.study=i},{drag:true,radius:11,label:'交互精选'})
+ local.flow.rail($('#studySwitch'),start,(i,j)=>{mount(i);flip.select(i,Math.sign(i-j));local.study=i},{drag:true,radius:11,label:'组件练习'})
 }
 function home(){
- return `<div class="wrap front">${filmHero()}
+ return `<div class="wrap front">${filmHero()}${window.NotesWorks?.markup()||""}
  <section class="frontSection bookShelf">${chapterTitle('设计目录','all','全部 '+ITEMS.length+' 项')}
  <div class="covers">${GROUPS.map(poster).join('')}</div></section>
  <section class="frontSection special">${studyPage()}
@@ -8140,7 +8556,8 @@ function openRoute(restore=null){
  if(route==='content'){route='home';history.replaceState({place:stackIndex},'','#home');screen.focus()}
  local={signal:new AbortController(),restore}
  const ctl=local.signal;reserve(()=>ctl.abort())
- const [part,key,shade]=route.split('/')
+ const [rawPart,key,shade]=route.split('/')
+ const part=rawPart==='work'&&window.NotesWorks?'home':rawPart
  if(part==='item'&&key==='color'&&/^[0-3]$/.test(shade))local.initialTone=Number(shade)
  used=part==='item'?lookup(key):null
  const section=used?GROUPS[used.g].id:part
@@ -8153,7 +8570,17 @@ function openRoute(restore=null){
  if(heading)heading.tabIndex=-1
  const own=local.flow=MotionKit.continuity(screen.firstElementChild,{...currentPalette(),rate:book.quiet?0:.75})
  reserve(()=>own.destroy())
- if(part==='home'){startRoll();startStudies()}
+ if(part==='home'){
+   startRoll();startStudies()
+   local.workJump=window.NotesWorks?.mount({
+     flow:own,reserve,restore,start:rawPart==='work'?key:null,
+     quiet:()=>book.quiet,
+     selected:id=>{
+       route='work/'+id
+       history.replaceState(history.state,'','#'+route)
+     }
+   })
+ }
  else if(part==='controls')mountStudio(Math.max(0,studioRoutes.indexOf(route)))
  else if(part==='album')mountAlbum()
  else if(part==='plates')mountPlates(/^[0-3]$/.test(key)?Number(key):frameNumber)
@@ -8587,6 +9014,7 @@ document.addEventListener('click',e=>{
  if(a&&a.getAttribute('href')?.startsWith('#')&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){
   e.preventDefault()
   if(a.hash==='#content'){screen.focus();return}
+  if(a.hash.startsWith('#work/')&&local.workJump){local.workJump(a.hash.slice(6));return}
   const chapter=GROUPS.findIndex(g=>'#'+g.id===a.hash)
   const ink=a.hasAttribute('data-proof-link')
   local.paper=(a.matches('.category')&&chapter>=0||ink)?{route:a.hash.slice(1),ink,index:ink?+a.dataset.proofLink:chapter}:null

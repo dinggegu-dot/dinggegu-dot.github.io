@@ -20,14 +20,14 @@
   <script defer src="assets/motion.js?v=roll-1"></script>
   <script defer src="assets/continuity.js?v=roll-1"></script>
   <script defer src="assets/data.js?v=full-20261229"></script>
-  <script defer src="assets/i18n.js?v=notes-1"></script>
+  <script defer src="assets/i18n.js?v=notes-20261230"></script>
   <script defer src="assets/book.js?v=notes-2"></script>
   <script defer src="assets/scenes.js?v=notes-1"></script>
   <script defer src="assets/contact.js?v=wall-1"></script>
   <script defer src="assets/outcome.js?v=wall-1"></script>
   <script defer src="assets/wall.js?v=wall-1"></script>
   <script defer src="assets/gallery.js?v=notes-2"></script>
-  <script defer src="assets/craft.js?v=notes-2"></script>
+  <script defer src="assets/craft.js?v=notes-3"></script>
   <script defer src="assets/daylight.js?v=snow-22g-4"></script>
   <style>
     html,body{height:auto;min-height:0;background:transparent;overflow:clip}
@@ -67,6 +67,7 @@
       #detail .ix-steps .ix-note{display:none}
       #detail .ix-steps button{font-size:13px;gap:5px}
     }
+    #detail[data-motion=off] *{transition:none!important;animation:none!important}
   </style>
 </head>
 <body class="ut-scope">
@@ -79,6 +80,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       const frame = window.frameElement;
       const detail = document.getElementById('detail');
+      if (frame?.studyQuiet) detail.dataset.motion = 'off';
       const kit = MotionKit.mount(detail);
       // 等照片时显示可辨认的底片编号，保留原触区。图片就绪后由照片本身覆盖。
       function namePrints() {
@@ -107,22 +109,23 @@
       function mount(state) {
         document.documentElement.lang = PortfolioI18n.isEn() ? 'en' : 'zh-CN';
         show = YuguangCraft.mount(detail, document.getElementById('content'), kit, openProduct, {
-          embedded: true, anchor: frame?.caseKey || 'craft', state,
+          embedded: true, quiet: frame?.studyQuiet, anchor: frame?.caseKey || 'craft', state,
           change(key) { frame?.chooseCase?.(key); }
         });
         namePrints();
       }
-      mount();
+      mount(frame?.craftSeed);
       if (frame) {
         frame.present = key => {
           show.select(key);
           namePrints();
         };
         frame.pauseStudy = () => show.pause();
+        frame.snapshotStudy = () => show.snapshot();
         frame.translateStudy = lang => {
           const state = show.snapshot();
           show();
-          PortfolioI18n.setLang(lang);
+          PortfolioI18n.setLang(lang, {persist:false});
           mount(state);
         };
         frame.studyReady?.();

@@ -112,6 +112,14 @@ def check_public():
     app = (DESIGN / "showcase.js").read_text()
     cases = re.findall(r"^      id:'([a-z]+)',", app, re.M)
     assert cases == ["coast","album","gallery","folio","collect","daylight","archive","review"]
+    assert library["online-works"][1].strip() == app.strip()
+    main = library["main"][1]
+    assert '${filmHero()}${window.NotesWorks?.markup()' in main
+    assert main.index('${filmHero()}') < main.index('class="frontSection bookShelf"')
+    assert 'href="../../" aria-label="返回个人主页"' in main
+    old_entry = (DESIGN / "index.html").read_text()
+    assert 'location.replace(url)' in old_entry and 'work/' in old_entry
+    assert all("'" + name + "'" in old_entry for name in cases)
     refs = re.findall(r"ref:'([a-z-]+)'", app)
     assert len(refs) == 8 and set(refs).issubset(records)
     keys = re.findall(r"key:'(craft[a-z-]*)'", app)
@@ -130,14 +138,14 @@ def check_home():
     # UI 设计通过现有导航进入。初始页面不挂载车票，也不预加载作品素材。
     assert not any(key == "ticket-entry" or key.startswith("entry-") for key in home.ids)
     assert not re.search(r'<(?:script|link|img|iframe) [^>]*(?:src|href)="(?:design/|assets/ticket\.)', source)
-    assert len(re.findall(r'<a [^>]*href="design/"[^>]*data-notes', source)) == 3
+    assert len(re.findall(r'<a [^>]*href="design/library/"[^>]*data-notes', source)) == 3
     assert 'data-page="craft"' not in source
     assert re.search(r'<div id="screen"[^>]*>\s*<div class="still"><img [^>]*src="photos/DSCF3192.JPG"', source)
     stage = (ROOT / "assets/stage.js").read_text()
-    assert "ticket-entry" not in stage and 'href="design/" class="u-line" id="about-to-craft"' in stage
+    assert "ticket-entry" not in stage and 'href="design/library/" class="u-line" id="about-to-craft"' in stage
     sitemap = ET.parse(ROOT / "sitemap.xml")
     urls = {node.text for node in sitemap.findall(".//{*}loc")}
-    assert {ORIGIN, ORIGIN + "design/", ORIGIN + "design/library/"} <= urls
+    assert {ORIGIN, ORIGIN + "design/library/"} <= urls and ORIGIN + "design/" not in urls
     for name in ("stage", "i18n"):
         run(["node", "--check", str(ROOT / ("assets/" + name + ".js"))], check=True)
     print("通过 · 雪山封面、作品导航、按需加载、结构化数据和站点地图。")

@@ -94,9 +94,10 @@ figure,h1,h2,p,dt,dd,dl{margin:0}
  .receiptTools{gap:5px}
  .operator small,.tripHead span,.travellers div>span:not(.stepper span){font-size:12px}
 }
+html[data-still] *{transition:none!important;animation:none!important}
 
 html.embedded body>main{width:100%;max-width:1080px}
-</style>
+</style><script>if(window.frameElement?.studyQuiet)document.documentElement.dataset.still=''</script>
 </head>
 <body>
 <main id="coast">
@@ -299,7 +300,7 @@ html.embedded body>main{width:100%;max-width:1080px}
 ;(()=>{
   'use strict'
   const $=id=>document.getElementById(id),root=$('coast'),paper=$('ticket')
-  const ui=DingeUI.mount(root)
+  const ui=DingeUI.mount(root,window.frameElement?.studyQuiet?{rate:0}:{})
   const host=document.documentElement.classList.contains('embedded')?window.frameElement:null
   const lineup=[
     {name:'松原',fare:280,time:14,stop:196},
