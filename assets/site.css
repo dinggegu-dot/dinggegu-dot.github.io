@@ -9,6 +9,9 @@
 .imprint{position:absolute;width:1.22em;height:1.22em;left:0;top:50%;transform:translateY(-50%)}
 #home .wordmark span{font-size:11px;letter-spacing:.12em}
 #home .desktop-nav{font-size:14px;letter-spacing:.045em;margin-top:0}
+#home .desktop-nav a[data-notes],#detail .bar-nav a[data-notes]{
+  display:inline-flex;align-items:center;min-height:40px;--baseline:6px
+}
 .desktop-nav .studio-link{font-family:var(--sans);font-style:normal}
 #home .item{font-size:clamp(14px,1.08vw,17.5px)}
 #list h2{opacity:.9;letter-spacing:.175em}

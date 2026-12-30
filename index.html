@@ -104,12 +104,11 @@
 
   <!-- 首屏优先加载《雪脊最后一束光》 -->
   <link rel="preload" as="image" href="photos/DSCF3192.JPG" fetchpriority="high">
-  <link rel="preload" as="image" href="design/coast.svg" fetchpriority="high">
 
   <!-- 全部样式表集中置于脚本之前，避免渲染阻塞交错 -->
   <link rel="stylesheet" href="assets/motion.css?v=snow-22g-4">
   <link rel="stylesheet" href="assets/yuguang.css?v=full-20261229">
-  <link rel="stylesheet" href="assets/site.css?v=snow-22g-4">
+  <link rel="stylesheet" href="assets/site.css?v=home-20261230">
   <link rel="stylesheet" href="assets/craft.css?v=snow-22g-4">
   <link rel="stylesheet" href="assets/book.css?v=snow-22g-4">
   <link rel="stylesheet" href="assets/folio.css?v=snow-22g-4">
@@ -121,11 +120,7 @@
   <link rel="stylesheet" href="assets/editorial.css?v=ux-20261229">
   <link rel="stylesheet" href="assets/contact.css?v=wall-1">
   <link rel="stylesheet" href="assets/gallery.css?v=wall-1">
-  <link rel="stylesheet" href="assets/ticket.css?v=notes-1">
-  <!-- 车票先接管。无需等待摄影、作品详情和回放脚本。 -->
-  <script defer src="assets/i18n.js?v=notes-1"></script>
-  <script defer src="design/dinge-ui.js"></script>
-  <script defer src="assets/ticket.js?v=notes-2"></script>
+  <script defer src="assets/i18n.js?v=home-20261230"></script>
   <script defer src="assets/motion.js?v=roll-1"></script>
   <script defer src="assets/continuity.js?v=roll-1"></script>
   <script defer src="assets/data.js?v=full-20261229"></script>
@@ -139,12 +134,12 @@
   <script defer src="assets/gallery.js?v=wall-1"></script>
   <script defer src="assets/craft.js?v=notes-1"></script>
   <script defer src="assets/daylight.js?v=snow-22g-4"></script>
-  <script defer src="assets/stage.js?v=notes-1"></script>
+  <script defer src="assets/stage.js?v=home-20261230"></script>
 </head>
 <body class="ut-scope">
-  <main id="home" class="motion-ui snow-cover">
+  <main id="home" class="motion-ui">
     <h1 class="sr" id="home-sr-title">顾丁阁 Dingge Gu — AI Builder · UI Design · Photography</h1>
-    <!-- 默认照与下方作品链接直接由 HTML 显示。相册脚本就绪后，用同一张图接续。 -->
+    <!-- 默认雪山照随 HTML 显示，相册脚本就绪后沿用同一张图。 -->
     <div id="screen" aria-hidden="true">
       <div class="still"><img class="cover" src="photos/DSCF3192.JPG" alt="" fetchpriority="high"></div>
     </div>
@@ -182,37 +177,6 @@
         <button type="button" class="u-line m-nav-menu" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" data-i18n="nav.menu">菜单</button>
       </div>
     </header>
-
-    <aside id="ticket-entry" data-feel-root="ticket" aria-label="界面手记" data-format="slip">
-      <a class="entry-main" href="design/" aria-label="界面手记 · 看 8 件 UI 交互作品" data-feel="item" data-intent="open" data-notes>
-        <span data-press-face>
-          <span class="entry-plate"><img src="design/coast.svg" alt="" width="736" height="420"></span>
-          <span class="entry-info">
-            <span class="entry-kind" data-i18n="notes.kind">UI 设计与开发</span>
-            <strong data-i18n="notes.title">界面手记</strong>
-            <span class="entry-cta"><span data-i18n="notes.explore">看 8 件作品</span>
-              <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 8h21m-6-6 6 6-6 6"/></svg>
-            </span>
-          </span>
-        </span>
-      </a>
-      <div class="entry-fare" hidden>
-        <div class="entry-caption">
-          <span data-i18n="notes.rail">海岸电车</span>
-          <strong><span aria-hidden="true">¥</span><span id="entry-total">960</span></strong>
-        </div>
-        <div class="entry-controls">
-          <button type="button" id="entry-less" data-feel="icon" data-intent="remove" aria-label="减少一人">
-            <span data-press-face><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/></svg></span>
-          </button>
-          <span class="entry-party"><span id="entry-count">2</span><span id="entry-unit">人</span></span>
-          <button type="button" id="entry-more" data-feel="icon" data-intent="add" aria-label="增加一人">
-            <span data-press-face><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg></span>
-          </button>
-        </div>
-        <span class="sr" id="entry-report" role="status" aria-atomic="true"></span>
-      </div>
-    </aside>
 
     <section id="list" aria-label="作品目录"></section>
 
