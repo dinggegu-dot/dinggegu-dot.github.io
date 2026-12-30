@@ -12,12 +12,16 @@
 
 ## 工程手记
 
-从首页「工程手记」进入[为什么我总让 AI「优化 100 倍」？](https://dinggegu-dot.github.io/engineering/)。两篇手记可以分别分享。
+从首页进入[工程手记书架](https://dinggegu-dot.github.io/engineering/)。抽出「全局约定」，点一条原则进入对应 Skill，按「定位原文」查看出处。六册共 54 页，支持拖动、触摸、键盘、轻动效、跨册返回和本次阅读续读。双语导览沿用个人站的语言偏好，书页和答卷保留中文原文。
+
+- [四组实作对照](https://dinggegu-dot.github.io/engineering/#study) · 在同一题目下切换两轮答卷，查看耗时与三种 Token 统计。仅为小样本观察。
+- [原文与配套文件](engineering/field-notes-v5.zip) · 公开版全局约定、五份 Skill、模板、工具、示例与许可。先阅读包内 README，保留自己的项目和授权约定。
+- [相册实验](https://dinggegu-dot.github.io/engineering/#essays) 保留以下两篇双语文章。旧地址仍可访问。
 
 - [如何让 AI 像工程师一样思考](https://dinggegu-dot.github.io/engineering/#thinking) · 切换看展和选片两种用途，取用可合并到 AGENTS.md 的规则片段。
 - [怎样判断代码质量过关](https://dinggegu-dot.github.io/engineering/#quality) · 模拟两次保存乱序到达，取用 code-quality 的公开精简版 SKILL.md。
 
-实验只在浏览器内运行。两个下载文件均来自当前语言的可见正文。使用现有 Chrome 环境运行 `node tests/engineering.cjs`，覆盖四档宽度、双语、键盘、下载和剪贴板受限时的手动复制。命令末尾加站点根地址（不带末尾斜杠）可复验发布版本。
+相册实验只在浏览器内运行。两篇旧文中的简版下载仍对应各自语言的正文。维护书架时，同时核对 engineering/sources.js 中的六份原文、chapters.js 中的引文与 ZIP 内对应文件。使用现有 Chrome 环境运行 `node tests/engineering.cjs`，覆盖四档宽度、双语、键盘、下载和剪贴板受限时的手动复制。命令末尾加站点根地址（不带末尾斜杠）可复验发布版本。
 
 ## 站点内容
 

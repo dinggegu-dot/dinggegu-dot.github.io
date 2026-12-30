@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>为什么我总让 AI「优化 100 倍」？ · 工程手记 · 顾丁阁</title>
+  <meta name="description" content="顾丁阁的两篇工程手记。怎样让 AI 从第一版就像工程师一样思考？怎样看出代码质量好不好？用两个相册实验亲手验证，带走可复用的协作规则和代码质量技能。">
+  <link rel="canonical" href="https://dinggegu-dot.github.io/engineering/album.html">
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/contact.css">
+  <link rel="stylesheet" href="notes.css">
+  <script defer src="../assets/contact.js"></script>
+  <script defer src="notes.js"></script>
+</head>
+<body id="top">
+<header>
+  <a href="../" class="brand"><img src="../favicon.svg" width="31" height="31" alt="">Dingge Gu</a>
+  <nav>
+    <a href="#thinking"><span lang="zh">工程思维</span><span lang="en">Thinking</span></a>
+    <a href="#quality"><span lang="zh">代码质量</span><span lang="en">Quality</span></a>
+    <button id="language" type="button" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+<main>
+  <section class="cover">
+    <div>
+      <div class="folio"><span lang="zh">工程手记</span><span lang="en">Field notes</span> &nbsp; / &nbsp; 2026.12.30</div>
+      <h1 lang="zh">为什么我总让 AI<br>「优化 100 倍」？</h1>
+      <h1 lang="en">Why did I keep asking AI<br>to “make it 100× better”?</h1>
+      <p lang="zh">每次原型跑起来，我都忍不住再追问一句。后来我想，为什么要等到第二轮，才让 AI 认真想一遍，怎样才算做得好？</p>
+      <p lang="en">The prototype worked. I still couldn’t name what it lacked. “100×” was my way of asking a harder question. If we started over, what should we have noticed on day one?</p>
+    </div>
+    <div class="print" aria-hidden="true">
+      <div class="photo"><img src="../photos/DSCF3192.JPG" alt=""><small>ALTAY &nbsp; / &nbsp; DSCF 3192</small></div>
+      <div class="slip">
+        <small>DG &nbsp; / &nbsp; NOTES &nbsp; 01–02</small>
+        <svg viewBox="0 0 260 120" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="4" d="M21 47 Q33 40 54 19 L32 91 M17 94 L47 89 M102 20 C84 8 50 81 71 87 C91 96 124 4 97 19 L91 23 M150 16 C127 14 98 91 124 86 C150 81 176 3 145 18 M183 37 L226 80 M229 33 L177 81"/>
+          <path stroke-width="2.8" d="M11 106 Q109 88 247 94 Q161 94 76 110"/>
+        </svg>
+        <div lang="zh">第一版，漏掉了什么？</div><div lang="en">What did we miss?</div>
+      </div>
+    </div>
+  </section>
+  <a class="back-shelf" href="./"><small>✳</small><span lang="zh">翻阅六册工程手记与完整配置</span><span lang="en">Browse the six volumes and source files</span><i>↗</i></a>
+  <div class="contents">
+    <a href="#thinking"><small>01</small><span lang="zh">如何让 AI 像工程师一样思考</span>
+      <span lang="en">How to get AI thinking like an engineer</span><i>↓</i></a>
+    <a href="#quality"><small>02</small><span lang="zh">怎样判断代码质量过关</span>
+      <span lang="en">How to judge code quality</span><i>↓</i></a>
+  </div>
+  <div class="intro">
+    <div class="folio">00 &nbsp; / &nbsp; <span lang="zh">写在前面</span>
+      <span lang="en">Preface</span></div>
+    <div>
+      <p lang="zh">我没有受过系统的软件工程训练。跟 AI 合作时，我能说清“再加一个按钮”，却很难列出一张清单，告诉它一个好作品还应该具备什么。尤其是那些我根本不知道要问的问题。</p>
+      <p lang="en">I didn’t train as a software engineer. When I work with AI, I can ask for another button. What I struggle to list is everything a good product needs, especially the things I don’t know to ask about.</p>
+      <p lang="zh">于是我经常说，“把它优化 100 倍”。我没量过这个倍数。我想让 AI 退一步看看，整套做法有没有更好的替代方案。它每指出一个我没想到的问题，我也就多学会了一种判断。</p>
+      <p lang="en">So I kept asking AI to “make it 100× better.” I never measured that multiplier. I wanted it to step back and reconsider the entire approach. Each blind spot it uncovered gave me one more way to judge the work myself.</p>
+      <p lang="zh">后来，我把这句追问拆成了两个可以从第一天就开始练习的问题。下面用同一本相册试一试。</p>
+      <p lang="en">Eventually I split that request into two questions I could use from day one. Let’s try both on the same photo album.</p>
+    </div>
+  </div>
+  <article id="thinking">
+    <div class="folio">01 &nbsp; / &nbsp; <span lang="zh">工程思维</span>
+      <span lang="en">Thinking</span></div>
+    <div class="story">
+      <h2 lang="zh">如何让 AI 像工程师一样思考</h2>
+      <h2 lang="en">How to get AI thinking like an engineer</h2>
+      <p lang="zh">假如我说，“帮我做一本好用的 AI 相册。”很容易得到一份功能清单。自动打标、人脸识别、智能排序，每一项听起来都有道理。可我连这本相册要交给谁都还没说。</p>
+      <p lang="en">If I ask for a great AI photo album, I can expect a plausible feature list. Automatic tags, face recognition, smart sorting. I haven’t even said who the album is for.</p>
+      <p lang="zh">我现在会要求 AI 先描述一个具体的人，在什么情况下，要做成哪件事。试着换一下使用者，看看同样三张照片，第一版该怎么做。</p>
+      <p lang="en">Now I ask AI to describe a person, their circumstances and what they need to accomplish. Change the person below and see what a first version should do with the same three photographs.</p>
+      <section class="lab">
+        <div class="caption"><span lang="zh">这本相册交给谁？</span>
+      <span lang="en">Who is this for?</span><small>01 / <span lang="zh">设计实验</span>
+      <span lang="en">DESIGN</span></small></div>
+        <div class="choices">
+          <button type="button" aria-pressed="true"><span lang="zh">看展的人</span>
+      <span lang="en">Visitor</span></button>
+          <button type="button" aria-pressed="false"><span lang="zh">选片的人</span>
+      <span lang="en">Editor</span></button>
+        </div>
+        <div class="photos" aria-hidden="true">
+          <img src="../thumbs/DSCF3192.jpg" alt="">
+          <img src="../thumbs/DSCF2867.jpg" alt="">
+          <img src="../thumbs/DSCF3080.jpg" alt="">
+        </div>
+        <div class="answer" aria-live="polite">
+          <div>
+            <p lang="zh"><b>让第一张照片先出现。</b>朋友在路上用手机点开链接。他想看雪山，不想等整本相册下载完。</p>
+      <p lang="en"><b>Show the opening image first.</b> A friend opens the link on a train. They want to see the mountain before the whole album downloads.</p>
+            <p lang="zh">先做轻量首图，后面的照片按需加载。用慢网打开，检查第一张何时能看清，再翻一张，确认顺序没变。</p>
+      <p lang="en">Start with a lightweight cover and load the rest on demand. On a slow connection, time the first legible image, then check the next photo is in sequence.</p>
+          </div>
+          <div hidden>
+            <p lang="zh"><b>让三张照片能放在一起比。</b>我在为影展挑封面。把每张图放到最大，反倒要来回翻好几次。</p>
+      <p lang="en"><b>Show the three images side by side.</b> I’m choosing a cover. A full-screen viewer would force me to flip back and forth.</p>
+            <p lang="zh">先做并排小样，允许反复改选。选中河谷，再换成雪山，关闭重开后检查封面，原片和排列顺序都要保留。</p>
+      <p lang="en">Start with a contact sheet. Pick the river, switch to the mountain, then reopen. Check the cover, the originals and their order.</p>
+          </div>
+        </div>
+      </section>
+      <h3 lang="zh">我让 AI 先做三次取舍</h3>
+      <h3 lang="en">Three decisions before writing code</h3>
+      <p lang="zh"><strong>说清楚什么值得优化。</strong> 看展的人在意要等多久，选片的人在意比较和改选有多费劲。两边都有一条底线，原片不能被改掉。能用来否决一个方案的标准，才真的帮上了忙。</p>
+      <p lang="en"><strong>Choose what matters.</strong> A visitor cares about waiting. An editor cares about comparing and changing a selection. Both need the originals untouched. A useful standard can rule out an otherwise attractive design.</p>
+      <p lang="zh"><strong>试着省掉一整段工作。</strong> 我曾想让多个智能体分工做研究，结果每交接一次都要等。后来我让 Codex 先用现有工具把研究做一遍，记下在哪一步缺证据。相册也一样，三张小样能解决的问题，可以先把自动评分留在纸上。</p>
+      <p lang="en"><strong>Try removing a whole step.</strong> When I split research across AI agents, each handoff added a wait. I asked Codex to try the existing tools first and flag gaps in the evidence. Likewise, if three thumbnails solve the problem, automatic scoring can stay on paper.</p>
+      <p lang="zh"><strong>主动找一个会推翻方案的条件。</strong> 如果明天要从三千张照片里挑三张呢？这时我才会试让 AI 帮忙初筛，再用自己挑过的照片检查它漏掉了什么。模型负责推荐，最终选择权留给人，程序负责保护原片。</p>
+      <p lang="en"><strong>Find a condition that changes the decision.</strong> What if I need three images out of three thousand? Then I’d try AI shortlisting and check what it missed against my own selections. The model recommends, I decide, and the software protects the originals.</p>
+      <p lang="zh">我会请 AI 把最关键的一次取舍讲给我听。下次条件变了，我也能决定该不该换方案。</p>
+      <p lang="en">I ask AI to explain the one trade-off that mattered most. Next time circumstances change, I can judge whether to change course myself.</p>
+      <section class="kit" data-file="AGENTS.md">
+        <h3><span lang="zh">带走首版协作规则</span>
+      <span lang="en">Take the standing instructions</span></h3>
+        <p lang="zh">公开精简版。复制到一次对话中试用，或把适合自己的段落合并到项目的 <code>AGENTS.md</code>。保留你原有的约定。</p>
+      <p lang="en">A compact public edition. Try it in a conversation or merge useful passages into your project’s <code>AGENTS.md</code>. Keep your existing rules.</p>
+        <details>
+          <summary><span lang="zh">查看全文</span>
+      <span lang="en">Read the text</span></summary>
+          <pre lang="zh">## 从第一版开始做工程判断
+
+先把需求还原成一个人要完成的事。用一句话讲清谁会在什么情况下受益、怎样看出变好了、什么不能牺牲。
+
+找出一个用户可能没提到、但会改变做法的条件。先试现有工具或更简单的做法，说明可以省掉什么。让模型负责开放判断，让程序核对可以确定的事实和权限。
+
+找一个能让首选方案失效的例子，用最小代价试一遍。有价值冲突时解释选择和代价，让用户决定。可逆的实现细节自行处理。
+
+从真实入口验证结果。遇到值得学习的取舍，用这次的例子说明为什么这样做、条件怎么变才该换方案。按风险取用，小事直接做。</pre>
+      <pre lang="en">## Engineering judgment from the first draft
+
+Start with someone trying to do something. Name the situation, what would count as an improvement and what must stay intact.
+
+Find one unstated condition that could change the design. Try an existing tool or a simpler approach first. Explain what can be omitted. Use models for judgment and deterministic checks for facts and permissions.
+
+Test the preferred plan with one cheap counterexample. Explain trade-offs that affect user priorities and let the user choose. Handle reversible implementation details independently.
+
+Verify the outcome from the real entry point. Teach a worthwhile trade-off using this example and explain what would change the decision. Match effort to risk. Keep small changes simple.</pre>
+        </details>
+        <div class="actions">
+          <button type="button" class="copy"><span lang="zh">复制全文</span>
+      <span lang="en">Copy text</span></button>
+          <a download="AGENTS.md"><span lang="zh">下载</span>
+      <span lang="en">Download</span> AGENTS.md ↓</a>
+        </div>
+        <div role="status"></div>
+      </section>
+    </div>
+  </article>
+  <article id="quality">
+    <div class="folio">02 &nbsp; / &nbsp; <span lang="zh">代码质量</span>
+      <span lang="en">Code quality</span></div>
+    <div class="story">
+      <h2 lang="zh">怎样判断代码质量过关</h2>
+      <h2 lang="en">How to judge code quality</h2>
+      <p lang="zh">我看不懂每一行代码，但我知道一件事。先选河谷，再改成雪山，两次保存都送达后，重开相册应该看到雪山。哪怕第一次保存因为网络慢，最后才到。</p>
+      <p lang="en">I can’t read every line of code, but I know this. If I pick the river and then the mountain, the mountain should be the cover when I reopen the album after both requests arrive. Even if the first one took longer.</p>
+      <p lang="zh">下面两种写法都能通过一次普通测试。你只需要改一个条件，就能看出它们差在哪儿。</p>
+      <p lang="en">Both implementations pass an ordinary test. Change just one condition to see the difference.</p>
+      <section class="lab">
+        <div class="caption"><span lang="zh">模拟重开相册</span>
+      <span lang="en">Reopening the album</span><small>02 / <span lang="zh">代码实验</span>
+      <span lang="en">CODE</span></small></div>
+        <p lang="zh">选择顺序固定为 ① 河谷 → ② 雪山。试着让第一次保存晚到。</p>
+      <p lang="en">You picked ① River, then ② Mountain. Try delaying the first save.</p>
+        <div class="choices">
+          <button type="button" aria-pressed="true"><span lang="zh">按顺序到达</span>
+      <span lang="en">In order</span></button>
+          <button type="button" aria-pressed="false"><span lang="zh">第一次晚到</span>
+      <span lang="en">First arrives last</span></button>
+        </div>
+        <div class="results" aria-live="polite">
+          <div class="arrival"></div>
+          <figure>
+            <figcaption><span lang="zh">按到达顺序覆盖</span>
+      <span lang="en">Last arrival wins</span></figcaption>
+            <img alt="">
+            <output></output>
+          </figure>
+          <figure>
+            <figcaption><span lang="zh">只接受更新的选择</span>
+      <span lang="en">Newest choice wins</span></figcaption>
+            <img alt="">
+            <output></output>
+          </figure>
+        </div>
+        <div class="answer" aria-live="polite">
+          <div><p lang="zh">两边都存下了雪山。如果只测这一次，没人知道旧选择还有机会盖掉新选择。</p>
+      <p lang="en">Both saved the mountain. This run tells us nothing about whether an older choice could overwrite a newer one.</p></div>
+          <div hidden><p lang="zh">河谷晚到，左边就把封面改回了河谷。右边在写入时发现 ① 比已保存的 ② 旧，保留了雪山。</p>
+      <p lang="en">The river arrives late and overwrites the left cover. On the right, the store sees that ① is older than ② and keeps the mountain.</p></div>
+        </div>
+      </section>
+      <h3 lang="zh">我会向写代码的 AI 要三样证据</h3>
+      <h3 lang="en">Three things I ask AI to show me</h3>
+      <p lang="zh"><strong>一条能说清的规则。</strong> 这里，最后一次选择应该生效。能改封面的地方可能有三个，判断新旧的地方只该有一个。把判断放在保存数据的那一步，手机、电脑和快捷键就不用各写一套。</p>
+      <p lang="en"><strong>A rule I can state.</strong> The latest choice wins. There may be three ways to change a cover, but there should be one place deciding whether a change is current. Put that check at the write, so every entry point shares it.</p>
+      <p lang="zh"><strong>一个能抓住旧错误的测试。</strong> 先让旧写法在乱序时出错，再让新写法通过。还要把顺序调回来试一遍。要是为了避免覆盖而拒绝所有修改，正常的改选也会失效。</p>
+      <p lang="en"><strong>A test that exposes the old bug.</strong> Watch the old logic fail on reversed delivery and the new logic pass. Then run the ordinary order too. A fix that rejects every change would also prevent a legitimate edit.</p>
+      <p lang="zh"><strong>一份从真正使用者那里拿到的结果。</strong> “已保存”的提示只能证明提示出现过。我会关掉相册，重新读一次封面，再看看其他照片有没有被动过。以后每次修改都保留这组测试，省得靠谁记住这次教训。</p>
+      <p lang="en"><strong>Evidence from the receiving end.</strong> A “saved” toast proves that a toast appeared. I reopen the album, read the saved cover and check the other photos. Keeping this test means nobody needs to remember the incident.</p>
+      <aside><p lang="zh">这个实验只模拟同一个人的两次选择，在浏览器内计算结果，不会写入真实相册。多人同时编辑时，还得先约好冲突由谁决定。</p>
+      <p lang="en">This browser simulation models two choices by one editor. It never writes to a real album. Multiple editors would need a separate rule for conflicts.</p></aside>
+      <section class="kit" data-file="SKILL.md">
+        <h3><span lang="zh">带走代码质量技能</span>
+      <span lang="en">Take the code quality skill</span></h3>
+        <p lang="zh">公开精简版。保存在独立的 <code>code-quality</code> 技能目录下，文件名为 <code>SKILL.md</code>。也可以直接复制到一次代码审查里。</p>
+      <p lang="en">A compact public edition. Save as <code>SKILL.md</code> in a separate <code>code-quality</code> skill directory, or paste it into a code review.</p>
+        <details>
+          <summary><span lang="zh">查看全文</span>
+      <span lang="en">Read the text</span></summary>
+          <pre lang="zh">---
+name: code-quality
+description: 首次实现关键逻辑、修复缺陷、重构或审查代码时，验证用户最终得到的结果。
+---
+
+# 代码质量
+
+沿真实入口走到最后一个读取结果的人。找一句始终应当成立的规则，以及一个会让简单实现出错的例子。修缺陷时优先复现。
+
+找出谁负责写入和验证。让不同入口共用同一条规则。在使用外部结果前核对内容与范围。区分受理、执行、交付与确认，避免把旧结果算到本轮。
+
+按风险选择一个容易漏掉的条件，比如中断重试、顺序颠倒或权限缩小。验证错误处理和恢复不会丢失数据、重复写入或越权。
+
+保留能抓住旧错误、也能放过正确输入的最小测试。从实际入口核对最终内容、状态和副作用。说明哪些是实测、哪些是模拟、哪些仍未验证。
+
+遵循项目已有约束。按改动影响决定验证范围，避免无关重构和额外流程。</pre>
+      <pre lang="en">---
+name: code-quality
+description: Use when implementing critical behavior, fixing bugs, refactoring or reviewing code to verify the outcome users receive.
+---
+
+# Code quality
+
+Follow a real entry point to the final reader. State a rule that must hold and find an example that breaks a naive implementation. Reproduce bugs first when possible.
+
+Identify the owner of writes and validation. Share the rule across entry points. Check external results and their scope before using them. Separate acceptance, execution, delivery and confirmation. Reject stale results.
+
+Choose a risk such as a retry, reversed delivery or reduced access. Check that recovery avoids lost data, duplicate writes and unauthorized changes.
+
+Keep a small test that catches the old failure and accepts valid input. Verify final content, state and side effects through the real entry point. Distinguish live checks, simulations and gaps.
+
+Respect project constraints. Scale verification to impact and avoid unrelated refactoring or process.</pre>
+        </details>
+        <div class="actions">
+          <button type="button" class="copy"><span lang="zh">复制全文</span>
+      <span lang="en">Copy text</span></button>
+          <a download="SKILL.md"><span lang="zh">下载</span>
+      <span lang="en">Download</span> SKILL.md ↓</a>
+        </div>
+        <div role="status"></div>
+      </section>
+    </div>
+  </article>
+  <section class="end">
+    <div class="folio">03 &nbsp; / &nbsp; <span lang="zh">后记</span>
+      <span lang="en">Afterword</span></div>
+    <div class="story">
+      <h2 lang="zh">为什么我把它们分开？</h2>
+      <h2 lang="en">Why keep the two separate?</h2>
+      <p lang="zh">“值不值得做”在每个项目里都要想，所以我把第一篇浓缩进日常协作规则。第二篇做成按需调用的 <code>code-quality</code> 技能，等到写代码、修缺陷或审查时再展开。改一句文案的时候，用不上整套检查。</p>
+      <p lang="en">Every project needs a reason to exist, so the first note goes into my everyday instructions. I keep the second in a <code>code-quality</code> skill for implementation, fixes and reviews. A small copy edit doesn’t need all that context.</p>
+      <p lang="zh">现在，当我又想说“优化 100 倍”时，我会先问自己两句。</p>
+      <p lang="en">Now when I’m tempted to ask for another 100×, I start with two questions.</p>
+      <blockquote lang="zh">如果只能改善一件事，谁会最先感受到？<br>如果它其实没做好，我怎么发现？</blockquote>
+      <blockquote lang="en">If I improve one thing, who will notice first?<br>If it still fails, how will I know?</blockquote>
+      <a href="#thinking">01 · <span lang="zh">工程思维</span>
+      <span lang="en">Thinking</span> ↑</a>　<a href="#quality">02 · <span lang="zh">代码质量</span>
+      <span lang="en">Code quality</span> ↑</a>
+    </div>
+  </section>
+</main>
+<footer><a href="../">← <span lang="zh">个人主页</span>
+      <span lang="en">Portfolio</span></a>
+<a href="./#essays"><span lang="zh">回到书架</span><span lang="en">Bookshelf</span> ↗</a>
+<a href="#top"><span lang="zh">回顶部</span>
+      <span lang="en">Top</span> ↑</a></footer>
+</body>
+</html>
